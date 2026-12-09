@@ -37,7 +37,7 @@ uniform float uSmokeScale, uCurl, uCurlScale, uSlender;
 uniform float uWidth, uSpread, uLean, uDensity;
 uniform float uContrast, uMidpoint, uGlow, uSink;
 uniform float uCoolFloor;
-uniform float uGrain, uDither, uVignette, uBrightness;
+uniform float uGrain, uDither, uVignette, uBrightness, uCurlDetail;
 uniform float uPointerRadius, uDraft, uPointerStrength, uParallax;
 uniform float uPointerOn;
 #define OCTAVES 3
@@ -112,7 +112,7 @@ float trail(vec2 uv, float radius) {
    potential, four taps for the two derivatives — eight noise evaluations for a
    flow field that behaves. */
 float potential(vec2 p) {
-  return snoise(p) + 0.5 * snoise(p * 2.03 + vec2(3.7, -1.9));
+  return snoise(p) + uCurlDetail * snoise(p * 2.03 + vec2(3.7, -1.9));
 }
 
 vec2 curl(vec2 p, float e) {
@@ -300,11 +300,22 @@ void main() {
       u1f('u' + k.charAt(0).toUpperCase() + k.slice(1), SETTINGS[k]);
     }
     u1f('uPointerOn', pointerOn ? 1 : 0);
+    u1f('uCurlDetail', isMobile ? 0.5 : 0.20);
     resize();
   }
 
   const mq = window.matchMedia ? window.matchMedia.bind(window) : null;
   const isMobile = !!mq && mq('(max-width: 768px), (hover: none), (pointer: coarse)').matches;
+
+  // Desktop: smooth out high-frequency octave/curl breakup so ribbons stay
+  // silky across the whole frame while preserving Flue's contrast and glow.
+  if (!isMobile) {
+    SETTINGS.smokeScale = 2.35;
+    SETTINGS.lacunarity = 2.0;
+    SETTINGS.roughness = 0.24;
+    SETTINGS.curl = 0.42;
+    SETTINGS.curlScale = 1.12;
+  }
 
   let dpr = 1;
   function resize() {

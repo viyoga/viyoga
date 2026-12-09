@@ -296,8 +296,10 @@
     let hoverArr = [];
     let pulseArr = [];
     let hoveredIdx = -1;
+    let firstPaint = true;
 
     function buildTicks() {
+      firstPaint = true;
       track.textContent = '';
       track.style.height = geom.docH + 'px';
       ticks = [];
@@ -332,6 +334,7 @@
     }
 
     function buildSections() {
+      firstPaint = true;
       sectionsLayer.textContent = '';
       sections = collectSections();
       metrics = sections.length ? measureLabels(sections.map((s) => s.label)) : null;
@@ -550,7 +553,6 @@
     const spans = [];
     const useSharedFrame = !!window.__viyogaFrame;
     let rafId = 0;
-    let firstPaint = true;
     let prevRenderedS = -1;
     let prevRenderedL = -1;
 
