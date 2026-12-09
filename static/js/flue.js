@@ -37,7 +37,7 @@ uniform float uSmokeScale, uCurl, uCurlScale, uSlender;
 uniform float uWidth, uSpread, uLean, uDensity;
 uniform float uContrast, uMidpoint, uGlow, uSink;
 uniform float uCoolFloor;
-uniform float uGrain, uDither, uVignette, uBrightness;
+uniform float uGrain, uDither, uVignette, uBrightness, uAltostratus;
 uniform float uPointerRadius, uDraft, uPointerStrength, uParallax;
 uniform float uPointerOn;
 #define OCTAVES 3
@@ -171,9 +171,16 @@ void main() {
   vec2 c = curl(sp * uCurlScale + vec2(0.0, t * uFlow), 0.14) * uCurl;
   c += iMouseVel * uDraft * tr;
 
-  // the smoke itself, stretched vertically: a column is taller than it is wide
+  // the smoke itself: on desktop, blend a broad horizontal veil layer so it
+  // reads as smooth altostratus sheets instead of scattered puffs
   vec2 mp = vec2(sp.x, sp.y * uSlender) * uSmokeScale + c;
-  float dens = fbm(mp) * 0.5 + 0.5;
+  float dens = fbm(mp);
+  if (uAltostratus > 0.5) {
+    vec2 lp = vec2(sp.x * 0.55 + t * 0.014, sp.y * uSlender * 0.68) * uSmokeScale + c * 0.5 + vec2(3.1, -1.7);
+    float veil = 0.65 * snoise(lp) + 0.25 * snoise(lp * 1.85 + vec2(1.4, -0.8));
+    dens = mix(dens, veil, 0.45);
+  }
+  dens = dens * 0.5 + 0.5;
 
   // the corridor the plume occupies, leaning toward the pointer and widening
   // as it goes — the lean is weighted by height, so the base stays put and the
@@ -185,8 +192,7 @@ void main() {
   float corridor = exp(-xr * xr);
   // Keep an ambient floor so the smoke reads across the whole frame, not just
   // as a narrow column that has to climb into the empty top half first.
-  // 10% less ambient fill than the previous 0.65 so it does not wash the frame.
-  corridor = mix(0.585, corridor, 0.55);
+  corridor = uAltostratus > 0.5 ? mix(0.76, corridor, 0.40) : mix(0.585, corridor, 0.55);
 
   // a soft cool-down toward the top, but the floor stays high enough that the
   // upper half is lit from the first frame instead of waiting for a plume to rise
@@ -300,11 +306,31 @@ void main() {
       u1f('u' + k.charAt(0).toUpperCase() + k.slice(1), SETTINGS[k]);
     }
     u1f('uPointerOn', pointerOn ? 1 : 0);
+    u1f('uAltostratus', isMobile ? 0 : 1);
     resize();
   }
 
   const mq = window.matchMedia ? window.matchMedia.bind(window) : null;
   const isMobile = !!mq && mq('(max-width: 768px), (hover: none), (pointer: coarse)').matches;
+
+  // Desktop uses a continuous, silky altostratus sheet instead of scattered puffs;
+  // mobile keeps the original Flue settings untouched.
+  if (!isMobile) {
+    SETTINGS.smokeScale = 1.65;
+    SETTINGS.lacunarity = 1.85;
+    SETTINGS.roughness = 0.36;
+    SETTINGS.curl = 0.22;
+    SETTINGS.curlScale = 0.72;
+    SETTINGS.slender = 2.15;
+    SETTINGS.width = 2.35;
+    SETTINGS.spread = 1.5;
+    SETTINGS.density = 1.46;
+    SETTINGS.contrast = 1.08;
+    SETTINGS.midpoint = 0.54;
+    SETTINGS.glow = 0.20;
+    SETTINGS.sink = 0.26;
+    SETTINGS.coolFloor = 0.82;
+  }
 
   let dpr = 1;
   function resize() {
