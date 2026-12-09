@@ -236,6 +236,7 @@
       mouse.x = x;
       mouse.y = y;
       mouse.active = true;
+      wake();
     }
 
     function clearCursor() {
@@ -259,6 +260,7 @@
         born: performance.now(),
         life: 700
       });
+      wake();
     }
 
     const coarsePointer = window.matchMedia &&
@@ -425,14 +427,38 @@
       mouse.vx *= 0.6;
       mouse.vy *= 0.6;
 
+      // On desktop, sleep once every glyph has settled back to rest so the
+      // idle hero logo doesn't burn 250+ fillText/shadow calls every scroll frame.
+      if (!coarsePointer && !mouse.active && ripples.length === 0) {
+        let settled = true;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (p.energy > 0.005 || p.x !== p.baseX || p.y !== p.baseY) {
+            settled = false;
+            break;
+          }
+        }
+        if (settled) {
+          animationId = null;
+          return;
+        }
+      }
+
       animationId = requestAnimationFrame(loop);
     }
 
+    function wake() {
+      if (!animationId) {
+        animationId = requestAnimationFrame(loop);
+      }
+    }
+
     // Dynamic Theme Observers: Live sync on ANY theme change or attribute mutation
-    document.addEventListener('themechange', readTheme, { signal });
+    document.addEventListener('themechange', () => { readTheme(); wake(); }, { signal });
 
     const themeObserver = new MutationObserver(() => {
       readTheme();
+      wake();
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -441,10 +467,10 @@
 
     document.addEventListener('fontchange', () => {
       if (fontTimer) clearTimeout(fontTimer);
-      fontTimer = setTimeout(build, 20);
+      fontTimer = setTimeout(() => { build(); wake(); }, 20);
     }, { signal });
 
-    window.addEventListener('resize', build, { signal });
+    window.addEventListener('resize', () => { build(); wake(); }, { signal });
 
     function start() {
       if (animationId) cancelAnimationFrame(animationId);

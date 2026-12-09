@@ -37,7 +37,7 @@ uniform float uSmokeScale, uCurl, uCurlScale, uSlender;
 uniform float uWidth, uSpread, uLean, uDensity;
 uniform float uContrast, uMidpoint, uGlow, uSink;
 uniform float uCoolFloor;
-uniform float uGrain, uDither, uVignette;
+uniform float uGrain, uDither, uVignette, uBrightness;
 uniform float uPointerRadius, uDraft, uPointerStrength, uParallax;
 uniform float uPointerOn;
 #define OCTAVES 3
@@ -205,6 +205,7 @@ void main() {
     float hgL = clamp(dot(col, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
     col += houseGrain(gl_FragCoord.xy) * uGrain * mix(1.0, 4.0 * hgL * (1.0 - hgL), 0.6);
   }
+  col *= uBrightness;
   col += triDither(gl_FragCoord.xy) * uDither;
 
   fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -238,7 +239,7 @@ void main() {
     lacunarity: 2.75, smokeScale: 3.06, curl: 0.57, curlScale: 1.46,
     slender: 1.57, width: 1.55, spread: 2.05, lean: 0.62,
     density: 1.4, contrast: 1.85, midpoint: 0.69, glow: 0.48,
-    sink: 0.42, grain: 0, grainAnim: 0, dither: 0.43, vignette: 0.15,
+    sink: 0.42, grain: 0, grainAnim: 0, dither: 0.43, vignette: 0.15, brightness: 1,
     cursor: 1, pointerRadius: 0.38, draft: 4.5, pointerStrength: 0.73,
     parallax: 0.007, coolFloor: 0.738, maxDpr: 1
   };
@@ -302,9 +303,11 @@ void main() {
     resize();
   }
 
+  const mq = window.matchMedia ? window.matchMedia.bind(window) : null;
+  const isMobile = !!mq && mq('(max-width: 768px), (hover: none), (pointer: coarse)').matches;
+
   let dpr = 1;
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, SETTINGS.maxDpr);
     // Measure the canvas box, not the window. On a phone the URL bar
     // collapsing changes innerHeight mid-scroll; backing the canvas with the
     // window made every one of those ticks reallocate the drawing buffer and
@@ -312,6 +315,8 @@ void main() {
     // element is 100vh, which is stable, so the buffer stays put.
     const cw = canvas.clientWidth || innerWidth;
     const ch = canvas.clientHeight || innerHeight;
+    const targetMaxDpr = (!isMobile && cw >= 1024) ? 0.8 : SETTINGS.maxDpr;
+    dpr = Math.min(window.devicePixelRatio || 1, targetMaxDpr);
     const w = Math.max(1, Math.round(cw * dpr));
     const h = Math.max(1, Math.round(ch * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -336,7 +341,6 @@ void main() {
     mouse.ty = 0.5 - e.clientY / innerHeight;
   };
 
-  const mq = window.matchMedia ? window.matchMedia.bind(window) : null;
   // Reduced motion is the only reason to freeze the field. Touch devices keep
   // the full animation — they simply never aim it, because a finger on glass
   // is not a cursor and dragging the smoke around under your thumb feels
@@ -354,9 +358,14 @@ void main() {
     addEventListener('pointerdown', aim, { passive: true });
   }
 
+  function targetBrightness() {
+    return (!isMobile && document.body.classList.contains('chapter-page')) ? 0.68 : 1.0;
+  }
+
   function drawStatic() {
     gl.useProgram(program);
     u1f('iTime', 0);
+    u1f('uBrightness', targetBrightness());
     u2f('iMouse', 0, -9999);
     u2f('iMouseVel', 0, 0);
     u2f('iMouseWake', 0, -9999);
@@ -364,12 +373,15 @@ void main() {
   }
 
   /* ── render loop ────────────────────────────────────────────────────── */
+  const useSharedFrame = !isMobile && !!window.__viyogaFrame;
   let prevT = performance.now(), clock = 0;
+  let currentBrightness = targetBrightness();
+  let uploadedBrightness = -1;
   function frame(now) {
-    requestAnimationFrame(frame);
+    if (!useSharedFrame) requestAnimationFrame(frame);
     const raw = now - prevT;
     prevT = now;
-    if (document.hidden || document.documentElement.classList.contains('is-scrolling')) return;
+    if (document.hidden || (isMobile && document.documentElement.classList.contains('is-scrolling'))) return;
     // Clamped interval drives both the shader clock and every spring:
     // an alt-tab costs a pause, never a lurch.
     const ms = raw > 50 ? 50 : raw < 4.167 ? 4.167 : raw;
@@ -377,6 +389,18 @@ void main() {
     clock += ms * 0.001;
 
     u1f('iTime', clock);
+    if (!isMobile) {
+      const tb = targetBrightness();
+      if (Math.abs(tb - currentBrightness) > 0.002) {
+        currentBrightness += (tb - currentBrightness) * Math.min(1, ms * 0.004);
+      } else {
+        currentBrightness = tb;
+      }
+      if (Math.abs(currentBrightness - uploadedBrightness) > 0.0005) {
+        uploadedBrightness = currentBrightness;
+        u1f('uBrightness', currentBrightness);
+      }
+    }
     // The field is full-frame from the first frame; no mobile-only floor
     // breathing is needed now that the top half starts lit.
     if (pointerOn) {
@@ -415,12 +439,18 @@ void main() {
   } else {
     // Warm frame: start from the resting state the loop will settle into.
     u1f('iTime', 0);
+    uploadedBrightness = currentBrightness = targetBrightness();
+    u1f('uBrightness', currentBrightness);
     u2f('iMouse', 0, pointerOn ? 0 : -9999);
     u2f('iMouseVel', 0, 0);
     u2f('iMouseWake', 0, pointerOn ? 0 : -9999);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     document.documentElement.classList.add('flue-live');
     document.addEventListener('themechange', applyColors);
-    requestAnimationFrame(frame);
+    if (useSharedFrame) {
+      window.__viyogaFrame.add(frame);
+    } else {
+      requestAnimationFrame(frame);
+    }
   }
 })();

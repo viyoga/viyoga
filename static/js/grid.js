@@ -47,17 +47,38 @@
     }
     return { r: 150, g: 170, b: 220, a: 0.20 };
   }
+  let cols = 0, rows_n = 0;
   let clr = getColors();
   let dotRgba = parseRgba(clr.dot);
   // Amber theme sets --grid-fade: transparent so the wallpaper shows through.
   // (custom props keep the keyword as-is: 'transparent', not rgba.)
   let fadeSolid = !isTransparent(clr.fade);
   let live = false;
+
+  // Pre-rendered radial glow sprite so draw() never allocates gradients per frame.
+  const GLOW_SIZE = 64;
+  const glowSprite = document.createElement('canvas');
+  glowSprite.width = GLOW_SIZE;
+  glowSprite.height = GLOW_SIZE;
+  const glowCtx = glowSprite.getContext('2d');
+  function buildGlowSprite() {
+    const half = GLOW_SIZE * 0.5;
+    glowCtx.clearRect(0, 0, GLOW_SIZE, GLOW_SIZE);
+    const grad = glowCtx.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, `rgba(${dotRgba.r},${dotRgba.g},${dotRgba.b},1)`);
+    grad.addColorStop(0.35, `rgba(${dotRgba.r},${dotRgba.g},${dotRgba.b},0.35)`);
+    grad.addColorStop(1, `rgba(${dotRgba.r},${dotRgba.g},${dotRgba.b},0)`);
+    glowCtx.fillStyle = grad;
+    glowCtx.fillRect(0, 0, GLOW_SIZE, GLOW_SIZE);
+  }
+  buildGlowSprite();
+
   // viyoga's theme switcher dispatches this; re-read vars when it fires.
   document.addEventListener('themechange', () => {
     clr = getColors();
     dotRgba = parseRgba(clr.dot);
     fadeSolid = !isTransparent(clr.fade);
+    buildGlowSprite();
   });
 
   function resize() {
@@ -73,9 +94,9 @@
 
   function build() {
     pts = [];
-    const cols = Math.ceil(c.width / SPACING) + 2;
-    const rows = Math.ceil(c.height / SPACING) + 2;
-    for (let r = 0; r < rows; r++) {
+    cols = Math.ceil(c.width / SPACING) + 2;
+    rows_n = Math.ceil(c.height / SPACING) + 2;
+    for (let r = 0; r < rows_n; r++) {
       for (let col = 0; col < cols; col++) {
         pts.push({
           ox: col * SPACING,
@@ -116,111 +137,120 @@
       ctx.fillRect(0, 0, w, h);
     }
 
-    const cols = Math.ceil(w / SPACING) + 2;
-    const rows_n = Math.ceil(h / SPACING) + 2;
-
+    const len = pts.length;
     ctx.strokeStyle = clr.line;
     ctx.lineWidth = 1;
+    ctx.beginPath();
     for (let col = 0; col < cols; col++) {
-      ctx.beginPath();
       for (let r = 0; r < rows_n; r++) {
         const idx = r * cols + col;
-        if (idx >= pts.length) break;
+        if (idx >= len) break;
         const p = pts[idx];
         if (r === 0) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       }
-      ctx.stroke();
     }
-
     for (let r = 0; r < rows_n; r++) {
-      ctx.beginPath();
       for (let col = 0; col < cols; col++) {
         const idx = r * cols + col;
-        if (idx >= pts.length) break;
+        if (idx >= len) break;
         const p = pts[idx];
         if (col === 0) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       }
-      ctx.stroke();
     }
+    ctx.stroke();
 
-    // hover bloom is softened/widened for the glass vibe (base grid untouched)
-    for (let i = 0; i < pts.length; i++) {
+    // Batch all resting dots into one path, and collect glowing hover dots.
+    const glowList = [];
+    const radiusSq = RADIUS * RADIUS;
+    ctx.fillStyle = clr.dot;
+    ctx.beginPath();
+    for (let i = 0; i < len; i++) {
       const p = pts[i];
       const dx = p.x - mx, dy = p.y - my;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      let t = 0;
-      if (dist < RADIUS) t = 1 - dist / RADIUS;
-      const glow = t * t * 0.85;
-      // blink only affects the hover glow, not the base grid
-      const blink = 0.90 + 0.10 * Math.sin(now * p.flick + p.phase);
-      if (glow > 0.02) {
-        const outer = 2 + 5 + glow * 10;
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, outer);
-        const ga = (0.09 + glow * 0.22) * blink;
-        grad.addColorStop(0, `rgba(${dotRgba.r},${dotRgba.g},${dotRgba.b},${ga})`);
-        grad.addColorStop(0.35, `rgba(${dotRgba.r},${dotRgba.g},${dotRgba.b},${ga * 0.35})`);
-        grad.addColorStop(1, `rgba(${dotRgba.r},${dotRgba.g},${dotRgba.b},0)`);
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, outer, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalCompositeOperation = 'source-over';
-        // brightened core on hover
+      const distSq = dx * dx + dy * dy;
+      if (distSq < radiusSq) {
+        const t = 1 - Math.sqrt(distSq) / RADIUS;
+        const glow = t * t * 0.85;
+        if (glow > 0.02) {
+          glowList.push(p, glow);
+          continue;
+        }
+      }
+      ctx.moveTo(p.x + 1.5, p.y);
+      ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+    }
+    ctx.fill();
+
+    // Draw hover halos using pre-baked sprite in a single lighter pass, then cores.
+    if (glowList.length) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let j = 0; j < glowList.length; j += 2) {
+        const p = glowList[j];
+        const glow = glowList[j + 1];
+        const blink = 0.90 + 0.10 * Math.sin(now * p.flick + p.phase);
+        const outer = 7 + glow * 10;
+        ctx.globalAlpha = (0.09 + glow * 0.22) * blink;
+        ctx.drawImage(glowSprite, p.x - outer, p.y - outer, outer * 2, outer * 2);
+      }
+      ctx.restore();
+
+      for (let j = 0; j < glowList.length; j += 2) {
+        const p = glowList[j];
+        const glow = glowList[j + 1];
+        const blink = 0.90 + 0.10 * Math.sin(now * p.flick + p.phase);
         ctx.fillStyle = `rgba(${dotRgba.r},${dotRgba.g},${dotRgba.b},${dotRgba.a + glow * 0.35 * blink})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.5 + glow * 1.2, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        // original grid dot — untouched
-        ctx.fillStyle = clr.dot;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
         ctx.fill();
       }
     }
   }
 
+  const RADIUS_SQ = RADIUS * RADIUS;
   function pushAt(cx, cy) {
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i];
       const dx = p.ox - cx;
       const dy = p.oy - cy;
-      const dist = Math.sqrt(dx * dx + dy * dy);
+      const distSq = dx * dx + dy * dy;
 
-      if (dist < RADIUS && dist > 1) {
-        const force = (1 - dist / RADIUS) * STRENGTH;
-        const angle = Math.atan2(dy, dx);
-        p.vx += Math.cos(angle) * force;
-        p.vy += Math.sin(angle) * force;
+      if (distSq < RADIUS_SQ && distSq > 1) {
+        const dist = Math.sqrt(distSq);
+        const force = (1 - dist / RADIUS) * STRENGTH / dist;
+        p.vx += dx * force;
+        p.vy += dy * force;
       }
     }
   }
 
+  const useSharedFrame = !!window.__viyogaFrame;
   let clock = 0;
   let lastFrame = performance.now();
   function tick() {
-    requestAnimationFrame(tick);
+    if (!useSharedFrame) requestAnimationFrame(tick);
     const now = performance.now();
     const elapsed = Math.min(now - lastFrame, 50);
     lastFrame = now;
-    if (document.hidden || document.documentElement.classList.contains('is-scrolling') || document.documentElement.classList.contains('is-typing')) return;
+    if (document.hidden || document.documentElement.classList.contains('is-typing')) return;
     clock += elapsed;
+    const t0 = clock * 0.001;
+    const t1 = clock * 0.0012;
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i];
       const dx = p.ox - mx;
       const dy = p.oy - my;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < RADIUS && dist > 1) {
-        const force = (1 - dist / RADIUS) * 0.12;
-        const angle = Math.atan2(dy, dx);
-        p.vx += Math.cos(angle) * force;
-        p.vy += Math.sin(angle) * force;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < RADIUS_SQ && distSq > 1) {
+        const dist = Math.sqrt(distSq);
+        const force = (1 - dist / RADIUS) * 0.12 / dist;
+        p.vx += dx * force;
+        p.vy += dy * force;
       }
-      const ax = p.ox + Math.sin(clock * 0.001 + p.ox * 0.02) * 7;
-      const ay = p.oy + Math.cos(clock * 0.0012 + p.oy * 0.02) * 7;
+      const ax = p.ox + Math.sin(t0 + p.ox * 0.02) * 7;
+      const ay = p.oy + Math.cos(t1 + p.oy * 0.02) * 7;
       p.vx += (ax - p.x) * SPRING;
       p.vy += (ay - p.y) * SPRING;
       p.vx *= DAMP;
@@ -244,13 +274,12 @@
     window.matchMedia('(hover: none), (pointer: coarse)').matches);
   if (finePointer) document.addEventListener('mousemove', (e) => {
     const nx = e.clientX, ny = e.clientY;
-    const step = 8;
     const dx = nx - lmx;
     const dy = ny - lmy;
     const d = Math.sqrt(dx * dx + dy * dy);
-    if (d > step) {
-      const steps = Math.ceil(d / step);
-      for (let s = 0; s <= steps; s++) {
+    if (d > 16 && lmx > -9000) {
+      const steps = Math.min(4, Math.ceil(d / 16));
+      for (let s = 1; s <= steps; s++) {
         const t = s / steps;
         pushAt(lmx + dx * t, lmy + dy * t);
       }
@@ -259,14 +288,18 @@
     }
     lmx = mx = nx;
     lmy = my = ny;
-  });
+  }, { passive: true });
 
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', resize, { passive: true });
   resize();
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     draw();
     document.documentElement.classList.add('grid-live');
     return;
   }
-  tick();
+  if (useSharedFrame) {
+    window.__viyogaFrame.add(tick);
+  } else {
+    tick();
+  }
 })();

@@ -16,6 +16,8 @@
     const ac = new AbortController();
     const signal = ac.signal;
     let touching = null;
+    let moveRaf = 0;
+    let pendingMove = null;
 
     document.querySelectorAll(SEL).forEach((el) => el.classList.add('spot'));
 
@@ -25,16 +27,29 @@
       return target.closest('.spot');
     }
 
-    function track(e, el) {
+    function applyPoint(el, clientX, clientY) {
       const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      el.style.setProperty('--mx', (clientX - r.left) + 'px');
+      el.style.setProperty('--my', (clientY - r.top) + 'px');
+    }
+
+    function track(e, el) {
+      applyPoint(el, e.clientX, e.clientY);
     }
 
     document.addEventListener('pointermove', (e) => {
       const el = spotFrom(e);
-      if (el) track(e, el);
-    }, { signal });
+      if (!el) return;
+      pendingMove = { el, x: e.clientX, y: e.clientY };
+      if (!moveRaf) {
+        moveRaf = requestAnimationFrame(() => {
+          moveRaf = 0;
+          if (!pendingMove) return;
+          applyPoint(pendingMove.el, pendingMove.x, pendingMove.y);
+          pendingMove = null;
+        });
+      }
+    }, { passive: true, signal });
 
     document.addEventListener('pointerdown', (e) => {
       const el = spotFrom(e);
@@ -60,6 +75,9 @@
     }, { signal });
 
     return function destroy() {
+      if (moveRaf) cancelAnimationFrame(moveRaf);
+      moveRaf = 0;
+      pendingMove = null;
       ac.abort();
       release();
     };

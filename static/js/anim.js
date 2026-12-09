@@ -5,16 +5,40 @@
 
   /* scroll progress bar */
   var bar = doc.getElementById('scroll-bar');
-  function updateBar() {
+  var scrollRange = 0;
+  function measureScroll() {
+    scrollRange = Math.max(0, doc.documentElement.scrollHeight - doc.documentElement.clientHeight);
+  }
+  function updateBar(progress) {
+    if (!bar) return;
+    if (typeof progress === 'number') {
+      bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, progress)) + ')';
+      return;
+    }
     var st = window.pageYOffset || doc.documentElement.scrollTop || 0;
-    var sh = doc.documentElement.scrollHeight - doc.documentElement.clientHeight;
     // scaleX keeps the bar on the compositor (no layout/paint per scroll).
-    if (bar) bar.style.transform = 'scaleX(' + (sh > 0 ? st / sh : 0) + ')';
+    bar.style.transform = 'scaleX(' + (scrollRange > 0 ? st / scrollRange : 0) + ')';
   }
   if (bar) {
-    window.addEventListener('scroll', updateBar, { passive: true });
-    window.addEventListener('resize', updateBar);
-    updateBar();
+    measureScroll();
+    if (window.ResizeObserver) {
+      new ResizeObserver(function() {
+        measureScroll();
+        if (window.__lenis) updateBar(window.__lenis.progress);
+        else updateBar();
+      }).observe(doc.documentElement);
+    }
+    window.addEventListener('resize', function() {
+      measureScroll();
+      updateBar();
+    }, { passive: true });
+    if (window.__lenis) {
+      window.__lenis.on('scroll', function(e) { updateBar(e.progress); });
+      updateBar(window.__lenis.progress);
+    } else {
+      window.addEventListener('scroll', function() { updateBar(); }, { passive: true });
+      updateBar();
+    }
   }
 
   /* low connection detection & adaptive indicator */
@@ -87,7 +111,12 @@
 
   function start() {
     destroyPage();
+    measureScroll();
     initPage();
+    if (bar) {
+      if (window.__lenis) updateBar(window.__lenis.progress);
+      else updateBar();
+    }
   }
 
   if (window.ViyogaPage) {
