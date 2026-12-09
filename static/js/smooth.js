@@ -18,21 +18,10 @@
     return;
   }
 
-  // Lenis turns the wheel into an eased target instead of discrete jumps:
-  // continuous motion at display refresh is what reads as "buttery" on 60/120Hz.
-  if (!window.Lenis) return;
+  // Unified desktop RAF loop (Lenis temporarily disabled so desktop uses
+  // pure native scrolling while keeping Flue, Grid, and Ruler in one tick).
   if (mq && mq('(prefers-reduced-motion: reduce)').matches) return;
 
-  const lenis = new window.Lenis({
-    lerp: 0.12,        // crisp, continuous easing matching desktop target feel
-    wheelMultiplier: 1,
-    smoothWheel: true,
-    syncTouch: false,  // keep native momentum scrolling on touch devices
-    anchors: true,
-  });
-
-  // Single unified desktop RAF loop: drive Lenis first, then background effects
-  // in the same vsync tick so scroll and canvases never contend across separate RAFs.
   const frameCallbacks = new Set();
   window.__viyogaFrame = {
     add(fn) {
@@ -44,12 +33,8 @@
   };
 
   function frame(time) {
-    lenis.raf(time);
     frameCallbacks.forEach((fn) => fn(time));
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-
-  // Handy for debugging and for anything that needs to drive the scroller.
-  window.__lenis = lenis;
 })();

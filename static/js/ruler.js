@@ -445,7 +445,7 @@
           window.__lenis.scrollTo(target, { duration: dur, easing: easeOutExpo });
         }
       } else {
-        window.scrollTo({ top: target });
+        window.scrollTo({ top: target, behavior: immediateLerp ? 'instant' : 'smooth' });
       }
     }
 
