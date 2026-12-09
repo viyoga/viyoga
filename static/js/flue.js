@@ -300,21 +300,21 @@ void main() {
       u1f('u' + k.charAt(0).toUpperCase() + k.slice(1), SETTINGS[k]);
     }
     u1f('uPointerOn', pointerOn ? 1 : 0);
-    u1f('uCurlDetail', isMobile ? 0.5 : 0.20);
+    u1f('uCurlDetail', isMobile ? 0.5 : 0.30);
     resize();
   }
 
   const mq = window.matchMedia ? window.matchMedia.bind(window) : null;
   const isMobile = !!mq && mq('(max-width: 768px), (hover: none), (pointer: coarse)').matches;
 
-  // Desktop: smooth out high-frequency octave/curl breakup so ribbons stay
-  // silky across the whole frame while preserving Flue's contrast and glow.
+  // Desktop: preserve original Flue ribbon scale and folds while curbing only
+  // the 3rd-octave high-frequency scatter (lacunarity/roughness/curl detail).
   if (!isMobile) {
-    SETTINGS.smokeScale = 2.35;
-    SETTINGS.lacunarity = 2.0;
-    SETTINGS.roughness = 0.24;
-    SETTINGS.curl = 0.42;
-    SETTINGS.curlScale = 1.12;
+    SETTINGS.smokeScale = 3.06;
+    SETTINGS.lacunarity = 2.05;
+    SETTINGS.roughness = 0.35;
+    SETTINGS.curl = 0.53;
+    SETTINGS.curlScale = 1.40;
   }
 
   let dpr = 1;
