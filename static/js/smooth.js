@@ -18,8 +18,8 @@
     return;
   }
 
-  // Unified desktop RAF loop (Lenis temporarily disabled so desktop uses
-  // pure native scrolling while keeping Flue, Grid, and Ruler in one tick).
+  // Unified desktop RAF loop for Flue, Grid, and Ruler (desktop uses pure
+  // native scrolling without Lenis).
   if (mq && mq('(prefers-reduced-motion: reduce)').matches) return;
 
   const frameCallbacks = new Set();

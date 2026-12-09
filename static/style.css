@@ -5367,7 +5367,15 @@ nav.top .logo {
   }
 
   nav.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     transform: translateZ(0);
+  }
+
+  body {
+    padding-top: 42px;
   }
 
   .terminal,
