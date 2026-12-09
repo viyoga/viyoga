@@ -5378,6 +5378,10 @@ nav.top .logo {
     padding-top: 42px;
   }
 
+  #hero .terminal {
+    margin-top: 64px;
+  }
+
   .terminal,
   .novel-card,
   .stack-card,
@@ -5431,6 +5435,10 @@ nav.top .logo {
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body {
+    padding-top: 44px;
+  }
+
   html[data-ruler="on"] {
     scrollbar-width: none;
   }
