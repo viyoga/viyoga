@@ -5,7 +5,6 @@
   'use strict';
 
   var APP_PATH = /^\/(?:dictionary|studio|walldiff|typing|tool1|abeyant)(?:\/|$)/;
-  var APP_NESTED = /\/(?:family-tree|character-list)(?:\/|$)/;
 
   function isAppPath(url) {
     var path;
@@ -14,7 +13,7 @@
     } catch (err) {
       path = String(url || '').split(/[?#]/)[0];
     }
-    return APP_PATH.test(path) || APP_NESTED.test(path);
+    return APP_PATH.test(path);
   }
 
   function syncLenis() {

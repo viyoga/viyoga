@@ -10,7 +10,7 @@
 <div id="hero" class="wrap reveal">
   <div class="terminal spot">
     <div class="terminal-bar">
-      <a href="/v/" class="terminal-secret" aria-label="Open v">tty1</a>
+      <span>tty1</span>
       <div class="terminal-dots">
         <span class="dot dot-red"></span>
         <span class="dot dot-yellow"></span>
@@ -201,29 +201,6 @@
     {% set nfu = get_section(path="notes-from-underground/_index.md") %}
     {% set meta = get_section(path="metamorphosis/_index.md") %}
     {% set trial = get_section(path="the-trial/_index.md") %}
-    {% set ima = get_section(path="i-am-a-mage-but-with-milf-system/_index.md") %}
-    {% set golden = get_section(path="the-golden-lord-sss-rank-summoning-system/_index.md") %}
-    {% set asc = get_section(path="ascendant-path-of-a-lustful-vampire/_index.md") %}
-    {% set friendly = get_section(path="creating-a-friendly-family/_index.md") %}
-    {% set primordial = get_section(path="primordial-chaos-dragon-tower-harem-system/_index.md") %}
-    {% set villain_heroines = get_section(path="a-villains-way-of-taming-heroines/_index.md") %}
-    {% set system_villain = get_section(path="system-distributing-villain-guide-to-conquering-heroines-hearts/_index.md") %}
-    {% set reborn = get_section(path="reborn-rich-the-youngest-son-of-a-japanese-conglomerate/_index.md") %}
-    {% set dominator = get_section(path="dominator-of-the-imperial-academy/_index.md") %}
-    {% set necromancer = get_section(path="strongest-necromancer-system/_index.md") %}
-    {% set demonic_pornstar = get_section(path="demonic-pornstar-system/_index.md") %}
-    {% set primordial_villain_harem = get_section(path="primordial-villain-with-a-slave-harem/_index.md") %}
-    {% set evil_ntr = get_section(path="evil-mcs-ntr-harem/_index.md") %}
-    {% set perfect_harem = get_section(path="building-the-perfect-harem-with-my-heavenly-desire-system/_index.md") %}
-    {% set ntr_barbarian = get_section(path="ntr-barbarian-harem-conquest/_index.md") %}
-    {% set lust_system = get_section(path="lust-system-harem-of-beautiful-women/_index.md") %}
-    {% set milf_village = get_section(path="milf-village-taming-milfs-with-my-broken-system/_index.md") %}
-    {% set milf_chronicles = get_section(path="milf-chronicles-the-married-women-of-this-world-wont-leave-me-alone/_index.md") %}
-    {% set apprentice_witch = get_section(path="apprentice-witch-rehabilitation-support-department/_index.md") %}
-    {% set family_reunion = get_section(path="my-family-is-too-lewd-after-reuniting/_index.md") %}
-    {% set supreme_harem = get_section(path="supreme-harem-god-system/_index.md") %}
-    {% set harem_apoc = get_section(path="harem-apocalypse-my-seed-is-the-cure/_index.md") %}
-    {% set harem_fantasy = get_section(path="harem-system-in-a-fantasy-world/_index.md") %}
     {% set wn_n = wn.pages | length %}
     {% set_global nfu_n = 0 %}
     {% for sub in nfu.subsections %}
@@ -233,37 +210,12 @@
     {% endfor %}
     {% set meta_n = meta.pages | length %}
     {% set trial_n = trial.pages | length %}
-    {% set ima_n = ima.pages | length %}
-    {% set golden_n = golden.pages | length %}
-    {% set asc_n = asc.pages | length %}
-    {% set friendly_n = friendly.pages | length %}
-    {% set primordial_n = primordial.pages | length %}
-    {% set villain_heroines_n = villain_heroines.pages | length %}
-    {% set system_villain_n = system_villain.pages | length %}
-    {% set reborn_n = reborn.pages | length %}
-    {% set dominator_n = (dominator.pages | length) - 1 %}
-    {% set necromancer_n = necromancer.pages | length %}
-    {% set demonic_pornstar_n = demonic_pornstar.pages | length %}
-    {% set primordial_villain_harem_n = primordial_villain_harem.pages | length %}
-    {% set evil_ntr_n = evil_ntr.pages | length %}
-    {% set perfect_harem_n = perfect_harem.pages | length %}
-    {% set ntr_barbarian_n = ntr_barbarian.pages | length %}
-    {% set lust_system_n = lust_system.pages | length %}
-    {% set milf_village_n = milf_village.pages | length %}
-    {% set milf_chronicles_n = milf_chronicles.pages | length %}
-    {% set apprentice_witch_n = apprentice_witch.pages | length %}
-    {% set family_reunion_n = family_reunion.pages | length %}
-    {% set supreme_harem_n = supreme_harem.pages | length %}
-    {% set harem_apoc_n = harem_apoc.pages | length %}
-    {% set harem_fantasy_n = harem_fantasy.pages | length %}
-    {% set carnal_immortal = get_section(path="carnal-immortal/_index.md") %}
-    {% set carnal_immortal_n = carnal_immortal.pages | length %}
     {% set ch_n = chapters.pages | length %}
-    {% set all_n = ch_n + wn_n + nfu_n + meta_n + trial_n + ima_n + golden_n + asc_n + friendly_n + primordial_n + villain_heroines_n + system_villain_n + reborn_n + dominator_n + necromancer_n + demonic_pornstar_n + primordial_villain_harem_n + evil_ntr_n + perfect_harem_n + ntr_barbarian_n + lust_system_n + milf_village_n + milf_chronicles_n + apprentice_witch_n + family_reunion_n + supreme_harem_n + harem_apoc_n + harem_fantasy_n + carnal_immortal_n %}
+    {% set all_n = ch_n + wn_n + nfu_n + meta_n + trial_n %}
     {% set root_section = get_section(path="_index.md") %}
     <div class="stat-card">
       <div class="stat-top-bar">Archive</div>
-      <div class="value">{{ root_section.subsections | length }}+8</div>
+      <div class="value">{{ root_section.subsections | length }}</div>
       <div class="label">Novels &amp; Tools</div>
     </div>
     <div class="stat-card">
