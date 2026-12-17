@@ -5674,4 +5674,6 @@ nav.top .logo {
     padding-top: 20px;
   }
   body.chapter-page .chapter-name { margin-top: 0; }
+  /* Novel/tool pages: back button clears the sticky nav */
+  body:not(.chapter-page) .back-link { padding-top: 36px; }
 }
