@@ -2,6 +2,7 @@
   var cleanup = null;
 
   function init() {
+    if (window.matchMedia && window.matchMedia('(min-width: 769px)').matches) return null;
     var head = document.querySelector(".chapter-head");
     var bar = document.querySelector(".chapter-bar");
     if (!head || !bar) return null;

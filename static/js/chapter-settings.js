@@ -10,6 +10,7 @@
   function init() {
     var root = document.documentElement;
     var btn = document.getElementById('chapter-settings-btn');
+    var deskBtn = document.getElementById('chapter-settings-btn-desk');
     var panel = document.getElementById('chapter-settings');
     var scrim = document.getElementById('chapter-settings-scrim');
     if (!btn || !panel || !scrim) return null;
@@ -17,7 +18,7 @@
     var ac = new AbortController();
     var signal = ac.signal;
     var mq = window.matchMedia('(max-width: 768px)');
-    var onChange = function() { if (!mq.matches) close(false); };
+    var onChange = function() { /* stays open across breakpoints; Esc/scrim close it */ };
 
     var FONTS = ['maple', 'iosevka', 'pragmasevka', 'caelusevka'];
     var THEMES = (window.__THEMES__ && window.__THEMES__.length)
@@ -148,7 +149,7 @@
       root.classList.remove('settings-open');
       panel.style.removeProperty('--cs-drag-y');
       if (window.__lenis) window.__lenis.start();
-      if (returnFocus !== false) btn.focus({ preventScroll: true });
+      if (returnFocus !== false) { var t = (deskBtn && mq.matches === false) ? deskBtn : btn; if (t && t.offsetParent !== null) t.focus({ preventScroll: true }); }
     }
 
     /* ── Sheet drag ──
@@ -265,6 +266,10 @@
     paintSize();
 
     btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (isOpen()) close(); else open();
+    }, { signal: signal });
+    if (deskBtn) deskBtn.addEventListener('click', function(e) {
       e.stopPropagation();
       if (isOpen()) close(); else open();
     }, { signal: signal });

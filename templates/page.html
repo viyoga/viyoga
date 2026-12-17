@@ -136,6 +136,20 @@
 </header>
 </div>
 
+<nav class="chapter-rail chapter-rail--left" aria-label="Chapter navigation">
+  <a class="rail-plate" href="{{ index_path }}"><span class="rail-label">Back to</span><span class="rail-value">&larr; {{ index_label }}</span></a>
+  {% if prev_page %}<a class="rail-plate" href="{{ prev_page.path }}"><span class="rail-label">Prev</span><span class="rail-value"><span aria-hidden="true">&larr;</span> {% if prev_page.extra.chapter %}{{ unit }} {{ prev_page.extra.chapter }}{% else %}{{ prev_page.title }}{% endif %}</span></a>{% else %}<span class="rail-plate is-off" aria-hidden="true"><span class="rail-label">Prev</span><span class="rail-value">&larr;</span></span>{% endif %}
+  {% if chapter_number %}<div class="rail-plate" aria-hidden="true"><span class="rail-label">Chapter</span><span class="rail-big">{{ chapter_number }}</span>{% if total_chapters %}<span class="rail-progress"><i style="width:{{ progress | round }}%"></i></span>{% endif %}</div>{% endif %}
+</nav>
+
+<nav class="chapter-rail chapter-rail--right" aria-label="Reading controls">
+  {% if next_page %}<a class="rail-plate" href="{{ next_page.path }}"><span class="rail-label">Next</span><span class="rail-value">{% if next_page.extra.chapter %}{{ unit }} {{ next_page.extra.chapter }}{% else %}{{ next_page.title }}{% endif %} <span aria-hidden="true">&rarr;</span></span></a>{% else %}<span class="rail-plate is-off" aria-hidden="true"><span class="rail-label">Next</span><span class="rail-value">&rarr;</span></span>{% endif %}
+  <button type="button" class="rail-plate rail-settings-btn" id="chapter-settings-btn-desk"
+          aria-label="Customize reading settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="chapter-settings"><span class="rail-label">Reading</span><span class="rail-value">Aa</span></button>
+  {% if total_chapters %}<div class="rail-plate" aria-hidden="true"><span class="rail-label">Progress</span><span class="rail-big">{{ progress | round }}%</span><span class="rail-progress"><i style="width:{{ progress | round }}%"></i></span></div>{% endif %}
+  <div class="rail-plate rail-keys" aria-hidden="true">&larr; &rarr; CHAPTERS</div>
+</nav>
+
 <div class="chapter-settings-scrim" id="chapter-settings-scrim" aria-hidden="true"></div>
 <section class="chapter-settings" id="chapter-settings" role="dialog" aria-modal="true" aria-label="Customize reading settings" aria-hidden="true" tabindex="-1">
   <div class="cs-head">
