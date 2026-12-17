@@ -5670,8 +5670,8 @@ nav.top .logo {
   body.chapter-page .chapter-bar,
   body.chapter-page .chapter-head { display: none !important; }
   body.chapter-page .chapter-body {
-    margin-top: 28px;
-    padding-top: 44px;
+    margin-top: 36px;
+    padding-top: 32px;
   }
   body.chapter-page .chapter-name { margin-top: 6px; }
 }
