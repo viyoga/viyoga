@@ -307,15 +307,14 @@ void main() {
   const mq = window.matchMedia ? window.matchMedia.bind(window) : null;
   const isMobile = !!mq && mq('(max-width: 768px), (hover: none), (pointer: coarse)').matches;
 
-  // Desktop: preserve original Flue ribbon scale and folds while curbing only
+  // Preserve original Flue ribbon scale and folds while curbing only
   // the 3rd-octave high-frequency scatter (lacunarity/roughness/curl detail).
-  if (!isMobile) {
-    SETTINGS.smokeScale = 3.06;
-    SETTINGS.lacunarity = 2.05;
-    SETTINGS.roughness = 0.35;
-    SETTINGS.curl = 0.53;
-    SETTINGS.curlScale = 1.40;
-  }
+  // Same tuning on every device — mobile previously kept the rougher defaults.
+  SETTINGS.smokeScale = 3.06;
+  SETTINGS.lacunarity = 2.05;
+  SETTINGS.roughness = 0.35;
+  SETTINGS.curl = 0.53;
+  SETTINGS.curlScale = 1.40;
 
   let dpr = 1;
   function resize() {
