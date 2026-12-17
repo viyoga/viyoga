@@ -5904,12 +5904,16 @@ html[data-theme="sepia"] {
   }
   body.chapter-page .cs-body { overflow-y: auto; padding: 16px 20px 20px; }
 }
-@media (max-width: 1500px) {
+@media (max-width: 1500px) and (min-width: 769px) {
   .chapter-rail { width: 104px; }
   .chapter-rail .rail-big { font-size: 1.25rem; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1180px) and (min-width: 769px) {
   .chapter-rail .rail-keys { display: none; }
+}
+/* Rails are desktop chrome only — mobile keeps its chapter bar, untouched */
+@media (max-width: 768px) {
+  .chapter-rail { display: none !important; }
 }
 
 /* ── E-ink paper hardening ───────────────────────────
