@@ -2636,6 +2636,10 @@ body.reading .chapter-body {
   .cs-themes button[data-theme-choice="nyctophobia"] { --sw-ink: #EA5562; }
   .cs-themes button[data-theme-choice="toxic"]       { --sw-ink: #E8F11C; }
   .cs-themes button[data-theme-choice="caelus"]      { --sw-ink: #ef934d; }
+  .cs-themes button[data-theme-choice="eink"]        { --sw-ink: #e4e2da; }
+  .cs-themes button[data-theme-choice="gruvbox"]     { --sw-ink: #d8a657; }
+  .cs-themes button[data-theme-choice="everforest"]  { --sw-ink: #a7c080; }
+  .cs-themes button[data-theme-choice="sepia"]       { --sw-ink: #e0a458; }
 
   .cs-faces button:focus-visible,
   .cs-themes button:focus-visible {
@@ -5906,4 +5910,154 @@ html[data-theme="sepia"] {
 }
 @media (max-width: 1180px) {
   .chapter-rail .rail-keys { display: none; }
+}
+
+/* ── E-ink paper hardening ───────────────────────────
+   Zero blur, zero transparency, zero gloss in paper themes:
+   solid fills, hard offset shadows, matte paper grain over
+   chrome (never behind reader text). Neo-brutalist presses. */
+html[data-theme="eink"],
+html[data-theme="gruvbox"],
+html[data-theme="everforest"],
+html[data-theme="sepia"] {
+  --glass-shadow: 3px 3px 0 0 var(--border-strong);
+  --glass-shadow-hover: 5px 5px 0 0 var(--border-strong);
+}
+html[data-theme="eink"] *,
+html[data-theme="gruvbox"] *,
+html[data-theme="everforest"] *,
+html[data-theme="sepia"] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="eink"] body,
+html[data-theme="gruvbox"] body,
+html[data-theme="everforest"] body,
+html[data-theme="sepia"] body { background: var(--bg); }
+
+/* Paper grain: fixed SVG noise over chrome regions */
+html[data-theme="eink"] body::after,
+html[data-theme="gruvbox"] body::after,
+html[data-theme="everforest"] body::after,
+html[data-theme="sepia"] body::after {
+  content: "";
+  position: fixed; inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Never over the reading column or its rails on chapter pages */
+html[data-theme="eink"] body.chapter-page::after,
+html[data-theme="gruvbox"] body.chapter-page::after,
+html[data-theme="everforest"] body.chapter-page::after,
+html[data-theme="sepia"] body.chapter-page::after {
+  inset: 0 calc(50% - var(--content-w-read) / 2 - 180px) 0 calc(50% - var(--content-w-read) / 2 - 180px);
+  opacity: 0;
+}
+
+/* Flatten glossy leftovers: gradients/blurs become solid surfaces */
+html[data-theme="eink"] nav.top,
+html[data-theme="gruvbox"] nav.top,
+html[data-theme="everforest"] nav.top,
+html[data-theme="sepia"] nav.top {
+  background: var(--bg-elev);
+  box-shadow: 0 3px 0 0 var(--border-strong);
+}
+html[data-theme="eink"] .terminal,
+html[data-theme="gruvbox"] .terminal,
+html[data-theme="everforest"] .terminal,
+html[data-theme="sepia"] .terminal,
+html[data-theme="eink"] .novel-card,
+html[data-theme="gruvbox"] .novel-card,
+html[data-theme="everforest"] .novel-card,
+html[data-theme="sepia"] .novel-card,
+html[data-theme="eink"] .stack-card,
+html[data-theme="gruvbox"] .stack-card,
+html[data-theme="everforest"] .stack-card,
+html[data-theme="sepia"] .stack-card,
+html[data-theme="eink"] .stat-card,
+html[data-theme="gruvbox"] .stat-card,
+html[data-theme="everforest"] .stat-card,
+html[data-theme="sepia"] .stat-card,
+html[data-theme="eink"] .chapter-card,
+html[data-theme="gruvbox"] .chapter-card,
+html[data-theme="everforest"] .chapter-card,
+html[data-theme="sepia"] .chapter-card {
+  background: var(--bg-elev);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 0 var(--border-strong);
+}
+html[data-theme="eink"] .glass-btn,
+html[data-theme="gruvbox"] .glass-btn,
+html[data-theme="everforest"] .glass-btn,
+html[data-theme="sepia"] .glass-btn,
+html[data-theme="eink"] .dict-launch-btn,
+html[data-theme="gruvbox"] .dict-launch-btn,
+html[data-theme="everforest"] .dict-launch-btn,
+html[data-theme="sepia"] .dict-launch-btn,
+html[data-theme="eink"] .theme-btn,
+html[data-theme="gruvbox"] .theme-btn,
+html[data-theme="everforest"] .theme-btn,
+html[data-theme="sepia"] .theme-btn {
+  background: var(--bg-panel-alt);
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 0 var(--border-strong);
+}
+html[data-theme="eink"] .glass-btn:active,
+html[data-theme="gruvbox"] .glass-btn:active,
+html[data-theme="everforest"] .glass-btn:active,
+html[data-theme="sepia"] .glass-btn:active,
+html[data-theme="eink"] .theme-btn:active,
+html[data-theme="gruvbox"] .theme-btn:active,
+html[data-theme="everforest"] .theme-btn:active,
+html[data-theme="sepia"] .theme-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--border-strong);
+}
+html[data-theme="eink"] .glass-btn::before,
+html[data-theme="gruvbox"] .glass-btn::before,
+html[data-theme="everforest"] .glass-btn::before,
+html[data-theme="sepia"] .glass-btn::before,
+html[data-theme="eink"] .glass-btn::after,
+html[data-theme="gruvbox"] .glass-btn::after,
+html[data-theme="everforest"] .glass-btn::after,
+html[data-theme="sepia"] .glass-btn::after,
+html[data-theme="eink"] .theme-btn::before,
+html[data-theme="gruvbox"] .theme-btn::before,
+html[data-theme="everforest"] .theme-btn::before,
+html[data-theme="sepia"] .theme-btn::before,
+html[data-theme="eink"] .theme-btn::after,
+html[data-theme="gruvbox"] .theme-btn::after,
+html[data-theme="everforest"] .theme-btn::after,
+html[data-theme="sepia"] .theme-btn::after {
+  display: none !important;
+}
+html[data-theme="eink"] .terminal-bar,
+html[data-theme="gruvbox"] .terminal-bar,
+html[data-theme="everforest"] .terminal-bar,
+html[data-theme="sepia"] .terminal-bar {
+  background: var(--bg-panel-alt);
+  border-bottom: 2px solid var(--border);
+}
+html[data-theme="eink"] .chapter-rail .rail-plate,
+html[data-theme="gruvbox"] .chapter-rail .rail-plate,
+html[data-theme="everforest"] .chapter-rail .rail-plate,
+html[data-theme="sepia"] .chapter-rail .rail-plate {
+  background: var(--bg-elev);
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 0 var(--border-strong);
+}
+html[data-theme="eink"] body.chapter-page .chapter-body,
+html[data-theme="gruvbox"] body.chapter-page .chapter-body,
+html[data-theme="everforest"] body.chapter-page .chapter-body,
+html[data-theme="sepia"] body.chapter-page .chapter-body {
+  background: transparent;
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="eink"] .logo-orbit,
+  html[data-theme="gruvbox"] .logo-orbit,
+  html[data-theme="everforest"] .logo-orbit,
+  html[data-theme="sepia"] .logo-orbit { animation: none; }
 }

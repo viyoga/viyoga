@@ -12,6 +12,7 @@
     paper: ['eink', 'gruvbox', 'everforest', 'sepia']
   };
   var DEF = 'nyctrophilia';
+  var PAPER_DEF = 'eink';
   var current = html.getAttribute('data-theme') || DEF;
   if (current === 'nyctophobia') {
     current = DEF;
@@ -26,13 +27,14 @@
 
   var menu = document.getElementById('theme-menu');
   var menuBtns = menu ? menu.querySelectorAll('[data-theme-choice]') : [];
+  var logo = document.querySelector('nav.top .logo');
 
   function familyOf(name) {
     return FAMILIES.paper.indexOf(name) >= 0 ? FAMILIES.paper : FAMILIES.glass;
   }
   function describe() {
-    btn.setAttribute('aria-label', 'Theme: ' + current + ' (tap to cycle, hold for all themes)');
-    btn.setAttribute('title', 'Theme: ' + current + ' — tap to cycle, hold for all themes');
+    btn.setAttribute('aria-label', 'Theme: ' + current + ' (tap to cycle, triple-tap logo for e-ink)');
+    btn.setAttribute('title', 'Theme: ' + current + ' — tap to cycle · triple-tap the logo for e-ink');
     for (var i = 0; i < menuBtns.length; i++) {
       menuBtns[i].setAttribute('aria-checked', menuBtns[i].dataset.themeChoice === current ? 'true' : 'false');
     }
@@ -51,11 +53,22 @@
 
   describe();
 
-  /* Tap cycles within the active family; press-and-hold opens the picker.
-     No extra button — the same control, two gestures (like iOS long-press). */
-  var holdTimer = null;
-  var held = false;
-  var HOLD_MS = 450;
+  /* Tap the theme button: cycle within the active family.
+     Triple-tap the logo: jump between families (glass <-> e-ink paper).
+     The picker menu (hidden) still works for keyboard users via Alt+Enter
+     and for chapter settings, which share data-theme-choice buttons. */
+  btn.addEventListener('click', function () {
+    if (menu && !menu.hidden) { closeMenu(false); return; }
+    var fam = familyOf(current);
+    var idx = fam.indexOf(current);
+    apply(fam[(idx + 1) % fam.length]);
+  });
+  btn.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.altKey) {
+      e.preventDefault();
+      openMenu();
+    }
+  });
 
   function openMenu() {
     if (!menu) return;
@@ -70,38 +83,6 @@
     btn.setAttribute('aria-expanded', 'false');
     if (refocus) btn.focus({ preventScroll: true });
   }
-  function startHold() {
-    held = false;
-    holdTimer = window.setTimeout(function () {
-      held = true;
-      openMenu();
-    }, HOLD_MS);
-  }
-  function cancelHold() {
-    if (holdTimer) window.clearTimeout(holdTimer);
-    holdTimer = null;
-  }
-
-  btn.addEventListener('pointerdown', startHold);
-  btn.addEventListener('pointerup', cancelHold);
-  btn.addEventListener('pointerleave', cancelHold);
-  btn.addEventListener('pointercancel', cancelHold);
-  btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-
-  btn.addEventListener('click', function (e) {
-    if (held) { held = false; return; }
-    if (menu && !menu.hidden) { closeMenu(false); return; }
-    var fam = familyOf(current);
-    var idx = fam.indexOf(current);
-    apply(fam[(idx + 1) % fam.length]);
-  });
-  btn.addEventListener('keydown', function (e) {
-    if ((e.key === 'Enter' || e.key === ' ') && e.altKey) {
-      e.preventDefault();
-      openMenu();
-    }
-  });
-
   for (var i = 0; i < menuBtns.length; i++) {
     (function (b) {
       b.addEventListener('click', function () {
@@ -119,4 +100,30 @@
     if (e.key !== 'Escape' || !menu || menu.hidden) return;
     closeMenu(true);
   });
+
+  /* Triple-tap the logo toggles glass <-> e-ink paper. */
+  if (logo) {
+    var taps = 0;
+    var tapTimer = null;
+    logo.addEventListener('click', function (e) {
+      taps++;
+      if (taps === 1) {
+        tapTimer = window.setTimeout(function () { taps = 0; }, 650);
+      } else if (taps === 3) {
+        window.clearTimeout(tapTimer);
+        taps = 0;
+        e.preventDefault();
+        var isPaper = FAMILIES.paper.indexOf(current) >= 0;
+        if (isPaper) {
+          try {
+            var lastGlass = localStorage.getItem('theme-glass');
+            apply(FAMILIES.glass.indexOf(lastGlass) >= 0 ? lastGlass : DEF);
+          } catch (err) { apply(DEF); }
+        } else {
+          try { localStorage.setItem('theme-glass', current); } catch (err) {}
+          apply(PAPER_DEF);
+        }
+      }
+    });
+  }
 })();
