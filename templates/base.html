@@ -12,7 +12,7 @@
     var get = function (key) { return params ? params.get(key) : null; };
     var DEFAULT_THEME = 'nyctrophilia';
     var DEFAULT_FONT = 'iosevka';
-    var themes = ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus', 'eink', 'gruvbox', 'everforest', 'sepia'];
+    var themes = ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus'];
     window.__THEMES__ = themes;
     try {
       if (localStorage.getItem('viyoga-defaults-20261201') !== '1') {
@@ -64,7 +64,7 @@
     apply();
   };</script>
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  <link rel="stylesheet" href="/style.css?v=20261218a">
+  <link rel="stylesheet" href="/style.css?v=20261218b">
   <link rel="icon" href="/favicon.svg?v=20261125a" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico?v=20261125a">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261125a">
@@ -90,23 +90,7 @@
     <button class="theme-btn" id="font-btn" type="button" aria-label="Font" title="Font"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
   </div>
   <div class="theme-pick">
-    <button class="theme-btn" id="theme-btn" type="button" aria-label="Theme" title="Theme — tap to cycle · triple-tap the logo for e-ink" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button>
-    <div class="theme-menu" id="theme-menu" role="menu" aria-label="All themes" hidden>
-      <p class="menu-label">E-ink paper</p>
-      <button type="button" role="menuitemradio" data-theme-choice="eink" aria-checked="false"><i></i><span>E-Ink Night</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="gruvbox" aria-checked="false"><i></i><span>Gruvbox Material</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="everforest" aria-checked="false"><i></i><span>Everforest</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="sepia" aria-checked="false"><i></i><span>Sepia Night</span></button>
-      <p class="menu-label">Glass</p>
-      <button type="button" role="menuitemradio" data-theme-choice="amber" aria-checked="false"><i></i><span>Amber</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="zeel" aria-checked="false"><i></i><span>Zeel</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="safelight" aria-checked="false"><i></i><span>Safelight</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="tungsten" aria-checked="false"><i></i><span>Tungsten</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="ocean" aria-checked="false"><i></i><span>Ocean</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="nyctrophilia" aria-checked="false"><i></i><span>Nyctrophilia</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="toxic" aria-checked="false"><i></i><span>Toxic</span></button>
-      <button type="button" role="menuitemradio" data-theme-choice="caelus" aria-checked="false"><i></i><span>Caelus</span></button>
-    </div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Theme" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button>
   </div>
 </nav>
 
@@ -121,14 +105,14 @@
 <script defer src="/js/smooth.js?v=20261209c"></script>
 <script defer src="/js/page-lifecycle.js?v=20261127a"></script>
 <script defer src="/js/copy.js?v=20261127a"></script>
-  <script defer src="/js/theme.js?v=20261217d"></script>
+  <script defer src="/js/theme.js?v=20261218b"></script>
   <script defer src="/js/font.js?v=20261202a"></script>
 <script defer src="/js/anim.js?v=20261209a"></script>
 <script defer src="/js/spotlight.js?v=20261209a"></script>
 <script defer src="/js/flue.js?v=20261209d"></script>
 {% block extrascripts %}<script defer src="/js/grid.js?v=20261209a"></script>{% endblock extrascripts %}
-  <script defer src="/js/chapter-settings.js?v=20261217c"></script>
-<script defer src="/js/chapter-bar.js?v=20261217c"></script>
+  <script defer src="/js/chapter-settings.js?v=20261218b"></script>
+<script defer src="/js/chapter-bar.js?v=20261218b"></script>
 <script defer src="/js/home.js?v=20261202a"></script>
 <script defer src="/js/tao-hover.js?v=20261209a"></script>
 <script defer src="/js/reading-progress.js?v=20261127a"></script>
