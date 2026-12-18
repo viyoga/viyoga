@@ -5670,10 +5670,13 @@ nav.top .logo {
   body.chapter-page .chapter-bar,
   body.chapter-page .chapter-head { display: none !important; }
   body.chapter-page .chapter-body {
-    margin-top: 36px;
-    padding-top: 20px;
+    margin-top: 48px;
+    padding-top: 24px;
   }
   body.chapter-page .chapter-name { margin-top: 0; }
-  /* Novel/tool pages: back button clears the sticky nav */
+  /* Novel/tool pages: whole content drops clear of the fixed nav
+     (body padding-top only covers the nav height itself). */
   body:not(.chapter-page) .back-link { padding-top: 36px; }
+  /* Reading pages: window fully below nav + gap; heading inside */
+  body.chapter-page .chapter-body { margin-top: 48px; }
 }
