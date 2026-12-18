@@ -23,59 +23,23 @@
 
       <div class="type-header-row">
         <div class="prompt"><span>$</span> typing-test</div>
-        <span class="type-tag">wpm &amp; accuracy</span>
+        <button type="button" class="type-gear" id="type-settings-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="type-settings-popup">settings <kbd>esc</kbd></button>
       </div>
 
-      <!-- Config lives on its own row so it never crowds the prompt -->
-      <div id="type-toolbar" class="type-toolbar" role="toolbar" aria-label="Typing test configuration">
-        <div class="type-tb-group" id="type-mode-group" role="group" aria-label="mode">
-          <span class="type-tb-label">mode</span>
-          <button type="button" class="type-tb-btn active" data-mode="time">time</button>
-          <button type="button" class="type-tb-btn" data-mode="words">words</button>
-        </div>
 
-        <div class="type-tb-group" id="type-time-group" role="group" aria-label="duration">
-          <span class="type-tb-label">length</span>
-          <button type="button" class="type-tb-btn" data-dur="15">15s</button>
-          <button type="button" class="type-tb-btn active" data-dur="30">30s</button>
-          <button type="button" class="type-tb-btn" data-dur="60">60s</button>
-          <button type="button" class="type-tb-btn" data-dur="120">120s</button>
+      <!-- Progress rails: no boxes; visible meters share the row evenly -->
+      <div id="type-live-bar" class="type-live-bar type-live-rails">
+        <div class="type-meter" data-meter="timer">
+          <div class="type-meter-head"><span class="type-meter-lbl" id="live-timer-lbl">seconds left</span><span class="type-meter-val"><span id="live-timer">30</span></span></div>
+          <div class="type-meter-track meter-track-hair"><i id="meter-timer-fill"></i></div><div class="meter-alt meter-alt-mono" data-for="timer"><span class="meter-alt-lbl">time</span><span class="meter-blk" id="meter-timer-blk"></span><b class="meter-alt-val">30s</b></div><div class="meter-alt meter-alt-plumb" data-for="timer"><span class="meter-ticks" id="meter-timer-ticks"></span></div>
         </div>
-
-        <div class="type-tb-group" id="type-words-group" role="group" aria-label="word count" style="display:none;">
-          <span class="type-tb-label">length</span>
-          <button type="button" class="type-tb-btn" data-count="10">10w</button>
-          <button type="button" class="type-tb-btn" data-count="25">25w</button>
-          <button type="button" class="type-tb-btn active" data-count="50">50w</button>
-          <button type="button" class="type-tb-btn" data-count="100">100w</button>
+        <div class="type-meter" data-meter="speed">
+          <div class="type-meter-head"><span class="type-meter-lbl">speed</span><span class="type-meter-val"><span id="live-wpm">0</span><span class="type-meter-unit">wpm</span></span></div>
+          <div class="type-meter-track meter-track-hair"><i id="meter-speed-fill"></i></div><div class="meter-alt meter-alt-mono" data-for="speed"><span class="meter-alt-lbl">speed</span><span class="meter-blk" id="meter-speed-blk"></span><b class="meter-alt-val">0 wpm</b></div><div class="meter-alt meter-alt-plumb" data-for="speed"><svg id="meter-speed-spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="" fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
         </div>
-
-        <div class="type-tb-group" role="group" aria-label="punctuation">
-          <span class="type-tb-label">punct</span>
-          <button type="button" class="type-tb-btn" id="type-punct-btn" aria-pressed="false">off</button>
-        </div>
-
-        <div class="type-tb-group" id="type-size-group" role="group" aria-label="text size">
-          <span class="type-tb-label">size</span>
-          <button type="button" class="type-tb-btn" data-size="sm">s</button>
-          <button type="button" class="type-tb-btn active" data-size="md">m</button>
-          <button type="button" class="type-tb-btn" data-size="lg">l</button>
-        </div>
-      </div>
-
-      <!-- Three evenly weighted stats rather than scattered corners -->
-      <div id="type-live-bar" class="type-live-bar">
-        <div class="type-stat type-stat-timer">
-          <span class="type-stat-val"><span id="live-timer">30</span></span>
-          <span class="type-stat-lbl" id="live-timer-lbl">seconds left</span>
-        </div>
-        <div class="type-stat">
-          <span class="type-stat-val"><span id="live-wpm">0</span><span class="type-stat-unit">wpm</span></span>
-          <span class="type-stat-lbl">speed</span>
-        </div>
-        <div class="type-stat">
-          <span class="type-stat-val"><span id="live-acc">100</span><span class="type-stat-unit">%</span></span>
-          <span class="type-stat-lbl">accuracy</span>
+        <div class="type-meter" data-meter="acc">
+          <div class="type-meter-head"><span class="type-meter-lbl">accuracy</span><span class="type-meter-val"><span id="live-acc">100</span><span class="type-meter-unit">%</span></span></div>
+          <div class="type-meter-track meter-track-hair"><i id="meter-acc-fill"></i></div><div class="meter-alt meter-alt-mono" data-for="acc"><span class="meter-alt-lbl">accuracy</span><span class="meter-blk" id="meter-acc-blk"></span><b class="meter-alt-val">100%</b></div><div class="meter-alt meter-alt-plumb" data-for="acc"><span class="meter-strip" id="meter-acc-strip"></span></div>
         </div>
       </div>
 
@@ -141,9 +105,20 @@
         </div>
       </div>
 
-      <div id="type-hints" class="type-hints">
+      
+      <!-- Settings popup (Esc): command palette -->
+      <div class="type-settings-scrim" id="type-settings-scrim" hidden></div>
+      <div id="type-settings-popup" class="type-settings-popup" role="dialog" aria-modal="true" aria-label="Typing settings" hidden>
+        <div class="tsp-input-row">
+          <span class="tsp-search-icon" aria-hidden="true">⌕</span>
+          <input id="tsp-input" class="tsp-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search..." aria-label="Search settings">
+        </div>
+        <div class="tsp-list" id="tsp-list" role="listbox" aria-label="Settings commands"></div>
+        <p class="tsp-hint">↑↓ navigate · enter select · esc back</p>
+      </div>
+<div id="type-hints" class="type-hints">
         <span><kbd>tab</kbd> restart</span>
-        <span><kbd>esc</kbd> home</span>
+        <span><kbd>esc</kbd> settings</span>
         <span><kbd>ctrl</kbd>+<kbd>backspace</kbd> delete word</span>
       </div>
     </div>
@@ -156,5 +131,5 @@
 {% block extrascripts %}
 {{ super() }}
 <script defer src="/js/wordlists.js"></script>
-<script defer src="/js/typing.js"></script>
+<script defer src="/js/typing.js?v=20261218o"></script>
 {% endblock extrascripts %}

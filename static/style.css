@@ -34,26 +34,6 @@
   font-weight: 400; font-style: italic; font-display: swap;
 }
 @font-face {
-  font-family: "Caelusevka";
-  src: url("/fonts/Caelusevka-Regular.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: block;
-}
-@font-face {
-  font-family: "Caelusevka";
-  src: url("/fonts/Caelusevka-Bold.woff2") format("woff2");
-  font-weight: 700; font-style: normal; font-display: block;
-}
-@font-face {
-  font-family: "Caelusevka";
-  src: url("/fonts/Caelusevka-Italic.woff2") format("woff2");
-  font-weight: 400; font-style: italic; font-display: swap;
-}
-@font-face {
-  font-family: "Caelusevka";
-  src: url("/fonts/Caelusevka-BoldItalic.woff2") format("woff2");
-  font-weight: 700; font-style: italic; font-display: swap;
-}
-@font-face {
   font-family: "Pragmasevka NF";
   src: url("/fonts/PragmasevkaNF-Regular.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: block;
@@ -256,18 +236,13 @@ html[data-font="iosevka"] {
   --font-mono: "Iosevka", monospace;
   --font-read: "Iosevka", monospace;
 }
-html[data-font="caelusevka"] {
-  font-size: 115%;
-  --font-mono: "Caelusevka", monospace;
-  --font-read: "Caelusevka", monospace;
-}
 html[data-font="pragmasevka"] {
   font-size: 110%;
   --font-mono: "Pragmasevka NF", monospace;
   --font-read: "Pragmasevka NF", monospace;
 }
 
-/* Themes: amber, zeel, safelight, tungsten, nyctrophilia, ocean, toxic, caelus. */
+/* Themes: amber, zeel, safelight, tungsten, nyctrophilia, ocean, toxic. */
 :root {
   --cat-dark: #6B2A0E;
   --cat-mid: #B24A1A;
@@ -649,58 +624,6 @@ html[data-theme="toxic"] {
   --cat-light: #CEFFEA;
 }
 
-/* ── caelus — dacctal's warm dusk: charcoal ground, peach and amber light,
-   with a cool blue/cyan counterpoint. Palette lifted 1:1 from the caelus
-   dotfiles theme (foot/nvim/gliver/waybar). ── */
-html[data-theme="caelus"] {
-  --bg: #0f0f0f;
-  --bg-elev: #141514;
-  --fg: #f4decd;
-  --fg-dim: #b6b69a;
-  --accent: #ef934d;
-  --accent-2: #efbf71;
-  --glass: rgba(39, 42, 40, .48);
-  --glass-hi: rgba(59, 64, 60, .64);
-  --line: rgba(239, 147, 77, .18);
-  --line-hi: rgba(244, 181, 133, .46);
-  --sheen: rgba(244, 222, 205, .07);
-  --grid: rgba(239, 147, 77, .07);
-  --glow: rgba(239, 147, 77, .30);
-  --halo-a: rgba(239, 147, 77, .14);
-  --halo-b: rgba(241, 110, 101, .10);
-  --blur: 16px;
-  --sat: 140%;
-  --bg-panel: #141514;
-  --bg-panel-alt: #1e1f1e;
-  --bg-glow: #0a0a0a;
-  --bg-core: #0f0f0f;
-  --fg-muted: #888e7b;
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #f4b585;
-  --accent-soft: #ef968f;
-  --accent-dim: #a8642e;
-  --link: #71b4d6;
-  --link-hover: #b0d4e8;
-  --focus-ring: #ef934d;
-  --grid-fade: #0f0f0f;
-  --grid-line: rgba(239, 147, 77, .09);
-  --grid-dot: rgba(239, 147, 77, .30);
-  --bar-a: #ef934d;
-  --bar-b: #f16e65;
-  --bar-c: #efbf71;
-  --orange: #ef934d;
-  --orange-deep: #a8642e;
-  --red: #f16e65;
-  --red-deep: #b0483f;
-  --cyan: #7ec9a3;
-  --cyan-deep: #3f7a5c;
-  --yellow: #efbf71;
-  --cat-dark: #5a3a22;
-  --cat-mid: #a8642e;
-  --cat-base: #ef934d;
-  --cat-light: #f4b585;
-}
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -2636,7 +2559,6 @@ body.reading .chapter-body {
   .cs-themes button[data-theme-choice="nyctophobia"] { --sw-ink: #EA5562; }
   .cs-themes button[data-theme-choice="toxic"]       { --sw-ink: #E8F11C; }
   .cs-themes button[data-theme-choice="caelus"]      { --sw-ink: #ef934d; }
-
   .cs-faces button:focus-visible,
   .cs-themes button:focus-visible {
     outline: 1px solid var(--accent);
@@ -3559,11 +3481,11 @@ body.reading .chapter-body {
 
 /* Font size options */
 .type-words.font-size-sm { font-size: 1.15rem; line-height: 2.1; }
-.type-words.font-size-sm .type-words-viewport { height: 6.4em; }
+.type-words.font-size-sm .type-words-viewport { height: 8.3em; }
 .type-words.font-size-md { font-size: 1.42rem; line-height: 2.2; }
-.type-words.font-size-md .type-words-viewport { height: 6.8em; }
+.type-words.font-size-md .type-words-viewport { height: 8.8em; }
 .type-words.font-size-lg { font-size: 1.72rem; line-height: 2.25; }
-.type-words.font-size-lg .type-words-viewport { height: 7em; }
+.type-words.font-size-lg .type-words-viewport { height: 9.1em; }
 
 /* The bottom edge fades instead of slicing a line of glyphs in half. */
 .type-words-viewport {
@@ -5658,6 +5580,59 @@ nav.top .logo {
     pointer-events: none;
   }
 }
+/* ── caelus — dacctal's warm dusk: charcoal ground, peach and amber light,
+   with a cool blue/cyan counterpoint. Palette lifted 1:1 from the caelus
+   dotfiles theme (foot/nvim/gliver/waybar). ── */
+html[data-theme="caelus"] {
+  --bg: #0f0f0f;
+  --bg-elev: #141514;
+  --fg: #f4decd;
+  --fg-dim: #b6b69a;
+  --accent: #ef934d;
+  --accent-2: #efbf71;
+  --glass: rgba(39, 42, 40, .48);
+  --glass-hi: rgba(59, 64, 60, .64);
+  --line: rgba(239, 147, 77, .18);
+  --line-hi: rgba(244, 181, 133, .46);
+  --sheen: rgba(244, 222, 205, .07);
+  --grid: rgba(239, 147, 77, .07);
+  --glow: rgba(239, 147, 77, .30);
+  --halo-a: rgba(239, 147, 77, .14);
+  --halo-b: rgba(241, 110, 101, .10);
+  --blur: 16px;
+  --sat: 140%;
+  --bg-panel: #141514;
+  --bg-panel-alt: #1e1f1e;
+  --bg-glow: #0a0a0a;
+  --bg-core: #0f0f0f;
+  --fg-muted: #888e7b;
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #f4b585;
+  --accent-soft: #ef968f;
+  --accent-dim: #a8642e;
+  --link: #71b4d6;
+  --link-hover: #b0d4e8;
+  --focus-ring: #ef934d;
+  --grid-fade: #0f0f0f;
+  --grid-line: rgba(239, 147, 77, .09);
+  --grid-dot: rgba(239, 147, 77, .30);
+  --bar-a: #ef934d;
+  --bar-b: #f16e65;
+  --bar-c: #efbf71;
+  --orange: #ef934d;
+  --orange-deep: #a8642e;
+  --red: #f16e65;
+  --red-deep: #b0483f;
+  --cyan: #7ec9a3;
+  --cyan-deep: #3f7a5c;
+  --yellow: #efbf71;
+  --cat-dark: #5a3a22;
+  --cat-mid: #a8642e;
+  --cat-base: #ef934d;
+  --cat-light: #f4b585;
+}
+
 /* ── Tao logo: always Iosevka (its grid is tuned to that face) ── */
 .ascii-logo { font-family: "Iosevka", var(--font-mono); }
 
@@ -5676,10 +5651,259 @@ nav.top .logo {
   body.chapter-page .chapter-name { margin-top: 0; }
   /* Novel/tool pages: whole content drops clear of the fixed nav
      (body padding-top only covers the nav height itself). */
-  body:not(.chapter-page) .back-link { padding-top: 48px; }
+  body:not(.chapter-page) .back-link { padding-top: 48px; padding-left: 0; padding-right: 0; }
+  /* Tool pages: button flush with the window below.
+     The .wrap wrapper pads 24px each side; drop it on tool pages
+     so the back button and the window share one left edge. */
+  body:not(.chapter-page) .wrap:has(> .terminal),
+  body:not(.chapter-page) .wrap:has(> .back-link) { padding-left: 0; padding-right: 0; }
+  body:not(.chapter-page) .back-link { padding-left: 0; padding-right: 0; }
   /* Reading pages: window fully below nav + gap; heading inside */
   body.chapter-page .chapter-body { margin-top: 64px; }
 }
+
+/* ── Typing caret styles + smooth motion (clean-room engine) ── */
+.type-caret { left: 0; top: 0; transform: translate(0,0); will-change: transform; }
+.type-words[data-caret-style="line"] .type-caret { width: 2.5px; }
+.type-words[data-caret-style="bar"] .type-caret { width: 6px; }
+.type-words[data-caret-style="underline"] .type-caret {
+  width: 1em; margin-top: -3px;
+  height: 3px !important;
+}
+.type-words[data-caret-style="block"] .type-caret {
+  mix-blend-mode: difference;
+  background: var(--fg);
+  opacity: .85;
+}
+
+/* ── Typing graph lines (clean-room engine) ── */
+.graph-wpm-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.graph-avg-line { stroke: var(--accent-soft); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .8; }
+.graph-grid-line { stroke: var(--border); stroke-width: 1; opacity: .5; }
+.graph-axis-text { fill: var(--fg-muted); font-family: var(--font-mono); font-size: 11px; }
+.graph-y-text { text-anchor: end; }
+.graph-x-text { text-anchor: middle; }
+.graph-err-dot { fill: var(--red); stroke: var(--bg); stroke-width: 1.5; }
+
+/* ── Tool pages: Home aligns to window left edge; typing +20% ──
+   Back-link rows sit in .wrap (720px) while tool windows use
+   .wrap-wide (1100px) — widen the row to match the window. */
+@media (min-width: 769px) {
+  body:not(.chapter-page) .back-link { max-width: var(--content-w-wide); }
+  /* Typing window: 1100px -> 1320px (+20%), back button follows */
+  #type-page.wrap { max-width: calc(var(--content-w-wide) * 1.2); }
+  #type-page .back-link { max-width: 100%; }
+  .terminal-type { max-width: 100%; }
+}
+
+/* ── Typing redesign: slim toolbar, gear, popup, focus fade ── */
+.type-gear {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px;
+  background: transparent; border: 1px solid transparent;
+  color: var(--fg-muted);
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer;
+}
+.type-gear:hover { color: var(--fg); border-color: var(--border); }
+.type-gear kbd, .tsp-keys kbd {
+  font-family: var(--font-mono); font-size: 11px;
+  border: 1px solid var(--border); background: var(--bg-panel);
+  padding: 1px 6px; color: var(--fg-dim);
+}
+/* Active tab = accent underline only (redesign signature) */
+.type-toolbar .type-tb-btn.active {
+  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--accent);
+}
+/* Popup */
+.type-settings-scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0,0,0,.55);
+}
+.type-settings-scrim[hidden] { display: none; }
+.type-settings-popup {
+  position: fixed; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 61; width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px); overflow-y: auto;
+  padding: 22px 24px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-shadow-hover), var(--glass-bevel-top);
+  backdrop-filter: blur(14px) saturate(var(--sat, 155%));
+  -webkit-backdrop-filter: blur(14px) saturate(var(--sat, 155%));
+}
+.type-settings-popup[hidden] { display: none; }
+.tsp-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg);
+}
+.tsp-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 0; border-top: 1px solid var(--border);
+}
+.tsp-row > span { color: var(--fg-dim); font-size: var(--text-sm); }
+.tsp-keys { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; color: var(--fg-muted); font-size: var(--text-xs); }
+.tsp-keys div { display: flex; justify-content: space-between; align-items: center; }
+.tsp-keys a { color: var(--accent); text-decoration: none; }
+/* Compact live counter: dimmer idle, bright while running */
+.type-live-compact .type-stat-val { opacity: .45; transition: opacity .2s ease; }
+.type-live-compact.is-running .type-stat-val { opacity: 1; }
+.type-live-compact .type-stat { flex: 1; text-align: left; }
+.type-live-compact .type-stat-val { font-size: 1.6rem; }
+/* Focus fade while typing (chrome recedes, mouse move brings it back via JS?) */
+body.type-running .type-header-row,
+body.type-running .type-toolbar,
+body.type-running .type-hints { opacity: .12; transition: opacity .25s ease; }
+.type-header-row, .type-toolbar, .type-hints { transition: opacity .25s ease; }
+body.type-running .type-header-row:hover,
+body.type-running .type-toolbar:hover,
+body.type-running .type-hints:hover { opacity: 1; }
+
+/* ── Typing progress rails (no boxes) ──
+   Visible meters share the row via :not([hidden]) grid tracks,
+   so hiding speed redistributes timer/accuracy automatically. */
+.type-live-rails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  margin-top: 14px;
+}
+.type-live-rails:has(> [data-meter="speed"][hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.type-meter { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.type-meter[hidden] { display: none; }
+.type-meter-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: var(--text-xs); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.type-meter-val {
+  font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem;
+  color: var(--fg); font-variant-numeric: tabular-nums;
+  display: inline-flex; align-items: baseline; gap: 3px;
+}
+.type-meter-unit { font-size: var(--text-xs); color: var(--fg-muted); }
+.type-meter-track {
+  height: 3px;
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+.type-meter-track i {
+  display: block; height: 100%; width: 0;
+  background: var(--accent);
+  transition: width .12s linear;
+}
+.type-meter-track i.is-warn { background: var(--yellow); }
+#live-timer.urgent { color: var(--accent-bright); }
+.type-live-rails { opacity: .55; transition: opacity .2s ease; }
+.type-live-rails.is-running { opacity: 1; }
+
+/* ── Typing meters: style switcher (hair / mono / plumb) ──
+   Rings deliberately excluded. Hair = hairline rails (default).
+   Mono = terminal block bars. Plumb = ticks/sparkline/strip. */
+.type-live-rails .meter-alt { display: none; min-width: 0; }
+.type-live-rails[data-meterstyle="mono"] .meter-track-hair,
+.type-live-rails[data-meterstyle="plumb"] .meter-track-hair { display: none; }
+.type-live-rails[data-meterstyle="mono"] .meter-alt-mono { display: flex; }
+.type-live-rails[data-meterstyle="plumb"] .meter-alt-plumb { display: block; }
+.meter-alt-mono {
+  align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.meter-alt-lbl { color: var(--fg-muted); letter-spacing: .08em; text-transform: uppercase; width: 62px; flex: none; }
+.meter-blk { color: color-mix(in srgb, var(--fg) 18%, transparent); letter-spacing: -.5px; font-size: 14px; }
+.meter-blk u { text-decoration: none; color: var(--accent); }
+.meter-blk u.warn { color: var(--yellow); }
+.meter-alt-val { color: var(--fg); font-weight: 700; min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+.meter-ticks { display: flex; gap: 2px; height: 16px; align-items: stretch; }
+.meter-ticks i { flex: 1; background: color-mix(in srgb, var(--fg) 12%, transparent); max-width: 6px; }
+.meter-ticks i.on { background: var(--accent); }
+.meter-alt-plumb svg { width: 100%; height: 20px; display: block; }
+.meter-strip { display: flex; gap: 2px; align-items: flex-end; height: 20px; width: 100%; }
+.meter-strip i { flex: 1; height: 100%; background: color-mix(in srgb, var(--fg-dim) 55%, transparent); max-width: 8px; }
+.meter-strip i.x { background: var(--yellow); opacity: 1; }
+
+/* ── Typing settings popup: Monkeytype-style modal ──
+   Backdrop blur+dim, centred card, live preview, section rows
+   with segmented controls, focus trap + scroll lock (JS). */
+html.tsp-locked, html.tsp-locked body { overflow: hidden; overscroll-behavior: none; }
+.type-settings-popup {
+  top: 50%; left: 50%;
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(680px, calc(100dvh - 48px));
+  overflow-y: auto;
+  animation: tspIn .14s ease-out;
+}
+@keyframes tspIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 6px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@media (prefers-reduced-motion: reduce) { .type-settings-popup { animation: none; } }
+.tsp-preview {
+  display: flex; flex-direction: column; gap: 4px;
+  margin: 4px 0 16px; padding: 14px 16px;
+  background: color-mix(in srgb, var(--bg-panel-alt) 55%, transparent);
+  border: 1px solid var(--border);
+}
+.tsp-preview-lbl { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-muted); }
+.tsp-preview-words { font-size: 1.05rem; line-height: 1.7; color: var(--fg-dim); }
+.tsp-row .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.tsp-row .seg .type-tb-btn.active {
+  background: var(--accent); color: var(--bg);
+  box-shadow: none;
+}
+.tsp-row .seg .type-tb-btn { border: 1px solid transparent; }
+.tsp-row .seg .type-tb-btn:hover { border-color: var(--border); color: var(--fg); }
+.type-settings-popup .tsp-head { font-size: var(--text-xl); }
+
+/* ── Typing command palette (Monkeytype model, glass theme) ── */
+.type-settings-popup {
+  width: min(600px, calc(100vw - 32px));
+  max-height: min(640px, calc(100dvh - 48px));
+  display: flex; flex-direction: column;
+  padding: 0; overflow: hidden;
+}
+.tsp-input-row {
+  display: grid; grid-template-columns: auto 1fr; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.tsp-search-icon { margin: 0 4px 0 16px; color: var(--fg-muted); font-size: 1.1rem; }
+.tsp-input {
+  width: 100%; padding: 16px 16px 16px 4px;
+  background: transparent; border: none; outline: none;
+  color: var(--fg); font-family: var(--font-mono); font-size: var(--text-base);
+}
+.tsp-input:focus-visible { outline: none; }
+.tsp-list {
+  overflow-y: auto; min-height: 0; flex: 1;
+  padding: 6px 0;
+  cursor: pointer; user-select: none;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.tsp-row-item {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+  padding: 9px 16px;
+  font-family: var(--font-mono); font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.tsp-row-item.is-active { background: var(--fg); color: var(--bg); }
+.tsp-row-item.is-active .tsp-cat,
+.tsp-row-item.is-active .tsp-val,
+.tsp-row-item.is-active .tsp-chev { color: var(--bg); }
+.tsp-cat { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tsp-ico { width: 1.2em; text-align: center; flex: none; opacity: .85; }
+.tsp-chev { opacity: .7; }
+.tsp-check { font-weight: 700; }
+.tsp-invis { visibility: hidden; }
+.tsp-val { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tsp-hint {
+  margin: 0; padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs); color: var(--fg-muted);
+  letter-spacing: .06em; text-align: center;
+}
+
 
 /* ── Book logo: drop the planet orbit ring ── */
 nav.top .logo > .logo-orbit { display: none !important; }
