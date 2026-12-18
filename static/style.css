@@ -736,30 +736,30 @@ nav.top .logo {
 }
 nav.top .logo > .logo-orbit {
   position: absolute;
-  left: 6px;
-  top: 3px;
-  width: 24px;
-  height: 24px;
+  left: 4px;
+  top: 1px;
+  width: 28px;
+  height: 28px;
   box-sizing: border-box;
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-  border-top-color: color-mix(in srgb, var(--accent-bright) 75%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--accent-2) 45%, transparent);
   border-radius: 50%;
-  opacity: 0.7;
+  opacity: 0.55;
   pointer-events: none;
   z-index: 2;
-  animation: logo-orbit 7s linear infinite;
+  animation: logo-orbit 11s linear infinite;
 }
+nav.top .logo:hover > .logo-orbit { animation-play-state: paused; opacity: .9; }
 nav.top .logo > .logo-orbit::after {
   content: "";
   position: absolute;
   top: -2px;
   left: 50%;
-  width: 3px;
-  height: 3px;
-  margin-left: -1.5px;
+  width: 2.5px;
+  height: 2.5px;
+  margin-left: -1.25px;
   border-radius: 50%;
-  background: var(--accent-bright);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 70%, transparent);
+  background: var(--accent-2);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--accent-2) 60%, transparent);
   animation: logo-twinkle 3.4s ease-in-out infinite;
 }
 @keyframes logo-orbit {

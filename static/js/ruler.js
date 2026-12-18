@@ -193,7 +193,7 @@
     }
 
     readGeom();
-    if (geom.docH <= geom.vh + 24) return null;
+    if (geom.docH <= geom.vh + 4) return null;
 
     docEl.dataset.ruler = 'on';
     docEl.dataset.rulerSide = 'right';
@@ -501,7 +501,7 @@
       const oldDocH = geom.docH;
       const oldVw = geom.vw;
       readGeom();
-      if (geom.docH <= geom.vh + 24) {
+      if (geom.docH <= geom.vh + 4) {
         rail.style.display = 'none';
         ghost.style.display = 'none';
         pools.style.display = 'none';
@@ -558,7 +558,7 @@
 
     function tick(now) {
       if (!useSharedFrame) rafId = requestAnimationFrame(tick);
-      if (document.hidden || geom.docH <= geom.vh + 24) return;
+      if (document.hidden || geom.docH <= geom.vh + 4) return;
 
       const dt = Math.min(0.1, Math.max(0.001, (now - state.lastTime) / 1000)) || 0.016;
       state.lastTime = now;
@@ -707,6 +707,10 @@
         // hangs mid-flight (letters scattered). Snap near-complete flips and
         // force the final section home once the page bottom is reached.
         if (sections.length > 1) {
+          const thin = docH <= vh * 1.6;
+          for (let i = 0; i < secStates.length; i++) {
+            if (thin && secStates[i].flipP > 0.35) secStates[i].flipP = 1;
+          }
           const last = secStates[secStates.length - 1];
           if (s >= maxScroll - 2) last.flipP = 1;
           else if (last.flipP > 0.85) last.flipP = 1;
