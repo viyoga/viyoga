@@ -5905,6 +5905,4 @@ html.tsp-locked, html.tsp-locked body { overflow: hidden; overscroll-behavior: n
 }
 
 
-/* ── Book logo: drop the planet orbit ring ── */
-nav.top .logo > .logo-orbit { display: none !important; }
-.logo-mark.logo-book { width: 30px; height: auto; flex: none; pointer-events: none; }
+/* (planet logo restored — book mark lives on viyogam only) */
