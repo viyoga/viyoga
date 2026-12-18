@@ -703,6 +703,21 @@
             if (qv > maxQueue) maxQueue = qv;
           }
         }
+        // Thin pages: the last section can never reach flipP=1, so its label
+        // hangs mid-flight (letters scattered). Snap near-complete flips and
+        // force the final section home once the page bottom is reached.
+        if (sections.length > 1) {
+          const last = secStates[secStates.length - 1];
+          if (s >= maxScroll - 2) last.flipP = 1;
+          else if (last.flipP > 0.85) last.flipP = 1;
+          // recompute counts with snapping applied
+          topCount = 0; partialFlip = 0; maxFlip = 0;
+          for (let i = 0; i < secStates.length; i++) {
+            if (secStates[i].flipP >= 1) topCount++;
+            else if (secStates[i].flipP > 0) partialFlip += secStates[i].flipP;
+            if (secStates[i].flipP > maxFlip) maxFlip = secStates[i].flipP;
+          }
+        }
         poolTop.style.opacity = String(CFG.poolAlpha * maxFlip);
         poolBot.style.opacity = String(CFG.poolAlpha * maxQueue);
 
