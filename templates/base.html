@@ -11,24 +11,31 @@
     try { params = new URLSearchParams(window.location.search); } catch (e) {}
     var get = function (key) { return params ? params.get(key) : null; };
     var DEFAULT_THEME = 'nyctrophilia';
+    var THEME_RANDOM = true; /* fresh visit = random theme; manual pick sticks for the session */
     var DEFAULT_FONT = 'iosevka';
     var themes = ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus'];
     window.__THEMES__ = themes;
     try {
       if (localStorage.getItem('viyoga-defaults-20261201') !== '1') {
-        localStorage.setItem('theme', DEFAULT_THEME);
+        if (!THEME_RANDOM) localStorage.setItem('theme', DEFAULT_THEME);
         localStorage.setItem('font', DEFAULT_FONT);
         localStorage.setItem('viyoga-defaults-20261201', '1');
       }
     } catch (e) {}
     var theme = get('theme');
-    if (!theme) { try { theme = localStorage.getItem('theme'); } catch (e) {} }
+    var themeManual = false;
+    try { themeManual = sessionStorage.getItem('theme-manual') === '1'; } catch (e) {}
+    if (!theme && !themeManual && THEME_RANDOM) {
+      try { sessionStorage.setItem('theme-seen', (parseInt(sessionStorage.getItem('theme-seen') || '0', 10) + 1) + ''); } catch (e) {}
+      theme = themes[Math.floor(Math.random() * themes.length)];
+    }
+    if (!theme) { try { theme = sessionStorage.getItem('theme-session') || localStorage.getItem('theme'); } catch (e) {} }
     if (theme === 'mallow') theme = 'zeel';
     if (theme === 'nyctophobia') {
       theme = DEFAULT_THEME;
       try { localStorage.setItem('theme', theme); } catch (e) {}
     }
-    if (themes.indexOf(theme) < 0) theme = DEFAULT_THEME;
+    if (themes.indexOf(theme) < 0) theme = THEME_RANDOM ? themes[Math.floor(Math.random() * themes.length)] : DEFAULT_THEME;
     root.setAttribute('data-theme', theme);
     var fonts = ['maple', 'iosevka', 'pragmasevka', 'caelusevka'];
     var font = get('font');
@@ -105,13 +112,13 @@
 <script defer src="/js/smooth.js?v=20261209c"></script>
 <script defer src="/js/page-lifecycle.js?v=20261127a"></script>
 <script defer src="/js/copy.js?v=20261127a"></script>
-  <script defer src="/js/theme.js?v=20261218b"></script>
+  <script defer src="/js/theme.js?v=20261219aa"></script>
   <script defer src="/js/font.js?v=20261218o"></script>
 <script defer src="/js/anim.js?v=20261209a"></script>
 <script defer src="/js/spotlight.js?v=20261209a"></script>
 <script defer src="/js/flue.js?v=20261218f"></script>
 {% block extrascripts %}<script defer src="/js/grid.js?v=20261209a"></script>{% endblock extrascripts %}
-  <script defer src="/js/chapter-settings.js?v=20261218o"></script>
+  <script defer src="/js/chapter-settings.js?v=20261219aa"></script>
 <script defer src="/js/chapter-bar.js?v=20261218c"></script>
 <script defer src="/js/home.js?v=20261202a"></script>
 <script defer src="/js/tao-hover.js?v=20261209a"></script>

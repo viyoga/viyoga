@@ -13,6 +13,7 @@
     current = DEF;
     html.setAttribute('data-theme', current);
     try { localStorage.setItem('theme', current); } catch (e) {}
+    try { sessionStorage.setItem('theme-manual', '1'); sessionStorage.setItem('theme-session', current); } catch (e) {}
   }
   if (VALID.indexOf(current) < 0) {
     current = DEF;

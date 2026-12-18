@@ -89,6 +89,7 @@
       (window.__themeSwap || function (fn) { fn(); })(function () {
         root.setAttribute('data-theme', name);
         store('theme', name);
+        try { sessionStorage.setItem('theme-manual', '1'); sessionStorage.setItem('theme-session', name); } catch (e) {}
         paintTheme(name);
         if (announce) document.dispatchEvent(new Event('themechange'));
       });
