@@ -5680,3 +5680,7 @@ nav.top .logo {
   /* Reading pages: window fully below nav + gap; heading inside */
   body.chapter-page .chapter-body { margin-top: 64px; }
 }
+
+/* ── Book logo: drop the planet orbit ring ── */
+nav.top .logo > .logo-orbit { display: none !important; }
+.logo-mark.logo-book { width: 30px; height: auto; flex: none; pointer-events: none; }

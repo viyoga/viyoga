@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#571b10">
   <meta name="darkreader-lock">
   <script>(function(){
     var root = document.documentElement;
@@ -30,7 +31,7 @@
     }
     if (themes.indexOf(theme) < 0) theme = DEFAULT_THEME;
     root.setAttribute('data-theme', theme);
-    var fonts = ['maple', 'iosevka', 'pragmasevka', 'caelusevka'];
+    var fonts = ['maple', 'iosevka', 'pragmasevka'];
     var font = get('font');
     if (!font) { try { font = localStorage.getItem('font'); } catch (e) {} }
     if (fonts.indexOf(font) < 0) font = DEFAULT_FONT;
@@ -38,8 +39,7 @@
     var files = {
       maple: ['MapleMono-NF-Regular.woff2', 'MapleMono-NF-Bold.woff2'],
       iosevka: ['Iosevka-Regular.woff2', 'Iosevka-Bold.woff2'],
-      pragmasevka: ['PragmasevkaNF-Regular.woff2', 'PragmasevkaNF-Bold.woff2'],
-      caelusevka: ['Caelusevka-Regular.woff2', 'Caelusevka-Bold.woff2']
+      pragmasevka: ['PragmasevkaNF-Regular.woff2', 'PragmasevkaNF-Bold.woff2']
     }[font];
     for (var i = 0; i < files.length; i++) {
       var link = document.createElement('link');
@@ -64,11 +64,11 @@
     apply();
   };</script>
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  <link rel="stylesheet" href="/style.css?v=20261218h">
-  <link rel="icon" href="/favicon.svg?v=20261125a" type="image/svg+xml">
-  <link rel="alternate icon" href="/favicon.ico?v=20261125a">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261125a">
-  <link rel="manifest" href="/site.webmanifest?v=20261125a">
+  <link rel="stylesheet" href="/style.css?v=20261218n">
+  <link rel="icon" href="/favicon.ico?v=20261218n" sizes="48x48">
+  <link rel="icon" href="/favicon.svg?v=20261218n" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261218n">
+  <link rel="manifest" href="/site.webmanifest?v=20261218n">
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="/atom.xml">
   <meta name="description" content="{{ config.description }}">
 {% block head %}{% endblock head %}
@@ -111,7 +111,7 @@
 <script defer src="/js/spotlight.js?v=20261209a"></script>
 <script defer src="/js/flue.js?v=20261218f"></script>
 {% block extrascripts %}<script defer src="/js/grid.js?v=20261209a"></script>{% endblock extrascripts %}
-  <script defer src="/js/chapter-settings.js?v=20261218c"></script>
+  <script defer src="/js/chapter-settings.js?v=20261202a"></script>
 <script defer src="/js/chapter-bar.js?v=20261218c"></script>
 <script defer src="/js/home.js?v=20261202a"></script>
 <script defer src="/js/tao-hover.js?v=20261209a"></script>
