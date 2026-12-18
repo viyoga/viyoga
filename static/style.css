@@ -734,41 +734,6 @@ nav.top .logo {
   margin-right: 4px;
   font-weight: 800;
 }
-nav.top .logo > .logo-orbit {
-  position: absolute;
-  left: 4px;
-  top: 1px;
-  width: 28px;
-  height: 28px;
-  box-sizing: border-box;
-  border: 1.5px dashed color-mix(in srgb, var(--accent-2) 45%, transparent);
-  border-radius: 50%;
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 2;
-  animation: logo-orbit 11s linear infinite;
-}
-nav.top .logo:hover > .logo-orbit { animation-play-state: paused; opacity: .9; }
-nav.top .logo > .logo-orbit::after {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 50%;
-  width: 2.5px;
-  height: 2.5px;
-  margin-left: -1.25px;
-  border-radius: 50%;
-  background: var(--accent-2);
-  box-shadow: 0 0 4px color-mix(in srgb, var(--accent-2) 60%, transparent);
-  animation: logo-twinkle 3.4s ease-in-out infinite;
-}
-@keyframes logo-orbit {
-  to { transform: rotate(360deg); }
-}
-@keyframes logo-twinkle {
-  0%, 100% { opacity: 0.35; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.1); }
-}
 nav.top .logo > *,
 .nav-links a > * {
   position: relative;
@@ -4988,7 +4953,6 @@ body.chapter-page .chapter-name {
 @media (prefers-reduced-motion: reduce) {
   .chapter-divider .cd-line::after { animation: none; opacity: 0; }
   .footer .rule::after,
-  nav.top .logo > .logo-orbit { animation: none; opacity: 0; }
   .live-dot { animation: none; opacity: 0.8; transform: none; box-shadow: none; }
 }
 
@@ -5174,9 +5138,6 @@ html.is-animating #swup.transition-content {
   }
   html.is-scrolling .footer .rule::after,
   html.is-scrolling .chapter-divider .cd-line::after,
-  html.is-scrolling nav.top .logo > .logo-orbit {
-    animation-play-state: paused;
-  }
 }
 
 /* ── Mobile chapter top bar: clear glass, no theme tint ──
