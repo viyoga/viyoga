@@ -7462,3 +7462,288 @@ nav.top .logo .lw-o { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .section-badge::before, .section-badge::after { transition: none !important; }
 }
+
+/* ── Chips UNIFIED 1:1 — right-badge pattern on EVERY touched button ──
+   Supersedes prism/spin, twin-lines, cursor-spotlight, drift/breathe.
+   ::before = spotlight pinned 50%/50% (cursor-independent).
+   ::after  = centred filament, scaleX .55 -> 1 grow-from-centre on hover.
+   Transition .6s cubic-bezier(.22,1,.36,1). Radius 0, card-identical glass. */
+.section-heading,
+.section-badge,
+.glass-btn,
+.dict-launch-btn,
+.back-btn,
+.back-link a,
+.back-link .back-btn,
+.novel-start-btn,
+.type-action-btn,
+.chapter-bar-index,
+.chapter-bar-arrow,
+.page-nav a,
+.studio-tab,
+.type-tb-btn,
+.compress-btn:not(:disabled),
+.walldiff-btn,
+.dict-submit:not(:disabled) {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+}
+.section-heading::before,
+.section-badge::before,
+.glass-btn::before,
+.dict-launch-btn::before,
+.back-btn::before,
+.back-link a::before,
+.back-link .back-btn::before,
+.novel-start-btn::before,
+.type-action-btn::before,
+.chapter-bar-index::before,
+.chapter-bar-arrow::before,
+.page-nav a::before,
+.studio-tab::before,
+.type-tb-btn::before,
+.compress-btn:not(:disabled)::before,
+.walldiff-btn::before,
+.dict-submit:not(:disabled)::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important; bottom: 0 !important;
+  left: 0 !important; right: 0 !important;
+  width: auto !important; height: auto !important;
+  transform: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  -webkit-mask: none !important;
+          mask: none !important;
+  -webkit-mask-composite: source-over !important;
+          mask-composite: replace !important;
+  background: radial-gradient(130px circle at 50% 50%, color-mix(in srgb, var(--fg) 26%, transparent), transparent 70%) !important;
+  opacity: 0;
+  transition: opacity .6s cubic-bezier(.22,1,.36,1) !important;
+  pointer-events: none !important;
+  z-index: 0;
+}
+.section-heading::after,
+.section-badge::after,
+.glass-btn::after,
+.dict-launch-btn::after,
+.back-btn::after,
+.back-link a::after,
+.back-link .back-btn::after,
+.novel-start-btn::after,
+.type-action-btn::after,
+.chapter-bar-index::after,
+.chapter-bar-arrow::after,
+.page-nav a::after,
+.studio-tab::after,
+.type-tb-btn::after,
+.compress-btn:not(:disabled)::after,
+.walldiff-btn::after,
+.dict-submit:not(:disabled)::after {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  top: auto !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  width: 56% !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  -webkit-mask: none !important;
+          mask: none !important;
+  transform-origin: 50% 50% !important;
+  transform: translateX(-50%) scaleX(.55) !important;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 55%, transparent) 32%, var(--accent-bright) 50%, color-mix(in srgb, var(--accent) 55%, transparent) 68%, transparent 100%) !important;
+  opacity: .55 !important;
+  transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .6s cubic-bezier(.22,1,.36,1) !important;
+  pointer-events: none !important;
+  z-index: 2;
+}
+.section-heading:hover::before,
+.section-badge:hover::before,
+.glass-btn:hover::before,
+.dict-launch-btn:hover::before,
+.back-btn:hover::before,
+.back-link a:hover::before,
+.back-link .back-btn:hover::before,
+.novel-start-btn:hover::before,
+.type-action-btn:hover::before,
+.chapter-bar-index:hover::before,
+.chapter-bar-arrow:hover::before,
+.page-nav a:hover::before,
+.studio-tab:hover::before,
+.type-tb-btn:hover::before,
+.compress-btn:not(:disabled):hover::before,
+.walldiff-btn:hover::before,
+.dict-submit:not(:disabled):hover::before,
+.section-heading:focus-visible::before,
+.section-badge:focus-visible::before,
+.glass-btn:focus-visible::before,
+.dict-launch-btn:focus-visible::before,
+.back-btn:focus-visible::before,
+.back-link a:focus-visible::before,
+.back-link .back-btn:focus-visible::before,
+.novel-start-btn:focus-visible::before,
+.type-action-btn:focus-visible::before,
+.chapter-bar-index:focus-visible::before,
+.chapter-bar-arrow:focus-visible::before,
+.page-nav a:focus-visible::before,
+.studio-tab:focus-visible::before,
+.type-tb-btn:focus-visible::before,
+.compress-btn:not(:disabled):focus-visible::before,
+.walldiff-btn:focus-visible::before,
+.dict-submit:not(:disabled):focus-visible::before,
+.section-heading:focus-within::before,
+.section-badge:focus-within::before,
+.glass-btn:focus-within::before,
+.dict-launch-btn:focus-within::before,
+.back-btn:focus-within::before,
+.back-link a:focus-within::before,
+.back-link .back-btn:focus-within::before,
+.novel-start-btn:focus-within::before,
+.type-action-btn:focus-within::before,
+.chapter-bar-index:focus-within::before,
+.chapter-bar-arrow:focus-within::before,
+.page-nav a:focus-within::before,
+.studio-tab:focus-within::before,
+.type-tb-btn:focus-within::before,
+.compress-btn:not(:disabled):focus-within::before,
+.walldiff-btn:focus-within::before,
+.dict-submit:not(:disabled):focus-within::before { opacity: 1 !important; }
+.section-heading:hover::after,
+.section-badge:hover::after,
+.glass-btn:hover::after,
+.dict-launch-btn:hover::after,
+.back-btn:hover::after,
+.back-link a:hover::after,
+.back-link .back-btn:hover::after,
+.novel-start-btn:hover::after,
+.type-action-btn:hover::after,
+.chapter-bar-index:hover::after,
+.chapter-bar-arrow:hover::after,
+.page-nav a:hover::after,
+.studio-tab:hover::after,
+.type-tb-btn:hover::after,
+.compress-btn:not(:disabled):hover::after,
+.walldiff-btn:hover::after,
+.dict-submit:not(:disabled):hover::after,
+.section-heading:focus-visible::after,
+.section-badge:focus-visible::after,
+.glass-btn:focus-visible::after,
+.dict-launch-btn:focus-visible::after,
+.back-btn:focus-visible::after,
+.back-link a:focus-visible::after,
+.back-link .back-btn:focus-visible::after,
+.novel-start-btn:focus-visible::after,
+.type-action-btn:focus-visible::after,
+.chapter-bar-index:focus-visible::after,
+.chapter-bar-arrow:focus-visible::after,
+.page-nav a:focus-visible::after,
+.studio-tab:focus-visible::after,
+.type-tb-btn:focus-visible::after,
+.compress-btn:not(:disabled):focus-visible::after,
+.walldiff-btn:focus-visible::after,
+.dict-submit:not(:disabled):focus-visible::after,
+.section-heading:focus-within::after,
+.section-badge:focus-within::after,
+.glass-btn:focus-within::after,
+.dict-launch-btn:focus-within::after,
+.back-btn:focus-within::after,
+.back-link a:focus-within::after,
+.back-link .back-btn:focus-within::after,
+.novel-start-btn:focus-within::after,
+.type-action-btn:focus-within::after,
+.chapter-bar-index:focus-within::after,
+.chapter-bar-arrow:focus-within::after,
+.page-nav a:focus-within::after,
+.studio-tab:focus-within::after,
+.type-tb-btn:focus-within::after,
+.compress-btn:not(:disabled):focus-within::after,
+.walldiff-btn:focus-within::after,
+.dict-submit:not(:disabled):focus-within::after {
+  transform: translateX(-50%) scaleX(1) !important;
+  opacity: 1 !important;
+}
+.section-heading:hover,
+.section-badge:hover,
+.glass-btn:hover,
+.dict-launch-btn:hover,
+.back-btn:hover,
+.back-link a:hover,
+.back-link .back-btn:hover,
+.novel-start-btn:hover,
+.type-action-btn:hover,
+.chapter-bar-index:hover,
+.chapter-bar-arrow:hover,
+.page-nav a:hover,
+.studio-tab:hover,
+.type-tb-btn:hover,
+.compress-btn:not(:disabled):hover,
+.walldiff-btn:hover,
+.dict-submit:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--fg) 30%, transparent) !important;
+}
+.section-heading,
+.section-badge,
+.glass-btn,
+.dict-launch-btn,
+.back-btn,
+.back-link a,
+.back-link .back-btn,
+.novel-start-btn,
+.type-action-btn,
+.chapter-bar-index,
+.chapter-bar-arrow,
+.page-nav a,
+.studio-tab,
+.type-tb-btn,
+.compress-btn:not(:disabled),
+.walldiff-btn,
+.dict-submit:not(:disabled) > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .section-heading::before,
+.section-badge::before,
+.glass-btn::before,
+.dict-launch-btn::before,
+.back-btn::before,
+.back-link a::before,
+.back-link .back-btn::before,
+.novel-start-btn::before,
+.type-action-btn::before,
+.chapter-bar-index::before,
+.chapter-bar-arrow::before,
+.page-nav a::before,
+.studio-tab::before,
+.type-tb-btn::before,
+.compress-btn:not(:disabled)::before,
+.walldiff-btn::before,
+.dict-submit:not(:disabled)::before,
+  .section-heading::after,
+.section-badge::after,
+.glass-btn::after,
+.dict-launch-btn::after,
+.back-btn::after,
+.back-link a::after,
+.back-link .back-btn::after,
+.novel-start-btn::after,
+.type-action-btn::after,
+.chapter-bar-index::after,
+.chapter-bar-arrow::after,
+.page-nav a::after,
+.studio-tab::after,
+.type-tb-btn::after,
+.compress-btn:not(:disabled)::after,
+.walldiff-btn::after,
+.dict-submit:not(:disabled)::after { transition: none !important; animation: none !important; }
+}
