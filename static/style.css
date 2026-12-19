@@ -7418,3 +7418,27 @@ nav.top .logo .lw-o { color: var(--accent); }
   .section-heading::before, .back-link a::before, .back-link .back-btn::before,
   .page-nav a::before { animation: none !important; }
 }
+
+/* ── Section ends v5: perfectly centred filament ──
+   One symmetric rule replaces the split-plate/drift/breathe stack.
+   Gradient peaks dead-centre (50%) and mirrors exactly.
+   Fill stays card-identical glass; radius 0. */
+.section-heading::after,
+.section-badge::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 56%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 55%, transparent) 32%, var(--accent-bright) 50%, color-mix(in srgb, var(--accent) 55%, transparent) 68%, transparent 100%);
+  opacity: .85;
+  pointer-events: none;
+  animation: none !important;
+  border: none;
+  box-shadow: none;
+}
+.section-heading:hover::after,
+.section-badge:hover::after { opacity: 1; }
