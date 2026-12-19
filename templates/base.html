@@ -13,7 +13,7 @@
     var DEFAULT_THEME = 'nyctrophilia';
     var THEME_RANDOM = true; /* fresh visit = random theme; manual pick sticks for the session */
     var DEFAULT_FONT = 'iosevka';
-    var themes = ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus'];
+    var themes = ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus', 'bruise', 'oxblood', 'verdigris', 'mothwing', 'sodium', 'cryo', 'chlorine', 'saltflat', 'toxictar', 'blacklight', 'kiln', 'orchid', 'opal', 'morgue', 'fogglass', 'rangoli', 'peat', 'plasma', 'lichen', 'deadchannel'];
     window.__THEMES__ = themes;
     try {
       if (localStorage.getItem('viyoga-defaults-20261201') !== '1') {
@@ -25,9 +25,10 @@
     var theme = get('theme');
     var themeManual = false;
     try { themeManual = sessionStorage.getItem('theme-manual') === '1'; } catch (e) {}
-    if (!theme && !themeManual && THEME_RANDOM) {
-      try { sessionStorage.setItem('theme-seen', (parseInt(sessionStorage.getItem('theme-seen') || '0', 10) + 1) + ''); } catch (e) {}
+    if (!theme && THEME_RANDOM && !themeManual) {
+      /* every fresh load / refresh = new random theme */
       theme = themes[Math.floor(Math.random() * themes.length)];
+      try { sessionStorage.setItem('theme-session', theme); } catch (e) {}
     }
     if (!theme) { try { theme = sessionStorage.getItem('theme-session') || localStorage.getItem('theme'); } catch (e) {} }
     if (theme === 'mallow') theme = 'zeel';
@@ -71,7 +72,7 @@
     apply();
   };</script>
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  <link rel="stylesheet" href="/style.css?v=20261218q">
+  <link rel="stylesheet" href="style.css?v=20261219z">
   <link rel="icon" href="/favicon.svg?v=20261125a" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico?v=20261125a">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261125a">
@@ -112,7 +113,7 @@
 <script defer src="/js/smooth.js?v=20261209c"></script>
 <script defer src="/js/page-lifecycle.js?v=20261127a"></script>
 <script defer src="/js/copy.js?v=20261127a"></script>
-  <script defer src="/js/theme.js?v=20261219b"></script>
+  <script defer src="js/theme.js?v=20261219z"></script>
   <script defer src="/js/font.js?v=20261218o"></script>
 <script defer src="/js/anim.js?v=20261209a"></script>
 <script defer src="/js/spotlight.js?v=20261209a"></script>

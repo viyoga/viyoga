@@ -6,7 +6,7 @@
   // this file can never reject a newly added theme.
   var VALID = (window.__THEMES__ && window.__THEMES__.length)
     ? window.__THEMES__.slice()
-    : ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus'];
+    : ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus', 'bruise', 'oxblood', 'verdigris', 'mothwing', 'sodium', 'cryo', 'chlorine', 'saltflat', 'toxictar', 'blacklight', 'kiln', 'orchid', 'opal', 'morgue', 'fogglass', 'rangoli', 'peat', 'plasma', 'lichen', 'deadchannel'];
   var DEF = 'nyctrophilia';
   var current = html.getAttribute('data-theme') || DEF;
   if (current === 'nyctophobia') {

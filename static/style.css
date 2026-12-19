@@ -2524,6 +2524,26 @@ body.reading .chapter-body {
   .cs-themes button[data-theme-choice="nyctophobia"] { --sw-ink: #EA5562; }
   .cs-themes button[data-theme-choice="toxic"]       { --sw-ink: #E8F11C; }
   .cs-themes button[data-theme-choice="caelus"]      { --sw-ink: #ef934d; }
+  .cs-themes button[data-theme-choice="bruise"] { --sw-ink: #c8dc4c; }
+  .cs-themes button[data-theme-choice="oxblood"] { --sw-ink: #dccdaa; }
+  .cs-themes button[data-theme-choice="verdigris"] { --sw-ink: #4db8a0; }
+  .cs-themes button[data-theme-choice="mothwing"] { --sw-ink: #bba37f; }
+  .cs-themes button[data-theme-choice="sodium"] { --sw-ink: #ffa23a; }
+  .cs-themes button[data-theme-choice="cryo"] { --sw-ink: #ff3d5e; }
+  .cs-themes button[data-theme-choice="chlorine"] { --sw-ink: #52f0e0; }
+  .cs-themes button[data-theme-choice="saltflat"] { --sw-ink: #f0a77a; }
+  .cs-themes button[data-theme-choice="toxictar"] { --sw-ink: #b8f53a; }
+  .cs-themes button[data-theme-choice="blacklight"] { --sw-ink: #a66bff; }
+  .cs-themes button[data-theme-choice="kiln"] { --sw-ink: #de8458; }
+  .cs-themes button[data-theme-choice="orchid"] { --sw-ink: #ff8fd0; }
+  .cs-themes button[data-theme-choice="opal"] { --sw-ink: #78e8d8; }
+  .cs-themes button[data-theme-choice="morgue"] { --sw-ink: #a8f0dc; }
+  .cs-themes button[data-theme-choice="fogglass"] { --sw-ink: #98bace; }
+  .cs-themes button[data-theme-choice="rangoli"] { --sw-ink: #f6b93b; }
+  .cs-themes button[data-theme-choice="peat"] { --sw-ink: #d79a48; }
+  .cs-themes button[data-theme-choice="plasma"] { --sw-ink: #ff4fd8; }
+  .cs-themes button[data-theme-choice="lichen"] { --sw-ink: #bccaa0; }
+  .cs-themes button[data-theme-choice="deadchannel"] { --sw-ink: #ff3d71; }
   .cs-faces button:focus-visible,
   .cs-themes button:focus-visible {
     outline: 1px solid var(--accent);
@@ -5592,6 +5612,1026 @@ html[data-theme="caelus"] {
   --cat-mid: #a8642e;
   --cat-base: #ef934d;
   --cat-light: #f4b585;
+}
+
+/* ── bruise — Bruise (20-theme set) ── */
+html[data-theme="bruise"] {
+  --bg: #130C19;
+  --bg-elev: #1D1326;
+  --fg: #E9DCF0;
+  --fg-dim: color-mix(in srgb, #E9DCF0 72%, #130C19);
+  --accent: #C8DC4C;
+  --accent-2: #A064E0;
+  --glass: color-mix(in srgb, #1D1326 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1D1326 62%, transparent);
+  --line: color-mix(in srgb, #C8DC4C 18%, transparent);
+  --line-hi: color-mix(in srgb, #C8DC4C 46%, transparent);
+  --sheen: color-mix(in srgb, #C8DC4C 8%, transparent);
+  --grid: color-mix(in srgb, #C8DC4C 7%, transparent);
+  --glow: rgba(77, 42, 112, 0.3);
+  --halo-a: rgba(77, 42, 112, 0.16);
+  --halo-b: rgba(160, 100, 224, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1D1326;
+  --bg-panel-alt: color-mix(in srgb, #1D1326 45%, #130C19);
+  --bg-glow: color-mix(in srgb, #4D2A70 22%, #130C19);
+  --bg-core: #130C19;
+  --fg-muted: color-mix(in srgb, #E9DCF0 55%, #130C19);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E9DCF0;
+  --accent-soft: #C8DC4C;
+  --accent-dim: color-mix(in srgb, #C8DC4C 45%, #130C19);
+  --link: #A064E0;
+  --link-hover: #E9DCF0;
+  --focus-ring: #C8DC4C;
+  --grid-fade: #130C19;
+  --grid-line: color-mix(in srgb, #C8DC4C 9%, transparent);
+  --grid-dot: color-mix(in srgb, #A064E0 30%, transparent);
+  --bar-a: #C8DC4C;
+  --bar-b: #A064E0;
+  --bar-c: #E9DCF0;
+  --orange: #C8DC4C;
+  --orange-deep: color-mix(in srgb, #C8DC4C 55%, #130C19);
+  --red: #A064E0;
+  --red-deep: color-mix(in srgb, #A064E0 55%, #130C19);
+  --cyan: #A064E0;
+  --cyan-deep: color-mix(in srgb, #A064E0 55%, #130C19);
+  --yellow: #C8DC4C;
+  --cat-dark: color-mix(in srgb, #C8DC4C 30%, #130C19);
+  --cat-mid: color-mix(in srgb, #C8DC4C 60%, #130C19);
+  --cat-base: #C8DC4C;
+  --cat-light: #A064E0;
+}
+
+/* ── oxblood — Oxblood & Bone (20-theme set) ── */
+html[data-theme="oxblood"] {
+  --bg: #110606;
+  --bg-elev: #1C0B0B;
+  --fg: #EADFCA;
+  --fg-dim: color-mix(in srgb, #EADFCA 72%, #110606);
+  --accent: #DCCDAA;
+  --accent-2: #A3202C;
+  --glass: color-mix(in srgb, #1C0B0B 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1C0B0B 62%, transparent);
+  --line: color-mix(in srgb, #DCCDAA 18%, transparent);
+  --line-hi: color-mix(in srgb, #DCCDAA 46%, transparent);
+  --sheen: color-mix(in srgb, #DCCDAA 8%, transparent);
+  --grid: color-mix(in srgb, #DCCDAA 7%, transparent);
+  --glow: rgba(106, 16, 24, 0.3);
+  --halo-a: rgba(106, 16, 24, 0.16);
+  --halo-b: rgba(163, 32, 44, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1C0B0B;
+  --bg-panel-alt: color-mix(in srgb, #1C0B0B 45%, #110606);
+  --bg-glow: color-mix(in srgb, #6A1018 22%, #110606);
+  --bg-core: #110606;
+  --fg-muted: color-mix(in srgb, #EADFCA 55%, #110606);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EADFCA;
+  --accent-soft: #DCCDAA;
+  --accent-dim: color-mix(in srgb, #DCCDAA 45%, #110606);
+  --link: #A3202C;
+  --link-hover: #EADFCA;
+  --focus-ring: #DCCDAA;
+  --grid-fade: #110606;
+  --grid-line: color-mix(in srgb, #DCCDAA 9%, transparent);
+  --grid-dot: color-mix(in srgb, #A3202C 30%, transparent);
+  --bar-a: #DCCDAA;
+  --bar-b: #A3202C;
+  --bar-c: #EADFCA;
+  --orange: #DCCDAA;
+  --orange-deep: color-mix(in srgb, #DCCDAA 55%, #110606);
+  --red: #A3202C;
+  --red-deep: color-mix(in srgb, #A3202C 55%, #110606);
+  --cyan: #A3202C;
+  --cyan-deep: color-mix(in srgb, #A3202C 55%, #110606);
+  --yellow: #DCCDAA;
+  --cat-dark: color-mix(in srgb, #DCCDAA 30%, #110606);
+  --cat-mid: color-mix(in srgb, #DCCDAA 60%, #110606);
+  --cat-base: #DCCDAA;
+  --cat-light: #A3202C;
+}
+
+/* ── verdigris — Verdigris & Copper (20-theme set) ── */
+html[data-theme="verdigris"] {
+  --bg: #0B1411;
+  --bg-elev: #13211C;
+  --fg: #D6E9DF;
+  --fg-dim: color-mix(in srgb, #D6E9DF 72%, #0B1411);
+  --accent: #4DB8A0;
+  --accent-2: #D0783F;
+  --glass: color-mix(in srgb, #13211C 55%, transparent);
+  --glass-hi: color-mix(in srgb, #13211C 62%, transparent);
+  --line: color-mix(in srgb, #4DB8A0 18%, transparent);
+  --line-hi: color-mix(in srgb, #4DB8A0 46%, transparent);
+  --sheen: color-mix(in srgb, #4DB8A0 8%, transparent);
+  --grid: color-mix(in srgb, #4DB8A0 7%, transparent);
+  --glow: rgba(30, 100, 88, 0.3);
+  --halo-a: rgba(30, 100, 88, 0.16);
+  --halo-b: rgba(208, 120, 63, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #13211C;
+  --bg-panel-alt: color-mix(in srgb, #13211C 45%, #0B1411);
+  --bg-glow: color-mix(in srgb, #1E6458 22%, #0B1411);
+  --bg-core: #0B1411;
+  --fg-muted: color-mix(in srgb, #D6E9DF 55%, #0B1411);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #D6E9DF;
+  --accent-soft: #4DB8A0;
+  --accent-dim: color-mix(in srgb, #4DB8A0 45%, #0B1411);
+  --link: #D0783F;
+  --link-hover: #D6E9DF;
+  --focus-ring: #4DB8A0;
+  --grid-fade: #0B1411;
+  --grid-line: color-mix(in srgb, #4DB8A0 9%, transparent);
+  --grid-dot: color-mix(in srgb, #D0783F 30%, transparent);
+  --bar-a: #4DB8A0;
+  --bar-b: #D0783F;
+  --bar-c: #D6E9DF;
+  --orange: #4DB8A0;
+  --orange-deep: color-mix(in srgb, #4DB8A0 55%, #0B1411);
+  --red: #D0783F;
+  --red-deep: color-mix(in srgb, #D0783F 55%, #0B1411);
+  --cyan: #D0783F;
+  --cyan-deep: color-mix(in srgb, #D0783F 55%, #0B1411);
+  --yellow: #4DB8A0;
+  --cat-dark: color-mix(in srgb, #4DB8A0 30%, #0B1411);
+  --cat-mid: color-mix(in srgb, #4DB8A0 60%, #0B1411);
+  --cat-base: #4DB8A0;
+  --cat-light: #D0783F;
+}
+
+/* ── mothwing — Moth Wing (20-theme set) ── */
+html[data-theme="mothwing"] {
+  --bg: #14110E;
+  --bg-elev: #1F1A15;
+  --fg: #EADDC6;
+  --fg-dim: color-mix(in srgb, #EADDC6 72%, #14110E);
+  --accent: #BBA37F;
+  --accent-2: #8F74A8;
+  --glass: color-mix(in srgb, #1F1A15 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1F1A15 62%, transparent);
+  --line: color-mix(in srgb, #BBA37F 18%, transparent);
+  --line-hi: color-mix(in srgb, #BBA37F 46%, transparent);
+  --sheen: color-mix(in srgb, #BBA37F 8%, transparent);
+  --grid: color-mix(in srgb, #BBA37F 7%, transparent);
+  --glow: rgba(75, 61, 47, 0.3);
+  --halo-a: rgba(75, 61, 47, 0.16);
+  --halo-b: rgba(143, 116, 168, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1F1A15;
+  --bg-panel-alt: color-mix(in srgb, #1F1A15 45%, #14110E);
+  --bg-glow: color-mix(in srgb, #4B3D2F 22%, #14110E);
+  --bg-core: #14110E;
+  --fg-muted: color-mix(in srgb, #EADDC6 55%, #14110E);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EADDC6;
+  --accent-soft: #BBA37F;
+  --accent-dim: color-mix(in srgb, #BBA37F 45%, #14110E);
+  --link: #8F74A8;
+  --link-hover: #EADDC6;
+  --focus-ring: #BBA37F;
+  --grid-fade: #14110E;
+  --grid-line: color-mix(in srgb, #BBA37F 9%, transparent);
+  --grid-dot: color-mix(in srgb, #8F74A8 30%, transparent);
+  --bar-a: #BBA37F;
+  --bar-b: #8F74A8;
+  --bar-c: #EADDC6;
+  --orange: #BBA37F;
+  --orange-deep: color-mix(in srgb, #BBA37F 55%, #14110E);
+  --red: #8F74A8;
+  --red-deep: color-mix(in srgb, #8F74A8 55%, #14110E);
+  --cyan: #8F74A8;
+  --cyan-deep: color-mix(in srgb, #8F74A8 55%, #14110E);
+  --yellow: #BBA37F;
+  --cat-dark: color-mix(in srgb, #BBA37F 30%, #14110E);
+  --cat-mid: color-mix(in srgb, #BBA37F 60%, #14110E);
+  --cat-base: #BBA37F;
+  --cat-light: #8F74A8;
+}
+
+/* ── sodium — Sodium Vapor (20-theme set) ── */
+html[data-theme="sodium"] {
+  --bg: #0F0B14;
+  --bg-elev: #19131F;
+  --fg: #F3E5CC;
+  --fg-dim: color-mix(in srgb, #F3E5CC 72%, #0F0B14);
+  --accent: #FFA23A;
+  --accent-2: #B46BFF;
+  --glass: color-mix(in srgb, #19131F 55%, transparent);
+  --glass-hi: color-mix(in srgb, #19131F 62%, transparent);
+  --line: color-mix(in srgb, #FFA23A 18%, transparent);
+  --line-hi: color-mix(in srgb, #FFA23A 46%, transparent);
+  --sheen: color-mix(in srgb, #FFA23A 8%, transparent);
+  --grid: color-mix(in srgb, #FFA23A 7%, transparent);
+  --glow: rgba(122, 63, 10, 0.3);
+  --halo-a: rgba(122, 63, 10, 0.16);
+  --halo-b: rgba(180, 107, 255, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #19131F;
+  --bg-panel-alt: color-mix(in srgb, #19131F 45%, #0F0B14);
+  --bg-glow: color-mix(in srgb, #7A3F0A 22%, #0F0B14);
+  --bg-core: #0F0B14;
+  --fg-muted: color-mix(in srgb, #F3E5CC 55%, #0F0B14);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #F3E5CC;
+  --accent-soft: #FFA23A;
+  --accent-dim: color-mix(in srgb, #FFA23A 45%, #0F0B14);
+  --link: #B46BFF;
+  --link-hover: #F3E5CC;
+  --focus-ring: #FFA23A;
+  --grid-fade: #0F0B14;
+  --grid-line: color-mix(in srgb, #FFA23A 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B46BFF 30%, transparent);
+  --bar-a: #FFA23A;
+  --bar-b: #B46BFF;
+  --bar-c: #F3E5CC;
+  --orange: #FFA23A;
+  --orange-deep: color-mix(in srgb, #FFA23A 55%, #0F0B14);
+  --red: #B46BFF;
+  --red-deep: color-mix(in srgb, #B46BFF 55%, #0F0B14);
+  --cyan: #B46BFF;
+  --cyan-deep: color-mix(in srgb, #B46BFF 55%, #0F0B14);
+  --yellow: #FFA23A;
+  --cat-dark: color-mix(in srgb, #FFA23A 30%, #0F0B14);
+  --cat-mid: color-mix(in srgb, #FFA23A 60%, #0F0B14);
+  --cat-base: #FFA23A;
+  --cat-light: #B46BFF;
+}
+
+/* ── cryo — Cryo Wound (20-theme set) ── */
+html[data-theme="cryo"] {
+  --bg: #06101A;
+  --bg-elev: #0C1B2A;
+  --fg: #E1F0FA;
+  --fg-dim: color-mix(in srgb, #E1F0FA 72%, #06101A);
+  --accent: #FF3D5E;
+  --accent-2: #7FD8FF;
+  --glass: color-mix(in srgb, #0C1B2A 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0C1B2A 62%, transparent);
+  --line: color-mix(in srgb, #FF3D5E 18%, transparent);
+  --line-hi: color-mix(in srgb, #FF3D5E 46%, transparent);
+  --sheen: color-mix(in srgb, #FF3D5E 8%, transparent);
+  --grid: color-mix(in srgb, #FF3D5E 7%, transparent);
+  --glow: rgba(20, 80, 122, 0.3);
+  --halo-a: rgba(20, 80, 122, 0.16);
+  --halo-b: rgba(127, 216, 255, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0C1B2A;
+  --bg-panel-alt: color-mix(in srgb, #0C1B2A 45%, #06101A);
+  --bg-glow: color-mix(in srgb, #14507A 22%, #06101A);
+  --bg-core: #06101A;
+  --fg-muted: color-mix(in srgb, #E1F0FA 55%, #06101A);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E1F0FA;
+  --accent-soft: #FF3D5E;
+  --accent-dim: color-mix(in srgb, #FF3D5E 45%, #06101A);
+  --link: #7FD8FF;
+  --link-hover: #E1F0FA;
+  --focus-ring: #FF3D5E;
+  --grid-fade: #06101A;
+  --grid-line: color-mix(in srgb, #FF3D5E 9%, transparent);
+  --grid-dot: color-mix(in srgb, #7FD8FF 30%, transparent);
+  --bar-a: #FF3D5E;
+  --bar-b: #7FD8FF;
+  --bar-c: #E1F0FA;
+  --orange: #FF3D5E;
+  --orange-deep: color-mix(in srgb, #FF3D5E 55%, #06101A);
+  --red: #7FD8FF;
+  --red-deep: color-mix(in srgb, #7FD8FF 55%, #06101A);
+  --cyan: #7FD8FF;
+  --cyan-deep: color-mix(in srgb, #7FD8FF 55%, #06101A);
+  --yellow: #FF3D5E;
+  --cat-dark: color-mix(in srgb, #FF3D5E 30%, #06101A);
+  --cat-mid: color-mix(in srgb, #FF3D5E 60%, #06101A);
+  --cat-base: #FF3D5E;
+  --cat-light: #7FD8FF;
+}
+
+/* ── chlorine — Chlorine (20-theme set) ── */
+html[data-theme="chlorine"] {
+  --bg: #04141A;
+  --bg-elev: #0A2129;
+  --fg: #D6F7F5;
+  --fg-dim: color-mix(in srgb, #D6F7F5 72%, #04141A);
+  --accent: #52F0E0;
+  --accent-2: #E2FF6A;
+  --glass: color-mix(in srgb, #0A2129 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0A2129 62%, transparent);
+  --line: color-mix(in srgb, #52F0E0 18%, transparent);
+  --line-hi: color-mix(in srgb, #52F0E0 46%, transparent);
+  --sheen: color-mix(in srgb, #52F0E0 8%, transparent);
+  --grid: color-mix(in srgb, #52F0E0 7%, transparent);
+  --glow: rgba(10, 112, 124, 0.3);
+  --halo-a: rgba(10, 112, 124, 0.16);
+  --halo-b: rgba(226, 255, 106, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0A2129;
+  --bg-panel-alt: color-mix(in srgb, #0A2129 45%, #04141A);
+  --bg-glow: color-mix(in srgb, #0A707C 22%, #04141A);
+  --bg-core: #04141A;
+  --fg-muted: color-mix(in srgb, #D6F7F5 55%, #04141A);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #D6F7F5;
+  --accent-soft: #52F0E0;
+  --accent-dim: color-mix(in srgb, #52F0E0 45%, #04141A);
+  --link: #E2FF6A;
+  --link-hover: #D6F7F5;
+  --focus-ring: #52F0E0;
+  --grid-fade: #04141A;
+  --grid-line: color-mix(in srgb, #52F0E0 9%, transparent);
+  --grid-dot: color-mix(in srgb, #E2FF6A 30%, transparent);
+  --bar-a: #52F0E0;
+  --bar-b: #E2FF6A;
+  --bar-c: #D6F7F5;
+  --orange: #52F0E0;
+  --orange-deep: color-mix(in srgb, #52F0E0 55%, #04141A);
+  --red: #E2FF6A;
+  --red-deep: color-mix(in srgb, #E2FF6A 55%, #04141A);
+  --cyan: #E2FF6A;
+  --cyan-deep: color-mix(in srgb, #E2FF6A 55%, #04141A);
+  --yellow: #52F0E0;
+  --cat-dark: color-mix(in srgb, #52F0E0 30%, #04141A);
+  --cat-mid: color-mix(in srgb, #52F0E0 60%, #04141A);
+  --cat-base: #52F0E0;
+  --cat-light: #E2FF6A;
+}
+
+/* ── saltflat — Salt Flat Dusk (20-theme set) ── */
+html[data-theme="saltflat"] {
+  --bg: #17121B;
+  --bg-elev: #221B28;
+  --fg: #EFE3D8;
+  --fg-dim: color-mix(in srgb, #EFE3D8 72%, #17121B);
+  --accent: #F0A77A;
+  --accent-2: #86A8C8;
+  --glass: color-mix(in srgb, #221B28 55%, transparent);
+  --glass-hi: color-mix(in srgb, #221B28 62%, transparent);
+  --line: color-mix(in srgb, #F0A77A 18%, transparent);
+  --line-hi: color-mix(in srgb, #F0A77A 46%, transparent);
+  --sheen: color-mix(in srgb, #F0A77A 8%, transparent);
+  --grid: color-mix(in srgb, #F0A77A 7%, transparent);
+  --glow: rgba(93, 74, 112, 0.3);
+  --halo-a: rgba(93, 74, 112, 0.16);
+  --halo-b: rgba(134, 168, 200, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #221B28;
+  --bg-panel-alt: color-mix(in srgb, #221B28 45%, #17121B);
+  --bg-glow: color-mix(in srgb, #5D4A70 22%, #17121B);
+  --bg-core: #17121B;
+  --fg-muted: color-mix(in srgb, #EFE3D8 55%, #17121B);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EFE3D8;
+  --accent-soft: #F0A77A;
+  --accent-dim: color-mix(in srgb, #F0A77A 45%, #17121B);
+  --link: #86A8C8;
+  --link-hover: #EFE3D8;
+  --focus-ring: #F0A77A;
+  --grid-fade: #17121B;
+  --grid-line: color-mix(in srgb, #F0A77A 9%, transparent);
+  --grid-dot: color-mix(in srgb, #86A8C8 30%, transparent);
+  --bar-a: #F0A77A;
+  --bar-b: #86A8C8;
+  --bar-c: #EFE3D8;
+  --orange: #F0A77A;
+  --orange-deep: color-mix(in srgb, #F0A77A 55%, #17121B);
+  --red: #86A8C8;
+  --red-deep: color-mix(in srgb, #86A8C8 55%, #17121B);
+  --cyan: #86A8C8;
+  --cyan-deep: color-mix(in srgb, #86A8C8 55%, #17121B);
+  --yellow: #F0A77A;
+  --cat-dark: color-mix(in srgb, #F0A77A 30%, #17121B);
+  --cat-mid: color-mix(in srgb, #F0A77A 60%, #17121B);
+  --cat-base: #F0A77A;
+  --cat-light: #86A8C8;
+}
+
+/* ── toxictar — Toxic Tar (20-theme set) ── */
+html[data-theme="toxictar"] {
+  --bg: #090A07;
+  --bg-elev: #12140E;
+  --fg: #E2E4D0;
+  --fg-dim: color-mix(in srgb, #E2E4D0 72%, #090A07);
+  --accent: #B8F53A;
+  --accent-2: #EFE6A2;
+  --glass: color-mix(in srgb, #12140E 55%, transparent);
+  --glass-hi: color-mix(in srgb, #12140E 62%, transparent);
+  --line: color-mix(in srgb, #B8F53A 18%, transparent);
+  --line-hi: color-mix(in srgb, #B8F53A 46%, transparent);
+  --sheen: color-mix(in srgb, #B8F53A 8%, transparent);
+  --grid: color-mix(in srgb, #B8F53A 7%, transparent);
+  --glow: rgba(63, 82, 16, 0.3);
+  --halo-a: rgba(63, 82, 16, 0.16);
+  --halo-b: rgba(239, 230, 162, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #12140E;
+  --bg-panel-alt: color-mix(in srgb, #12140E 45%, #090A07);
+  --bg-glow: color-mix(in srgb, #3F5210 22%, #090A07);
+  --bg-core: #090A07;
+  --fg-muted: color-mix(in srgb, #E2E4D0 55%, #090A07);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E2E4D0;
+  --accent-soft: #B8F53A;
+  --accent-dim: color-mix(in srgb, #B8F53A 45%, #090A07);
+  --link: #EFE6A2;
+  --link-hover: #E2E4D0;
+  --focus-ring: #B8F53A;
+  --grid-fade: #090A07;
+  --grid-line: color-mix(in srgb, #B8F53A 9%, transparent);
+  --grid-dot: color-mix(in srgb, #EFE6A2 30%, transparent);
+  --bar-a: #B8F53A;
+  --bar-b: #EFE6A2;
+  --bar-c: #E2E4D0;
+  --orange: #B8F53A;
+  --orange-deep: color-mix(in srgb, #B8F53A 55%, #090A07);
+  --red: #EFE6A2;
+  --red-deep: color-mix(in srgb, #EFE6A2 55%, #090A07);
+  --cyan: #EFE6A2;
+  --cyan-deep: color-mix(in srgb, #EFE6A2 55%, #090A07);
+  --yellow: #B8F53A;
+  --cat-dark: color-mix(in srgb, #B8F53A 30%, #090A07);
+  --cat-mid: color-mix(in srgb, #B8F53A 60%, #090A07);
+  --cat-base: #B8F53A;
+  --cat-light: #EFE6A2;
+}
+
+/* ── blacklight — Blacklight (20-theme set) ── */
+html[data-theme="blacklight"] {
+  --bg: #090514;
+  --bg-elev: #130A25;
+  --fg: #ECE0FF;
+  --fg-dim: color-mix(in srgb, #ECE0FF 72%, #090514);
+  --accent: #A66BFF;
+  --accent-2: #FFF26B;
+  --glass: color-mix(in srgb, #130A25 55%, transparent);
+  --glass-hi: color-mix(in srgb, #130A25 62%, transparent);
+  --line: color-mix(in srgb, #A66BFF 18%, transparent);
+  --line-hi: color-mix(in srgb, #A66BFF 46%, transparent);
+  --sheen: color-mix(in srgb, #A66BFF 8%, transparent);
+  --grid: color-mix(in srgb, #A66BFF 7%, transparent);
+  --glow: rgba(58, 26, 148, 0.3);
+  --halo-a: rgba(58, 26, 148, 0.16);
+  --halo-b: rgba(255, 242, 107, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #130A25;
+  --bg-panel-alt: color-mix(in srgb, #130A25 45%, #090514);
+  --bg-glow: color-mix(in srgb, #3A1A94 22%, #090514);
+  --bg-core: #090514;
+  --fg-muted: color-mix(in srgb, #ECE0FF 55%, #090514);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #ECE0FF;
+  --accent-soft: #A66BFF;
+  --accent-dim: color-mix(in srgb, #A66BFF 45%, #090514);
+  --link: #FFF26B;
+  --link-hover: #ECE0FF;
+  --focus-ring: #A66BFF;
+  --grid-fade: #090514;
+  --grid-line: color-mix(in srgb, #A66BFF 9%, transparent);
+  --grid-dot: color-mix(in srgb, #FFF26B 30%, transparent);
+  --bar-a: #A66BFF;
+  --bar-b: #FFF26B;
+  --bar-c: #ECE0FF;
+  --orange: #A66BFF;
+  --orange-deep: color-mix(in srgb, #A66BFF 55%, #090514);
+  --red: #FFF26B;
+  --red-deep: color-mix(in srgb, #FFF26B 55%, #090514);
+  --cyan: #FFF26B;
+  --cyan-deep: color-mix(in srgb, #FFF26B 55%, #090514);
+  --yellow: #A66BFF;
+  --cat-dark: color-mix(in srgb, #A66BFF 30%, #090514);
+  --cat-mid: color-mix(in srgb, #A66BFF 60%, #090514);
+  --cat-base: #A66BFF;
+  --cat-light: #FFF26B;
+}
+
+/* ── kiln — Kiln (20-theme set) ── */
+html[data-theme="kiln"] {
+  --bg: #171412;
+  --bg-elev: #221D19;
+  --fg: #EADFD0;
+  --fg-dim: color-mix(in srgb, #EADFD0 72%, #171412);
+  --accent: #DE8458;
+  --accent-2: #8FAE93;
+  --glass: color-mix(in srgb, #221D19 55%, transparent);
+  --glass-hi: color-mix(in srgb, #221D19 62%, transparent);
+  --line: color-mix(in srgb, #DE8458 18%, transparent);
+  --line-hi: color-mix(in srgb, #DE8458 46%, transparent);
+  --sheen: color-mix(in srgb, #DE8458 8%, transparent);
+  --grid: color-mix(in srgb, #DE8458 7%, transparent);
+  --glow: rgba(116, 64, 42, 0.3);
+  --halo-a: rgba(116, 64, 42, 0.16);
+  --halo-b: rgba(143, 174, 147, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #221D19;
+  --bg-panel-alt: color-mix(in srgb, #221D19 45%, #171412);
+  --bg-glow: color-mix(in srgb, #74402A 22%, #171412);
+  --bg-core: #171412;
+  --fg-muted: color-mix(in srgb, #EADFD0 55%, #171412);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EADFD0;
+  --accent-soft: #DE8458;
+  --accent-dim: color-mix(in srgb, #DE8458 45%, #171412);
+  --link: #8FAE93;
+  --link-hover: #EADFD0;
+  --focus-ring: #DE8458;
+  --grid-fade: #171412;
+  --grid-line: color-mix(in srgb, #DE8458 9%, transparent);
+  --grid-dot: color-mix(in srgb, #8FAE93 30%, transparent);
+  --bar-a: #DE8458;
+  --bar-b: #8FAE93;
+  --bar-c: #EADFD0;
+  --orange: #DE8458;
+  --orange-deep: color-mix(in srgb, #DE8458 55%, #171412);
+  --red: #8FAE93;
+  --red-deep: color-mix(in srgb, #8FAE93 55%, #171412);
+  --cyan: #8FAE93;
+  --cyan-deep: color-mix(in srgb, #8FAE93 55%, #171412);
+  --yellow: #DE8458;
+  --cat-dark: color-mix(in srgb, #DE8458 30%, #171412);
+  --cat-mid: color-mix(in srgb, #DE8458 60%, #171412);
+  --cat-base: #DE8458;
+  --cat-light: #8FAE93;
+}
+
+/* ── orchid — Orchid Mint (20-theme set) ── */
+html[data-theme="orchid"] {
+  --bg: #170C18;
+  --bg-elev: #251328;
+  --fg: #F8E8F2;
+  --fg-dim: color-mix(in srgb, #F8E8F2 72%, #170C18);
+  --accent: #FF8FD0;
+  --accent-2: #7DF2C4;
+  --glass: color-mix(in srgb, #251328 55%, transparent);
+  --glass-hi: color-mix(in srgb, #251328 62%, transparent);
+  --line: color-mix(in srgb, #FF8FD0 18%, transparent);
+  --line-hi: color-mix(in srgb, #FF8FD0 46%, transparent);
+  --sheen: color-mix(in srgb, #FF8FD0 8%, transparent);
+  --grid: color-mix(in srgb, #FF8FD0 7%, transparent);
+  --glow: rgba(106, 42, 104, 0.3);
+  --halo-a: rgba(106, 42, 104, 0.16);
+  --halo-b: rgba(125, 242, 196, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #251328;
+  --bg-panel-alt: color-mix(in srgb, #251328 45%, #170C18);
+  --bg-glow: color-mix(in srgb, #6A2A68 22%, #170C18);
+  --bg-core: #170C18;
+  --fg-muted: color-mix(in srgb, #F8E8F2 55%, #170C18);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #F8E8F2;
+  --accent-soft: #FF8FD0;
+  --accent-dim: color-mix(in srgb, #FF8FD0 45%, #170C18);
+  --link: #7DF2C4;
+  --link-hover: #F8E8F2;
+  --focus-ring: #FF8FD0;
+  --grid-fade: #170C18;
+  --grid-line: color-mix(in srgb, #FF8FD0 9%, transparent);
+  --grid-dot: color-mix(in srgb, #7DF2C4 30%, transparent);
+  --bar-a: #FF8FD0;
+  --bar-b: #7DF2C4;
+  --bar-c: #F8E8F2;
+  --orange: #FF8FD0;
+  --orange-deep: color-mix(in srgb, #FF8FD0 55%, #170C18);
+  --red: #7DF2C4;
+  --red-deep: color-mix(in srgb, #7DF2C4 55%, #170C18);
+  --cyan: #7DF2C4;
+  --cyan-deep: color-mix(in srgb, #7DF2C4 55%, #170C18);
+  --yellow: #FF8FD0;
+  --cat-dark: color-mix(in srgb, #FF8FD0 30%, #170C18);
+  --cat-mid: color-mix(in srgb, #FF8FD0 60%, #170C18);
+  --cat-base: #FF8FD0;
+  --cat-light: #7DF2C4;
+}
+
+/* ── opal — Opal Vein (20-theme set) ── */
+html[data-theme="opal"] {
+  --bg: #0A0C11;
+  --bg-elev: #11141C;
+  --fg: #E4EAF2;
+  --fg-dim: color-mix(in srgb, #E4EAF2 72%, #0A0C11);
+  --accent: #78E8D8;
+  --accent-2: #E9A3FF;
+  --glass: color-mix(in srgb, #11141C 55%, transparent);
+  --glass-hi: color-mix(in srgb, #11141C 62%, transparent);
+  --line: color-mix(in srgb, #78E8D8 18%, transparent);
+  --line-hi: color-mix(in srgb, #78E8D8 46%, transparent);
+  --sheen: color-mix(in srgb, #78E8D8 8%, transparent);
+  --grid: color-mix(in srgb, #78E8D8 7%, transparent);
+  --glow: rgba(46, 90, 120, 0.3);
+  --halo-a: rgba(46, 90, 120, 0.16);
+  --halo-b: rgba(233, 163, 255, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #11141C;
+  --bg-panel-alt: color-mix(in srgb, #11141C 45%, #0A0C11);
+  --bg-glow: color-mix(in srgb, #2E5A78 22%, #0A0C11);
+  --bg-core: #0A0C11;
+  --fg-muted: color-mix(in srgb, #E4EAF2 55%, #0A0C11);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E4EAF2;
+  --accent-soft: #78E8D8;
+  --accent-dim: color-mix(in srgb, #78E8D8 45%, #0A0C11);
+  --link: #E9A3FF;
+  --link-hover: #E4EAF2;
+  --focus-ring: #78E8D8;
+  --grid-fade: #0A0C11;
+  --grid-line: color-mix(in srgb, #78E8D8 9%, transparent);
+  --grid-dot: color-mix(in srgb, #E9A3FF 30%, transparent);
+  --bar-a: #78E8D8;
+  --bar-b: #E9A3FF;
+  --bar-c: #E4EAF2;
+  --orange: #78E8D8;
+  --orange-deep: color-mix(in srgb, #78E8D8 55%, #0A0C11);
+  --red: #E9A3FF;
+  --red-deep: color-mix(in srgb, #E9A3FF 55%, #0A0C11);
+  --cyan: #E9A3FF;
+  --cyan-deep: color-mix(in srgb, #E9A3FF 55%, #0A0C11);
+  --yellow: #78E8D8;
+  --cat-dark: color-mix(in srgb, #78E8D8 30%, #0A0C11);
+  --cat-mid: color-mix(in srgb, #78E8D8 60%, #0A0C11);
+  --cat-base: #78E8D8;
+  --cat-light: #E9A3FF;
+}
+
+/* ── morgue — Morgue Light (20-theme set) ── */
+html[data-theme="morgue"] {
+  --bg: #090D0D;
+  --bg-elev: #111919;
+  --fg: #E3F3EE;
+  --fg-dim: color-mix(in srgb, #E3F3EE 72%, #090D0D);
+  --accent: #A8F0DC;
+  --accent-2: #EBF08C;
+  --glass: color-mix(in srgb, #111919 55%, transparent);
+  --glass-hi: color-mix(in srgb, #111919 62%, transparent);
+  --line: color-mix(in srgb, #A8F0DC 18%, transparent);
+  --line-hi: color-mix(in srgb, #A8F0DC 46%, transparent);
+  --sheen: color-mix(in srgb, #A8F0DC 8%, transparent);
+  --grid: color-mix(in srgb, #A8F0DC 7%, transparent);
+  --glow: rgba(31, 77, 73, 0.3);
+  --halo-a: rgba(31, 77, 73, 0.16);
+  --halo-b: rgba(235, 240, 140, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #111919;
+  --bg-panel-alt: color-mix(in srgb, #111919 45%, #090D0D);
+  --bg-glow: color-mix(in srgb, #1F4D49 22%, #090D0D);
+  --bg-core: #090D0D;
+  --fg-muted: color-mix(in srgb, #E3F3EE 55%, #090D0D);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E3F3EE;
+  --accent-soft: #A8F0DC;
+  --accent-dim: color-mix(in srgb, #A8F0DC 45%, #090D0D);
+  --link: #EBF08C;
+  --link-hover: #E3F3EE;
+  --focus-ring: #A8F0DC;
+  --grid-fade: #090D0D;
+  --grid-line: color-mix(in srgb, #A8F0DC 9%, transparent);
+  --grid-dot: color-mix(in srgb, #EBF08C 30%, transparent);
+  --bar-a: #A8F0DC;
+  --bar-b: #EBF08C;
+  --bar-c: #E3F3EE;
+  --orange: #A8F0DC;
+  --orange-deep: color-mix(in srgb, #A8F0DC 55%, #090D0D);
+  --red: #EBF08C;
+  --red-deep: color-mix(in srgb, #EBF08C 55%, #090D0D);
+  --cyan: #EBF08C;
+  --cyan-deep: color-mix(in srgb, #EBF08C 55%, #090D0D);
+  --yellow: #A8F0DC;
+  --cat-dark: color-mix(in srgb, #A8F0DC 30%, #090D0D);
+  --cat-mid: color-mix(in srgb, #A8F0DC 60%, #090D0D);
+  --cat-base: #A8F0DC;
+  --cat-light: #EBF08C;
+}
+
+/* ── fogglass — Fogged Glass (20-theme set) ── */
+html[data-theme="fogglass"] {
+  --bg: #14181D;
+  --bg-elev: #1D232A;
+  --fg: #DFE5EA;
+  --fg-dim: color-mix(in srgb, #DFE5EA 72%, #14181D);
+  --accent: #98BACE;
+  --accent-2: #D6B08A;
+  --glass: color-mix(in srgb, #1D232A 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1D232A 62%, transparent);
+  --line: color-mix(in srgb, #98BACE 18%, transparent);
+  --line-hi: color-mix(in srgb, #98BACE 46%, transparent);
+  --sheen: color-mix(in srgb, #98BACE 8%, transparent);
+  --grid: color-mix(in srgb, #98BACE 7%, transparent);
+  --glow: rgba(63, 81, 96, 0.3);
+  --halo-a: rgba(63, 81, 96, 0.16);
+  --halo-b: rgba(214, 176, 138, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1D232A;
+  --bg-panel-alt: color-mix(in srgb, #1D232A 45%, #14181D);
+  --bg-glow: color-mix(in srgb, #3F5160 22%, #14181D);
+  --bg-core: #14181D;
+  --fg-muted: color-mix(in srgb, #DFE5EA 55%, #14181D);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #DFE5EA;
+  --accent-soft: #98BACE;
+  --accent-dim: color-mix(in srgb, #98BACE 45%, #14181D);
+  --link: #D6B08A;
+  --link-hover: #DFE5EA;
+  --focus-ring: #98BACE;
+  --grid-fade: #14181D;
+  --grid-line: color-mix(in srgb, #98BACE 9%, transparent);
+  --grid-dot: color-mix(in srgb, #D6B08A 30%, transparent);
+  --bar-a: #98BACE;
+  --bar-b: #D6B08A;
+  --bar-c: #DFE5EA;
+  --orange: #98BACE;
+  --orange-deep: color-mix(in srgb, #98BACE 55%, #14181D);
+  --red: #D6B08A;
+  --red-deep: color-mix(in srgb, #D6B08A 55%, #14181D);
+  --cyan: #D6B08A;
+  --cyan-deep: color-mix(in srgb, #D6B08A 55%, #14181D);
+  --yellow: #98BACE;
+  --cat-dark: color-mix(in srgb, #98BACE 30%, #14181D);
+  --cat-mid: color-mix(in srgb, #98BACE 60%, #14181D);
+  --cat-base: #98BACE;
+  --cat-light: #D6B08A;
+}
+
+/* ── rangoli — Rangoli Night (20-theme set) ── */
+html[data-theme="rangoli"] {
+  --bg: #0E0B1B;
+  --bg-elev: #171229;
+  --fg: #F3E8D8;
+  --fg-dim: color-mix(in srgb, #F3E8D8 72%, #0E0B1B);
+  --accent: #F6B93B;
+  --accent-2: #E0368A;
+  --glass: color-mix(in srgb, #171229 55%, transparent);
+  --glass-hi: color-mix(in srgb, #171229 62%, transparent);
+  --line: color-mix(in srgb, #F6B93B 18%, transparent);
+  --line-hi: color-mix(in srgb, #F6B93B 46%, transparent);
+  --sheen: color-mix(in srgb, #F6B93B 8%, transparent);
+  --grid: color-mix(in srgb, #F6B93B 7%, transparent);
+  --glow: rgba(67, 38, 138, 0.3);
+  --halo-a: rgba(67, 38, 138, 0.16);
+  --halo-b: rgba(224, 54, 138, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #171229;
+  --bg-panel-alt: color-mix(in srgb, #171229 45%, #0E0B1B);
+  --bg-glow: color-mix(in srgb, #43268A 22%, #0E0B1B);
+  --bg-core: #0E0B1B;
+  --fg-muted: color-mix(in srgb, #F3E8D8 55%, #0E0B1B);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #F3E8D8;
+  --accent-soft: #F6B93B;
+  --accent-dim: color-mix(in srgb, #F6B93B 45%, #0E0B1B);
+  --link: #E0368A;
+  --link-hover: #F3E8D8;
+  --focus-ring: #F6B93B;
+  --grid-fade: #0E0B1B;
+  --grid-line: color-mix(in srgb, #F6B93B 9%, transparent);
+  --grid-dot: color-mix(in srgb, #E0368A 30%, transparent);
+  --bar-a: #F6B93B;
+  --bar-b: #E0368A;
+  --bar-c: #F3E8D8;
+  --orange: #F6B93B;
+  --orange-deep: color-mix(in srgb, #F6B93B 55%, #0E0B1B);
+  --red: #E0368A;
+  --red-deep: color-mix(in srgb, #E0368A 55%, #0E0B1B);
+  --cyan: #E0368A;
+  --cyan-deep: color-mix(in srgb, #E0368A 55%, #0E0B1B);
+  --yellow: #F6B93B;
+  --cat-dark: color-mix(in srgb, #F6B93B 30%, #0E0B1B);
+  --cat-mid: color-mix(in srgb, #F6B93B 60%, #0E0B1B);
+  --cat-base: #F6B93B;
+  --cat-light: #E0368A;
+}
+
+/* ── peat — Peat Smoke (20-theme set) ── */
+html[data-theme="peat"] {
+  --bg: #131010;
+  --bg-elev: #1D1815;
+  --fg: #E0D5C6;
+  --fg-dim: color-mix(in srgb, #E0D5C6 72%, #131010);
+  --accent: #D79A48;
+  --accent-2: #86987F;
+  --glass: color-mix(in srgb, #1D1815 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1D1815 62%, transparent);
+  --line: color-mix(in srgb, #D79A48 18%, transparent);
+  --line-hi: color-mix(in srgb, #D79A48 46%, transparent);
+  --sheen: color-mix(in srgb, #D79A48 8%, transparent);
+  --grid: color-mix(in srgb, #D79A48 7%, transparent);
+  --glow: rgba(90, 58, 28, 0.3);
+  --halo-a: rgba(90, 58, 28, 0.16);
+  --halo-b: rgba(134, 152, 127, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1D1815;
+  --bg-panel-alt: color-mix(in srgb, #1D1815 45%, #131010);
+  --bg-glow: color-mix(in srgb, #5A3A1C 22%, #131010);
+  --bg-core: #131010;
+  --fg-muted: color-mix(in srgb, #E0D5C6 55%, #131010);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E0D5C6;
+  --accent-soft: #D79A48;
+  --accent-dim: color-mix(in srgb, #D79A48 45%, #131010);
+  --link: #86987F;
+  --link-hover: #E0D5C6;
+  --focus-ring: #D79A48;
+  --grid-fade: #131010;
+  --grid-line: color-mix(in srgb, #D79A48 9%, transparent);
+  --grid-dot: color-mix(in srgb, #86987F 30%, transparent);
+  --bar-a: #D79A48;
+  --bar-b: #86987F;
+  --bar-c: #E0D5C6;
+  --orange: #D79A48;
+  --orange-deep: color-mix(in srgb, #D79A48 55%, #131010);
+  --red: #86987F;
+  --red-deep: color-mix(in srgb, #86987F 55%, #131010);
+  --cyan: #86987F;
+  --cyan-deep: color-mix(in srgb, #86987F 55%, #131010);
+  --yellow: #D79A48;
+  --cat-dark: color-mix(in srgb, #D79A48 30%, #131010);
+  --cat-mid: color-mix(in srgb, #D79A48 60%, #131010);
+  --cat-base: #D79A48;
+  --cat-light: #86987F;
+}
+
+/* ── plasma — Plasma Globe (20-theme set) ── */
+html[data-theme="plasma"] {
+  --bg: #06030E;
+  --bg-elev: #0F0820;
+  --fg: #EFE6FF;
+  --fg-dim: color-mix(in srgb, #EFE6FF 72%, #06030E);
+  --accent: #FF4FD8;
+  --accent-2: #4D6DFF;
+  --glass: color-mix(in srgb, #0F0820 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0F0820 62%, transparent);
+  --line: color-mix(in srgb, #FF4FD8 18%, transparent);
+  --line-hi: color-mix(in srgb, #FF4FD8 46%, transparent);
+  --sheen: color-mix(in srgb, #FF4FD8 8%, transparent);
+  --grid: color-mix(in srgb, #FF4FD8 7%, transparent);
+  --glow: rgba(90, 31, 208, 0.3);
+  --halo-a: rgba(90, 31, 208, 0.16);
+  --halo-b: rgba(77, 109, 255, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0F0820;
+  --bg-panel-alt: color-mix(in srgb, #0F0820 45%, #06030E);
+  --bg-glow: color-mix(in srgb, #5A1FD0 22%, #06030E);
+  --bg-core: #06030E;
+  --fg-muted: color-mix(in srgb, #EFE6FF 55%, #06030E);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EFE6FF;
+  --accent-soft: #FF4FD8;
+  --accent-dim: color-mix(in srgb, #FF4FD8 45%, #06030E);
+  --link: #4D6DFF;
+  --link-hover: #EFE6FF;
+  --focus-ring: #FF4FD8;
+  --grid-fade: #06030E;
+  --grid-line: color-mix(in srgb, #FF4FD8 9%, transparent);
+  --grid-dot: color-mix(in srgb, #4D6DFF 30%, transparent);
+  --bar-a: #FF4FD8;
+  --bar-b: #4D6DFF;
+  --bar-c: #EFE6FF;
+  --orange: #FF4FD8;
+  --orange-deep: color-mix(in srgb, #FF4FD8 55%, #06030E);
+  --red: #4D6DFF;
+  --red-deep: color-mix(in srgb, #4D6DFF 55%, #06030E);
+  --cyan: #4D6DFF;
+  --cyan-deep: color-mix(in srgb, #4D6DFF 55%, #06030E);
+  --yellow: #FF4FD8;
+  --cat-dark: color-mix(in srgb, #FF4FD8 30%, #06030E);
+  --cat-mid: color-mix(in srgb, #FF4FD8 60%, #06030E);
+  --cat-base: #FF4FD8;
+  --cat-light: #4D6DFF;
+}
+
+/* ── lichen — Lichen (20-theme set) ── */
+html[data-theme="lichen"] {
+  --bg: #10120E;
+  --bg-elev: #181B14;
+  --fg: #DFE3D2;
+  --fg-dim: color-mix(in srgb, #DFE3D2 72%, #10120E);
+  --accent: #BCCAA0;
+  --accent-2: #E2B4A0;
+  --glass: color-mix(in srgb, #181B14 55%, transparent);
+  --glass-hi: color-mix(in srgb, #181B14 62%, transparent);
+  --line: color-mix(in srgb, #BCCAA0 18%, transparent);
+  --line-hi: color-mix(in srgb, #BCCAA0 46%, transparent);
+  --sheen: color-mix(in srgb, #BCCAA0 8%, transparent);
+  --grid: color-mix(in srgb, #BCCAA0 7%, transparent);
+  --glow: rgba(70, 81, 58, 0.3);
+  --halo-a: rgba(70, 81, 58, 0.16);
+  --halo-b: rgba(226, 180, 160, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #181B14;
+  --bg-panel-alt: color-mix(in srgb, #181B14 45%, #10120E);
+  --bg-glow: color-mix(in srgb, #46513A 22%, #10120E);
+  --bg-core: #10120E;
+  --fg-muted: color-mix(in srgb, #DFE3D2 55%, #10120E);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #DFE3D2;
+  --accent-soft: #BCCAA0;
+  --accent-dim: color-mix(in srgb, #BCCAA0 45%, #10120E);
+  --link: #E2B4A0;
+  --link-hover: #DFE3D2;
+  --focus-ring: #BCCAA0;
+  --grid-fade: #10120E;
+  --grid-line: color-mix(in srgb, #BCCAA0 9%, transparent);
+  --grid-dot: color-mix(in srgb, #E2B4A0 30%, transparent);
+  --bar-a: #BCCAA0;
+  --bar-b: #E2B4A0;
+  --bar-c: #DFE3D2;
+  --orange: #BCCAA0;
+  --orange-deep: color-mix(in srgb, #BCCAA0 55%, #10120E);
+  --red: #E2B4A0;
+  --red-deep: color-mix(in srgb, #E2B4A0 55%, #10120E);
+  --cyan: #E2B4A0;
+  --cyan-deep: color-mix(in srgb, #E2B4A0 55%, #10120E);
+  --yellow: #BCCAA0;
+  --cat-dark: color-mix(in srgb, #BCCAA0 30%, #10120E);
+  --cat-mid: color-mix(in srgb, #BCCAA0 60%, #10120E);
+  --cat-base: #BCCAA0;
+  --cat-light: #E2B4A0;
+}
+
+/* ── deadchannel — Dead Channel (20-theme set) ── */
+html[data-theme="deadchannel"] {
+  --bg: #0D0D10;
+  --bg-elev: #16161B;
+  --fg: #D2D2D8;
+  --fg-dim: color-mix(in srgb, #D2D2D8 72%, #0D0D10);
+  --accent: #FF3D71;
+  --accent-2: #3DFFD4;
+  --glass: color-mix(in srgb, #16161B 55%, transparent);
+  --glass-hi: color-mix(in srgb, #16161B 62%, transparent);
+  --line: color-mix(in srgb, #FF3D71 18%, transparent);
+  --line-hi: color-mix(in srgb, #FF3D71 46%, transparent);
+  --sheen: color-mix(in srgb, #FF3D71 8%, transparent);
+  --grid: color-mix(in srgb, #FF3D71 7%, transparent);
+  --glow: rgba(59, 59, 74, 0.3);
+  --halo-a: rgba(59, 59, 74, 0.16);
+  --halo-b: rgba(61, 255, 212, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #16161B;
+  --bg-panel-alt: color-mix(in srgb, #16161B 45%, #0D0D10);
+  --bg-glow: color-mix(in srgb, #3B3B4A 22%, #0D0D10);
+  --bg-core: #0D0D10;
+  --fg-muted: color-mix(in srgb, #D2D2D8 55%, #0D0D10);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #D2D2D8;
+  --accent-soft: #FF3D71;
+  --accent-dim: color-mix(in srgb, #FF3D71 45%, #0D0D10);
+  --link: #3DFFD4;
+  --link-hover: #D2D2D8;
+  --focus-ring: #FF3D71;
+  --grid-fade: #0D0D10;
+  --grid-line: color-mix(in srgb, #FF3D71 9%, transparent);
+  --grid-dot: color-mix(in srgb, #3DFFD4 30%, transparent);
+  --bar-a: #FF3D71;
+  --bar-b: #3DFFD4;
+  --bar-c: #D2D2D8;
+  --orange: #FF3D71;
+  --orange-deep: color-mix(in srgb, #FF3D71 55%, #0D0D10);
+  --red: #3DFFD4;
+  --red-deep: color-mix(in srgb, #3DFFD4 55%, #0D0D10);
+  --cyan: #3DFFD4;
+  --cyan-deep: color-mix(in srgb, #3DFFD4 55%, #0D0D10);
+  --yellow: #FF3D71;
+  --cat-dark: color-mix(in srgb, #FF3D71 30%, #0D0D10);
+  --cat-mid: color-mix(in srgb, #FF3D71 60%, #0D0D10);
+  --cat-base: #FF3D71;
+  --cat-light: #3DFFD4;
 }
 
 /* ── Tao logo: always Iosevka (its grid is tuned to that face) ── */
