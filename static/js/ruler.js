@@ -610,6 +610,7 @@
           Math.abs(state.textAlpha - idleTarget) <= 0.002) {
         return;
       }
+      const isStatic = Math.abs(s - prevRenderedS) < 0.05 && state.vel === 0 && Math.abs(L - prevRenderedL) < 1e-4 && !state.zoomWrote && !activeHoverOrPulse;
       firstPaint = false;
       prevRenderedS = s;
       prevRenderedL = L;
@@ -617,18 +618,25 @@
       const m = rulerMap(vh, geom.navH, CFG.edgePad);
       const drift = m.drift(f);
 
-      track.style.transform = `translate3d(0, ${(-s + drift).toFixed(2)}px, 0)`;
+      if (!isStatic) {
+        const _tr = `translate3d(0, ${(-s + drift).toFixed(2)}px, 0)`;
+        if (track.__tr !== _tr) { track.style.transform = _tr; track.__tr = _tr; }
+      }
 
       const needleY = m.base + f * m.span;
-      needle.style.transform = `translate3d(0, ${needleY.toFixed(2)}px, 0)`;
-      needle.style.opacity = String(clamp01(f / Math.max(0.001, CFG.needleFadePct / 100)));
+      if (!isStatic) {
+        const _ntr = `translate3d(0, ${needleY.toFixed(2)}px, 0)`;
+        if (needle.__tr !== _ntr) { needle.style.transform = _ntr; needle.__tr = _ntr; }
+        const _nop = String(clamp01(f / Math.max(0.001, CFG.needleFadePct / 100)));
+        if (needle.__op !== _nop) { needle.style.opacity = _nop; needle.__op = _nop; }
+      }
 
       const above = needleY > vh - 26;
       if (above !== state.readoutAbove) {
         state.readoutAbove = above;
         readout.style.top = above ? '-14px' : '4px';
       }
-      readout.style.opacity = String(state.textAlpha);
+      { const _rop = state.textAlpha.toFixed(2); if (readout.__op !== _rop) { readout.style.opacity = _rop; readout.__op = _rop; } }
 
       const pctInt = Math.round(100 * f);
       if (pctInt !== state.prevPct) {
@@ -644,16 +652,22 @@
         }
       }
 
-      bracket.style.transform = `translate3d(0, ${(m.base + (s / docH) * m.span).toFixed(2)}px, 0)`;
-      bracket.style.height = ((vh / docH) * m.span).toFixed(2) + 'px';
-      bracket.style.opacity = String(L);
+      if (!isStatic) {
+        const _btr = `translate3d(0, ${(m.base + (s / docH) * m.span).toFixed(2)}px, 0)`;
+        if (bracket.__tr !== _btr) { bracket.style.transform = _btr; bracket.__tr = _btr; }
+        const _bh = ((vh / docH) * m.span).toFixed(2) + 'px';
+        if (bracket.__h !== _bh) { bracket.style.height = _bh; bracket.__h = _bh; }
+        const _bop = L.toFixed(3);
+        if (bracket.__op !== _bop) { bracket.style.opacity = _bop; bracket.__op = _bop; }
+      }
 
       if (state.ghostActive || state.ghostFlash > now) {
         const flashBoost = state.ghostFlash > now ? (state.ghostFlash - now) / 450 : 0;
-        ghost.style.transform = `translate3d(0, ${state.ghostY.toFixed(2)}px, 0)`;
-        ghost.style.opacity = String(Math.max(CFG.ghostAlpha * (0.2 + 0.8 * L), flashBoost));
-      } else {
-        ghost.style.opacity = '0';
+        const _gtr = `translate3d(0, ${state.ghostY.toFixed(2)}px, 0)`;
+        if (ghost.__tr !== _gtr) { ghost.style.transform = _gtr; ghost.__tr = _gtr; }
+        ghost.style.opacity = String(Math.max(CFG.ghostAlpha * (0.2 + 0.8 * L), flashBoost)); ghost.__op = '1';
+      } else if (ghost.__op !== '0') {
+        ghost.style.opacity = '0'; ghost.__op = '0';
       }
 
       // ── Update Section Letters (queue -> vertical ride -> top stack / zoomed map) ──
@@ -734,8 +748,8 @@
             if (secStates[i].flipP > maxFlip) maxFlip = secStates[i].flipP;
           }
         }
-        poolTop.style.opacity = String(CFG.poolAlpha * maxFlip);
-        poolBot.style.opacity = String(CFG.poolAlpha * maxQueue);
+        { const _pt = (CFG.poolAlpha * maxFlip).toFixed(3); if (poolTop.__op !== _pt) { poolTop.style.opacity = _pt; poolTop.__op = _pt; } }
+        { const _pb = (CFG.poolAlpha * maxQueue).toFixed(3); if (poolBot.__op !== _pb) { poolBot.style.opacity = _pb; poolBot.__op = _pb; } }
 
         const posH = (met, charIdx, y, scale, alpha) => {
           const cx = (met.cum[charIdx] + met.adv[charIdx] / 2) * headingPx * scale;
@@ -821,16 +835,18 @@
               alpha += (mp.alpha - alpha) * H;
             }
 
-            el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-            el.style.opacity = '1';
+            { const _ltr = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+              if (el.__tr !== _ltr) { el.style.transform = _ltr; el.__tr = _ltr; } }
+            if (el.__o1 !== 1) { el.style.opacity = '1'; el.__o1 = 1; }
 
             const finalAlpha = clamp01(alpha + (1 - alpha) * hoverBoost) * state.textAlpha;
             const baseCol = finalAlpha >= 0.995
               ? 'var(--fg)'
               : `color-mix(in srgb, var(--fg) ${(finalAlpha * 100).toFixed(1)}%, var(--bg))`;
-            el.style.color = clickPulse > 0.01
-              ? `color-mix(in srgb, var(--accent-bright, var(--accent)) ${(70 * clickPulse).toFixed(0)}%, ${baseCol})`
-              : baseCol;
+            { const _col = clickPulse > 0.01
+                ? `color-mix(in srgb, var(--accent-bright, var(--accent)) ${(70 * clickPulse).toFixed(0)}%, ${baseCol})`
+                : baseCol;
+              if (el.__col !== _col) { el.style.color = _col; el.__col = _col; } }
 
             if (alpha > maxAlpha) maxAlpha = alpha;
 
@@ -851,11 +867,15 @@
           }
 
           if (node.hit && Number.isFinite(minX)) {
-            node.hit.style.left = (minX - 2).toFixed(1) + 'px';
-            node.hit.style.top = (minY - 2).toFixed(1) + 'px';
-            node.hit.style.width = (maxX - minX + 4).toFixed(1) + 'px';
-            node.hit.style.height = (maxY - minY + 4).toFixed(1) + 'px';
-            node.hit.style.pointerEvents = maxAlpha > 0.05 ? 'auto' : 'none';
+            { const _hk = [(minX - 2).toFixed(1), (minY - 2).toFixed(1), (maxX - minX + 4).toFixed(1), (maxY - minY + 4).toFixed(1), maxAlpha > 0.05 ? 'a' : 'n'].join('|');
+              if (node.__hk !== _hk) {
+                node.__hk = _hk;
+                node.hit.style.left = (minX - 2).toFixed(1) + 'px';
+                node.hit.style.top = (minY - 2).toFixed(1) + 'px';
+                node.hit.style.width = (maxX - minX + 4).toFixed(1) + 'px';
+                node.hit.style.height = (maxY - minY + 4).toFixed(1) + 'px';
+                node.hit.style.pointerEvents = maxAlpha > 0.05 ? 'auto' : 'none';
+              } }
           }
         }
       }
@@ -870,10 +890,9 @@
         const yScroll = tk.docY - s + drift;
         const yZoom = m.base + (tk.pct / 100) * m.span;
 
-        if (needZoomTransform) {
-          tk.row.style.transform = L > 0
-            ? `translate3d(0, ${(L * (yZoom - yScroll)).toFixed(2)}px, 0)`
-            : '';
+        if (needZoomTransform && !isStatic) {
+          const _rt = L > 0 ? `translate3d(0, ${(L * (yZoom - yScroll)).toFixed(2)}px, 0)` : '';
+          if (tk.__rt !== _rt) { tk.row.style.transform = _rt; tk.__rt = _rt; }
         }
 
         if (tk.pctEl) {
@@ -889,21 +908,27 @@
               }
             }
           }
-          tk.pctEl.style.opacity = String(CFG.labelAlpha * (1 - (1 - yieldFactor) * (1 - L)) * state.textAlpha);
+          { const _po = (CFG.labelAlpha * (1 - (1 - yieldFactor) * (1 - L)) * state.textAlpha).toFixed(3);
+            if (tk.__po !== _po) { tk.pctEl.style.opacity = _po; tk.__po = _po; } }
         }
 
+        if (isStatic) continue;
         const dist = Math.abs(tk.docY - needleDocY);
         if (dist < CFG.velRadius && CFG.velRadius > 0) {
           const k = 1 - dist / CFG.velRadius;
           const r = velNorm * k * k;
-          tk.tickEl.style.transform = `scaleX(${(1 + CFG.velMax * r).toFixed(3)})`;
-          tk.tickEl.style.opacity = String(Math.min(1, tk.alpha + 0.6 * r));
+          { const _tf = `scaleX(${(1 + CFG.velMax * r).toFixed(3)})`;
+            if (tk.__tf !== _tf) { tk.tickEl.style.transform = _tf; tk.__tf = _tf; } }
+          { const _to = Math.min(1, tk.alpha + 0.6 * r).toFixed(3);
+            if (tk.__to !== _to) { tk.tickEl.style.opacity = _to; tk.__to = _to; } }
         } else {
-          tk.tickEl.style.transform = 'scaleX(1)';
-          tk.tickEl.style.opacity = String(tk.alpha);
+          if (tk.__tf !== 'scaleX(1)') { tk.tickEl.style.transform = 'scaleX(1)'; tk.__tf = 'scaleX(1)'; }
+          { const _to = String(tk.alpha);
+            if (tk.__to !== _to) { tk.tickEl.style.opacity = _to; tk.__to = _to; } }
         }
       }
-      sectionsLayer.style.pointerEvents = state.textAlpha > 0.05 ? '' : 'none';
+      { const _lpe = state.textAlpha > 0.05 ? '' : 'none';
+        if (sectionsLayer.__pe !== _lpe) { sectionsLayer.style.pointerEvents = _lpe; sectionsLayer.__pe = _lpe; } }
       state.zoomWrote = L > 0;
     }
 
