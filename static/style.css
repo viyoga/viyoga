@@ -4765,26 +4765,6 @@ body.chapter-page .chapter-bar {
 .section-heading { padding: 7px 15px 8px; }
 .section-badge { padding: 5px 11px 6px; letter-spacing: 0.1em; }
 /* Split plate edge: two lit segments with a quiet gap at the centre. */
-.section-heading::after,
-.section-badge::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--accent) 48%, transparent) 16%,
-    color-mix(in srgb, var(--accent-bright) 78%, transparent) 38%,
-    transparent 46%,
-    transparent 54%,
-    color-mix(in srgb, var(--accent-bright) 78%, transparent) 62%,
-    color-mix(in srgb, var(--accent) 48%, transparent) 84%,
-    transparent 100%);
-  opacity: 0.82;
-  pointer-events: none;
-}
 
 .stat-card {
   padding: 18px 16px 16px;
@@ -6925,18 +6905,6 @@ nav.top .logo .lw-o { color: var(--accent); }
               0 12px 30px color-mix(in srgb, var(--bg-core) 45%, transparent);
 }
 /* perimeter prism shine (Frosted): bottom filament drifts */
-.section-heading::after,
-.section-badge::after {
-  content: "";
-  position: absolute;
-  left: 14%; right: 14%; bottom: -1px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: .7;
-  transition: left .35s ease, right .35s ease, opacity .35s ease;
-  pointer-events: none;
-}
-.section-heading:hover::after,
-.section-badge:hover::after { left: 0; right: 0; opacity: 1; }
 /* clickable small controls: prism border treatment */
 .glass-btn, .dict-launch-btn, .back-btn, .back-link a, .back-link .back-btn,
 .novel-start-btn, .type-action-btn, .chapter-bar-index, .chapter-bar-arrow,
@@ -7026,20 +6994,6 @@ nav.top .logo .lw-o { color: var(--accent); }
 .section-heading::after { display: none; }
 
 /* RIGHT badges: frosted slab (Design 1), filament drifts slowly */
-.section-badge { overflow: hidden; }
-.section-badge::after {
-  content: "";
-  position: absolute;
-  left: 14%; right: 14%; bottom: -1px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: .7;
-  pointer-events: none;
-  animation: chip-drift 9s ease-in-out infinite alternate;
-}
-@keyframes chip-drift {
-  from { left: 22%; right: 22%; opacity: .45; }
-  to   { left: 4%;  right: 4%;  opacity: .85; }
-}
 
 /* CLICKABLE smalls: Lime wipe (Design 6) over glass */
 .glass-btn, .dict-launch-btn, .back-btn, .back-link a, .back-link .back-btn,
@@ -7111,28 +7065,6 @@ nav.top .logo .lw-o { color: var(--accent); }
    Design 1 slab replaced: soft accent wash parked on the right
    edge with a bright leading edge, breathing very slowly.
    Glass + radius 0 kept; hover handled by parent section. */
-.section-badge::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  left: auto;
-  width: 55%;
-  bottom: 0; top: 0; right: 0;
-  height: auto;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--accent) 26%, transparent) 0%, color-mix(in srgb, var(--accent) 14%, transparent) 55%, transparent 100%);
-  border-right: 2px solid var(--accent);
-  box-shadow: -4px 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
-  opacity: .85;
-  pointer-events: none;
-  animation: chip-breathe 11s ease-in-out infinite alternate;
-}
-@keyframes chip-breathe {
-  from { opacity: .55; width: 42%; }
-  to   { opacity: .95; width: 62%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .section-badge::after { animation: none !important; }
-}
 
 /* ── Section ends v4: Spotlight (3) + Igniting corners (4), exact combine ──
    Fill is IDENTICAL to novel cards: var(--glass-bg), same blur/sat,
@@ -7442,3 +7374,91 @@ nav.top .logo .lw-o { color: var(--accent); }
 }
 .section-heading:hover::after,
 .section-badge:hover::after { opacity: 1; }
+
+/* ── Chips CLEAN: single source of truth for section ends ──
+   Deletes the effect of every earlier badge/heading pseudo rule:
+   all properties reset !important, then ONE centred filament.
+   Also neutralizes twin-line pseudos on badges/headings. */
+.section-heading::before,
+.section-heading::after,
+.section-badge::before,
+.section-badge::after {
+  top: auto !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  width: 56% !important;
+  height: 1px !important;
+  transform: translateX(-50%) !important;
+  animation: none !important;
+  transition: opacity .3s ease !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+/* headings: keep prism ::before (spin) — restore it, kill its ::after */
+.section-heading::before {
+  top: -1px !important; bottom: -1px !important;
+  left: -1px !important; right: -1px !important;
+  width: auto !important; height: auto !important;
+  transform: none !important;
+  padding: 1px;
+  background: conic-gradient(from var(--spin-a, 0deg), var(--accent), color-mix(in srgb, var(--fg) 55%, transparent), var(--accent-2), color-mix(in srgb, var(--fg) 55%, transparent), var(--accent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  opacity: .85;
+  animation: spin-a-cast 14s linear infinite !important;
+}
+.section-heading::after { display: none !important; }
+/* badges: single centred filament, nothing else */
+.section-badge::before { display: none !important; }
+.section-badge::after {
+  display: block !important;
+  content: "" !important;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 55%, transparent) 32%, var(--accent-bright) 50%, color-mix(in srgb, var(--accent) 55%, transparent) 68%, transparent 100%) !important;
+  opacity: .85;
+}
+.section-badge:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .section-heading::before { animation: none !important; }
+}
+
+/* ── Badge hover symmetry fix (right side) ──
+   Spotlight pinned dead-centre (no cursor-follow asymmetry);
+   filament + glow grow symmetrically from centre with a long
+   smooth transition. Left headings unchanged. */
+.section-badge {
+  overflow: hidden;
+}
+.section-badge::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important; bottom: 0 !important;
+  left: 0 !important; right: 0 !important;
+  width: auto !important; height: auto !important;
+  transform: none !important;
+  background: radial-gradient(130px circle at 50% 50%, color-mix(in srgb, var(--fg) 26%, transparent), transparent 70%) !important;
+  opacity: 0;
+  transition: opacity .6s cubic-bezier(.22,1,.36,1) !important;
+  pointer-events: none;
+}
+.section-badge:hover::before,
+.section-badge:focus-within::before { opacity: 1; }
+.section-badge::after {
+  /* symmetric grow-from-centre on hover */
+  transform-origin: 50% 50% !important;
+  transform: translateX(-50%) scaleX(.55) !important;
+  opacity: .55 !important;
+  transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .6s cubic-bezier(.22,1,.36,1) !important;
+}
+.section-badge:hover::after,
+.section-badge:focus-within::after {
+  transform: translateX(-50%) scaleX(1) !important;
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-badge::before, .section-badge::after { transition: none !important; }
+}
