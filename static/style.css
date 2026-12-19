@@ -6900,3 +6900,86 @@ nav.top .logo .lw-o { color: var(--accent); }
   nav.top .logo .logo-mark.logo-planet,
   nav.top .logo .logo-word::after { transition: none !important; }
 }
+
+/* ── Small chips: Frosted Slab + Prism (reference set, theme-mapped) ──
+   Applies to section headings/badges and small controls only.
+   Large novel/tool cards untouched. Perimeter shine drifts very
+   slowly (24s) and only brightens further on hover/focus. */
+@property --chip-a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.section-heading,
+.section-badge {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fg) 13%, transparent), color-mix(in srgb, var(--fg) 4%, transparent)),
+    var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 25%, transparent),
+              0 12px 30px color-mix(in srgb, var(--bg-core) 45%, transparent);
+}
+/* perimeter prism shine (Frosted): bottom filament drifts */
+.section-heading::after,
+.section-badge::after {
+  content: "";
+  position: absolute;
+  left: 14%; right: 14%; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: .7;
+  transition: left .35s ease, right .35s ease, opacity .35s ease;
+  pointer-events: none;
+}
+.section-heading:hover::after,
+.section-badge:hover::after { left: 0; right: 0; opacity: 1; }
+/* clickable small controls: prism border treatment */
+.glass-btn, .dict-launch-btn, .back-btn, .back-link a, .back-link .back-btn,
+.novel-start-btn, .type-action-btn, .chapter-bar-index, .chapter-bar-arrow,
+.page-nav a, .studio-tab, .type-tb-btn, .compress-btn:not(:disabled),
+.walldiff-btn, .dict-submit:not(:disabled) {
+  border-radius: 3px;
+}
+.glass-btn::before, .dict-launch-btn::before, .back-btn::before,
+.back-link a::before, .back-link .back-btn::before, .novel-start-btn::before,
+.type-action-btn::before, .compress-btn:not(:disabled)::before,
+.walldiff-btn::before, .dict-submit:not(:disabled)::before {
+  /* repurpose bloom slot -> prism perimeter handled by ::after below; keep bloom subtle */
+  opacity: .18;
+}
+.glass-btn::after, .dict-launch-btn::after, .back-btn::after,
+.back-link a::after, .back-link .back-btn::after, .novel-start-btn::after,
+.type-action-btn::after, .compress-btn:not(:disabled)::after,
+.walldiff-btn::after, .dict-submit:not(:disabled)::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--chip-a), transparent 0deg, color-mix(in srgb, var(--accent) 55%, transparent) 40deg, transparent 90deg, transparent 180deg, color-mix(in srgb, var(--accent-2) 45%, transparent) 220deg, transparent 270deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  opacity: .45;
+  pointer-events: none;
+  animation: chip-orbit 24s linear infinite;
+  transition: opacity .35s ease;
+}
+.glass-btn:hover::after, .dict-launch-btn:hover::after, .back-btn:hover::after,
+.back-link a:hover::after, .back-link .back-btn:hover::after, .novel-start-btn:hover::after,
+.type-action-btn:hover::after, .compress-btn:not(:disabled):hover::after,
+.walldiff-btn:hover::after, .dict-submit:not(:disabled):hover::after,
+.glass-btn:focus-visible::after, .back-btn:focus-visible::after {
+  opacity: 1;
+}
+@keyframes chip-orbit { to { --chip-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn::after, .dict-launch-btn::after, .back-btn::after,
+  .back-link a::after, .back-link .back-btn::after, .novel-start-btn::after,
+  .type-action-btn::after, .compress-btn:not(:disabled)::after,
+  .walldiff-btn::after, .dict-submit:not(:disabled)::after { animation: none; }
+}
