@@ -748,8 +748,8 @@
             if (secStates[i].flipP > maxFlip) maxFlip = secStates[i].flipP;
           }
         }
-        { const _pt = (CFG.poolAlpha * maxFlip).toFixed(3); if (poolTop.__op !== _pt) { poolTop.style.opacity = _pt; poolTop.__op = _pt; } }
-        { const _pb = (CFG.poolAlpha * maxQueue).toFixed(3); if (poolBot.__op !== _pb) { poolBot.style.opacity = _pb; poolBot.__op = _pb; } }
+        { const _pt = (CFG.poolAlpha * maxFlip * state.textAlpha).toFixed(3); if (poolTop.__op !== _pt) { poolTop.style.opacity = _pt; poolTop.__op = _pt; } }
+        { const _pb = (CFG.poolAlpha * maxQueue * state.textAlpha).toFixed(3); if (poolBot.__op !== _pb) { poolBot.style.opacity = _pb; poolBot.__op = _pb; } }
 
         const posH = (met, charIdx, y, scale, alpha) => {
           const cx = (met.cum[charIdx] + met.adv[charIdx] / 2) * headingPx * scale;
@@ -837,9 +837,9 @@
 
             { const _ltr = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
               if (el.__tr !== _ltr) { el.style.transform = _ltr; el.__tr = _ltr; } }
-            if (el.__o1 !== 1) { el.style.opacity = '1'; el.__o1 = 1; }
+            { const _lop = state.textAlpha.toFixed(2); if (el.__op !== _lop) { el.style.opacity = _lop; el.__op = _lop; } }
 
-            const finalAlpha = clamp01(alpha + (1 - alpha) * hoverBoost) * state.textAlpha;
+            const finalAlpha = clamp01(alpha + (1 - alpha) * hoverBoost);
             const baseCol = finalAlpha >= 0.995
               ? 'var(--fg)'
               : `color-mix(in srgb, var(--fg) ${(finalAlpha * 100).toFixed(1)}%, var(--bg))`;
