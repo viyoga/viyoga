@@ -7180,3 +7180,122 @@ nav.top .logo .lw-o { color: var(--accent); }
   .section-heading::before, .section-badge::before,
   .section-heading::after, .section-badge::after { transition: none !important; }
 }
+
+/* ── Chips final: Twin Lines (1) + Spinning Prism moving (2) ──
+   Fill = novel-card glass exactly (--glass-bg, blur, border, bevels).
+   Radius 0 everywhere. Lime -> theme accent/accent-2. */
+
+@property --spin-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin-a { to { --spin-a: 360deg; } }
+
+/* Shared glass base for all touched smalls */
+.section-heading, .section-badge,
+.glass-btn, .dict-launch-btn, .back-btn, .back-link a, .back-link .back-btn,
+.novel-start-btn, .type-action-btn, .chapter-bar-index, .chapter-bar-arrow,
+.page-nav a, .studio-tab, .type-tb-btn, .compress-btn:not(:disabled),
+.walldiff-btn, .dict-submit:not(:disabled) {
+  border-radius: 0 !important;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+          backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: var(--glass-shadow), var(--glass-bevel-top), var(--glass-bevel-bottom);
+}
+
+/* ── DESIGN 2 · Spinning Prism (moving) ──
+   Left hero headings, Home buttons, bottom Prev/Next. */
+.section-heading,
+.back-link a, .back-link .back-btn,
+.page-nav a {
+  position: relative;
+  overflow: visible;
+}
+.section-heading::before,
+.back-link a::before, .back-link .back-btn::before,
+.page-nav a::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: 0;
+  background: conic-gradient(from var(--spin-a), var(--accent), color-mix(in srgb, var(--fg) 55%, transparent), var(--accent-2), color-mix(in srgb, var(--fg) 55%, transparent), var(--accent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  opacity: .85;
+  pointer-events: none;
+  animation: spin-a 14s linear infinite;
+}
+.section-heading:hover::before,
+.back-link a:hover::before, .back-link .back-btn:hover::before,
+.page-nav a:hover::before { animation-duration: 4s; }
+.section-heading::after { display: none !important; }
+.page-nav a::after { display: none !important; }
+
+/* ── DESIGN 1 · Twin Lines ──
+   Right badges + every other touched small clickable. */
+.section-badge,
+.glass-btn, .dict-launch-btn, .back-btn, .novel-start-btn, .type-action-btn,
+.chapter-bar-index, .chapter-bar-arrow,
+.studio-tab, .type-tb-btn, .compress-btn:not(:disabled),
+.walldiff-btn, .dict-submit:not(:disabled) {
+  position: relative;
+  overflow: hidden;
+}
+.section-badge::before, .section-badge::after,
+.glass-btn::before, .glass-btn::after,
+.dict-launch-btn::before, .dict-launch-btn::after,
+.back-btn::before, .back-btn::after,
+.novel-start-btn::before, .novel-start-btn::after,
+.type-action-btn::before, .type-action-btn::after,
+.chapter-bar-index::before, .chapter-bar-index::after,
+.chapter-bar-arrow::before, .chapter-bar-arrow::after,
+.studio-tab::before, .studio-tab::after,
+.type-tb-btn::before, .type-tb-btn::after,
+.compress-btn:not(:disabled)::before, .compress-btn:not(:disabled)::after,
+.walldiff-btn::before, .walldiff-btn::after,
+.dict-submit:not(:disabled)::before, .dict-submit:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: scaleX(.35);
+  opacity: .65;
+  transition: transform .45s ease, opacity .45s ease, box-shadow .45s ease;
+  pointer-events: none;
+}
+.section-badge::before, .glass-btn::before, .dict-launch-btn::before,
+.back-btn::before, .novel-start-btn::before, .type-action-btn::before,
+.chapter-bar-index::before, .chapter-bar-arrow::before,
+.studio-tab::before, .type-tb-btn::before,
+.compress-btn:not(:disabled)::before, .walldiff-btn::before,
+.dict-submit:not(:disabled)::before { top: -1px; }
+.section-badge::after, .glass-btn::after, .dict-launch-btn::after,
+.back-btn::after, .novel-start-btn::after, .type-action-btn::after,
+.chapter-bar-index::after, .chapter-bar-arrow::after,
+.studio-tab::after, .type-tb-btn::after,
+.compress-btn:not(:disabled)::after, .walldiff-btn::after,
+.dict-submit:not(:disabled)::after { bottom: -1px; }
+.section-badge:hover::before, .section-badge:hover::after,
+.glass-btn:hover::before, .glass-btn:hover::after,
+.dict-launch-btn:hover::before, .dict-launch-btn:hover::after,
+.back-btn:hover::before, .back-btn:hover::after,
+.novel-start-btn:hover::before, .novel-start-btn:hover::after,
+.type-action-btn:hover::before, .type-action-btn:hover::after,
+.chapter-bar-index:hover::before, .chapter-bar-index:hover::after,
+.chapter-bar-arrow:hover::before, .chapter-bar-arrow:hover::after,
+.studio-tab:hover::before, .studio-tab:hover::after,
+.type-tb-btn:hover::before, .type-tb-btn:hover::after,
+.compress-btn:not(:disabled):hover::before, .compress-btn:not(:disabled):hover::after,
+.walldiff-btn:hover::before, .walldiff-btn:hover::after,
+.dict-submit:not(:disabled):hover::before, .dict-submit:not(:disabled):hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-heading::before, .back-link a::before, .back-link .back-btn::before,
+  .page-nav a::before { animation: none !important; }
+}
