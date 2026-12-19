@@ -4934,7 +4934,7 @@ body.chapter-page .chapter-head::after {
   .hero-rule .rule-core { flex-basis: 34px; height: 4px; }
 }
 @media (max-width: 768px) {
-  body.chapter-page .chapter-bar {
+  html body.chapter-page .chapter-bar {
     background: transparent;
     border-bottom: 0;
     box-shadow: none;
@@ -7796,4 +7796,84 @@ nav.top .logo:has(.logo-kitten) {
 nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
   width: 38px; height: 38px;
   flex-shrink: 0;
+}
+
+/* ── Flare ratio 68% + fluid ends; mobile chapter bar = hero nav colour ──
+   Flare width = 68% of each button's own width (wide chapter buttons get
+   proportionally wide flares). 11-stop Gaussian gradient so the ends melt
+   smoothly at any zoom. Mobile chapter bar takes nav.top's exact fill
+   (var(--glass-bg) + 12px blur); dimensions untouched. Its buttons drop
+   to a translucent pane so they no longer read as solid slabs. */
+.section-heading::after,
+.section-badge::after,
+.glass-btn::after,
+.dict-launch-btn::after,
+.back-btn::after,
+.back-link a::after,
+.back-link .back-btn::after,
+.novel-start-btn::after,
+.type-action-btn::after,
+.chapter-bar-index::after,
+.chapter-bar-arrow::after,
+.page-nav a::after,
+.studio-tab::after,
+.type-tb-btn::after,
+.compress-btn:not(:disabled)::after,
+.walldiff-btn::after,
+.dict-submit:not(:disabled)::after {
+  width: 68% !important;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 10%,
+    color-mix(in srgb, var(--accent) 28%, transparent) 20%,
+    color-mix(in srgb, var(--accent-bright) 55%, transparent) 30%,
+    color-mix(in srgb, var(--accent-bright) 82%, transparent) 40%,
+    var(--accent-bright) 50%,
+    color-mix(in srgb, var(--accent-bright) 82%, transparent) 60%,
+    color-mix(in srgb, var(--accent-bright) 55%, transparent) 70%,
+    color-mix(in srgb, var(--accent) 28%, transparent) 80%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 90%,
+    transparent 100%) !important;
+}
+@media (max-width: 768px) {
+  html body.chapter-page .chapter-bar {
+    background: var(--glass-bg) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(var(--sat, 155%)) !important;
+            backdrop-filter: blur(12px) saturate(var(--sat, 155%)) !important;
+  }
+  .chapter-bar-index,
+  .chapter-bar-arrow,
+  .chapter-bar-tools {
+    background: color-mix(in srgb, var(--bg-panel) 28%, transparent) !important;
+  }
+}
+
+/* Flare ratio also on top-nav buttons (same 68% + Gaussian ends) */
+.nav-links a::after,
+.theme-btn::after {
+  width: 68% !important;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 10%,
+    color-mix(in srgb, var(--accent) 28%, transparent) 20%,
+    color-mix(in srgb, var(--accent-bright) 55%, transparent) 30%,
+    color-mix(in srgb, var(--accent-bright) 82%, transparent) 40%,
+    var(--accent-bright) 50%,
+    color-mix(in srgb, var(--accent-bright) 82%, transparent) 60%,
+    color-mix(in srgb, var(--accent-bright) 55%, transparent) 70%,
+    color-mix(in srgb, var(--accent) 28%, transparent) 80%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 90%,
+    transparent 100%) !important;
+}
+
+/* ── Ruler frost: less darkness, edges melt away ── */
+.viyoga-ruler-frost {
+  background-color: color-mix(in srgb, var(--bg) 22%, transparent) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+          backdrop-filter: blur(6px) !important;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, rgba(0, 0, 0, 0.28) 45%, rgba(0, 0, 0, 0.12) 68%, rgba(0, 0, 0, 0.04) 86%, transparent 100%) !important;
+          mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, rgba(0, 0, 0, 0.28) 45%, rgba(0, 0, 0, 0.12) 68%, rgba(0, 0, 0, 0.04) 86%, transparent 100%) !important;
+}
+.viyoga-ruler-pool {
+  background-color: color-mix(in srgb, var(--bg) 42%, transparent) !important;
 }
