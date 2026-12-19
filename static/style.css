@@ -7299,3 +7299,122 @@ nav.top .logo .lw-o { color: var(--accent); }
   .section-heading::before, .back-link a::before, .back-link .back-btn::before,
   .page-nav a::before { animation: none !important; }
 }
+
+/* ── Chips FINAL-2: exact reference code, site glass fill ──
+   Fill = novel cards: var(--glass-bg) + blur(var(--glass-blur))
+   saturate(var(--sat)) + same border/shadows. Radius 0.
+   --lime -> theme accent (bright accent for the hot stop). */
+
+/* shared glass (transparency/blur from cards, NOT solid) */
+.section-heading, .section-badge,
+.glass-btn, .dict-launch-btn, .back-btn, .back-link a, .back-link .back-btn,
+.novel-start-btn, .type-action-btn, .chapter-bar-index, .chapter-bar-arrow,
+.page-nav a, .studio-tab, .type-tb-btn, .compress-btn:not(:disabled),
+.walldiff-btn, .dict-submit:not(:disabled) {
+  border-radius: 0 !important;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+          backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: var(--glass-shadow), var(--glass-bevel-top), var(--glass-bevel-bottom);
+}
+
+/* ── LEFT (headings, Home, Prev/Next): Spinning Prism .c2 as-is ──
+   + your one standing change: perimeter colours ALWAYS move. */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.section-heading, .back-link a, .back-link .back-btn, .page-nav a {
+  position: relative;
+  overflow: visible;
+}
+.section-heading::before,
+.back-link a::before, .back-link .back-btn::before,
+.page-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0px;
+  padding: 1px;
+  border-radius: 0;
+  background: conic-gradient(from var(--a), var(--accent-bri) 0deg, color-mix(in srgb, var(--fg) 10%, transparent) 25%, color-mix(in srgb, var(--accent-2) 95%, transparent) 50%, color-mix(in srgb, var(--fg) 10%, transparent) 75%, var(--accent-bright) 100%);
+  background: conic-gradient(from var(--a), var(--accent-bright), color-mix(in srgb, var(--fg) 10%, transparent) 25%, color-mix(in srgb, var(--accent-2) 95%, transparent) 50%, color-mix(in srgb, var(--fg) 10%, transparent) 75%, var(--accent-bright));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  pointer-events: none;
+  animation: spin-a-cast 14s linear infinite;
+}
+.section-heading:hover::before,
+.back-link a:hover::before, .back-link .back-btn:hover::before,
+.page-nav a:hover::before { animation: spin-a-cast 2.4s linear infinite; }
+@keyframes spin-a-cast { 100% { --a: 360deg; } }
+.section-heading:hover, .back-link a:hover, .back-link .back-btn:hover, .page-nav a:hover {
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 22%, transparent), var(--glass-shadow-hover);
+}
+.section-heading::after, .page-nav a::after { display: none !important; }
+
+/* ── RIGHT + REST: Spotlight .c3 as-is ──
+   Badges, Start Reading, tool buttons/tabs, chapter-bar controls. */
+.section-badge,
+.glass-btn, .dict-launch-btn, .back-btn, .novel-start-btn, .type-action-btn,
+.chapter-bar-index, .chapter-bar-arrow,
+.studio-tab, .type-tb-btn, .compress-btn:not(:disabled),
+.walldiff-btn, .dict-submit:not(:disabled) {
+  overflow: hidden;
+}
+.section-badge::before,
+.glass-btn::before, .dict-launch-btn::before, .back-btn::before,
+.novel-start-btn::before, .type-action-btn::before,
+.chapter-bar-index::before, .chapter-bar-arrow::before,
+.studio-tab::before, .type-tb-btn::before,
+.compress-btn:not(:disabled)::before, .walldiff-btn::before,
+.dict-submit:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0px;
+  background: radial-gradient(130px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--fg) 26%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+  width: auto; height: auto;
+  filter: none;
+  transform: none;
+  border: none;
+  left: 0; right: 0; top: 0; bottom: 0;
+}
+.section-badge::after,
+.glass-btn::after, .dict-launch-btn::after, .back-btn::after,
+.novel-start-btn::after, .type-action-btn::after,
+.chapter-bar-index::after, .chapter-bar-arrow::after,
+.studio-tab::after, .type-tb-btn::after,
+.compress-btn:not(:disabled)::after, .walldiff-btn::after,
+.dict-submit:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  left: 14%; right: 14%; bottom: 0px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: .7;
+  pointer-events: none;
+  display: block !important;
+  width: auto;
+  transform: none;
+  border: none;
+  box-shadow: none;
+}
+.section-badge:hover, .glass-btn:hover, .dict-launch-btn:hover, .back-btn:hover,
+.novel-start-btn:hover, .type-action-btn:hover, .chapter-bar-index:hover, .chapter-bar-arrow:hover,
+.studio-tab:hover, .type-tb-btn:hover, .compress-btn:not(:disabled):hover,
+.walldiff-btn:hover, .dict-submit:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+}
+.section-badge:hover::before, .glass-btn:hover::before, .dict-launch-btn:hover::before, .back-btn:hover::before,
+.novel-start-btn:hover::before, .type-action-btn:hover::before,
+.chapter-bar-index:hover::before, .chapter-bar-arrow:hover::before,
+.studio-tab:hover::before, .type-tb-btn:hover::before,
+.compress-btn:not(:disabled):hover::before, .walldiff-btn:hover::before,
+.dict-submit:not(:disabled):hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-heading::before, .back-link a::before, .back-link .back-btn::before,
+  .page-nav a::before { animation: none !important; }
+}
