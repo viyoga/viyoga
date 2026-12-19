@@ -7133,3 +7133,50 @@ nav.top .logo .lw-o { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .section-badge::after { animation: none !important; }
 }
+
+/* ── Section ends v4: Spotlight (3) + Igniting corners (4), exact combine ──
+   Fill is IDENTICAL to novel cards: var(--glass-bg), same blur/sat,
+   same border + bevel shadows — no extra wash washes it out.
+   ::before = cursor spotlight (existing .spot system, --mx/--my).
+   ::after  = full prism outline, opacity 0 until hover/focus.
+   Radius 0. Applies to BOTH left headings and right badges. */
+.section-heading, .section-badge {
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+          backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: var(--glass-shadow), var(--glass-bevel-top), var(--glass-bevel-bottom);
+}
+/* Spotlight overlay (Design 3 ::before) — rides existing .spot vars */
+.section-heading::before, .section-badge::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(130px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.section-heading:hover::before, .section-badge:hover::before,
+.section-heading:focus-within::before, .section-badge:focus-within::before { opacity: 1; }
+.section-heading:hover, .section-badge:hover { border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
+/* Igniting corners (Design 4 ::after): prism outline lights on hover */
+.section-heading::after, .section-badge::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 2;
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--accent) 14%, transparent);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.section-heading:hover::after, .section-badge:hover::after,
+.section-heading:focus-within::after, .section-badge:focus-within::after { opacity: 1; }
+/* keep text above overlays */
+.section-heading > *, .section-badge > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .section-heading::before, .section-badge::before,
+  .section-heading::after, .section-badge::after { transition: none !important; }
+}
