@@ -6983,3 +6983,126 @@ nav.top .logo .lw-o { color: var(--accent); }
   .type-action-btn::after, .compress-btn:not(:disabled)::after,
   .walldiff-btn::after, .dict-submit:not(:disabled)::after { animation: none; }
 }
+
+/* ── Small chips v2: radius 0, real glass, slow dynamics ──
+   Left section headings  -> Prism perimeter, light orbits slowly.
+   Right badges           -> Frosted slab, bottom filament drifts.
+   Clickable small items  -> Lime wipe (tinted wash + bright edge)
+                             over glass; prev/next chapter included. */
+@property --chip-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+/* Shared glass base (transparency + blur, never solid) */
+.section-heading, .section-badge,
+.glass-btn, .dict-launch-btn, .back-btn, .back-link a, .back-link .back-btn,
+.novel-start-btn, .type-action-btn, .chapter-bar-index, .chapter-bar-arrow,
+.page-nav a, .studio-tab, .type-tb-btn, .compress-btn:not(:disabled),
+.walldiff-btn, .dict-submit:not(:disabled) {
+  border-radius: 0 !important;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fg) 13%, transparent), color-mix(in srgb, var(--fg) 4%, transparent)),
+    var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 25%, transparent),
+              0 12px 30px color-mix(in srgb, var(--bg-core) 45%, transparent);
+}
+
+/* LEFT headings: prism perimeter (Design 2), slow orbit */
+.section-heading { overflow: visible; }
+.section-heading::before {
+  content: "";
+  position: absolute; inset: -1px;
+  padding: 1px;
+  background: conic-gradient(from var(--chip-a), transparent 0deg, color-mix(in srgb, var(--accent) 70%, transparent) 45deg, transparent 95deg, transparent 180deg, color-mix(in srgb, var(--accent-2) 55%, transparent) 225deg, transparent 275deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  opacity: .8;
+  pointer-events: none;
+  animation: chip-orbit 26s linear infinite;
+}
+.section-heading::after { display: none; }
+
+/* RIGHT badges: frosted slab (Design 1), filament drifts slowly */
+.section-badge { overflow: hidden; }
+.section-badge::after {
+  content: "";
+  position: absolute;
+  left: 14%; right: 14%; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: .7;
+  pointer-events: none;
+  animation: chip-drift 9s ease-in-out infinite alternate;
+}
+@keyframes chip-drift {
+  from { left: 22%; right: 22%; opacity: .45; }
+  to   { left: 4%;  right: 4%;  opacity: .85; }
+}
+
+/* CLICKABLE smalls: Lime wipe (Design 6) over glass */
+.glass-btn, .dict-launch-btn, .back-btn, .back-link a, .back-link .back-btn,
+.novel-start-btn, .type-action-btn, .chapter-bar-index, .chapter-bar-arrow,
+.page-nav a, .studio-tab, .type-tb-btn, .compress-btn:not(:disabled),
+.walldiff-btn, .dict-submit:not(:disabled) {
+  overflow: hidden;
+  isolation: isolate;
+}
+/* wipe layer rides ::before (bloom slot repurposed, bloom suppressed) */
+.glass-btn::before, .dict-launch-btn::before, .back-btn::before,
+.back-link a::before, .back-link .back-btn::before, .novel-start-btn::before,
+.type-action-btn::before, .compress-btn:not(:disabled)::before,
+.walldiff-btn::before, .dict-submit:not(:disabled)::before {
+  content: "";
+  position: absolute; inset: 0;
+  width: auto; height: auto;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 16%, transparent) 55%, color-mix(in srgb, var(--accent) 26%, transparent) 92%, transparent 100%);
+  border-right: 2px solid var(--accent);
+  box-shadow: 4px 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  filter: none;
+  border-radius: 0;
+  transform: translateX(-103%);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+.glass-btn:hover::before, .dict-launch-btn:hover::before, .back-btn:hover::before,
+.back-link a:hover::before, .back-link .back-btn:hover::before, .novel-start-btn:hover::before,
+.type-action-btn:hover::before, .compress-btn:not(:disabled):hover::before,
+.walldiff-btn:hover::before, .dict-submit:not(:disabled):hover::before,
+.glass-btn:focus-visible::before, .back-btn:focus-visible::before,
+.page-nav a:hover::before {
+  transform: translateX(0);
+}
+/* prism after-layer off for clickables (wipe replaces it) */
+.glass-btn::after, .dict-launch-btn::after, .back-btn::after,
+.back-link a::after, .back-link .back-btn::after, .novel-start-btn::after,
+.type-action-btn::after, .compress-btn:not(:disabled)::after,
+.walldiff-btn::after, .dict-submit:not(:disabled)::after { display: none !important; }
+/* page-nav prev/next get wipe too (::before free there; add it) */
+.page-nav a { position: relative; }
+.page-nav a::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 16%, transparent) 55%, color-mix(in srgb, var(--accent) 26%, transparent) 92%, transparent 100%);
+  border-right: 2px solid var(--accent);
+  box-shadow: 4px 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translateX(-103%);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+}
+.page-nav a:hover::before { transform: translateX(0); }
+.page-nav a > * { position: relative; z-index: 1; }
+
+@keyframes chip-orbit { to { --chip-a: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-heading::before, .section-badge::after { animation: none !important; }
+  .glass-btn::before, .dict-launch-btn::before, .back-btn::before,
+  .back-link a::before, .back-link .back-btn::before, .novel-start-btn::before,
+  .type-action-btn::before, .compress-btn:not(:disabled)::before,
+  .walldiff-btn::before, .dict-submit:not(:disabled)::before,
+  .page-nav a::before { transition: none !important; }
+}
