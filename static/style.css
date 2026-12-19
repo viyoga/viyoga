@@ -7106,3 +7106,30 @@ nav.top .logo .lw-o { color: var(--accent); }
   .walldiff-btn::before, .dict-submit:not(:disabled)::before,
   .page-nav a::before { transition: none !important; }
 }
+
+/* ── Right badges v3: resting lime wash (inverted wipe) ──
+   Design 1 slab replaced: soft accent wash parked on the right
+   edge with a bright leading edge, breathing very slowly.
+   Glass + radius 0 kept; hover handled by parent section. */
+.section-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  left: auto;
+  width: 55%;
+  bottom: 0; top: 0; right: 0;
+  height: auto;
+  background: linear-gradient(270deg, color-mix(in srgb, var(--accent) 26%, transparent) 0%, color-mix(in srgb, var(--accent) 14%, transparent) 55%, transparent 100%);
+  border-right: 2px solid var(--accent);
+  box-shadow: -4px 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  opacity: .85;
+  pointer-events: none;
+  animation: chip-breathe 11s ease-in-out infinite alternate;
+}
+@keyframes chip-breathe {
+  from { opacity: .55; width: 42%; }
+  to   { opacity: .95; width: 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-badge::after { animation: none !important; }
+}
