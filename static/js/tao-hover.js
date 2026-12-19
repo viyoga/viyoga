@@ -43,12 +43,6 @@
       glow: '#FFB3C0',
       border: 'rgba(15, 6, 10, 0.9)'
     },
-    'tungsten': {
-      accent: '#F2F5FA',
-      accent2: '#9FB0C4',
-      glow: '#FFFFFF',
-      border: 'rgba(10, 10, 12, 0.9)'
-    },
     'nyctrophilia': {
       accent: '#EA5562',
       accent2: '#FB8076',

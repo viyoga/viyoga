@@ -22,7 +22,7 @@
     var FONTS = ['maple', 'iosevka', 'pragmasevka'];
     var THEMES = (window.__THEMES__ && window.__THEMES__.length)
       ? window.__THEMES__.slice()
-      : ['amber', 'zeel', 'safelight', 'tungsten', 'ocean', 'nyctrophilia', 'toxic', 'caelus'];
+      : ['amber', 'zeel', 'safelight', 'ocean', 'nyctrophilia', 'toxic', 'caelus'];
     var WEIGHTS = {
       regular: { weight: '400', stroke: '0.35px' },
       medium: { weight: '400', stroke: '0.7px' },

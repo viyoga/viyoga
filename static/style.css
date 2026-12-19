@@ -167,7 +167,7 @@ html.lenis, html.lenis body { height: auto; }
 
   /* Hugging Face Flare Tokens. Every theme derives its caustic light from
      --flare-tint: the accent by default, or the theme's own secondary when a
-     white accent would only render as a grey wash (tungsten). */
+     white accent would only render as a grey wash. */
   --flare-tint: var(--accent);
   --flare-filament: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--flare-tint) 35%, #ffffff) 50%, transparent 100%);
   --flare-bloom: color-mix(in srgb, var(--flare-tint) 55%, #ffffff);
@@ -242,7 +242,7 @@ html[data-font="pragmasevka"] {
   --font-read: "Pragmasevka NF", monospace;
 }
 
-/* Themes: amber, zeel, safelight, tungsten, nyctrophilia, ocean, toxic. */
+/* Themes: amber, zeel, safelight, nyctrophilia, ocean, toxic + 20-theme set. */
 :root {
   --cat-dark: #6B2A0E;
   --cat-mid: #B24A1A;
@@ -414,59 +414,6 @@ html[data-theme="safelight"] {
   --cat-light: #FFB3C0;
 }
 
-/* ── tungsten — No hue at all. Filament white on steel, with contrast doing every job. ── */
-html[data-theme="tungsten"] {
-  --bg: #000000;
-  --bg-elev: #07080A;
-  --fg: #E8EAEF;
-  --fg-dim: #858B97;
-  --accent: #F2F5FA;
-  --accent-2: #9FB0C4;
-  /* White light on steel reads as grey fog; the caustic keeps the theme's
-     cool cast so the flare still reads as light. */
-  --flare-tint: #4B8CFF;
-  --glass: rgba(255, 255, 255, .055);
-  --glass-hi: rgba(255, 255, 255, .10);
-  --line: rgba(255, 255, 255, .12);
-  --line-hi: rgba(255, 255, 255, .34);
-  --sheen: rgba(255, 255, 255, .10);
-  --grid: rgba(255, 255, 255, .07);
-  --glow: rgba(190, 205, 230, .22);
-  --halo-a: rgba(255, 255, 255, .07);
-  --halo-b: rgba(80, 110, 170, .12);
-  --blur: 20px;
-  --sat: 120%;
-  --bg-panel: #08090B;
-  --bg-panel-alt: #121419;
-  --bg-glow: #040506;
-  --bg-core: #000000;
-  --fg-muted: #747C8E;
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #FFFFFF;
-  --accent-soft: #9FB0C4;
-  --accent-dim: #5C6675;
-  --link: #9FB0C4;
-  --link-hover: #F2F5FA;
-  --focus-ring: #F2F5FA;
-  --grid-fade: #000000;
-  --grid-line: rgba(255, 255, 255, .09);
-  --grid-dot: rgba(190, 205, 230, .22);
-  --bar-a: #7FB0FF;
-  --bar-b: #9FB0C4;
-  --bar-c: #C4DAFF;
-  --orange: #9FB0C4;
-  --orange-deep: #5C6675;
-  --red: #FF6B6B;
-  --red-deep: #C44545;
-  --cyan: #F2F5FA;
-  --cyan-deep: #858B97;
-  --yellow: #FFFFFF;
-  --cat-dark: #343A42;
-  --cat-mid: #6B7280;
-  --cat-base: #9FB0C4;
-  --cat-light: #F2F5FA;
-}
 
 /* ── nyctrophilia — love of the dark — near-black blue cut by salmon and christmas red. ── */
 html[data-theme="nyctrophilia"],
@@ -2518,7 +2465,6 @@ body.reading .chapter-body {
   .cs-themes button[data-theme-choice="amber"]       { --sw-ink: #FF8A4D; }
   .cs-themes button[data-theme-choice="zeel"]        { --sw-ink: #B38BD1; }
   .cs-themes button[data-theme-choice="safelight"]   { --sw-ink: #FF4D6A; }
-  .cs-themes button[data-theme-choice="tungsten"]    { --sw-ink: #F2F5FA; }
   .cs-themes button[data-theme-choice="ocean"]       { --sw-ink: #38BDF8; }
   .cs-themes button[data-theme-choice="nyctrophilia"],
   .cs-themes button[data-theme-choice="nyctophobia"] { --sw-ink: #EA5562; }
