@@ -38,7 +38,9 @@
     needleFadePct: 1.5,
     mapAlpha: 0.85,
     poolAlpha: 1,
-    poolPad: 64
+    poolPad: 64,
+    idleFadeMs: 2600,
+    idleFadeTau: 0.35
   };
 
   function clamp01(v) {
@@ -424,7 +426,9 @@
       dragMoved: 0,
       ghostActive: false,
       ghostY: 0,
-      ghostFlash: 0
+      ghostFlash: 0,
+      lastActive: performance.now(),
+      textAlpha: 1
     };
 
     function setZoomIntent(on) {
@@ -572,6 +576,12 @@
 
       const instVel = (s - state.lastY) / dt;
       state.lastY = s;
+      if (Math.abs(instVel) > 1 || state.dragging || state.zoomIntent || state.ghostActive || hoveredIdx >= 0) {
+        state.lastActive = now;
+      }
+      const idleTarget = (!state.dragging && !state.zoomIntent && hoveredIdx < 0 && (now - state.lastActive) > CFG.idleFadeMs) ? 0 : 1;
+      state.textAlpha += (idleTarget - state.textAlpha) * (1 - Math.exp(-dt / CFG.idleFadeTau));
+      if (Math.abs(state.textAlpha - idleTarget) < 0.002) state.textAlpha = idleTarget;
       state.vel += (instVel - state.vel) * (1 - Math.exp(-6 * dt));
       if (Math.abs(state.vel) < 0.25) state.vel = 0;
 
@@ -596,7 +606,8 @@
           state.vel === 0 &&
           Math.abs(L - prevRenderedL) < 1e-4 &&
           !state.zoomWrote &&
-          !activeHoverOrPulse) {
+          !activeHoverOrPulse &&
+          Math.abs(state.textAlpha - idleTarget) <= 0.002) {
         return;
       }
       firstPaint = false;
@@ -617,6 +628,7 @@
         state.readoutAbove = above;
         readout.style.top = above ? '-14px' : '4px';
       }
+      readout.style.opacity = String(state.textAlpha);
 
       const pctInt = Math.round(100 * f);
       if (pctInt !== state.prevPct) {
@@ -812,7 +824,7 @@
             el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
             el.style.opacity = '1';
 
-            const finalAlpha = clamp01(alpha + (1 - alpha) * hoverBoost);
+            const finalAlpha = clamp01(alpha + (1 - alpha) * hoverBoost) * state.textAlpha;
             const baseCol = finalAlpha >= 0.995
               ? 'var(--fg)'
               : `color-mix(in srgb, var(--fg) ${(finalAlpha * 100).toFixed(1)}%, var(--bg))`;
@@ -877,7 +889,7 @@
               }
             }
           }
-          tk.pctEl.style.opacity = String(CFG.labelAlpha * (1 - (1 - yieldFactor) * (1 - L)));
+          tk.pctEl.style.opacity = String(CFG.labelAlpha * (1 - (1 - yieldFactor) * (1 - L)) * state.textAlpha);
         }
 
         const dist = Math.abs(tk.docY - needleDocY);
@@ -891,6 +903,7 @@
           tk.tickEl.style.opacity = String(tk.alpha);
         }
       }
+      sectionsLayer.style.pointerEvents = state.textAlpha > 0.05 ? '' : 'none';
       state.zoomWrote = L > 0;
     }
 
