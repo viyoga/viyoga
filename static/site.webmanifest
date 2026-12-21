@@ -2,9 +2,9 @@
   "name": "Viyoga",
   "short_name": "Viyoga",
   "icons": [
-    { "src": "/android-chrome-192x192.png?v=20261220kit4", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/android-chrome-512x512.png?v=20261220kit4", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/maskable-512.png?v=20261220kit4", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/android-chrome-192x192.png?v=20261221kit5", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png?v=20261221kit5", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-512.png?v=20261221kit5", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "theme_color": "#ff85a7",
   "background_color": "#fff3e2",
