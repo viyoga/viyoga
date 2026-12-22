@@ -2186,47 +2186,47 @@ body.reading .chapter-body {
   .cs-label { margin: 0 0 14px; font-size: .75rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-dim); }
 
   .chapter-settings :is(.cs-weights button, .cs-faces button, .cs-step, .cs-themes button, .cs-current, .cs-back, .cs-jump) {
-    min-height: 56px; margin: 0; border: 1px solid var(--cs-hair); border-radius: 0;
+    min-height: 44px; margin: 0; border: 1px solid var(--cs-hair); border-radius: 0;
     background: var(--cs-well); box-shadow: var(--glass-bevel-top); color: var(--fg);
-    font-family: var(--font-mono); font-size: .8125rem; cursor: pointer; touch-action: manipulation;
+    font-family: var(--font-mono); font-size: .75rem; cursor: pointer; touch-action: manipulation;
   }
-  .chapter-settings .cs-back { min-height: 48px; padding: 0 14px; }
+  .chapter-settings .cs-back { min-height: 40px; padding: 0 12px; }
   .cs-weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .cs-stepper { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; gap: 8px; }
-  .chapter-settings .cs-step { min-height: 60px; font-size: 1.5rem; }
+  .chapter-settings .cs-step { min-height: 44px; font-size: 1.25rem; }
   .chapter-settings .cs-step:disabled { opacity: .3; }
-  .cs-step-value { display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .cs-step-value { display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); }
   .cs-faces { display: grid; gap: 8px; }
-  .chapter-settings .cs-faces button { display: flex; align-items: center; gap: 20px; padding: 0 18px; font-size: .875rem; }
-  .cs-faces b { font-size: 1.375rem; font-weight: 400; }
+  .chapter-settings .cs-faces button { display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: .75rem; }
+  .cs-faces b { font-size: 1.125rem; font-weight: 400; }
   .cs-faces [data-font-choice="maple"] b { font-family: "Maple Mono NF", monospace; }
   .cs-faces [data-font-choice="iosevka"] b { font-family: "Iosevka", monospace; }
   .cs-faces [data-font-choice="pragmasevka"] b { font-family: "Pragmasevka NF", monospace; }
 
-  .chapter-settings .cs-current { display: flex; width: 100%; align-items: stretch; gap: 16px; padding: 10px; text-align: left; }
+  .chapter-settings .cs-current { display: flex; width: 100%; align-items: stretch; gap: 12px; padding: 8px; text-align: left; }
   .cs-sample, .cs-themes i {
     display: flex; align-items: center; justify-content: space-between;
     background: var(--sw-bg, var(--bg-panel)); color: var(--sw-fg, var(--fg));
     border: 1px solid var(--cs-hair); font-style: normal;
   }
-  .cs-sample { flex: 0 0 104px; min-height: 76px; box-sizing: border-box; padding: 0 14px; font-size: 1.5rem; }
-  .cs-sample i, .cs-themes i::after { content: ""; width: 18px; height: 18px; background: var(--sw-ink, var(--accent)); }
+  .cs-sample { flex: 0 0 64px; min-height: 48px; box-sizing: border-box; padding: 0 10px; font-size: 1.25rem; }
+  .cs-sample i, .cs-themes i::after { content: ""; width: 14px; height: 14px; background: var(--sw-ink, var(--accent)); }
   .cs-current-text { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; }
-  .cs-current-text strong { font-size: 1rem; overflow-wrap: anywhere; }
+  .cs-current-text strong { font-size: .875rem; overflow-wrap: anywhere; }
   .cs-current-text small { font-size: .75rem; color: var(--accent); }
 
   .cs-tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; padding: 14px 0 10px; background: var(--bg-panel); }
   .cs-search {
-    flex: 1 1 auto; min-width: 0; height: 56px; padding: 0 14px; border: 1px solid var(--line-hi); border-radius: 0;
+    flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line-hi); border-radius: 0;
     -webkit-appearance: none; appearance: none; background: var(--cs-well); color: var(--fg); font: 1rem var(--font-mono);
   }
   .chapter-settings .cs-jump { flex: 0 0 auto; padding: 0 14px; }
   .cs-count { margin: 4px 0 12px; font-size: .75rem; color: var(--fg-dim); }
   .cs-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .chapter-settings .cs-themes button { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 8px 8px 12px; text-align: left; }
+  .chapter-settings .cs-themes button { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 8px 8px; text-align: left; }
   .chapter-settings .cs-themes button[hidden] { display: none; }
-  .cs-themes i { height: 52px; box-sizing: border-box; padding: 0 12px; }
-  .cs-themes i::before { content: "Aa"; font-size: 1.125rem; }
+  .cs-themes i { height: 28px; box-sizing: border-box; padding: 0 10px; }
+  .cs-themes i::before { content: "Aa"; font-size: .875rem; }
   .cs-themes span { line-height: 1.35; overflow-wrap: anywhere; }
 
   .chapter-settings :is(.cs-weights, .cs-faces, .cs-themes) button[aria-pressed="true"] {
@@ -2252,7 +2252,7 @@ body.reading .chapter-body {
   .chapter-bar-tools { min-width: 32px; height: 32px; padding: 0 6px; font-size: 0.75rem; }
   .cs-head, .cs-body { padding-left: 14px; padding-right: 14px; }
   .cs-stepper { grid-template-columns: 64px minmax(0, 1fr) 64px; }
-  .cs-sample { flex-basis: 84px; }
+  .cs-sample { flex-basis: 56px; }
   .cs-themes { gap: 8px; }
 }
 
