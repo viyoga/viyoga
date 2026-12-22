@@ -15496,19 +15496,6 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
     color-mix(in srgb, var(--accent) 10%, transparent) 90%,
     transparent 100%) !important;
 }
-@media (max-width: 768px) {
-  html body.chapter-page .chapter-bar {
-    background: var(--glass-bg) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(var(--sat, 155%)) !important;
-            backdrop-filter: blur(12px) saturate(var(--sat, 155%)) !important;
-  }
-  .chapter-bar-index,
-  .chapter-bar-arrow,
-  .chapter-bar-tools {
-    background: color-mix(in srgb, var(--bg-panel) 28%, transparent) !important;
-  }
-}
-
 /* Flare ratio also on top-nav buttons (same 68% + Gaussian ends) */
 .nav-links a::after,
 .theme-btn::after {
