@@ -2131,13 +2131,13 @@ body.reading .chapter-body {
   :root {
     --cs-hair: color-mix(in srgb, var(--fg) 12%, transparent);
     --cs-well: color-mix(in srgb, var(--bg-panel-alt) 50%, transparent);
-    --cs-edge: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 65%, var(--fg)), transparent);
+    --cs-edge: linear-gradient(90deg, transparent, var(--accent-bright), transparent);
   }
   html.settings-open, html.settings-open body { overflow: hidden; overscroll-behavior: none; }
   .chapter-settings-scrim {
     display: block; position: fixed; inset: 0; z-index: 60; touch-action: none;
-    background: color-mix(in srgb, var(--bg) 52%, transparent);
-    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    background: color-mix(in srgb, var(--bg-panel) 48%, transparent);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity .2s ease, visibility 0s linear .2s;
   }
@@ -2146,14 +2146,11 @@ body.reading .chapter-body {
     display: flex; flex-direction: column; position: fixed;
     left: 0; right: 0; bottom: var(--cs-kb, 0px); z-index: 61;
     width: 100%; max-width: 520px; margin: 0 auto; padding: 0;
-    height: min(86dvh, 660px, calc(100dvh - var(--cs-kb, 0px) - 8px));
+    max-height: min(88dvh, calc(100dvh - var(--cs-kb, 0px) - 8px));
     overflow: hidden; border: 0; border-radius: 0;
-    background:
-      var(--cs-edge) top center / 72% 1px no-repeat,
-      linear-gradient(180deg, color-mix(in srgb, var(--fg) 6%, transparent), transparent 30%),
-      color-mix(in srgb, var(--bg-panel) 84%, transparent);
-    -webkit-backdrop-filter: blur(10px) saturate(var(--sat, 155%));
-    backdrop-filter: blur(10px) saturate(var(--sat, 155%));
+    background: var(--cs-edge) top center / 70% 1px no-repeat, color-mix(in srgb, var(--bg-panel) 86%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(var(--sat, 155%));
+    backdrop-filter: blur(12px) saturate(var(--sat, 155%));
     box-shadow: var(--glass-shadow), var(--glass-bevel-top);
     opacity: 0; visibility: hidden;
     transform: translateY(calc(105% + var(--cs-drag-y, 0px)));
@@ -2163,259 +2160,80 @@ body.reading .chapter-body {
     opacity: 1; visibility: visible; transform: translateY(var(--cs-drag-y, 0px));
     transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .25s ease;
   }
+  .chapter-settings.is-browsing { height: 88dvh; }
   .chapter-settings.is-dragging { transition: none; }
   .chapter-settings:focus { outline: none; }
   @supports not (backdrop-filter: blur(1px)) { .chapter-settings { background: var(--bg-panel); } }
 
   .cs-head {
-    flex: 0 0 auto; position: relative; padding: 18px 14px 10px;
+    flex: 0 0 auto; position: relative; display: flex; align-items: center; gap: 16px;
+    min-height: 76px; box-sizing: border-box; padding: 20px 20px 8px;
     border-bottom: 1px solid var(--cs-hair);
     touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none;
   }
-  .cs-grip { position: absolute; top: 7px; left: 50%; width: 36px; height: 3px; margin-left: -18px; background: var(--line-hi); }
-  .cs-title { font-size: 1rem; font-weight: 700; color: var(--fg); }
+  .cs-grip { position: absolute; top: 9px; left: 50%; width: 44px; height: 4px; margin-left: -22px; background: var(--line-hi); }
+  .cs-title { font-size: 1.125rem; font-weight: 700; color: var(--fg); }
   .cs-body {
-    flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px;
-    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
-    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent;
+    padding: 0 20px calc(24px + env(safe-area-inset-bottom, 0px));
   }
-  .cs-row { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 8px; flex: 0 0 auto; }
-  .cs-label { font-size: .625rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-dim); }
+  .cs-browse, .cs-back, .is-browsing .cs-main { display: none; }
+  .is-browsing .cs-browse { display: block; }
+  .is-browsing .cs-back { display: block; }
+  .cs-group { padding: 22px 0; }
+  .cs-group + .cs-group { border-top: 1px solid var(--cs-hair); }
+  .cs-label { margin: 0 0 14px; font-size: .75rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-dim); }
 
-  .cs-weights, .cs-stepper, .cs-faces {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    border: 1px solid var(--cs-hair); background: var(--cs-well); box-shadow: var(--glass-bevel-top);
+  .chapter-settings :is(.cs-weights button, .cs-faces button, .cs-step, .cs-themes button, .cs-current, .cs-back, .cs-jump) {
+    min-height: 56px; margin: 0; border: 1px solid var(--cs-hair); border-radius: 0;
+    background: var(--cs-well); box-shadow: var(--glass-bevel-top); color: var(--fg);
+    font-family: var(--font-mono); font-size: .8125rem; cursor: pointer; touch-action: manipulation;
   }
-  .cs-stepper { grid-template-columns: 56px minmax(0, 1fr) 56px; }
-  .cs-weights button, .cs-faces button, .cs-step, .cs-themes button, .cs-current {
-    border: 0; border-radius: 0; background: transparent; color: var(--fg-dim);
-    font-family: var(--font-mono); font-size: .625rem; letter-spacing: .06em;
-    text-transform: uppercase; cursor: pointer; touch-action: manipulation;
-  }
-  .cs-weights button, .cs-step { min-height: 44px; padding: 0; }
-  .cs-faces button { min-height: 52px; padding: 4px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
-  .cs-weights button + button, .cs-faces button + button, .cs-stepper > * + * { border-left: 1px solid var(--cs-hair); }
-  .cs-faces b { font-size: 1.1rem; font-weight: 400; line-height: 1; color: var(--fg); text-transform: none; }
+  .chapter-settings .cs-back { min-height: 48px; padding: 0 14px; }
+  .cs-weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cs-stepper { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; gap: 8px; }
+  .chapter-settings .cs-step { min-height: 60px; font-size: 1.5rem; }
+  .chapter-settings .cs-step:disabled { opacity: .3; }
+  .cs-step-value { display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .cs-faces { display: grid; gap: 8px; }
+  .chapter-settings .cs-faces button { display: flex; align-items: center; gap: 20px; padding: 0 18px; font-size: .875rem; }
+  .cs-faces b { font-size: 1.375rem; font-weight: 400; }
   .cs-faces [data-font-choice="maple"] b { font-family: "Maple Mono NF", monospace; }
   .cs-faces [data-font-choice="iosevka"] b { font-family: "Iosevka", monospace; }
   .cs-faces [data-font-choice="pragmasevka"] b { font-family: "Pragmasevka NF", monospace; }
-  .cs-step { color: var(--fg); font-size: 1.2rem; }
-  .cs-step:active:not(:disabled) { background: color-mix(in srgb, var(--accent) 16%, transparent); }
-  .cs-step:disabled { opacity: .3; }
-  .cs-step-value { display: flex; align-items: center; justify-content: center; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); }
 
-  .cs-schemes { flex: 1 0 248px; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--cs-hair); }
-  .cs-scheme-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .cs-current { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; color: var(--accent); }
-  .cs-current span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .chapter-settings .cs-current { display: flex; width: 100%; align-items: stretch; gap: 16px; padding: 10px; text-align: left; }
+  .cs-sample, .cs-themes i {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--sw-bg, var(--bg-panel)); color: var(--sw-fg, var(--fg));
+    border: 1px solid var(--cs-hair); font-style: normal;
+  }
+  .cs-sample { flex: 0 0 104px; min-height: 76px; box-sizing: border-box; padding: 0 14px; font-size: 1.5rem; }
+  .cs-sample i, .cs-themes i::after { content: ""; width: 18px; height: 18px; background: var(--sw-ink, var(--accent)); }
+  .cs-current-text { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; }
+  .cs-current-text strong { font-size: 1rem; overflow-wrap: anywhere; }
+  .cs-current-text small { font-size: .75rem; color: var(--accent); }
+
+  .cs-tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; padding: 14px 0 10px; background: var(--bg-panel); }
   .cs-search {
-    flex: 0 0 auto; width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px;
-    border: 1px solid var(--cs-hair); border-radius: 0; -webkit-appearance: none; appearance: none;
-    background: var(--cs-well); color: var(--fg); font: 1rem var(--font-mono); /* 16px stops iOS zoom */
+    flex: 1 1 auto; min-width: 0; height: 56px; padding: 0 14px; border: 1px solid var(--line-hi); border-radius: 0;
+    -webkit-appearance: none; appearance: none; background: var(--cs-well); color: var(--fg); font: 1rem var(--font-mono);
   }
-  .cs-search::placeholder { color: var(--fg-dim); font-size: .75rem; }
-  .cs-themes {
-    position: relative; flex: 1 1 0; min-height: 0;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 48px; align-content: start; gap: 4px; padding: 2px;
-    overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-    scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent;
+  .chapter-settings .cs-jump { flex: 0 0 auto; padding: 0 14px; }
+  .cs-count { margin: 4px 0 12px; font-size: .75rem; color: var(--fg-dim); }
+  .cs-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .chapter-settings .cs-themes button { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 8px 8px 12px; text-align: left; }
+  .chapter-settings .cs-themes button[hidden] { display: none; }
+  .cs-themes i { height: 52px; box-sizing: border-box; padding: 0 12px; }
+  .cs-themes i::before { content: "Aa"; font-size: 1.125rem; }
+  .cs-themes span { line-height: 1.35; overflow-wrap: anywhere; }
+
+  .chapter-settings :is(.cs-weights, .cs-faces, .cs-themes) button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--accent);
+    background: var(--cs-edge) bottom center / 80% 2px no-repeat, color-mix(in srgb, var(--accent) 12%, transparent);
   }
-  .cs-themes button { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 0 7px; border: 1px solid var(--cs-hair); background: var(--cs-well); text-align: left; letter-spacing: .02em; font-size: .5625rem; }
-  .cs-themes button[hidden], .cs-empty[hidden] { display: none; }
-  .cs-themes span { min-width: 0; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-  .cs-themes i, .cs-current i { flex: 0 0 auto; width: 12px; height: 24px; background: var(--sw-ink, var(--fg-dim)); box-shadow: var(--glass-bevel-top); }
-  .cs-current i { height: 12px; }
-  .cs-empty { margin: 0; font-size: .75rem; color: var(--fg-dim); }
-  /* Theme swatches (--sw-ink per choice; builder sets data-theme-choice) */
-  .cs-themes button[data-theme-choice="amber"] { --sw-ink: #FF8A4D; }
-  .cs-themes button[data-theme-choice="zeel"] { --sw-ink: #B38BD1; }
-  .cs-themes button[data-theme-choice="safelight"] { --sw-ink: #FF4D6A; }
-  .cs-themes button[data-theme-choice="ocean"] { --sw-ink: #38BDF8; }
-  .cs-themes button[data-theme-choice="nyctophobia"] { --sw-ink: #EA5562; }
-  .cs-themes button[data-theme-choice="toxic"] { --sw-ink: #E8F11C; }
-  .cs-themes button[data-theme-choice="caelus"] { --sw-ink: #ef934d; }
-  .cs-themes button[data-theme-choice="bruise"] { --sw-ink: #c8dc4c; }
-  .cs-themes button[data-theme-choice="oxblood"] { --sw-ink: #dccdaa; }
-  .cs-themes button[data-theme-choice="verdigris"] { --sw-ink: #4db8a0; }
-  .cs-themes button[data-theme-choice="mothwing"] { --sw-ink: #bba37f; }
-  .cs-themes button[data-theme-choice="sodium"] { --sw-ink: #ffa23a; }
-  .cs-themes button[data-theme-choice="cryo"] { --sw-ink: #ff3d5e; }
-  .cs-themes button[data-theme-choice="chlorine"] { --sw-ink: #52f0e0; }
-  .cs-themes button[data-theme-choice="saltflat"] { --sw-ink: #f0a77a; }
-  .cs-themes button[data-theme-choice="toxictar"] { --sw-ink: #b8f53a; }
-  .cs-themes button[data-theme-choice="blacklight"] { --sw-ink: #a66bff; }
-  .cs-themes button[data-theme-choice="kiln"] { --sw-ink: #de8458; }
-  .cs-themes button[data-theme-choice="orchid"] { --sw-ink: #ff8fd0; }
-  .cs-themes button[data-theme-choice="opal"] { --sw-ink: #78e8d8; }
-  .cs-themes button[data-theme-choice="morgue"] { --sw-ink: #a8f0dc; }
-  .cs-themes button[data-theme-choice="fogglass"] { --sw-ink: #98bace; }
-  .cs-themes button[data-theme-choice="rangoli"] { --sw-ink: #f6b93b; }
-  .cs-themes button[data-theme-choice="peat"] { --sw-ink: #d79a48; }
-  .cs-themes button[data-theme-choice="plasma"] { --sw-ink: #ff4fd8; }
-  .cs-themes button[data-theme-choice="lichen"] { --sw-ink: #bccaa0; }
-  .cs-themes button[data-theme-choice="deadchannel"] { --sw-ink: #ff3d71; }
-  .cs-themes button[data-theme-choice="nyctrophilia"] { --sw-ink: #EA5562; }
-    .cs-themes button[data-theme-choice="8-bit"] { --sw-ink: #FE39DC; }
-  .cs-themes button[data-theme-choice="abyss"] { --sw-ink: #8593FD; }
-  .cs-themes button[data-theme-choice="acid-house"] { --sw-ink: #F73CED; }
-  .cs-themes button[data-theme-choice="amber-crt"] { --sw-ink: #F17634; }
-  .cs-themes button[data-theme-choice="ambient"] { --sw-ink: #C6B2EA; }
-  .cs-themes button[data-theme-choice="arcade-carpet"] { --sw-ink: #FE2FE7; }
-  .cs-themes button[data-theme-choice="arcade"] { --sw-ink: #FE32E3; }
-  .cs-themes button[data-theme-choice="ash"] { --sw-ink: #A0B2BC; }
-  .cs-themes button[data-theme-choice="atuel"] { --sw-ink: #99B6F2; }
-  .cs-themes button[data-theme-choice="aurora"] { --sw-ink: #B77BFE; }
-  .cs-themes button[data-theme-choice="autumn"] { --sw-ink: #E8A33D; }
-  .cs-themes button[data-theme-choice="berlin-club"] { --sw-ink: #E25BF1; }
-  .cs-themes button[data-theme-choice="bioluminescent"] { --sw-ink: #A586FD; }
-  .cs-themes button[data-theme-choice="bjork-material"] { --sw-ink: #A68866; }
-  .cs-themes button[data-theme-choice="bjork"] { --sw-ink: #A68866; }
-  .cs-themes button[data-theme-choice="black-hole"] { --sw-ink: #C47CE1; }
-  .cs-themes button[data-theme-choice="bladerunner"] { --sw-ink: #FF4FD8; }
-  .cs-themes button[data-theme-choice="blood-moon"] { --sw-ink: #FF53A8; }
-  .cs-themes button[data-theme-choice="bluefish"] { --sw-ink: #68B5C2; }
-  .cs-themes button[data-theme-choice="blues"] { --sw-ink: #998BFF; }
-  .cs-themes button[data-theme-choice="bubblegum"] { --sw-ink: #FB8FF6; }
-  .cs-themes button[data-theme-choice="cafecito"] { --sw-ink: #9C5D33; }
-  .cs-themes button[data-theme-choice="candy"] { --sw-ink: #FF93E1; }
-  .cs-themes button[data-theme-choice="cathode"] { --sw-ink: #16BB77; }
-  .cs-themes button[data-theme-choice="chillwave"] { --sw-ink: #D68FE4; }
-  .cs-themes button[data-theme-choice="chiptune"] { --sw-ink: #FC29F3; }
-  .cs-themes button[data-theme-choice="city-783"] { --sw-ink: #AD2222; }
-  .cs-themes button[data-theme-choice="coral-reef"] { --sw-ink: #FE4FB6; }
-  .cs-themes button[data-theme-choice="cotton-candy"] { --sw-ink: #E1A4ED; }
-  .cs-themes button[data-theme-choice="cream-autumn"] { --sw-ink: #E5C799; }
-  .cs-themes button[data-theme-choice="cream"] { --sw-ink: #A2B574; }
-  .cs-themes button[data-theme-choice="creamy-forest"] { --sw-ink: #A2B08D; }
-  .cs-themes button[data-theme-choice="crimson-blood"] { --sw-ink: #E02030; }
-  .cs-themes button[data-theme-choice="cyberpunk"] { --sw-ink: #C4A82E; }
-  .cs-themes button[data-theme-choice="darkwave"] { --sw-ink: #C773F7; }
-  .cs-themes button[data-theme-choice="dawn"] { --sw-ink: #FE98CA; }
-  .cs-themes button[data-theme-choice="deep-space"] { --sw-ink: #A486FD; }
-  .cs-themes button[data-theme-choice="desert"] { --sw-ink: #F06E85; }
-  .cs-themes button[data-theme-choice="dim"] { --sw-ink: #D8A657; }
-  .cs-themes button[data-theme-choice="disco"] { --sw-ink: #FF3CD7; }
-  .cs-themes button[data-theme-choice="dreampop"] { --sw-ink: #CDACF8; }
-  .cs-themes button[data-theme-choice="drum-and-bass"] { --sw-ink: #B77BFE; }
-  .cs-themes button[data-theme-choice="dubstep"] { --sw-ink: #AC82FF; }
-  .cs-themes button[data-theme-choice="dusk"] { --sw-ink: #C98FFF; }
-  .cs-themes button[data-theme-choice="dusky"] { --sw-ink: #D85D7B; }
-  .cs-themes button[data-theme-choice="echo"] { --sw-ink: #F38B58; }
-  .cs-themes button[data-theme-choice="ember"] { --sw-ink: #FE5C8C; }
-  .cs-themes button[data-theme-choice="espresso-cream"] { --sw-ink: #E29578; }
-  .cs-themes button[data-theme-choice="espresso"] { --sw-ink: #DF7E81; }
-  .cs-themes button[data-theme-choice="everforest-material"] { --sw-ink: #A7C080; }
-  .cs-themes button[data-theme-choice="evergreen"] { --sw-ink: #4A9A68; }
-  .cs-themes button[data-theme-choice="evie"] { --sw-ink: #D4AB7B; }
-  .cs-themes button[data-theme-choice="firefly"] { --sw-ink: #FE6A27; }
-  .cs-themes button[data-theme-choice="flare"] { --sw-ink: #EE9142; }
-  .cs-themes button[data-theme-choice="funk"] { --sw-ink: #EE54DE; }
-  .cs-themes button[data-theme-choice="galaxy"] { --sw-ink: #CE6AFC; }
-  .cs-themes button[data-theme-choice="glacier"] { --sw-ink: #98BFFE; }
-  .cs-themes button[data-theme-choice="glitchcore"] { --sw-ink: #DF57FF; }
-  .cs-themes button[data-theme-choice="golden-brown"] { --sw-ink: #C3A983; }
-  .cs-themes button[data-theme-choice="goth"] { --sw-ink: #DC6ADF; }
-  .cs-themes button[data-theme-choice="grape"] { --sw-ink: #B27EFE; }
-  .cs-themes button[data-theme-choice="grime"] { --sw-ink: #DB64ED; }
-  .cs-themes button[data-theme-choice="grunge"] { --sw-ink: #FE838C; }
-  .cs-themes button[data-theme-choice="gruvbox-material"] { --sw-ink: #A9B665; }
-  .cs-themes button[data-theme-choice="hacker"] { --sw-ink: #12BB7C; }
-  .cs-themes button[data-theme-choice="hazard"] { --sw-ink: #FD6178; }
-  .cs-themes button[data-theme-choice="herons"] { --sw-ink: #C4DC4F; }
-  .cs-themes button[data-theme-choice="hilltop"] { --sw-ink: #F2A65A; }
-  .cs-themes button[data-theme-choice="hong-kong-rain"] { --sw-ink: #FA4DC8; }
-  .cs-themes button[data-theme-choice="house"] { --sw-ink: #F451D3; }
-  .cs-themes button[data-theme-choice="hyperpop"] { --sw-ink: #E949FF; }
-  .cs-themes button[data-theme-choice="industrial"] { --sw-ink: #F9667F; }
-  .cs-themes button[data-theme-choice="jazz-club"] { --sw-ink: #FD8295; }
-  .cs-themes button[data-theme-choice="jellyfish"] { --sw-ink: #D06AFA; }
-  .cs-themes button[data-theme-choice="jungle"] { --sw-ink: #FF6362; }
-  .cs-themes button[data-theme-choice="just-gruvbox"] { --sw-ink: #7DAEA3; }
-  .cs-themes button[data-theme-choice="kanagawa-kasumi"] { --sw-ink: #D9A78B; }
-  .cs-themes button[data-theme-choice="kemuri-hokkaido"] { --sw-ink: #CBAA7F; }
-  .cs-themes button[data-theme-choice="kemuri-koke"] { --sw-ink: #8BA37E; }
-  .cs-themes button[data-theme-choice="kemuri-lime"] { --sw-ink: #C1B98B; }
-  .cs-themes button[data-theme-choice="kemuri-nord"] { --sw-ink: #869EC6; }
-  .cs-themes button[data-theme-choice="kemuri-rose"] { --sw-ink: #918BC1; }
-  .cs-themes button[data-theme-choice="kemuri-rust"] { --sw-ink: #C1A88B; }
-  .cs-themes button[data-theme-choice="kemuri-susu"] { --sw-ink: #CABAAA; }
-  .cs-themes button[data-theme-choice="kemuri-tsushima"] { --sw-ink: #C1988B; }
-  .cs-themes button[data-theme-choice="kemuri"] { --sw-ink: #CB9168; }
-  .cs-themes button[data-theme-choice="lagoon"] { --sw-ink: #EA63C7; }
-  .cs-themes button[data-theme-choice="laser-tag"] { --sw-ink: #FF20F1; }
-  .cs-themes button[data-theme-choice="last-call"] { --sw-ink: #00C6C2; }
-  .cs-themes button[data-theme-choice="lemonade"] { --sw-ink: #FB4DC6; }
-  .cs-themes button[data-theme-choice="lofi"] { --sw-ink: #D496C9; }
-  .cs-themes button[data-theme-choice="macaron"] { --sw-ink: #E5B4E2; }
-  .cs-themes button[data-theme-choice="mainframe"] { --sw-ink: #B87BFD; }
-  .cs-themes button[data-theme-choice="mars"] { --sw-ink: #F6668E; }
-  .cs-themes button[data-theme-choice="matcha"] { --sw-ink: #F1735A; }
-  .cs-themes button[data-theme-choice="matecito"] { --sw-ink: #8DA383; }
-  .cs-themes button[data-theme-choice="metal"] { --sw-ink: #FF5C89; }
-  .cs-themes button[data-theme-choice="miami-night"] { --sw-ink: #EC4DF0; }
-  .cs-themes button[data-theme-choice="midnight"] { --sw-ink: #AF80FD; }
-  .cs-themes button[data-theme-choice="mint"] { --sw-ink: #D676CB; }
-  .cs-themes button[data-theme-choice="monoforest"] { --sw-ink: #AEB2AF; }
-  .cs-themes button[data-theme-choice="murata"] { --sw-ink: #DB6D6D; }
-  .cs-themes button[data-theme-choice="mushroom"] { --sw-ink: #D06FEE; }
-  .cs-themes button[data-theme-choice="nebula"] { --sw-ink: #B77BFE; }
-  .cs-themes button[data-theme-choice="neon-tokyo"] { --sw-ink: #F63DEF; }
-  .cs-themes button[data-theme-choice="neon-vegas"] { --sw-ink: #FE26EF; }
-  .cs-themes button[data-theme-choice="neon-wave"] { --sw-ink: #FF2BD6; }
-  .cs-themes button[data-theme-choice="noir-rain"] { --sw-ink: #FE664F; }
-  .cs-themes button[data-theme-choice="noir"] { --sw-ink: #F25623; }
-  .cs-themes button[data-theme-choice="nordic"] { --sw-ink: #73899E; }
-  .cs-themes button[data-theme-choice="outrun"] { --sw-ink: #F146EF; }
-  .cs-themes button[data-theme-choice="penguins-material"] { --sw-ink: #B5A273; }
-  .cs-themes button[data-theme-choice="penguins"] { --sw-ink: #8C8386; }
-  .cs-themes button[data-theme-choice="phonk"] { --sw-ink: #FF5E7E; }
-  .cs-themes button[data-theme-choice="pinball"] { --sw-ink: #FE47C8; }
-  .cs-themes button[data-theme-choice="pink-crimson"] { --sw-ink: #E02030; }
-  .cs-themes button[data-theme-choice="plasma-arc"] { --sw-ink: #E74DFE; }
-  .cs-themes button[data-theme-choice="poison"] { --sw-ink: #E550FE; }
-  .cs-themes button[data-theme-choice="polaroid"] { --sw-ink: #E08FC7; }
-  .cs-themes button[data-theme-choice="punk"] { --sw-ink: #FE49C2; }
-  .cs-themes button[data-theme-choice="racing"] { --sw-ink: #FE42D1; }
-  .cs-themes button[data-theme-choice="radioactive"] { --sw-ink: #AAA300; }
-  .cs-themes button[data-theme-choice="rainforest"] { --sw-ink: #FE6651; }
-  .cs-themes button[data-theme-choice="rebellion"] { --sw-ink: #FF382E; }
-  .cs-themes button[data-theme-choice="reggae"] { --sw-ink: #FC4CC4; }
-  .cs-themes button[data-theme-choice="retrowave"] { --sw-ink: #F945D9; }
-  .cs-themes button[data-theme-choice="rose-pine"] { --sw-ink: #C4A7E7; }
-  .cs-themes button[data-theme-choice="sakura-mochi"] { --sw-ink: #F23888; }
-  .cs-themes button[data-theme-choice="sakura"] { --sw-ink: #FA7FB5; }
-  .cs-themes button[data-theme-choice="shien"] { --sw-ink: #9B8BC1; }
-  .cs-themes button[data-theme-choice="shinonome"] { --sw-ink: #D5ACA9; }
-  .cs-themes button[data-theme-choice="shoegaze"] { --sw-ink: #DEA5F0; }
-  .cs-themes button[data-theme-choice="solar-flare"] { --sw-ink: #FE5E86; }
-  .cs-themes button[data-theme-choice="soul"] { --sw-ink: #F97ACC; }
-  .cs-themes button[data-theme-choice="stealth"] { --sw-ink: #A88AEA; }
-  .cs-themes button[data-theme-choice="supernova"] { --sw-ink: #FE39DD; }
-  .cs-themes button[data-theme-choice="swamp"] { --sw-ink: #FA695D; }
-  .cs-themes button[data-theme-choice="synthwave"] { --sw-ink: #D563FE; }
-  .cs-themes button[data-theme-choice="techno"] { --sw-ink: #D368F7; }
-  .cs-themes button[data-theme-choice="tecito"] { --sw-ink: #E8E0B6; }
-  .cs-themes button[data-theme-choice="terminal-blue"] { --sw-ink: #7F95FE; }
-  .cs-themes button[data-theme-choice="terminal-green"] { --sw-ink: #37BD1D; }
-  .cs-themes button[data-theme-choice="trance"] { --sw-ink: #B080FD; }
-  .cs-themes button[data-theme-choice="trap"] { --sw-ink: #EA53ED; }
-  .cs-themes button[data-theme-choice="tropical"] { --sw-ink: #FE48C2; }
-  .cs-themes button[data-theme-choice="tundra"] { --sw-ink: #CBAEF3; }
-  .cs-themes button[data-theme-choice="ultraviolet"] { --sw-ink: #C274FF; }
-  .cs-themes button[data-theme-choice="vaporwave"] { --sw-ink: #EC9DEE; }
-  .cs-themes button[data-theme-choice="vhs"] { --sw-ink: #DB85F8; }
-  .cs-themes button[data-theme-choice="volcano"] { --sw-ink: #FE5C90; }
-  .cs-themes button[data-theme-choice="watermelon"] { --sw-ink: #FF53A8; }
-  .cs-themes button[data-theme-choice="xavier"] { --sw-ink: #F4A06A; }
-  .cs-weights button[aria-pressed="true"],
-  .cs-faces button[aria-pressed="true"],
-  .cs-themes button[aria-pressed="true"] {
-    color: var(--accent);
-    background: var(--cs-edge) bottom center / 80% 1px no-repeat, color-mix(in srgb, var(--accent) 12%, transparent);
-  }
-  .cs-themes button[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); }
-  .chapter-settings :is(button, input):focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+  .chapter-settings :is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .chapter-settings, .chapter-settings-scrim { transition: none; }
   }
@@ -2432,9 +2250,10 @@ body.reading .chapter-body {
   .chapter-bar-arrow,
   .chapter-bar-arrow.is-off { width: 32px; height: 32px; }
   .chapter-bar-tools { min-width: 32px; height: 32px; padding: 0 6px; font-size: 0.75rem; }
-  .cs-head, .cs-body { padding-left: 10px; padding-right: 10px; }
-  .cs-row { grid-template-columns: 46px minmax(0, 1fr); gap: 6px; }
-  .cs-label { letter-spacing: .06em; }
+  .cs-head, .cs-body { padding-left: 14px; padding-right: 14px; }
+  .cs-stepper { grid-template-columns: 64px minmax(0, 1fr) 64px; }
+  .cs-sample { flex-basis: 84px; }
+  .cs-themes { gap: 8px; }
 }
 
 /* ── Novel Hero Terminal ── */

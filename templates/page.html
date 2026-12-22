@@ -140,42 +140,51 @@
 <section class="chapter-settings" id="chapter-settings" role="dialog" aria-modal="true" aria-label="Customize reading settings" aria-hidden="true" tabindex="-1">
   <div class="cs-head">
     <span class="cs-grip" aria-hidden="true"></span>
+    <button type="button" class="cs-back" aria-label="Back to reading settings">&larr; Back</button>
     <span class="cs-title">Customize</span>
   </div>
   <div class="cs-body">
-    <div class="cs-group cs-row">
-      <div class="cs-label">Weight</div>
-      <div class="cs-weights" role="group" aria-label="Font weight">
-        <button type="button" data-weight-choice="regular" aria-pressed="true">Regular</button>
-        <button type="button" data-weight-choice="medium" aria-pressed="false">Medium</button>
-        <button type="button" data-weight-choice="bold" aria-pressed="false">Bold</button>
+    <div class="cs-main">
+      <div class="cs-group">
+        <h3 class="cs-label">Text weight</h3>
+        <div class="cs-weights" role="group" aria-label="Font weight">
+          <button type="button" data-weight-choice="regular" aria-pressed="true">Regular</button>
+          <button type="button" data-weight-choice="medium" aria-pressed="false">Medium</button>
+          <button type="button" data-weight-choice="bold" aria-pressed="false">Bold</button>
+        </div>
+      </div>
+      <div class="cs-group">
+        <h3 class="cs-label">Text size</h3>
+        <div class="cs-stepper" role="group" aria-label="Font size">
+          <button type="button" class="cs-step" data-size-step="-5" aria-label="Decrease font size">&minus;</button>
+          <output class="cs-step-value" id="cs-size-out" aria-live="polite">100%</output>
+          <button type="button" class="cs-step" data-size-step="5" aria-label="Increase font size">+</button>
+        </div>
+      </div>
+      <div class="cs-group">
+        <h3 class="cs-label">Typeface</h3>
+        <div class="cs-faces" role="group" aria-label="Typeface">
+          <button type="button" data-font-choice="maple"><b>Aa</b><span>Maple</span></button>
+          <button type="button" data-font-choice="iosevka"><b>Aa</b><span>Iosevka</span></button>
+          <button type="button" data-font-choice="pragmasevka"><b>Aa</b><span>Pragmasevka</span></button>
+        </div>
+      </div>
+      <div class="cs-group">
+        <h3 class="cs-label">Color scheme</h3>
+        <button type="button" class="cs-current">
+          <span class="cs-sample" aria-hidden="true">Aa<i></i></span>
+          <span class="cs-current-text"><strong></strong><small>Change scheme &rarr;</small></span>
+        </button>
       </div>
     </div>
-    <div class="cs-group cs-row">
-      <div class="cs-label">Size</div>
-      <div class="cs-stepper" role="group" aria-label="Font size">
-        <button type="button" class="cs-step" data-size-step="-5" aria-label="Decrease font size">&minus;</button>
-        <output class="cs-step-value" id="cs-size-out" aria-live="polite">100%</output>
-        <button type="button" class="cs-step" data-size-step="5" aria-label="Increase font size">+</button>
+    <div class="cs-browse">
+      <div class="cs-tools">
+        <input type="search" class="cs-search" placeholder="Search schemes" aria-label="Search color schemes" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="cs-jump">Active</button>
       </div>
-    </div>
-    <div class="cs-group cs-row">
-      <div class="cs-label">Face</div>
-      <div class="cs-faces" role="group" aria-label="Typeface">
-        <button type="button" data-font-choice="maple"><b>Aa</b><span>Maple</span></button>
-        <button type="button" data-font-choice="iosevka"><b>Aa</b><span>Iosevka</span></button>
-        <button type="button" data-font-choice="pragmasevka"><b>Aa</b><span>Pragmasevka</span></button>
-      </div>
-    </div>
-    <div class="cs-group cs-schemes">
-      <div class="cs-scheme-head">
-        <div class="cs-label">Scheme</div>
-        <button type="button" class="cs-current" aria-label="Scroll to active scheme"><i></i><span></span></button>
-      </div>
-      <input type="search" class="cs-search" placeholder="Filter schemes" aria-label="Filter color schemes" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <!-- Your builder fills this. Until it ships, keep your existing 27 buttons here. -->
+      <p class="cs-count" role="status"></p>
+      <!-- Built from window.__THEMES__ -->
       <div class="cs-themes" role="group" aria-label="Color scheme"></div>
-      <p class="cs-empty" role="status" hidden>No scheme matches. Try a shorter name.</p>
     </div>
   </div>
 </section>

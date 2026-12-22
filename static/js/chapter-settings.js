@@ -33,6 +33,7 @@
        to hand-write in the template). Swatch colours live in style.css as
        --sw-ink rules keyed by data-theme-choice. */
     var THEME_LABELS = {amber:'Amber', zeel:'Zeel', safelight:'Safelight', ocean:'Ocean Blue', nyctrophilia:'Nyctrophilia', toxic:'Toxic', caelus:'Caelus', bruise:'Bruise', oxblood:'Oxblood & Bone', verdigris:'Verdigris & Copper', mothwing:'Moth Wing', sodium:'Sodium Vapor', cryo:'Cryo Wound', chlorine:'Chlorine', saltflat:'Salt Flat Dusk', toxictar:'Toxic Tar', blacklight:'Blacklight', kiln:'Kiln', orchid:'Orchid Mint', opal:'Opal Vein', morgue:'Morgue Light', fogglass:'Fogged Glass', rangoli:'Rangoli Night', peat:'Peat Smoke', plasma:'Plasma Globe', lichen:'Lichen', deadchannel:'Dead Channel'};
+    var THEME_SWATCHES = {"amber":["#000000", "#F2E3CC", "#FF8A4D"], "zeel":["#000000", "#EFE9FF", "#B38BD1"], "safelight":["#000000", "#F2D9DC", "#FF4D6A"], "ocean":["#000000", "#E6F7FF", "#38BDF8"], "nyctrophilia":["#000000", "#F6D7D4", "#EA5562"], "toxic":["#000000", "#E5EAE1", "#06F4B9"], "caelus":["#0F0F0F", "#F4DECD", "#EF934D"], "bruise":["#130C19", "#E9DCF0", "#C8DC4C"], "oxblood":["#110606", "#EADFCA", "#DCCDAA"], "verdigris":["#0B1411", "#D6E9DF", "#4DB8A0"], "mothwing":["#14110E", "#EADDC6", "#BBA37F"], "sodium":["#0F0B14", "#F3E5CC", "#FFA23A"], "cryo":["#06101A", "#E1F0FA", "#FF3D5E"], "chlorine":["#04141A", "#D6F7F5", "#52F0E0"], "saltflat":["#17121B", "#EFE3D8", "#F0A77A"], "toxictar":["#090A07", "#E2E4D0", "#B8F53A"], "blacklight":["#090514", "#ECE0FF", "#A66BFF"], "kiln":["#171412", "#EADFD0", "#DE8458"], "orchid":["#170C18", "#F8E8F2", "#FF8FD0"], "opal":["#0A0C11", "#E4EAF2", "#78E8D8"], "morgue":["#090D0D", "#E3F3EE", "#A8F0DC"], "fogglass":["#14181D", "#DFE5EA", "#98BACE"], "rangoli":["#0E0B1B", "#F3E8D8", "#F6B93B"], "peat":["#131010", "#E0D5C6", "#D79A48"], "plasma":["#06030E", "#EFE6FF", "#FF4FD8"], "lichen":["#10120E", "#DFE3D2", "#BCCAA0"], "deadchannel":["#0D0D10", "#D2D2D8", "#FF3D71"], "8-bit":["#040404", "#EFE5E7", "#FE39DC"], "abyss":["#000614", "#E2E9F0", "#8593FD"], "acid-house":["#060600", "#E8E9E0", "#F73CED"], "amber-crt":["#0E0501", "#EEE6E0", "#F17634"], "ambient":["#0B181C", "#E0EAED", "#C6B2EA"], "arcade":["#030303", "#EFE5E7", "#FE32E3"], "arcade-carpet":["#020113", "#E6E7F0", "#FE2FE7"], "ash":["#171A1C", "#D5DADB", "#A0B2BC"], "atuel":["#0A1126", "#E1E7F5", "#99B6F2"], "aurora":["#000506", "#DFEAEA", "#B77BFE"], "autumn":["#15130F", "#F3E9D8", "#E8A33D"], "berlin-club":["#020202", "#EFE5E7", "#E25BF1"], "bioluminescent":["#00070A", "#DFEAEC", "#A586FD"], "bjork":["#181410", "#E6D8C3", "#A68866"], "bjork-material":["#181410", "#F5EFE5", "#A68866"], "black-hole":["#010101", "#EFE5E7", "#C47CE1"], "bladerunner":["#17031D", "#F48CE3", "#FF4FD8"], "blood-moon":["#0A0000", "#F0E5E4", "#FF53A8"], "bluefish":["#0C1318", "#D2DEE3", "#68B5C2"], "blues":["#010919", "#E3E8F0", "#998BFF"], "bubblegum":["#1B0412", "#EEE5EA", "#FB8FF6"], "cafecito":["#2C2B2B", "#E6DFD6", "#9C5D33"], "candy":["#1C0712", "#EFE5E9", "#FF93E1"], "cathode":["#000708", "#DFEAEB", "#16BB77"], "chillwave":["#01151B", "#E0EAED", "#D68FE4"], "chiptune":["#030819", "#E4E8F0", "#FC29F3"], "city-783":["#181A1F", "#B9BEC6", "#AD2222"], "coral-reef":["#000A0C", "#DFEAEB", "#FE4FB6"], "cotton-candy":["#191125", "#E9E6EF", "#E1A4ED"], "cream":["#161311", "#E6DFD3", "#A2B574"], "cream-autumn":["#161311", "#DCD8CD", "#E5C799"], "creamy-forest":["#1C1E1A", "#F4F6EB", "#A2B08D"], "crimson-blood":["#1A1214", "#F4EBE0", "#E02030"], "cyberpunk":["#0A0D14", "#D8E0FF", "#C4A82E"], "darkwave":["#04020B", "#E9E6EF", "#C773F7"], "dawn":["#200E0E", "#F0E5E4", "#FE98CA"], "deep-space":["#000208", "#E2E9F0", "#A486FD"], "desert":["#140801", "#EEE6E0", "#F06E85"], "dim":["#30272B", "#BCB8BA", "#D8A657"], "disco":["#110110", "#EDE5EC", "#FF3CD7"], "dreampop":["#131423", "#E6E7F0", "#CDACF8"], "drum-and-bass":["#000702", "#E1EAE5", "#B77BFE"], "dubstep":["#040112", "#E7E7F0", "#AC82FF"], "dusk":["#0E0821", "#E7E7F0", "#C98FFF"], "dusky":["#13111A", "#E2DEEA", "#D85D7B"], "echo":["#30272B", "#BCB8BA", "#F38B58"], "ember":["#110402", "#F0E5E2", "#FE5C8C"], "espresso":["#0B0402", "#EFE6E1", "#DF7E81"], "espresso-cream":["#1A120B", "#EDE0D4", "#E29578"], "everforest-material":["#161616", "#D3C6AA", "#A7C080"], "evergreen":["#101913", "#A1AF9C", "#4A9A68"], "evie":["#121110", "#E2D1C1", "#D4AB7B"], "firefly":["#020300", "#E7E9E0", "#FE6A27"], "flare":["#2F2A2A", "#C9C8C8", "#EE9142"], "funk":["#150400", "#EFE6E1", "#EE54DE"], "galaxy":["#010111", "#E5E8F0", "#CE6AFC"], "glacier":["#010F18", "#E0EAEE", "#98BFFE"], "glitchcore":["#000507", "#DFEAEB", "#DF57FF"], "golden-brown":["#0F0B05", "#C3A983", "#C3A983"], "goth":["#060108", "#ECE5ED", "#DC6ADF"], "grape":["#090215", "#E9E6EF", "#B27EFE"], "grime":["#02060A", "#E1E9EF", "#DB64ED"], "grunge":["#0D0802", "#ECE7DF", "#FE838C"], "gruvbox-material":["#282828", "#DDC7A1", "#A9B665"], "hacker":["#000802", "#E3EAE4", "#12BB7C"], "hazard":["#050300", "#EBE8DF", "#FD6178"], "herons":["#3C3434", "#D0C8C6", "#C4DC4F"], "hilltop":["#27150D", "#F2E6D8", "#F2A65A"], "hong-kong-rain":["#00080A", "#DFEAEB", "#FA4DC8"], "house":["#110402", "#F0E5E3", "#F451D3"], "hyperpop":["#150114", "#EDE5EC", "#E949FF"], "industrial":["#090502", "#EDE7DF", "#F9667F"], "jazz-club":["#0E0301", "#EFE6E1", "#FD8295"], "jellyfish":["#00040E", "#E1E9EF", "#D06AFA"], "jungle":["#000B01", "#E3EAE3", "#FF6362"], "just-gruvbox":["#282828", "#DDC7A1", "#7DAEA3"], "kanagawa-kasumi":["#1A2026", "#D9D1BA", "#D9A78B"], "kemuri":["#242120", "#E5DEC9", "#CB9168"], "kemuri-hokkaido":["#141211", "#B19F8D", "#CBAA7F"], "kemuri-koke":["#242120", "#E5DEC9", "#8BA37E"], "kemuri-lime":["#23221A", "#F3F3F2", "#C1B98B"], "kemuri-nord":["#1A1D23", "#F2F2F3", "#869EC6"], "kemuri-rose":["#1B1A23", "#F2F2F3", "#918BC1"], "kemuri-rust":["#231F1A", "#F3F2F2", "#C1A88B"], "kemuri-susu":["#1E1D1B", "#F0EDE6", "#CABAAA"], "kemuri-tsushima":["#231C1A", "#F3F2F2", "#C1988B"], "lagoon":["#000B0A", "#DFEBE9", "#EA63C7"], "laser-tag":["#020202", "#EFE5E7", "#FF20F1"], "last-call":["#0B1D20", "#94B3B5", "#00C6C2"], "lemonade":["#0C0900", "#E9E8DF", "#FB4DC6"], "lofi":["#1F160F", "#EEE6E0", "#D496C9"], "macaron":["#18181A", "#D4D4D4", "#E5B4E2"], "mainframe":["#000408", "#E1E9EF", "#B87BFD"], "mars":["#140201", "#F0E5E2", "#F6668E"], "matcha":["#050C02", "#E4EAE2", "#F1735A"], "matecito":["#1E2320", "#D3CDC3", "#8DA383"], "metal":["#020202", "#EFE5E7", "#FF5C89"], "miami-night":["#0B0113", "#EAE6EE", "#EC4DF0"], "midnight":["#010210", "#E4E8F0", "#AF80FD"], "mint":["#000D06", "#E1EBE6", "#D676CB"], "monoforest":["#141615", "#D8DAD8", "#AEB2AF"], "murata":["#1A1B1C", "#CDC5BD", "#DB6D6D"], "mushroom":["#080312", "#E9E6EF", "#D06FEE"], "nebula":["#040112", "#E7E7F0", "#B77BFE"], "neon-tokyo":["#0B000F", "#ECE5ED", "#F63DEF"], "neon-vegas":["#0A0006", "#EEE5EA", "#FE26EF"], "neon-wave":["#0A0A12", "#E6E6F0", "#FF2BD6"], "noir":["#171717", "#CCD0CF", "#F25623"], "noir-rain":["#02090E", "#E0EAEE", "#FE664F"], "nordic":["#272B36", "#9AA5B6", "#73899E"], "outrun":["#06001F", "#E7E7F0", "#F146EF"], "penguins":["#181717", "#D1CDCC", "#8C8386"], "penguins-material":["#2B282A", "#A39C96", "#B5A273"], "phonk":["#0A0101", "#F0E5E4", "#FF5E7E"], "pinball":["#0D0202", "#F0E5E4", "#FE47C8"], "pink-crimson":["#1A1214", "#E8AEB6", "#E02030"], "plasma-arc":["#00020E", "#E3E8F0", "#E74DFE"], "poison":["#000500", "#E4EAE2", "#E550FE"], "polaroid":["#19120D", "#EEE6E0", "#E08FC7"], "punk":["#050303", "#EFE5E7", "#FE49C2"], "racing":["#050303", "#EFE5E7", "#FE42D1"], "radioactive":["#020500", "#E6E9E1", "#AAA300"], "rainforest":["#000900", "#E3EAE3", "#FE6651"], "rebellion":["#1F1819", "#F5ECE8", "#FF382E"], "reggae":["#010900", "#E4EAE2", "#FC4CC4"], "retrowave":["#110016", "#ECE5ED", "#F945D9"], "rose-pine":["#191724", "#E0DEF4", "#C4A7E7"], "sakura":["#17080F", "#EFE5E9", "#FA7FB5"], "sakura-mochi":["#0B0D11", "#F0B7CA", "#F23888"], "shien":["#15131B", "#BFB3DB", "#9B8BC1"], "shinonome":["#1A1D20", "#EBCFB2", "#D5ACA9"], "shoegaze":["#161423", "#E7E7F0", "#DEA5F0"], "solar-flare":["#140200", "#EFE5E2", "#FE5E86"], "soul":["#160605", "#F0E5E3", "#F97ACC"], "stealth":["#000405", "#DFEAEB", "#A88AEA"], "supernova":["#0D0000", "#F0E5E3", "#FE39DD"], "swamp":["#050700", "#E7E9E0", "#FA695D"], "synthwave":["#0C031F", "#E8E6EF", "#D563FE"], "techno":["#020202", "#EFE5E7", "#D368F7"], "tecito":["#2E2523", "#F1F1EF", "#E8E0B6"], "terminal-blue":["#000412", "#E3E8F0", "#7F95FE"], "terminal-green":["#010301", "#E3EAE3", "#37BD1D"], "trance":["#00071A", "#E2E9F0", "#B080FD"], "trap":["#04020B", "#E9E6EF", "#EA53ED"], "tropical":["#000D0D", "#DFEAEA", "#FE48C2"], "tundra":["#0A1316", "#E0EAED", "#CBAEF3"], "ultraviolet":["#090119", "#E9E6EF", "#C274FF"], "vaporwave":["#150B24", "#E9E6EF", "#EC9DEE"], "vhs":["#030915", "#E3E8F0", "#DB85F8"], "volcano":["#0D0000", "#F0E5E4", "#FE5C90"], "watermelon":["#010A03", "#E3EAE4", "#FF53A8"], "xavier":["#1D292A", "#F2E6D8", "#F4A06A"]};
     function themeLabel(name) {
       if (THEME_LABELS[name]) return THEME_LABELS[name];
       return name.split('-').map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
@@ -47,6 +48,8 @@
         b.setAttribute('aria-pressed', 'false');
         b.setAttribute('aria-label', label);
         b.title = label;
+        var swv = THEME_SWATCHES[name];
+        if (swv) { b.style.setProperty('--sw-bg', swv[0]); b.style.setProperty('--sw-fg', swv[1]); b.style.setProperty('--sw-ink', swv[2]); }
         b.innerHTML = '<i></i><span></span>';
         b.querySelector('span').textContent = label;
         themeGroup.appendChild(b);
@@ -159,7 +162,7 @@
       if (window.__lenis) window.__lenis.stop();
       panel.focus({ preventScroll: true });
       requestAnimationFrame(function() {
-        if (isOpen()) { resetSchemeFilter(); revealScheme(); panel.focus({ preventScroll: true }); }
+        if (isOpen()) { browseSchemes(false); panel.focus({ preventScroll: true }); }
       });
     }
 
@@ -174,6 +177,7 @@
       root.classList.remove('settings-open');
       panel.style.removeProperty('--cs-drag-y');
       panel.style.removeProperty('--cs-kb');
+      panel.classList.remove('is-browsing');
       if (schemeSearch) schemeSearch.blur();
       if (window.__lenis) window.__lenis.start();
       if (returnFocus !== false) btn.focus({ preventScroll: true });
@@ -292,23 +296,28 @@
     setWeight(load('rweight') || 'regular', false);
     paintSize();
 
-    /* Scheme filter + current-theme pin (mobile panel redesign). The scheme
-       list scrolls on its own, so its gestures must never start the sheet's
-       drag-to-close; the search lifts the sheet above the on-screen keyboard. */
+    /* Scheme browse view + current-theme preview (panel redesign v2).
+       Main view stays roomy; themes live in their own browse view with a
+       search field and tall preview cards. The whole sheet body scrolls
+       (no nested scroller), so drag-to-close works from the body top. */
     var schemeList = panel.querySelector('.cs-themes');
     var schemeSearch = panel.querySelector('.cs-search');
     var schemeCurrent = panel.querySelector('.cs-current');
-    var schemeEmpty = panel.querySelector('.cs-empty');
+    var schemeBack = panel.querySelector('.cs-back');
+    var schemeJump = panel.querySelector('.cs-jump');
+    var schemeCount = panel.querySelector('.cs-count');
+    var schemeBody = panel.querySelector('.cs-body');
+    var schemeTitle = panel.querySelector('.cs-title');
     function schemeNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
     function activeSchemeBtn() { return schemeList ? schemeList.querySelector('[aria-pressed="true"]') : null; }
     function syncSchemeCurrent() {
       if (!schemeCurrent || !schemeList) return;
       var b = activeSchemeBtn();
-      schemeCurrent.hidden = !b;
+      var strong = schemeCurrent.querySelector('strong');
+      if (strong) strong.textContent = b ? (b.getAttribute('aria-label') || b.dataset.themeChoice) : 'Choose a scheme';
       if (!b) return;
-      schemeCurrent.querySelector('span').textContent = b.getAttribute('aria-label') || b.dataset.themeChoice;
-      var ink = b.querySelector('i');
-      if (ink) schemeCurrent.querySelector('i').style.background = getComputedStyle(ink).backgroundColor;
+      var css = getComputedStyle(b);
+      ['--sw-bg', '--sw-fg', '--sw-ink'].forEach(function(v) { schemeCurrent.style.setProperty(v, css.getPropertyValue(v)); });
     }
     function filterSchemes() {
       if (!schemeSearch || !schemeList) return;
@@ -319,22 +328,26 @@
         b.hidden = !!q && schemeNorm((b.getAttribute('aria-label') || '') + ' ' + b.dataset.themeChoice).indexOf(q) < 0;
         if (!b.hidden) hits++;
       }
-      if (schemeEmpty) schemeEmpty.hidden = hits > 0 || !q;
+      if (schemeCount) schemeCount.textContent = !q ? hits + ' schemes, scroll for more' : (hits ? hits + ' of ' + schemeList.children.length + ' match' : 'No match. Try a shorter name.');
     }
     function revealScheme() {
       var b = activeSchemeBtn();
-      if (b && schemeList) schemeList.scrollTop = b.offsetTop - (schemeList.clientHeight - b.offsetHeight) / 2;
+      if (b && schemeBody) schemeBody.scrollTop += b.getBoundingClientRect().top - schemeBody.getBoundingClientRect().top - schemeBody.clientHeight / 2;
     }
-    function resetSchemeFilter() {
-      if (schemeSearch) schemeSearch.value = '';
-      filterSchemes(); syncSchemeCurrent();
-      if (schemeList) schemeList.scrollTop = 0;
+    function browseSchemes(on) {
+      panel.classList.toggle('is-browsing', !!on);
+      if (schemeTitle) schemeTitle.textContent = on ? 'Color scheme' : 'Customize';
+      if (schemeSearch) { schemeSearch.value = ''; schemeSearch.blur(); }
+      filterSchemes();
+      if (schemeBody) schemeBody.scrollTop = 0;
+      panel.style.removeProperty('--cs-kb');
     }
-    if (schemeSearch) schemeSearch.addEventListener('input', function() { filterSchemes(); if (schemeList) schemeList.scrollTop = 0; }, { signal: signal });
-    if (schemeCurrent) schemeCurrent.addEventListener('click', function() { resetSchemeFilter(); revealScheme(); var b = activeSchemeBtn(); if (b) b.focus({ preventScroll: true }); }, { signal: signal });
-    if (schemeList) ['touchstart', 'touchmove', 'pointerdown', 'pointermove'].forEach(function(type) {
-      schemeList.addEventListener(type, function(e) { e.stopPropagation(); }, { passive: true, signal: signal });
-    });
+    if (schemeCurrent) schemeCurrent.addEventListener('click', function() { browseSchemes(true); revealScheme(); if (schemeBack) schemeBack.focus({ preventScroll: true }); }, { signal: signal });
+    if (schemeBack) schemeBack.addEventListener('click', function() { browseSchemes(false); schemeCurrent.focus({ preventScroll: true }); if (schemeCurrent.scrollIntoView) schemeCurrent.scrollIntoView({ block: 'nearest' }); }, { signal: signal });
+    if (schemeBack) ['pointerdown', 'touchstart'].forEach(function(type) { schemeBack.addEventListener(type, function(e) { e.stopPropagation(); }, { passive: true, signal: signal }); });
+    if (schemeJump) schemeJump.addEventListener('click', function() { if (schemeSearch) schemeSearch.value = ''; filterSchemes(); revealScheme(); }, { signal: signal });
+    if (schemeSearch) schemeSearch.addEventListener('input', function() { filterSchemes(); if (schemeBody) schemeBody.scrollTop = 0; }, { signal: signal });
+    if (schemeSearch) schemeSearch.addEventListener('keydown', function(e) { if (e.key === 'Enter') schemeSearch.blur(); }, { signal: signal });
     var vv = window.visualViewport;
     function liftSheet() {
       var kb = (schemeSearch && document.activeElement === schemeSearch && vv) ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
