@@ -168,8 +168,9 @@ a filter search, and a pinned current-scheme chip that scrolls the active
 tile into view on open. Buttons are **built by `chapter-settings.js`** from
 `window.__THEMES__` — never hand-written in `page.html` — with `--sw-ink`
 swatch rules in `style.css`. The search lifts the sheet via `--cs-kb`
-(visualViewport) so the keyboard doesn't cover it. 179 schemes: 27 native +
-152 imported from OpenCode themes (`~/.config/opencode/themes/*.json` mapped
+(visualViewport) so the keyboard doesn't cover it. 167 schemes: 27 native +
+140 imported from OpenCode themes (12 lowest-contrast imports removed;
+`~/.config/opencode/themes/*.json` mapped
 onto the §1 tokens: bg/panel/element→bg/bg-elev, text/muted→fg/fg-dim,
 primary→accent, secondary→accent-2/link, error/warning/info→red/orange/cyan).
 
