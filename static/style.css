@@ -5010,12 +5010,24 @@ html.is-animating #swup.transition-content {
     display: none !important;
   }
   html body.chapter-page .chapter-bar {
-    background: transparent !important;
+    background: color-mix(in srgb, var(--bg-panel) 24%, transparent) !important;
+    /* Finalized bar fill: bg-panel at 24% over the clear-glass shell. */
     background-image: none !important;
     border-bottom: 0 !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: blur(8px) !important;
     backdrop-filter: blur(8px) !important;
+  }
+  /* Finalized bar buttons: background alphas dropped 78.4% relative from
+     stock (wash 13/4% -> 2.81/0.86%, sheen end 46% -> 9.94%, solid
+     74% -> 15.98%) so the chips read translucent over the clear bar. */
+  .chapter-page .chapter-bar-index,
+  .chapter-page .chapter-bar-arrow:not(.is-off),
+  .chapter-page .chapter-bar-tools {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--fg) 2.81%, transparent), color-mix(in srgb, var(--fg) 0.86%, transparent)),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.0108) 0%, rgba(255, 255, 255, 0.0032) 35%, color-mix(in srgb, var(--bg-panel) 9.94%, transparent) 100%),
+      color-mix(in srgb, var(--bg-panel) 15.98%, transparent);
   }
 }
 
