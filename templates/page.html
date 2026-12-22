@@ -139,70 +139,44 @@
 <div class="chapter-settings-scrim" id="chapter-settings-scrim" aria-hidden="true"></div>
 <section class="chapter-settings" id="chapter-settings" role="dialog" aria-modal="true" aria-label="Customize reading settings" aria-hidden="true" tabindex="-1">
   <div class="cs-head">
+    <span class="cs-grip" aria-hidden="true"></span>
     <span class="cs-title">Customize</span>
   </div>
-
   <div class="cs-body">
-    <div class="cs-group">
-      <div class="cs-label"><span>Font Weight</span></div>
+    <div class="cs-group cs-row">
+      <div class="cs-label">Weight</div>
       <div class="cs-weights" role="group" aria-label="Font weight">
         <button type="button" data-weight-choice="regular" aria-pressed="true">Regular</button>
         <button type="button" data-weight-choice="medium" aria-pressed="false">Medium</button>
         <button type="button" data-weight-choice="bold" aria-pressed="false">Bold</button>
       </div>
     </div>
-
-    <div class="cs-group">
-      <div class="cs-label"><span>Font Size</span></div>
+    <div class="cs-group cs-row">
+      <div class="cs-label">Size</div>
       <div class="cs-stepper" role="group" aria-label="Font size">
         <button type="button" class="cs-step" data-size-step="-5" aria-label="Decrease font size">&minus;</button>
         <output class="cs-step-value" id="cs-size-out" aria-live="polite">100%</output>
         <button type="button" class="cs-step" data-size-step="5" aria-label="Increase font size">+</button>
       </div>
     </div>
-
-    <div class="cs-group">
-      <div class="cs-label"><span>Font Style</span></div>
+    <div class="cs-group cs-row">
+      <div class="cs-label">Face</div>
       <div class="cs-faces" role="group" aria-label="Typeface">
         <button type="button" data-font-choice="maple"><b>Aa</b><span>Maple</span></button>
         <button type="button" data-font-choice="iosevka"><b>Aa</b><span>Iosevka</span></button>
         <button type="button" data-font-choice="pragmasevka"><b>Aa</b><span>Pragmasevka</span></button>
       </div>
     </div>
-
-    <div class="cs-group">
-      <div class="cs-label"><span>Color Schemes</span></div>
-      <div class="cs-themes" role="group" aria-label="Color scheme">
-        <button type="button" data-theme-choice="amber" aria-label="Amber" title="Amber"><i></i><span>Amber</span></button>
-        <button type="button" data-theme-choice="zeel" aria-label="Zeel" title="Zeel"><i></i><span>Zeel</span></button>
-        <button type="button" data-theme-choice="safelight" aria-label="Safelight" title="Safelight"><i></i><span>Safelight</span></button>
-        <button type="button" data-theme-choice="ocean" aria-label="Ocean Blue" title="Ocean Blue"><i></i><span>Ocean</span></button>
-        <button type="button" data-theme-choice="nyctrophilia" aria-label="Nyctrophilia" title="Nyctrophilia"><i></i><span>Nyctrophilia</span></button>
-        <button type="button" data-theme-choice="toxic" aria-label="Toxic" title="Toxic"><i></i><span>Toxic</span></button>
-        <button type="button" data-theme-choice="caelus" aria-label="Caelus" title="Caelus"><i></i><span>Caelus</span></button>
-        <button type="button" data-theme-choice="bruise" aria-label="Bruise" title="Bruise"><i></i><span>Bruise</span></button>
-        <button type="button" data-theme-choice="oxblood" aria-label="Oxblood &amp; Bone" title="Oxblood &amp; Bone"><i></i><span>Oxblood &amp; Bone</span></button>
-        <button type="button" data-theme-choice="verdigris" aria-label="Verdigris &amp; Copper" title="Verdigris &amp; Copper"><i></i><span>Verdigris &amp; Copper</span></button>
-        <button type="button" data-theme-choice="mothwing" aria-label="Moth Wing" title="Moth Wing"><i></i><span>Moth Wing</span></button>
-        <button type="button" data-theme-choice="sodium" aria-label="Sodium Vapor" title="Sodium Vapor"><i></i><span>Sodium Vapor</span></button>
-        <button type="button" data-theme-choice="cryo" aria-label="Cryo Wound" title="Cryo Wound"><i></i><span>Cryo Wound</span></button>
-        <button type="button" data-theme-choice="chlorine" aria-label="Chlorine" title="Chlorine"><i></i><span>Chlorine</span></button>
-        <button type="button" data-theme-choice="saltflat" aria-label="Salt Flat Dusk" title="Salt Flat Dusk"><i></i><span>Salt Flat Dusk</span></button>
-        <button type="button" data-theme-choice="toxictar" aria-label="Toxic Tar" title="Toxic Tar"><i></i><span>Toxic Tar</span></button>
-        <button type="button" data-theme-choice="blacklight" aria-label="Blacklight" title="Blacklight"><i></i><span>Blacklight</span></button>
-        <button type="button" data-theme-choice="kiln" aria-label="Kiln" title="Kiln"><i></i><span>Kiln</span></button>
-        <button type="button" data-theme-choice="orchid" aria-label="Orchid Mint" title="Orchid Mint"><i></i><span>Orchid Mint</span></button>
-        <button type="button" data-theme-choice="opal" aria-label="Opal Vein" title="Opal Vein"><i></i><span>Opal Vein</span></button>
-        <button type="button" data-theme-choice="morgue" aria-label="Morgue Light" title="Morgue Light"><i></i><span>Morgue Light</span></button>
-        <button type="button" data-theme-choice="fogglass" aria-label="Fogged Glass" title="Fogged Glass"><i></i><span>Fogged Glass</span></button>
-        <button type="button" data-theme-choice="rangoli" aria-label="Rangoli Night" title="Rangoli Night"><i></i><span>Rangoli Night</span></button>
-        <button type="button" data-theme-choice="peat" aria-label="Peat Smoke" title="Peat Smoke"><i></i><span>Peat Smoke</span></button>
-        <button type="button" data-theme-choice="plasma" aria-label="Plasma Globe" title="Plasma Globe"><i></i><span>Plasma Globe</span></button>
-        <button type="button" data-theme-choice="lichen" aria-label="Lichen" title="Lichen"><i></i><span>Lichen</span></button>
-        <button type="button" data-theme-choice="deadchannel" aria-label="Dead Channel" title="Dead Channel"><i></i><span>Dead Channel</span></button>
+    <div class="cs-group cs-schemes">
+      <div class="cs-scheme-head">
+        <div class="cs-label">Scheme</div>
+        <button type="button" class="cs-current" aria-label="Scroll to active scheme"><i></i><span></span></button>
       </div>
+      <input type="search" class="cs-search" placeholder="Filter schemes" aria-label="Filter color schemes" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <!-- Your builder fills this. Until it ships, keep your existing 27 buttons here. -->
+      <div class="cs-themes" role="group" aria-label="Color scheme"></div>
+      <p class="cs-empty" role="status" hidden>No scheme matches. Try a shorter name.</p>
     </div>
-
   </div>
 </section>
 

@@ -22,12 +22,36 @@
     var FONTS = ['maple', 'iosevka', 'pragmasevka'];
     var THEMES = (window.__THEMES__ && window.__THEMES__.length)
       ? window.__THEMES__.slice()
-      : ['amber', 'zeel', 'safelight', 'ocean', 'nyctrophilia', 'toxic', 'caelus'];
+      : ['amber', 'zeel', 'safelight', 'ocean', 'nyctrophilia', 'toxic', 'caelus', 'bruise', 'oxblood', 'verdigris', 'mothwing', 'sodium', 'cryo', 'chlorine', 'saltflat', 'toxictar', 'blacklight', 'kiln', 'orchid', 'opal', 'morgue', 'fogglass', 'rangoli', 'peat', 'plasma', 'lichen', 'deadchannel', '8-bit', 'abyss', 'acid-house', 'amber-crt', 'ambient', 'arcade', 'arcade-carpet', 'ash', 'atuel', 'aurora', 'autumn', 'berlin-club', 'bioluminescent', 'bjork', 'bjork-material', 'black-hole', 'bladerunner', 'blood-moon', 'bluefish', 'blues', 'bubblegum', 'cafecito', 'candy', 'cathode', 'chillwave', 'chiptune', 'city-783', 'coral-reef', 'cotton-candy', 'cream', 'cream-autumn', 'creamy-forest', 'crimson-blood', 'cyberpunk', 'darkwave', 'dawn', 'deep-space', 'desert', 'dim', 'disco', 'dreampop', 'drum-and-bass', 'dubstep', 'dusk', 'dusky', 'echo', 'ember', 'espresso', 'espresso-cream', 'everforest-material', 'evergreen', 'evie', 'firefly', 'flare', 'funk', 'galaxy', 'glacier', 'glitchcore', 'golden-brown', 'goth', 'grape', 'grime', 'grunge', 'gruvbox-material', 'hacker', 'hazard', 'herons', 'hilltop', 'hong-kong-rain', 'house', 'hyperpop', 'industrial', 'jazz-club', 'jellyfish', 'jungle', 'just-gruvbox', 'kanagawa-kasumi', 'kemuri', 'kemuri-hokkaido', 'kemuri-koke', 'kemuri-lime', 'kemuri-nord', 'kemuri-rose', 'kemuri-rust', 'kemuri-susu', 'kemuri-tsushima', 'lagoon', 'laser-tag', 'last-call', 'lemonade', 'lofi', 'macaron', 'mainframe', 'mars', 'matcha', 'matecito', 'metal', 'miami-night', 'midnight', 'mint', 'monoforest', 'murata', 'mushroom', 'nebula', 'neon-tokyo', 'neon-vegas', 'neon-wave', 'noir', 'noir-rain', 'nordic', 'outrun', 'penguins', 'penguins-material', 'phonk', 'pinball', 'pink-crimson', 'plasma-arc', 'poison', 'polaroid', 'punk', 'racing', 'radioactive', 'rainforest', 'rebellion', 'reggae', 'retrowave', 'rose-pine', 'sakura', 'sakura-mochi', 'shien', 'shinonome', 'shoegaze', 'solar-flare', 'soul', 'stealth', 'supernova', 'swamp', 'synthwave', 'techno', 'tecito', 'terminal-blue', 'terminal-green', 'trance', 'trap', 'tropical', 'tundra', 'ultraviolet', 'vaporwave', 'vhs', 'volcano', 'watermelon', 'xavier'];
     var WEIGHTS = {
       regular: { weight: '400', stroke: '0.35px' },
       medium: { weight: '400', stroke: '0.7px' },
       bold: { weight: '700', stroke: '0px' }
     };
+
+    /* Theme buttons are built from window.__THEMES__ (179 schemes — too many
+       to hand-write in the template). Swatch colours live in style.css as
+       --sw-ink rules keyed by data-theme-choice. */
+    var THEME_LABELS = {amber:'Amber', zeel:'Zeel', safelight:'Safelight', ocean:'Ocean Blue', nyctrophilia:'Nyctrophilia', toxic:'Toxic', caelus:'Caelus', bruise:'Bruise', oxblood:'Oxblood & Bone', verdigris:'Verdigris & Copper', mothwing:'Moth Wing', sodium:'Sodium Vapor', cryo:'Cryo Wound', chlorine:'Chlorine', saltflat:'Salt Flat Dusk', toxictar:'Toxic Tar', blacklight:'Blacklight', kiln:'Kiln', orchid:'Orchid Mint', opal:'Opal Vein', morgue:'Morgue Light', fogglass:'Fogged Glass', rangoli:'Rangoli Night', peat:'Peat Smoke', plasma:'Plasma Globe', lichen:'Lichen', deadchannel:'Dead Channel'};
+    function themeLabel(name) {
+      if (THEME_LABELS[name]) return THEME_LABELS[name];
+      return name.split('-').map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+    }
+    var themeGroup = panel.querySelector('.cs-themes');
+    if (themeGroup && !themeGroup.querySelector('[data-theme-choice]')) {
+      THEMES.forEach(function(name) {
+        var b = document.createElement('button');
+        var label = themeLabel(name);
+        b.type = 'button';
+        b.dataset.themeChoice = name;
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', label);
+        b.title = label;
+        b.innerHTML = '<i></i><span></span>';
+        b.querySelector('span').textContent = label;
+        themeGroup.appendChild(b);
+      });
+    }
 
     var fontBtns = panel.querySelectorAll('[data-font-choice]');
     var themeBtns = panel.querySelectorAll('[data-theme-choice]');
@@ -91,6 +115,7 @@
         store('theme', name);
         try { sessionStorage.setItem('theme-manual', '1'); sessionStorage.setItem('theme-session', name); } catch (e) {}
         paintTheme(name);
+        syncSchemeCurrent();
         if (announce) document.dispatchEvent(new Event('themechange'));
       });
     }
@@ -134,7 +159,7 @@
       if (window.__lenis) window.__lenis.stop();
       panel.focus({ preventScroll: true });
       requestAnimationFrame(function() {
-        if (isOpen()) panel.focus({ preventScroll: true });
+        if (isOpen()) { resetSchemeFilter(); revealScheme(); panel.focus({ preventScroll: true }); }
       });
     }
 
@@ -148,6 +173,8 @@
       btn.setAttribute('aria-expanded', 'false');
       root.classList.remove('settings-open');
       panel.style.removeProperty('--cs-drag-y');
+      panel.style.removeProperty('--cs-kb');
+      if (schemeSearch) schemeSearch.blur();
       if (window.__lenis) window.__lenis.start();
       if (returnFocus !== false) btn.focus({ preventScroll: true });
     }
@@ -264,6 +291,62 @@
     setTheme(root.getAttribute('data-theme') || load('theme') || 'nyctrophilia', false);
     setWeight(load('rweight') || 'regular', false);
     paintSize();
+
+    /* Scheme filter + current-theme pin (mobile panel redesign). The scheme
+       list scrolls on its own, so its gestures must never start the sheet's
+       drag-to-close; the search lifts the sheet above the on-screen keyboard. */
+    var schemeList = panel.querySelector('.cs-themes');
+    var schemeSearch = panel.querySelector('.cs-search');
+    var schemeCurrent = panel.querySelector('.cs-current');
+    var schemeEmpty = panel.querySelector('.cs-empty');
+    function schemeNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function activeSchemeBtn() { return schemeList ? schemeList.querySelector('[aria-pressed="true"]') : null; }
+    function syncSchemeCurrent() {
+      if (!schemeCurrent || !schemeList) return;
+      var b = activeSchemeBtn();
+      schemeCurrent.hidden = !b;
+      if (!b) return;
+      schemeCurrent.querySelector('span').textContent = b.getAttribute('aria-label') || b.dataset.themeChoice;
+      var ink = b.querySelector('i');
+      if (ink) schemeCurrent.querySelector('i').style.background = getComputedStyle(ink).backgroundColor;
+    }
+    function filterSchemes() {
+      if (!schemeSearch || !schemeList) return;
+      var q = schemeNorm(schemeSearch.value);
+      var hits = 0;
+      for (var i = 0; i < schemeList.children.length; i++) {
+        var b = schemeList.children[i];
+        b.hidden = !!q && schemeNorm((b.getAttribute('aria-label') || '') + ' ' + b.dataset.themeChoice).indexOf(q) < 0;
+        if (!b.hidden) hits++;
+      }
+      if (schemeEmpty) schemeEmpty.hidden = hits > 0 || !q;
+    }
+    function revealScheme() {
+      var b = activeSchemeBtn();
+      if (b && schemeList) schemeList.scrollTop = b.offsetTop - (schemeList.clientHeight - b.offsetHeight) / 2;
+    }
+    function resetSchemeFilter() {
+      if (schemeSearch) schemeSearch.value = '';
+      filterSchemes(); syncSchemeCurrent();
+      if (schemeList) schemeList.scrollTop = 0;
+    }
+    if (schemeSearch) schemeSearch.addEventListener('input', function() { filterSchemes(); if (schemeList) schemeList.scrollTop = 0; }, { signal: signal });
+    if (schemeCurrent) schemeCurrent.addEventListener('click', function() { resetSchemeFilter(); revealScheme(); var b = activeSchemeBtn(); if (b) b.focus({ preventScroll: true }); }, { signal: signal });
+    if (schemeList) ['touchstart', 'touchmove', 'pointerdown', 'pointermove'].forEach(function(type) {
+      schemeList.addEventListener(type, function(e) { e.stopPropagation(); }, { passive: true, signal: signal });
+    });
+    var vv = window.visualViewport;
+    function liftSheet() {
+      var kb = (schemeSearch && document.activeElement === schemeSearch && vv) ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+      panel.style.setProperty('--cs-kb', kb + 'px');
+    }
+    if (vv) {
+      vv.addEventListener('resize', liftSheet, { signal: signal });
+      vv.addEventListener('scroll', liftSheet, { signal: signal });
+    }
+    if (schemeSearch) schemeSearch.addEventListener('blur', liftSheet, { signal: signal });
+    syncSchemeCurrent();
+    filterSchemes();
 
     btn.addEventListener('click', function(e) {
       e.stopPropagation();

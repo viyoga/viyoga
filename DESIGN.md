@@ -160,6 +160,19 @@ resting at opacity 0.5 and going to 1 on hover (sheen sweeps via
 `background-position`). Skipped entirely under
 `prefers-reduced-motion`. Static diagonal sheen lives on the same overlay.
 
+**Mobile reading panel** (`#chapter-settings`, ≤768px chapter pages): bottom
+sheet with a square drag grip; weight/size/face are compact labelled rows so
+the scheme picker gets the height. Schemes are a 3-column tile grid with its
+own scroll (`touch-action: pan-y`; its gestures never start drag-to-close),
+a filter search, and a pinned current-scheme chip that scrolls the active
+tile into view on open. Buttons are **built by `chapter-settings.js`** from
+`window.__THEMES__` — never hand-written in `page.html` — with `--sw-ink`
+swatch rules in `style.css`. The search lifts the sheet via `--cs-kb`
+(visualViewport) so the keyboard doesn't cover it. 179 schemes: 27 native +
+152 imported from OpenCode themes (`~/.config/opencode/themes/*.json` mapped
+onto the §1 tokens: bg/panel/element→bg/bg-elev, text/muted→fg/fg-dim,
+primary→accent, secondary→accent-2/link, error/warning/info→red/orange/cyan).
+
 **Grid canvas** (`static/js/grid.js`): interactive spring grid, 55px
 spacing, mouse ripple + hover bloom. Reads `--grid-*` vars live and
 re-reads on `themechange`. First frame adds `html.grid-live`, fading out
@@ -226,8 +239,9 @@ listeners in `typing.js`.
 
 1. Copy a `[data-theme]` block, define **every** token in §1 (missing
    tokens silently inherit the previous theme — the classic bug).
-2. Add the name to: boot-script list in `base.html`, `theme.js` VALID,
-   theme menu buttons.
+2. Add the name to: boot-script list in `base.html`, `theme.js` VALID.
+   (Mobile panel buttons build themselves from that list; add a `--sw-ink`
+   rule for the new choice in the `.cs-themes` swatch block.)
 3. Add matching `--cat-*` ramp (dark tail → light ears, one hue).
 4. Update `site.webmanifest` colors only if changing the default.
 5. Rebuild (`zola build`), serve `public/`, screenshot every theme.
