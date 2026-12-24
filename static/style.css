@@ -2167,7 +2167,7 @@ body.reading .chapter-body {
 
   .cs-head {
     flex: 0 0 auto; position: relative; display: flex; align-items: center; gap: 16px;
-    min-height: 76px; box-sizing: border-box; padding: 20px 20px 8px;
+    min-height: 64px; box-sizing: border-box; padding: 14px 20px 8px;
     border-bottom: 1px solid var(--cs-hair);
     touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none;
   }
@@ -2178,10 +2178,16 @@ body.reading .chapter-body {
     scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent;
     padding: 0 20px calc(24px + env(safe-area-inset-bottom, 0px));
   }
+  /* Main view fits the sheet — no scrolling there. Browse view (themes)
+     keeps scrolling via .cs-body overflow + .is-browsing height. */
+  .chapter-settings:not(.is-browsing) { height: auto; }
+  @media (min-height: 600px) {
+    .chapter-settings:not(.is-browsing) .cs-body { overflow-y: hidden; }
+  }
   .cs-browse, .cs-back, .is-browsing .cs-main { display: none; }
   .is-browsing .cs-browse { display: block; }
   .is-browsing .cs-back { display: block; }
-  .cs-group { padding: 22px 0; }
+  .cs-group { padding: 18px 0; }
   .cs-group + .cs-group { border-top: 1px solid var(--cs-hair); }
   .cs-label { margin: 0 0 14px; font-size: .75rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-dim); }
 
@@ -6300,57 +6306,6 @@ html[data-theme="deadchannel"] {
 }
 
 /* ── OpenCode theme imports (152) ── */
-/* ── 8-bit (OpenCode import) ── */
-html[data-theme="8-bit"] {
-  --bg: #040404;
-  --bg-elev: #020202;
-  --fg: #EFE5E7;
-  --fg-dim: color-mix(in srgb, #EFE5E7 72%, #040404);
-  --accent: #FE39DC;
-  --accent-2: #F87AE0;
-  --glass: color-mix(in srgb, #020202 55%, transparent);
-  --glass-hi: color-mix(in srgb, #020202 62%, transparent);
-  --line: color-mix(in srgb, #FE39DC 18%, transparent);
-  --line-hi: color-mix(in srgb, #FE39DC 46%, transparent);
-  --sheen: color-mix(in srgb, #FE39DC 8%, transparent);
-  --grid: color-mix(in srgb, #FE39DC 7%, transparent);
-  --glow: rgba(28, 27, 27, 0.3);
-  --halo-a: rgba(28, 27, 27, 0.16);
-  --halo-b: rgba(248, 122, 224, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #020202;
-  --bg-panel-alt: color-mix(in srgb, #020202 45%, #040404);
-  --bg-glow: color-mix(in srgb, #1C1B1B 22%, #040404);
-  --bg-core: #040404;
-  --fg-muted: color-mix(in srgb, #EFE5E7 55%, #040404);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EFE5E7;
-  --accent-soft: #FE39DC;
-  --accent-dim: color-mix(in srgb, #FE39DC 45%, #040404);
-  --link: #F87AE0;
-  --link-hover: #EFE5E7;
-  --focus-ring: #FE39DC;
-  --grid-fade: #040404;
-  --grid-line: color-mix(in srgb, #FE39DC 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F87AE0 30%, transparent);
-  --bar-a: #FE39DC;
-  --bar-b: #F87AE0;
-  --bar-c: #EFE5E7;
-  --orange: #F87AE0;
-  --orange-deep: color-mix(in srgb, #F87AE0 55%, #040404);
-  --red: #FE4335;
-  --red-deep: color-mix(in srgb, #FE4335 55%, #040404);
-  --cyan: #4B7BFD;
-  --cyan-deep: color-mix(in srgb, #4B7BFD 55%, #040404);
-  --yellow: #F87AE0;
-  --cat-dark: color-mix(in srgb, #FE39DC 30%, #040404);
-  --cat-mid: color-mix(in srgb, #FE39DC 60%, #040404);
-  --cat-base: #FE39DC;
-  --cat-light: #F87AE0;
-}
-
 /* ── abyss (OpenCode import) ── */
 html[data-theme="abyss"] {
   --bg: #000614;
@@ -6402,108 +6357,6 @@ html[data-theme="abyss"] {
   --cat-light: #A8B4F8;
 }
 
-/* ── acid-house (OpenCode import) ── */
-html[data-theme="acid-house"] {
-  --bg: #060600;
-  --bg-elev: #030300;
-  --fg: #E8E9E0;
-  --fg-dim: color-mix(in srgb, #E8E9E0 72%, #060600);
-  --accent: #F73CED;
-  --accent-2: #F17EE8;
-  --glass: color-mix(in srgb, #030300 55%, transparent);
-  --glass-hi: color-mix(in srgb, #030300 62%, transparent);
-  --line: color-mix(in srgb, #F73CED 18%, transparent);
-  --line-hi: color-mix(in srgb, #F73CED 46%, transparent);
-  --sheen: color-mix(in srgb, #F73CED 8%, transparent);
-  --grid: color-mix(in srgb, #F73CED 7%, transparent);
-  --glow: rgba(29, 29, 22, 0.3);
-  --halo-a: rgba(29, 29, 22, 0.16);
-  --halo-b: rgba(241, 126, 232, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #030300;
-  --bg-panel-alt: color-mix(in srgb, #030300 45%, #060600);
-  --bg-glow: color-mix(in srgb, #1D1D16 22%, #060600);
-  --bg-core: #060600;
-  --fg-muted: color-mix(in srgb, #E8E9E0 55%, #060600);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E8E9E0;
-  --accent-soft: #F73CED;
-  --accent-dim: color-mix(in srgb, #F73CED 45%, #060600);
-  --link: #F17EE8;
-  --link-hover: #E8E9E0;
-  --focus-ring: #F73CED;
-  --grid-fade: #060600;
-  --grid-line: color-mix(in srgb, #F73CED 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F17EE8 30%, transparent);
-  --bar-a: #F73CED;
-  --bar-b: #F17EE8;
-  --bar-c: #E8E9E0;
-  --orange: #F17EE8;
-  --orange-deep: color-mix(in srgb, #F17EE8 55%, #060600);
-  --red: #A99206;
-  --red-deep: color-mix(in srgb, #A99206 55%, #060600);
-  --cyan: #008ED8;
-  --cyan-deep: color-mix(in srgb, #008ED8 55%, #060600);
-  --yellow: #F17EE8;
-  --cat-dark: color-mix(in srgb, #F73CED 30%, #060600);
-  --cat-mid: color-mix(in srgb, #F73CED 60%, #060600);
-  --cat-base: #F73CED;
-  --cat-light: #F17EE8;
-}
-
-/* ── amber-crt (OpenCode import) ── */
-html[data-theme="amber-crt"] {
-  --bg: #0E0501;
-  --bg-elev: #070301;
-  --fg: #EEE6E0;
-  --fg-dim: color-mix(in srgb, #EEE6E0 72%, #0E0501);
-  --accent: #F17634;
-  --accent-2: #F0A175;
-  --glass: color-mix(in srgb, #070301 55%, transparent);
-  --glass-hi: color-mix(in srgb, #070301 62%, transparent);
-  --line: color-mix(in srgb, #F17634 18%, transparent);
-  --line-hi: color-mix(in srgb, #F17634 46%, transparent);
-  --sheen: color-mix(in srgb, #F17634 8%, transparent);
-  --grid: color-mix(in srgb, #F17634 7%, transparent);
-  --glow: rgba(36, 28, 23, 0.3);
-  --halo-a: rgba(36, 28, 23, 0.16);
-  --halo-b: rgba(240, 161, 117, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #070301;
-  --bg-panel-alt: color-mix(in srgb, #070301 45%, #0E0501);
-  --bg-glow: color-mix(in srgb, #241C17 22%, #0E0501);
-  --bg-core: #0E0501;
-  --fg-muted: color-mix(in srgb, #EEE6E0 55%, #0E0501);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EEE6E0;
-  --accent-soft: #F17634;
-  --accent-dim: color-mix(in srgb, #F17634 45%, #0E0501);
-  --link: #F0A175;
-  --link-hover: #EEE6E0;
-  --focus-ring: #F17634;
-  --grid-fade: #0E0501;
-  --grid-line: color-mix(in srgb, #F17634 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F0A175 30%, transparent);
-  --bar-a: #F17634;
-  --bar-b: #F0A175;
-  --bar-c: #EEE6E0;
-  --orange: #F0A175;
-  --orange-deep: color-mix(in srgb, #F0A175 55%, #0E0501);
-  --red: #AF5408;
-  --red-deep: color-mix(in srgb, #AF5408 55%, #0E0501);
-  --cyan: #C07006;
-  --cyan-deep: color-mix(in srgb, #C07006 55%, #0E0501);
-  --yellow: #F0A175;
-  --cat-dark: color-mix(in srgb, #F17634 30%, #0E0501);
-  --cat-mid: color-mix(in srgb, #F17634 60%, #0E0501);
-  --cat-base: #F17634;
-  --cat-light: #F0A175;
-}
-
 /* ── ambient (OpenCode import) ── */
 html[data-theme="ambient"] {
   --bg: #0B181C;
@@ -6553,108 +6406,6 @@ html[data-theme="ambient"] {
   --cat-mid: color-mix(in srgb, #C6B2EA 60%, #0B181C);
   --cat-base: #C6B2EA;
   --cat-light: #D0C7EB;
-}
-
-/* ── arcade-carpet (OpenCode import) ── */
-html[data-theme="arcade-carpet"] {
-  --bg: #020113;
-  --bg-elev: #01010A;
-  --fg: #E6E7F0;
-  --fg-dim: color-mix(in srgb, #E6E7F0 72%, #020113);
-  --accent: #FE2FE7;
-  --accent-2: #F575EA;
-  --glass: color-mix(in srgb, #01010A 55%, transparent);
-  --glass-hi: color-mix(in srgb, #01010A 62%, transparent);
-  --line: color-mix(in srgb, #FE2FE7 18%, transparent);
-  --line-hi: color-mix(in srgb, #FE2FE7 46%, transparent);
-  --sheen: color-mix(in srgb, #FE2FE7 8%, transparent);
-  --grid: color-mix(in srgb, #FE2FE7 7%, transparent);
-  --glow: rgba(25, 24, 41, 0.3);
-  --halo-a: rgba(25, 24, 41, 0.16);
-  --halo-b: rgba(245, 117, 234, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #01010A;
-  --bg-panel-alt: color-mix(in srgb, #01010A 45%, #020113);
-  --bg-glow: color-mix(in srgb, #191829 22%, #020113);
-  --bg-core: #020113;
-  --fg-muted: color-mix(in srgb, #E6E7F0 55%, #020113);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E6E7F0;
-  --accent-soft: #FE2FE7;
-  --accent-dim: color-mix(in srgb, #FE2FE7 45%, #020113);
-  --link: #F575EA;
-  --link-hover: #E6E7F0;
-  --focus-ring: #FE2FE7;
-  --grid-fade: #020113;
-  --grid-line: color-mix(in srgb, #FE2FE7 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F575EA 30%, transparent);
-  --bar-a: #FE2FE7;
-  --bar-b: #F575EA;
-  --bar-c: #E6E7F0;
-  --orange: #F575EA;
-  --orange-deep: color-mix(in srgb, #F575EA 55%, #020113);
-  --red: #FE3F4F;
-  --red-deep: color-mix(in srgb, #FE3F4F 55%, #020113);
-  --cyan: #6D71FE;
-  --cyan-deep: color-mix(in srgb, #6D71FE 55%, #020113);
-  --yellow: #F575EA;
-  --cat-dark: color-mix(in srgb, #FE2FE7 30%, #020113);
-  --cat-mid: color-mix(in srgb, #FE2FE7 60%, #020113);
-  --cat-base: #FE2FE7;
-  --cat-light: #F575EA;
-}
-
-/* ── arcade (OpenCode import) ── */
-html[data-theme="arcade"] {
-  --bg: #030303;
-  --bg-elev: #020202;
-  --fg: #EFE5E7;
-  --fg-dim: color-mix(in srgb, #EFE5E7 72%, #030303);
-  --accent: #FE32E3;
-  --accent-2: #F876E5;
-  --glass: color-mix(in srgb, #020202 55%, transparent);
-  --glass-hi: color-mix(in srgb, #020202 62%, transparent);
-  --line: color-mix(in srgb, #FE32E3 18%, transparent);
-  --line-hi: color-mix(in srgb, #FE32E3 46%, transparent);
-  --sheen: color-mix(in srgb, #FE32E3 8%, transparent);
-  --grid: color-mix(in srgb, #FE32E3 7%, transparent);
-  --glow: rgba(27, 26, 26, 0.3);
-  --halo-a: rgba(27, 26, 26, 0.16);
-  --halo-b: rgba(248, 118, 229, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #020202;
-  --bg-panel-alt: color-mix(in srgb, #020202 45%, #030303);
-  --bg-glow: color-mix(in srgb, #1B1A1A 22%, #030303);
-  --bg-core: #030303;
-  --fg-muted: color-mix(in srgb, #EFE5E7 55%, #030303);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EFE5E7;
-  --accent-soft: #FE32E3;
-  --accent-dim: color-mix(in srgb, #FE32E3 45%, #030303);
-  --link: #F876E5;
-  --link-hover: #EFE5E7;
-  --focus-ring: #FE32E3;
-  --grid-fade: #030303;
-  --grid-line: color-mix(in srgb, #FE32E3 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F876E5 30%, transparent);
-  --bar-a: #FE32E3;
-  --bar-b: #F876E5;
-  --bar-c: #EFE5E7;
-  --orange: #F876E5;
-  --orange-deep: color-mix(in srgb, #F876E5 55%, #030303);
-  --red: #FE423D;
-  --red-deep: color-mix(in srgb, #FE423D 55%, #030303);
-  --cyan: #2581FE;
-  --cyan-deep: color-mix(in srgb, #2581FE 55%, #030303);
-  --yellow: #F876E5;
-  --cat-dark: color-mix(in srgb, #FE32E3 30%, #030303);
-  --cat-mid: color-mix(in srgb, #FE32E3 60%, #030303);
-  --cat-base: #FE32E3;
-  --cat-light: #F876E5;
 }
 
 /* ── ash (OpenCode import) ── */
@@ -6759,57 +6510,6 @@ html[data-theme="atuel"] {
   --cat-light: #B4C9F3;
 }
 
-/* ── aurora (OpenCode import) ── */
-html[data-theme="aurora"] {
-  --bg: #000506;
-  --bg-elev: #000303;
-  --fg: #DFEAEA;
-  --fg-dim: color-mix(in srgb, #DFEAEA 72%, #000506);
-  --accent: #B77BFE;
-  --accent-2: #C6A5F6;
-  --glass: color-mix(in srgb, #000303 55%, transparent);
-  --glass-hi: color-mix(in srgb, #000303 62%, transparent);
-  --line: color-mix(in srgb, #B77BFE 18%, transparent);
-  --line-hi: color-mix(in srgb, #B77BFE 46%, transparent);
-  --sheen: color-mix(in srgb, #B77BFE 8%, transparent);
-  --grid: color-mix(in srgb, #B77BFE 7%, transparent);
-  --glow: rgba(22, 28, 29, 0.3);
-  --halo-a: rgba(22, 28, 29, 0.16);
-  --halo-b: rgba(198, 165, 246, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #000303;
-  --bg-panel-alt: color-mix(in srgb, #000303 45%, #000506);
-  --bg-glow: color-mix(in srgb, #161C1D 22%, #000506);
-  --bg-core: #000506;
-  --fg-muted: color-mix(in srgb, #DFEAEA 55%, #000506);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #DFEAEA;
-  --accent-soft: #B77BFE;
-  --accent-dim: color-mix(in srgb, #B77BFE 45%, #000506);
-  --link: #C6A5F6;
-  --link-hover: #DFEAEA;
-  --focus-ring: #B77BFE;
-  --grid-fade: #000506;
-  --grid-line: color-mix(in srgb, #B77BFE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C6A5F6 30%, transparent);
-  --bar-a: #B77BFE;
-  --bar-b: #C6A5F6;
-  --bar-c: #DFEAEA;
-  --orange: #C6A5F6;
-  --orange-deep: color-mix(in srgb, #C6A5F6 55%, #000506);
-  --red: #0CAF4B;
-  --red-deep: color-mix(in srgb, #0CAF4B 55%, #000506);
-  --cyan: #0096AF;
-  --cyan-deep: color-mix(in srgb, #0096AF 55%, #000506);
-  --yellow: #C6A5F6;
-  --cat-dark: color-mix(in srgb, #B77BFE 30%, #000506);
-  --cat-mid: color-mix(in srgb, #B77BFE 60%, #000506);
-  --cat-base: #B77BFE;
-  --cat-light: #C6A5F6;
-}
-
 /* ── autumn (OpenCode import) ── */
 html[data-theme="autumn"] {
   --bg: #15130F;
@@ -6861,57 +6561,6 @@ html[data-theme="autumn"] {
   --cat-light: #ECBE78;
 }
 
-/* ── berlin-club (OpenCode import) ── */
-html[data-theme="berlin-club"] {
-  --bg: #020202;
-  --bg-elev: #010101;
-  --fg: #EFE5E7;
-  --fg-dim: color-mix(in srgb, #EFE5E7 72%, #020202);
-  --accent: #E25BF1;
-  --accent-2: #E78FED;
-  --glass: color-mix(in srgb, #010101 55%, transparent);
-  --glass-hi: color-mix(in srgb, #010101 62%, transparent);
-  --line: color-mix(in srgb, #E25BF1 18%, transparent);
-  --line-hi: color-mix(in srgb, #E25BF1 46%, transparent);
-  --sheen: color-mix(in srgb, #E25BF1 8%, transparent);
-  --grid: color-mix(in srgb, #E25BF1 7%, transparent);
-  --glow: rgba(26, 25, 25, 0.3);
-  --halo-a: rgba(26, 25, 25, 0.16);
-  --halo-b: rgba(231, 143, 237, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #010101;
-  --bg-panel-alt: color-mix(in srgb, #010101 45%, #020202);
-  --bg-glow: color-mix(in srgb, #1A1919 22%, #020202);
-  --bg-core: #020202;
-  --fg-muted: color-mix(in srgb, #EFE5E7 55%, #020202);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EFE5E7;
-  --accent-soft: #E25BF1;
-  --accent-dim: color-mix(in srgb, #E25BF1 45%, #020202);
-  --link: #E78FED;
-  --link-hover: #EFE5E7;
-  --focus-ring: #E25BF1;
-  --grid-fade: #020202;
-  --grid-line: color-mix(in srgb, #E25BF1 9%, transparent);
-  --grid-dot: color-mix(in srgb, #E78FED 30%, transparent);
-  --bar-a: #E25BF1;
-  --bar-b: #E78FED;
-  --bar-c: #EFE5E7;
-  --orange: #E78FED;
-  --orange-deep: color-mix(in srgb, #E78FED 55%, #020202);
-  --red: #FE4143;
-  --red-deep: color-mix(in srgb, #FE4143 55%, #020202);
-  --cyan: #2780FE;
-  --cyan-deep: color-mix(in srgb, #2780FE 55%, #020202);
-  --yellow: #E78FED;
-  --cat-dark: color-mix(in srgb, #E25BF1 30%, #020202);
-  --cat-mid: color-mix(in srgb, #E25BF1 60%, #020202);
-  --cat-base: #E25BF1;
-  --cat-light: #E78FED;
-}
-
 /* ── bioluminescent (OpenCode import) ── */
 html[data-theme="bioluminescent"] {
   --bg: #00070A;
@@ -6961,57 +6610,6 @@ html[data-theme="bioluminescent"] {
   --cat-mid: color-mix(in srgb, #A586FD 60%, #00070A);
   --cat-base: #A586FD;
   --cat-light: #BBACF7;
-}
-
-/* ── bjork-material (OpenCode import) ── */
-html[data-theme="bjork-material"] {
-  --bg: #181410;
-  --bg-elev: #241E18;
-  --fg: #F5EFE5;
-  --fg-dim: color-mix(in srgb, #F5EFE5 72%, #181410);
-  --accent: #A68866;
-  --accent-2: #C4AF96;
-  --glass: color-mix(in srgb, #241E18 55%, transparent);
-  --glass-hi: color-mix(in srgb, #241E18 62%, transparent);
-  --line: color-mix(in srgb, #A68866 18%, transparent);
-  --line-hi: color-mix(in srgb, #A68866 46%, transparent);
-  --sheen: color-mix(in srgb, #A68866 8%, transparent);
-  --grid: color-mix(in srgb, #A68866 7%, transparent);
-  --glow: rgba(46, 42, 37, 0.3);
-  --halo-a: rgba(46, 42, 37, 0.16);
-  --halo-b: rgba(196, 175, 150, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #241E18;
-  --bg-panel-alt: color-mix(in srgb, #241E18 45%, #181410);
-  --bg-glow: color-mix(in srgb, #2E2A25 22%, #181410);
-  --bg-core: #181410;
-  --fg-muted: color-mix(in srgb, #F5EFE5 55%, #181410);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #F5EFE5;
-  --accent-soft: #A68866;
-  --accent-dim: color-mix(in srgb, #A68866 45%, #181410);
-  --link: #C4AF96;
-  --link-hover: #F5EFE5;
-  --focus-ring: #A68866;
-  --grid-fade: #181410;
-  --grid-line: color-mix(in srgb, #A68866 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C4AF96 30%, transparent);
-  --bar-a: #A68866;
-  --bar-b: #C4AF96;
-  --bar-c: #F5EFE5;
-  --orange: #A68866;
-  --orange-deep: color-mix(in srgb, #A68866 55%, #181410);
-  --red: #B87A59;
-  --red-deep: color-mix(in srgb, #B87A59 55%, #181410);
-  --cyan: #4A6E82;
-  --cyan-deep: color-mix(in srgb, #4A6E82 55%, #181410);
-  --yellow: #A68866;
-  --cat-dark: color-mix(in srgb, #A68866 30%, #181410);
-  --cat-mid: color-mix(in srgb, #A68866 60%, #181410);
-  --cat-base: #A68866;
-  --cat-light: #C4AF96;
 }
 
 /* ── bjork (OpenCode import) ── */
@@ -7524,57 +7122,6 @@ html[data-theme="chillwave"] {
   --cat-light: #DAB2E7;
 }
 
-/* ── chiptune (OpenCode import) ── */
-html[data-theme="chiptune"] {
-  --bg: #030819;
-  --bg-elev: #02040D;
-  --fg: #E4E8F0;
-  --fg-dim: color-mix(in srgb, #E4E8F0 72%, #030819);
-  --accent: #FC29F3;
-  --accent-2: #F372F2;
-  --glass: color-mix(in srgb, #02040D 55%, transparent);
-  --glass-hi: color-mix(in srgb, #02040D 62%, transparent);
-  --line: color-mix(in srgb, #FC29F3 18%, transparent);
-  --line-hi: color-mix(in srgb, #FC29F3 46%, transparent);
-  --sheen: color-mix(in srgb, #FC29F3 8%, transparent);
-  --grid: color-mix(in srgb, #FC29F3 7%, transparent);
-  --glow: rgba(26, 30, 46, 0.3);
-  --halo-a: rgba(26, 30, 46, 0.16);
-  --halo-b: rgba(243, 114, 242, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #02040D;
-  --bg-panel-alt: color-mix(in srgb, #02040D 45%, #030819);
-  --bg-glow: color-mix(in srgb, #1A1E2E 22%, #030819);
-  --bg-core: #030819;
-  --fg-muted: color-mix(in srgb, #E4E8F0 55%, #030819);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E4E8F0;
-  --accent-soft: #FC29F3;
-  --accent-dim: color-mix(in srgb, #FC29F3 45%, #030819);
-  --link: #F372F2;
-  --link-hover: #E4E8F0;
-  --focus-ring: #FC29F3;
-  --grid-fade: #030819;
-  --grid-line: color-mix(in srgb, #FC29F3 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F372F2 30%, transparent);
-  --bar-a: #FC29F3;
-  --bar-b: #F372F2;
-  --bar-c: #E4E8F0;
-  --orange: #F372F2;
-  --orange-deep: color-mix(in srgb, #F372F2 55%, #030819);
-  --red: #FE3F52;
-  --red-deep: color-mix(in srgb, #FE3F52 55%, #030819);
-  --cyan: #307FFF;
-  --cyan-deep: color-mix(in srgb, #307FFF 55%, #030819);
-  --yellow: #F372F2;
-  --cat-dark: color-mix(in srgb, #FC29F3 30%, #030819);
-  --cat-mid: color-mix(in srgb, #FC29F3 60%, #030819);
-  --cat-base: #FC29F3;
-  --cat-light: #F372F2;
-}
-
 /* ── city-783 (OpenCode import) ── */
 html[data-theme="city-783"] {
   --bg: #181A1F;
@@ -7675,57 +7222,6 @@ html[data-theme="coral-reef"] {
   --cat-mid: color-mix(in srgb, #FE4FB6 60%, #000A0C);
   --cat-base: #FE4FB6;
   --cat-light: #F28ACA;
-}
-
-/* ── cotton-candy (OpenCode import) ── */
-html[data-theme="cotton-candy"] {
-  --bg: #191125;
-  --bg-elev: #0D0913;
-  --fg: #E9E6EF;
-  --fg-dim: color-mix(in srgb, #E9E6EF 72%, #191125);
-  --accent: #E1A4ED;
-  --accent-2: #E4BDEE;
-  --glass: color-mix(in srgb, #0D0913 55%, transparent);
-  --glass-hi: color-mix(in srgb, #0D0913 62%, transparent);
-  --line: color-mix(in srgb, #E1A4ED 18%, transparent);
-  --line-hi: color-mix(in srgb, #E1A4ED 46%, transparent);
-  --sheen: color-mix(in srgb, #E1A4ED 8%, transparent);
-  --grid: color-mix(in srgb, #E1A4ED 7%, transparent);
-  --glow: rgba(46, 38, 57, 0.3);
-  --halo-a: rgba(46, 38, 57, 0.16);
-  --halo-b: rgba(228, 189, 238, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #0D0913;
-  --bg-panel-alt: color-mix(in srgb, #0D0913 45%, #191125);
-  --bg-glow: color-mix(in srgb, #2E2639 22%, #191125);
-  --bg-core: #191125;
-  --fg-muted: color-mix(in srgb, #E9E6EF 55%, #191125);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E9E6EF;
-  --accent-soft: #E1A4ED;
-  --accent-dim: color-mix(in srgb, #E1A4ED 45%, #191125);
-  --link: #E4BDEE;
-  --link-hover: #E9E6EF;
-  --focus-ring: #E1A4ED;
-  --grid-fade: #191125;
-  --grid-line: color-mix(in srgb, #E1A4ED 9%, transparent);
-  --grid-dot: color-mix(in srgb, #E4BDEE 30%, transparent);
-  --bar-a: #E1A4ED;
-  --bar-b: #E4BDEE;
-  --bar-c: #E9E6EF;
-  --orange: #E4BDEE;
-  --orange-deep: color-mix(in srgb, #E4BDEE 55%, #191125);
-  --red: #F097C5;
-  --red-deep: color-mix(in srgb, #F097C5 55%, #191125);
-  --cyan: #8EAFFE;
-  --cyan-deep: color-mix(in srgb, #8EAFFE 55%, #191125);
-  --yellow: #E4BDEE;
-  --cat-dark: color-mix(in srgb, #E1A4ED 30%, #191125);
-  --cat-mid: color-mix(in srgb, #E1A4ED 60%, #191125);
-  --cat-base: #E1A4ED;
-  --cat-light: #E4BDEE;
 }
 
 /* ── cream-autumn (OpenCode import) ── */
@@ -7932,57 +7428,6 @@ html[data-theme="cyberpunk"] {
   --cat-light: #CCBD7D;
 }
 
-/* ── darkwave (OpenCode import) ── */
-html[data-theme="darkwave"] {
-  --bg: #04020B;
-  --bg-elev: #020106;
-  --fg: #E9E6EF;
-  --fg-dim: color-mix(in srgb, #E9E6EF 72%, #04020B);
-  --accent: #C773F7;
-  --accent-2: #D49FF4;
-  --glass: color-mix(in srgb, #020106 55%, transparent);
-  --glass-hi: color-mix(in srgb, #020106 62%, transparent);
-  --line: color-mix(in srgb, #C773F7 18%, transparent);
-  --line-hi: color-mix(in srgb, #C773F7 46%, transparent);
-  --sheen: color-mix(in srgb, #C773F7 8%, transparent);
-  --grid: color-mix(in srgb, #C773F7 7%, transparent);
-  --glow: rgba(27, 25, 34, 0.3);
-  --halo-a: rgba(27, 25, 34, 0.16);
-  --halo-b: rgba(212, 159, 244, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #020106;
-  --bg-panel-alt: color-mix(in srgb, #020106 45%, #04020B);
-  --bg-glow: color-mix(in srgb, #1B1922 22%, #04020B);
-  --bg-core: #04020B;
-  --fg-muted: color-mix(in srgb, #E9E6EF 55%, #04020B);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E9E6EF;
-  --accent-soft: #C773F7;
-  --accent-dim: color-mix(in srgb, #C773F7 45%, #04020B);
-  --link: #D49FF4;
-  --link-hover: #E9E6EF;
-  --focus-ring: #C773F7;
-  --grid-fade: #04020B;
-  --grid-line: color-mix(in srgb, #C773F7 9%, transparent);
-  --grid-dot: color-mix(in srgb, #D49FF4 30%, transparent);
-  --bar-a: #C773F7;
-  --bar-b: #D49FF4;
-  --bar-c: #E9E6EF;
-  --orange: #D49FF4;
-  --orange-deep: color-mix(in srgb, #D49FF4 55%, #04020B);
-  --red: #E651A2;
-  --red-deep: color-mix(in srgb, #E651A2 55%, #04020B);
-  --cyan: #7071FA;
-  --cyan-deep: color-mix(in srgb, #7071FA 55%, #04020B);
-  --yellow: #D49FF4;
-  --cat-dark: color-mix(in srgb, #C773F7 30%, #04020B);
-  --cat-mid: color-mix(in srgb, #C773F7 60%, #04020B);
-  --cat-base: #C773F7;
-  --cat-light: #D49FF4;
-}
-
 /* ── dawn (OpenCode import) ── */
 html[data-theme="dawn"] {
   --bg: #200E0E;
@@ -8134,159 +7579,6 @@ html[data-theme="desert"] {
   --cat-mid: color-mix(in srgb, #F06E85 60%, #140801);
   --cat-base: #F06E85;
   --cat-light: #EF9CA8;
-}
-
-/* ── disco (OpenCode import) ── */
-html[data-theme="disco"] {
-  --bg: #110110;
-  --bg-elev: #090108;
-  --fg: #EDE5EC;
-  --fg-dim: color-mix(in srgb, #EDE5EC 72%, #110110);
-  --accent: #FF3CD7;
-  --accent-2: #F87CDF;
-  --glass: color-mix(in srgb, #090108 55%, transparent);
-  --glass-hi: color-mix(in srgb, #090108 62%, transparent);
-  --line: color-mix(in srgb, #FF3CD7 18%, transparent);
-  --line-hi: color-mix(in srgb, #FF3CD7 46%, transparent);
-  --sheen: color-mix(in srgb, #FF3CD7 8%, transparent);
-  --grid: color-mix(in srgb, #FF3CD7 7%, transparent);
-  --glow: rgba(39, 24, 38, 0.3);
-  --halo-a: rgba(39, 24, 38, 0.16);
-  --halo-b: rgba(248, 124, 223, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #090108;
-  --bg-panel-alt: color-mix(in srgb, #090108 45%, #110110);
-  --bg-glow: color-mix(in srgb, #271826 22%, #110110);
-  --bg-core: #110110;
-  --fg-muted: color-mix(in srgb, #EDE5EC 55%, #110110);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EDE5EC;
-  --accent-soft: #FF3CD7;
-  --accent-dim: color-mix(in srgb, #FF3CD7 45%, #110110);
-  --link: #F87CDF;
-  --link-hover: #EDE5EC;
-  --focus-ring: #FF3CD7;
-  --grid-fade: #110110;
-  --grid-line: color-mix(in srgb, #FF3CD7 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F87CDF 30%, transparent);
-  --bar-a: #FF3CD7;
-  --bar-b: #F87CDF;
-  --bar-c: #EDE5EC;
-  --orange: #F87CDF;
-  --orange-deep: color-mix(in srgb, #F87CDF 55%, #110110);
-  --red: #FE3968;
-  --red-deep: color-mix(in srgb, #FE3968 55%, #110110);
-  --cyan: #5E76FC;
-  --cyan-deep: color-mix(in srgb, #5E76FC 55%, #110110);
-  --yellow: #F87CDF;
-  --cat-dark: color-mix(in srgb, #FF3CD7 30%, #110110);
-  --cat-mid: color-mix(in srgb, #FF3CD7 60%, #110110);
-  --cat-base: #FF3CD7;
-  --cat-light: #F87CDF;
-}
-
-/* ── dreampop (OpenCode import) ── */
-html[data-theme="dreampop"] {
-  --bg: #131423;
-  --bg-elev: #0A0A12;
-  --fg: #E6E7F0;
-  --fg-dim: color-mix(in srgb, #E6E7F0 72%, #131423);
-  --accent: #CDACF8;
-  --accent-2: #D6C2F5;
-  --glass: color-mix(in srgb, #0A0A12 55%, transparent);
-  --glass-hi: color-mix(in srgb, #0A0A12 62%, transparent);
-  --line: color-mix(in srgb, #CDACF8 18%, transparent);
-  --line-hi: color-mix(in srgb, #CDACF8 46%, transparent);
-  --sheen: color-mix(in srgb, #CDACF8 8%, transparent);
-  --grid: color-mix(in srgb, #CDACF8 7%, transparent);
-  --glow: rgba(40, 41, 56, 0.3);
-  --halo-a: rgba(40, 41, 56, 0.16);
-  --halo-b: rgba(214, 194, 245, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #0A0A12;
-  --bg-panel-alt: color-mix(in srgb, #0A0A12 45%, #131423);
-  --bg-glow: color-mix(in srgb, #282938 22%, #131423);
-  --bg-core: #131423;
-  --fg-muted: color-mix(in srgb, #E6E7F0 55%, #131423);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E6E7F0;
-  --accent-soft: #CDACF8;
-  --accent-dim: color-mix(in srgb, #CDACF8 45%, #131423);
-  --link: #D6C2F5;
-  --link-hover: #E6E7F0;
-  --focus-ring: #CDACF8;
-  --grid-fade: #131423;
-  --grid-line: color-mix(in srgb, #CDACF8 9%, transparent);
-  --grid-dot: color-mix(in srgb, #D6C2F5 30%, transparent);
-  --bar-a: #CDACF8;
-  --bar-b: #D6C2F5;
-  --bar-c: #E6E7F0;
-  --orange: #D6C2F5;
-  --orange-deep: color-mix(in srgb, #D6C2F5 55%, #131423);
-  --red: #E59CD1;
-  --red-deep: color-mix(in srgb, #E59CD1 55%, #131423);
-  --cyan: #99ACF7;
-  --cyan-deep: color-mix(in srgb, #99ACF7 55%, #131423);
-  --yellow: #D6C2F5;
-  --cat-dark: color-mix(in srgb, #CDACF8 30%, #131423);
-  --cat-mid: color-mix(in srgb, #CDACF8 60%, #131423);
-  --cat-base: #CDACF8;
-  --cat-light: #D6C2F5;
-}
-
-/* ── drum-and-bass (OpenCode import) ── */
-html[data-theme="drum-and-bass"] {
-  --bg: #000702;
-  --bg-elev: #000401;
-  --fg: #E1EAE5;
-  --fg-dim: color-mix(in srgb, #E1EAE5 72%, #000702);
-  --accent: #B77BFE;
-  --accent-2: #C7A5F4;
-  --glass: color-mix(in srgb, #000401 55%, transparent);
-  --glass-hi: color-mix(in srgb, #000401 62%, transparent);
-  --line: color-mix(in srgb, #B77BFE 18%, transparent);
-  --line-hi: color-mix(in srgb, #B77BFE 46%, transparent);
-  --sheen: color-mix(in srgb, #B77BFE 8%, transparent);
-  --grid: color-mix(in srgb, #B77BFE 7%, transparent);
-  --glow: rgba(22, 30, 25, 0.3);
-  --halo-a: rgba(22, 30, 25, 0.16);
-  --halo-b: rgba(199, 165, 244, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #000401;
-  --bg-panel-alt: color-mix(in srgb, #000401 45%, #000702);
-  --bg-glow: color-mix(in srgb, #161E19 22%, #000702);
-  --bg-core: #000702;
-  --fg-muted: color-mix(in srgb, #E1EAE5 55%, #000702);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E1EAE5;
-  --accent-soft: #B77BFE;
-  --accent-dim: color-mix(in srgb, #B77BFE 45%, #000702);
-  --link: #C7A5F4;
-  --link-hover: #E1EAE5;
-  --focus-ring: #B77BFE;
-  --grid-fade: #000702;
-  --grid-line: color-mix(in srgb, #B77BFE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C7A5F4 30%, transparent);
-  --bar-a: #B77BFE;
-  --bar-b: #C7A5F4;
-  --bar-c: #E1EAE5;
-  --orange: #C7A5F4;
-  --orange-deep: color-mix(in srgb, #C7A5F4 55%, #000702);
-  --red: #FE4528;
-  --red-deep: color-mix(in srgb, #FE4528 55%, #000702);
-  --cyan: #008CDF;
-  --cyan-deep: color-mix(in srgb, #008CDF 55%, #000702);
-  --yellow: #C7A5F4;
-  --cat-dark: color-mix(in srgb, #B77BFE 30%, #000702);
-  --cat-mid: color-mix(in srgb, #B77BFE 60%, #000702);
-  --cat-base: #B77BFE;
-  --cat-light: #C7A5F4;
 }
 
 /* ── dubstep (OpenCode import) ── */
@@ -8646,57 +7938,6 @@ html[data-theme="everforest-material"] {
   --cat-light: #B8C290;
 }
 
-/* ── evie (OpenCode import) ── */
-html[data-theme="evie"] {
-  --bg: #121110;
-  --bg-elev: #1A1816;
-  --fg: #E2D1C1;
-  --fg-dim: color-mix(in srgb, #E2D1C1 72%, #121110);
-  --accent: #D4AB7B;
-  --accent-2: #D9B996;
-  --glass: color-mix(in srgb, #1A1816 55%, transparent);
-  --glass-hi: color-mix(in srgb, #1A1816 62%, transparent);
-  --line: color-mix(in srgb, #D4AB7B 18%, transparent);
-  --line-hi: color-mix(in srgb, #D4AB7B 46%, transparent);
-  --sheen: color-mix(in srgb, #D4AB7B 8%, transparent);
-  --grid: color-mix(in srgb, #D4AB7B 7%, transparent);
-  --glow: rgba(39, 36, 34, 0.3);
-  --halo-a: rgba(39, 36, 34, 0.16);
-  --halo-b: rgba(217, 185, 150, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #1A1816;
-  --bg-panel-alt: color-mix(in srgb, #1A1816 45%, #121110);
-  --bg-glow: color-mix(in srgb, #272422 22%, #121110);
-  --bg-core: #121110;
-  --fg-muted: color-mix(in srgb, #E2D1C1 55%, #121110);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E2D1C1;
-  --accent-soft: #D4AB7B;
-  --accent-dim: color-mix(in srgb, #D4AB7B 45%, #121110);
-  --link: #D9B996;
-  --link-hover: #E2D1C1;
-  --focus-ring: #D4AB7B;
-  --grid-fade: #121110;
-  --grid-line: color-mix(in srgb, #D4AB7B 9%, transparent);
-  --grid-dot: color-mix(in srgb, #D9B996 30%, transparent);
-  --bar-a: #D4AB7B;
-  --bar-b: #D9B996;
-  --bar-c: #E2D1C1;
-  --orange: #D4AB7B;
-  --orange-deep: color-mix(in srgb, #D4AB7B 55%, #121110);
-  --red: #C97A63;
-  --red-deep: color-mix(in srgb, #C97A63 55%, #121110);
-  --cyan: #D4AB7B;
-  --cyan-deep: color-mix(in srgb, #D4AB7B 55%, #121110);
-  --yellow: #D4AB7B;
-  --cat-dark: color-mix(in srgb, #D4AB7B 30%, #121110);
-  --cat-mid: color-mix(in srgb, #D4AB7B 60%, #121110);
-  --cat-base: #D4AB7B;
-  --cat-light: #D9B996;
-}
-
 /* ── firefly (OpenCode import) ── */
 html[data-theme="firefly"] {
   --bg: #020300;
@@ -8746,108 +7987,6 @@ html[data-theme="firefly"] {
   --cat-mid: color-mix(in srgb, #FE6A27 60%, #020300);
   --cat-base: #FE6A27;
   --cat-light: #F59A6D;
-}
-
-/* ── funk (OpenCode import) ── */
-html[data-theme="funk"] {
-  --bg: #150400;
-  --bg-elev: #0B0200;
-  --fg: #EFE6E1;
-  --fg-dim: color-mix(in srgb, #EFE6E1 72%, #150400);
-  --accent: #EE54DE;
-  --accent-2: #EE8BDF;
-  --glass: color-mix(in srgb, #0B0200 55%, transparent);
-  --glass-hi: color-mix(in srgb, #0B0200 62%, transparent);
-  --line: color-mix(in srgb, #EE54DE 18%, transparent);
-  --line-hi: color-mix(in srgb, #EE54DE 46%, transparent);
-  --sheen: color-mix(in srgb, #EE54DE 8%, transparent);
-  --grid: color-mix(in srgb, #EE54DE 7%, transparent);
-  --glow: rgba(43, 27, 22, 0.3);
-  --halo-a: rgba(43, 27, 22, 0.16);
-  --halo-b: rgba(238, 139, 223, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #0B0200;
-  --bg-panel-alt: color-mix(in srgb, #0B0200 45%, #150400);
-  --bg-glow: color-mix(in srgb, #2B1B16 22%, #150400);
-  --bg-core: #150400;
-  --fg-muted: color-mix(in srgb, #EFE6E1 55%, #150400);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EFE6E1;
-  --accent-soft: #EE54DE;
-  --accent-dim: color-mix(in srgb, #EE54DE 45%, #150400);
-  --link: #EE8BDF;
-  --link-hover: #EFE6E1;
-  --focus-ring: #EE54DE;
-  --grid-fade: #150400;
-  --grid-line: color-mix(in srgb, #EE54DE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #EE8BDF 30%, transparent);
-  --bar-a: #EE54DE;
-  --bar-b: #EE8BDF;
-  --bar-c: #EFE6E1;
-  --orange: #EE8BDF;
-  --orange-deep: color-mix(in srgb, #EE8BDF 55%, #150400);
-  --red: #FE4048;
-  --red-deep: color-mix(in srgb, #FE4048 55%, #150400);
-  --cyan: #5E75FF;
-  --cyan-deep: color-mix(in srgb, #5E75FF 55%, #150400);
-  --yellow: #EE8BDF;
-  --cat-dark: color-mix(in srgb, #EE54DE 30%, #150400);
-  --cat-mid: color-mix(in srgb, #EE54DE 60%, #150400);
-  --cat-base: #EE54DE;
-  --cat-light: #EE8BDF;
-}
-
-/* ── galaxy (OpenCode import) ── */
-html[data-theme="galaxy"] {
-  --bg: #010111;
-  --bg-elev: #010109;
-  --fg: #E5E8F0;
-  --fg-dim: color-mix(in srgb, #E5E8F0 72%, #010111);
-  --accent: #CE6AFC;
-  --accent-2: #D79AF7;
-  --glass: color-mix(in srgb, #010109 55%, transparent);
-  --glass-hi: color-mix(in srgb, #010109 62%, transparent);
-  --line: color-mix(in srgb, #CE6AFC 18%, transparent);
-  --line-hi: color-mix(in srgb, #CE6AFC 46%, transparent);
-  --sheen: color-mix(in srgb, #CE6AFC 8%, transparent);
-  --grid: color-mix(in srgb, #CE6AFC 7%, transparent);
-  --glow: rgba(24, 24, 39, 0.3);
-  --halo-a: rgba(24, 24, 39, 0.16);
-  --halo-b: rgba(215, 154, 247, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #010109;
-  --bg-panel-alt: color-mix(in srgb, #010109 45%, #010111);
-  --bg-glow: color-mix(in srgb, #181827 22%, #010111);
-  --bg-core: #010111;
-  --fg-muted: color-mix(in srgb, #E5E8F0 55%, #010111);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E5E8F0;
-  --accent-soft: #CE6AFC;
-  --accent-dim: color-mix(in srgb, #CE6AFC 45%, #010111);
-  --link: #D79AF7;
-  --link-hover: #E5E8F0;
-  --focus-ring: #CE6AFC;
-  --grid-fade: #010111;
-  --grid-line: color-mix(in srgb, #CE6AFC 9%, transparent);
-  --grid-dot: color-mix(in srgb, #D79AF7 30%, transparent);
-  --bar-a: #CE6AFC;
-  --bar-b: #D79AF7;
-  --bar-c: #E5E8F0;
-  --orange: #D79AF7;
-  --orange-deep: color-mix(in srgb, #D79AF7 55%, #010111);
-  --red: #FC4356;
-  --red-deep: color-mix(in srgb, #FC4356 55%, #010111);
-  --cyan: #3F7EFC;
-  --cyan-deep: color-mix(in srgb, #3F7EFC 55%, #010111);
-  --yellow: #D79AF7;
-  --cat-dark: color-mix(in srgb, #CE6AFC 30%, #010111);
-  --cat-mid: color-mix(in srgb, #CE6AFC 60%, #010111);
-  --cat-base: #CE6AFC;
-  --cat-light: #D79AF7;
 }
 
 /* ── glacier (OpenCode import) ── */
@@ -9001,159 +8140,6 @@ html[data-theme="golden-brown"] {
   --cat-mid: color-mix(in srgb, #C3A983 60%, #0F0B05);
   --cat-base: #C3A983;
   --cat-light: #C3A983;
-}
-
-/* ── goth (OpenCode import) ── */
-html[data-theme="goth"] {
-  --bg: #060108;
-  --bg-elev: #030104;
-  --fg: #ECE5ED;
-  --fg-dim: color-mix(in srgb, #ECE5ED 72%, #060108);
-  --accent: #DC6ADF;
-  --accent-2: #E299E4;
-  --glass: color-mix(in srgb, #030104 55%, transparent);
-  --glass-hi: color-mix(in srgb, #030104 62%, transparent);
-  --line: color-mix(in srgb, #DC6ADF 18%, transparent);
-  --line-hi: color-mix(in srgb, #DC6ADF 46%, transparent);
-  --sheen: color-mix(in srgb, #DC6ADF 8%, transparent);
-  --grid: color-mix(in srgb, #DC6ADF 7%, transparent);
-  --glow: rgba(29, 24, 31, 0.3);
-  --halo-a: rgba(29, 24, 31, 0.16);
-  --halo-b: rgba(226, 153, 228, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #030104;
-  --bg-panel-alt: color-mix(in srgb, #030104 45%, #060108);
-  --bg-glow: color-mix(in srgb, #1D181F 22%, #060108);
-  --bg-core: #060108;
-  --fg-muted: color-mix(in srgb, #ECE5ED 55%, #060108);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #ECE5ED;
-  --accent-soft: #DC6ADF;
-  --accent-dim: color-mix(in srgb, #DC6ADF 45%, #060108);
-  --link: #E299E4;
-  --link-hover: #ECE5ED;
-  --focus-ring: #DC6ADF;
-  --grid-fade: #060108;
-  --grid-line: color-mix(in srgb, #DC6ADF 9%, transparent);
-  --grid-dot: color-mix(in srgb, #E299E4 30%, transparent);
-  --bar-a: #DC6ADF;
-  --bar-b: #E299E4;
-  --bar-c: #ECE5ED;
-  --orange: #E299E4;
-  --orange-deep: color-mix(in srgb, #E299E4 55%, #060108);
-  --red: #CC2445;
-  --red-deep: color-mix(in srgb, #CC2445 55%, #060108);
-  --cyan: #9762EC;
-  --cyan-deep: color-mix(in srgb, #9762EC 55%, #060108);
-  --yellow: #E299E4;
-  --cat-dark: color-mix(in srgb, #DC6ADF 30%, #060108);
-  --cat-mid: color-mix(in srgb, #DC6ADF 60%, #060108);
-  --cat-base: #DC6ADF;
-  --cat-light: #E299E4;
-}
-
-/* ── grape (OpenCode import) ── */
-html[data-theme="grape"] {
-  --bg: #090215;
-  --bg-elev: #05010B;
-  --fg: #E9E6EF;
-  --fg-dim: color-mix(in srgb, #E9E6EF 72%, #090215);
-  --accent: #B27EFE;
-  --accent-2: #C7A6F8;
-  --glass: color-mix(in srgb, #05010B 55%, transparent);
-  --glass-hi: color-mix(in srgb, #05010B 62%, transparent);
-  --line: color-mix(in srgb, #B27EFE 18%, transparent);
-  --line-hi: color-mix(in srgb, #B27EFE 46%, transparent);
-  --sheen: color-mix(in srgb, #B27EFE 8%, transparent);
-  --grid: color-mix(in srgb, #B27EFE 7%, transparent);
-  --glow: rgba(31, 25, 43, 0.3);
-  --halo-a: rgba(31, 25, 43, 0.16);
-  --halo-b: rgba(199, 166, 248, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #05010B;
-  --bg-panel-alt: color-mix(in srgb, #05010B 45%, #090215);
-  --bg-glow: color-mix(in srgb, #1F192B 22%, #090215);
-  --bg-core: #090215;
-  --fg-muted: color-mix(in srgb, #E9E6EF 55%, #090215);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E9E6EF;
-  --accent-soft: #B27EFE;
-  --accent-dim: color-mix(in srgb, #B27EFE 45%, #090215);
-  --link: #C7A6F8;
-  --link-hover: #E9E6EF;
-  --focus-ring: #B27EFE;
-  --grid-fade: #090215;
-  --grid-line: color-mix(in srgb, #B27EFE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C7A6F8 30%, transparent);
-  --bar-a: #B27EFE;
-  --bar-b: #C7A6F8;
-  --bar-c: #E9E6EF;
-  --orange: #C7A6F8;
-  --orange-deep: color-mix(in srgb, #C7A6F8 55%, #090215);
-  --red: #B528A9;
-  --red-deep: color-mix(in srgb, #B528A9 55%, #090215);
-  --cyan: #5978FD;
-  --cyan-deep: color-mix(in srgb, #5978FD 55%, #090215);
-  --yellow: #C7A6F8;
-  --cat-dark: color-mix(in srgb, #B27EFE 30%, #090215);
-  --cat-mid: color-mix(in srgb, #B27EFE 60%, #090215);
-  --cat-base: #B27EFE;
-  --cat-light: #C7A6F8;
-}
-
-/* ── grime (OpenCode import) ── */
-html[data-theme="grime"] {
-  --bg: #02060A;
-  --bg-elev: #010305;
-  --fg: #E1E9EF;
-  --fg-dim: color-mix(in srgb, #E1E9EF 72%, #02060A);
-  --accent: #DB64ED;
-  --accent-2: #DD97EE;
-  --glass: color-mix(in srgb, #010305 55%, transparent);
-  --glass-hi: color-mix(in srgb, #010305 62%, transparent);
-  --line: color-mix(in srgb, #DB64ED 18%, transparent);
-  --line-hi: color-mix(in srgb, #DB64ED 46%, transparent);
-  --sheen: color-mix(in srgb, #DB64ED 8%, transparent);
-  --grid: color-mix(in srgb, #DB64ED 7%, transparent);
-  --glow: rgba(24, 29, 33, 0.3);
-  --halo-a: rgba(24, 29, 33, 0.16);
-  --halo-b: rgba(221, 151, 238, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #010305;
-  --bg-panel-alt: color-mix(in srgb, #010305 45%, #02060A);
-  --bg-glow: color-mix(in srgb, #181D21 22%, #02060A);
-  --bg-core: #02060A;
-  --fg-muted: color-mix(in srgb, #E1E9EF 55%, #02060A);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E1E9EF;
-  --accent-soft: #DB64ED;
-  --accent-dim: color-mix(in srgb, #DB64ED 45%, #02060A);
-  --link: #DD97EE;
-  --link-hover: #E1E9EF;
-  --focus-ring: #DB64ED;
-  --grid-fade: #02060A;
-  --grid-line: color-mix(in srgb, #DB64ED 9%, transparent);
-  --grid-dot: color-mix(in srgb, #DD97EE 30%, transparent);
-  --bar-a: #DB64ED;
-  --bar-b: #DD97EE;
-  --bar-c: #E1E9EF;
-  --orange: #DD97EE;
-  --orange-deep: color-mix(in srgb, #DD97EE 55%, #02060A);
-  --red: #FC4353;
-  --red-deep: color-mix(in srgb, #FC4353 55%, #02060A);
-  --cyan: #008BE3;
-  --cyan-deep: color-mix(in srgb, #008BE3 55%, #02060A);
-  --yellow: #DD97EE;
-  --cat-dark: color-mix(in srgb, #DB64ED 30%, #02060A);
-  --cat-mid: color-mix(in srgb, #DB64ED 60%, #02060A);
-  --cat-base: #DB64ED;
-  --cat-light: #DD97EE;
 }
 
 /* ── grunge (OpenCode import) ── */
@@ -9411,108 +8397,6 @@ html[data-theme="hong-kong-rain"] {
   --cat-light: #F089D5;
 }
 
-/* ── house (OpenCode import) ── */
-html[data-theme="house"] {
-  --bg: #110402;
-  --bg-elev: #090201;
-  --fg: #F0E5E3;
-  --fg-dim: color-mix(in srgb, #F0E5E3 72%, #110402);
-  --accent: #F451D3;
-  --accent-2: #F289D9;
-  --glass: color-mix(in srgb, #090201 55%, transparent);
-  --glass-hi: color-mix(in srgb, #090201 62%, transparent);
-  --line: color-mix(in srgb, #F451D3 18%, transparent);
-  --line-hi: color-mix(in srgb, #F451D3 46%, transparent);
-  --sheen: color-mix(in srgb, #F451D3 8%, transparent);
-  --grid: color-mix(in srgb, #F451D3 7%, transparent);
-  --glow: rgba(39, 27, 25, 0.3);
-  --halo-a: rgba(39, 27, 25, 0.16);
-  --halo-b: rgba(242, 137, 217, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #090201;
-  --bg-panel-alt: color-mix(in srgb, #090201 45%, #110402);
-  --bg-glow: color-mix(in srgb, #271B19 22%, #110402);
-  --bg-core: #110402;
-  --fg-muted: color-mix(in srgb, #F0E5E3 55%, #110402);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #F0E5E3;
-  --accent-soft: #F451D3;
-  --accent-dim: color-mix(in srgb, #F451D3 45%, #110402);
-  --link: #F289D9;
-  --link-hover: #F0E5E3;
-  --focus-ring: #F451D3;
-  --grid-fade: #110402;
-  --grid-line: color-mix(in srgb, #F451D3 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F289D9 30%, transparent);
-  --bar-a: #F451D3;
-  --bar-b: #F289D9;
-  --bar-c: #F0E5E3;
-  --orange: #F289D9;
-  --orange-deep: color-mix(in srgb, #F289D9 55%, #110402);
-  --red: #FE3F50;
-  --red-deep: color-mix(in srgb, #FE3F50 55%, #110402);
-  --cyan: #387EFF;
-  --cyan-deep: color-mix(in srgb, #387EFF 55%, #110402);
-  --yellow: #F289D9;
-  --cat-dark: color-mix(in srgb, #F451D3 30%, #110402);
-  --cat-mid: color-mix(in srgb, #F451D3 60%, #110402);
-  --cat-base: #F451D3;
-  --cat-light: #F289D9;
-}
-
-/* ── hyperpop (OpenCode import) ── */
-html[data-theme="hyperpop"] {
-  --bg: #150114;
-  --bg-elev: #0B010A;
-  --fg: #EDE5EC;
-  --fg-dim: color-mix(in srgb, #EDE5EC 72%, #150114);
-  --accent: #E949FF;
-  --accent-2: #EB84F8;
-  --glass: color-mix(in srgb, #0B010A 55%, transparent);
-  --glass-hi: color-mix(in srgb, #0B010A 62%, transparent);
-  --line: color-mix(in srgb, #E949FF 18%, transparent);
-  --line-hi: color-mix(in srgb, #E949FF 46%, transparent);
-  --sheen: color-mix(in srgb, #E949FF 8%, transparent);
-  --grid: color-mix(in srgb, #E949FF 7%, transparent);
-  --glow: rgba(43, 24, 42, 0.3);
-  --halo-a: rgba(43, 24, 42, 0.16);
-  --halo-b: rgba(235, 132, 248, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #0B010A;
-  --bg-panel-alt: color-mix(in srgb, #0B010A 45%, #150114);
-  --bg-glow: color-mix(in srgb, #2B182A 22%, #150114);
-  --bg-core: #150114;
-  --fg-muted: color-mix(in srgb, #EDE5EC 55%, #150114);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EDE5EC;
-  --accent-soft: #E949FF;
-  --accent-dim: color-mix(in srgb, #E949FF 45%, #150114);
-  --link: #EB84F8;
-  --link-hover: #EDE5EC;
-  --focus-ring: #E949FF;
-  --grid-fade: #150114;
-  --grid-line: color-mix(in srgb, #E949FF 9%, transparent);
-  --grid-dot: color-mix(in srgb, #EB84F8 30%, transparent);
-  --bar-a: #E949FF;
-  --bar-b: #EB84F8;
-  --bar-c: #EDE5EC;
-  --orange: #EB84F8;
-  --orange-deep: color-mix(in srgb, #EB84F8 55%, #150114);
-  --red: #FE06AD;
-  --red-deep: color-mix(in srgb, #FE06AD 55%, #150114);
-  --cyan: #4D7BFD;
-  --cyan-deep: color-mix(in srgb, #4D7BFD 55%, #150114);
-  --yellow: #EB84F8;
-  --cat-dark: color-mix(in srgb, #E949FF 30%, #150114);
-  --cat-mid: color-mix(in srgb, #E949FF 60%, #150114);
-  --cat-base: #E949FF;
-  --cat-light: #EB84F8;
-}
-
 /* ── industrial (OpenCode import) ── */
 html[data-theme="industrial"] {
   --bg: #090502;
@@ -9613,57 +8497,6 @@ html[data-theme="jazz-club"] {
   --cat-mid: color-mix(in srgb, #FD8295 60%, #0E0301);
   --cat-base: #FD8295;
   --cat-light: #F8A8B2;
-}
-
-/* ── jellyfish (OpenCode import) ── */
-html[data-theme="jellyfish"] {
-  --bg: #00040E;
-  --bg-elev: #000207;
-  --fg: #E1E9EF;
-  --fg-dim: color-mix(in srgb, #E1E9EF 72%, #00040E);
-  --accent: #D06AFA;
-  --accent-2: #D69AF6;
-  --glass: color-mix(in srgb, #000207 55%, transparent);
-  --glass-hi: color-mix(in srgb, #000207 62%, transparent);
-  --line: color-mix(in srgb, #D06AFA 18%, transparent);
-  --line-hi: color-mix(in srgb, #D06AFA 46%, transparent);
-  --sheen: color-mix(in srgb, #D06AFA 8%, transparent);
-  --grid: color-mix(in srgb, #D06AFA 7%, transparent);
-  --glow: rgba(22, 27, 36, 0.3);
-  --halo-a: rgba(22, 27, 36, 0.16);
-  --halo-b: rgba(214, 154, 246, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #000207;
-  --bg-panel-alt: color-mix(in srgb, #000207 45%, #00040E);
-  --bg-glow: color-mix(in srgb, #161B24 22%, #00040E);
-  --bg-core: #00040E;
-  --fg-muted: color-mix(in srgb, #E1E9EF 55%, #00040E);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E1E9EF;
-  --accent-soft: #D06AFA;
-  --accent-dim: color-mix(in srgb, #D06AFA 45%, #00040E);
-  --link: #D69AF6;
-  --link-hover: #E1E9EF;
-  --focus-ring: #D06AFA;
-  --grid-fade: #00040E;
-  --grid-line: color-mix(in srgb, #D06AFA 9%, transparent);
-  --grid-dot: color-mix(in srgb, #D69AF6 30%, transparent);
-  --bar-a: #D06AFA;
-  --bar-b: #D69AF6;
-  --bar-c: #E1E9EF;
-  --orange: #D69AF6;
-  --orange-deep: color-mix(in srgb, #D69AF6 55%, #00040E);
-  --red: #D951CF;
-  --red-deep: color-mix(in srgb, #D951CF 55%, #00040E);
-  --cyan: #497CFD;
-  --cyan-deep: color-mix(in srgb, #497CFD 55%, #00040E);
-  --yellow: #D69AF6;
-  --cat-dark: color-mix(in srgb, #D06AFA 30%, #00040E);
-  --cat-mid: color-mix(in srgb, #D06AFA 60%, #00040E);
-  --cat-base: #D06AFA;
-  --cat-light: #D69AF6;
 }
 
 /* ── jungle (OpenCode import) ── */
@@ -10021,57 +8854,6 @@ html[data-theme="kemuri-rose"] {
   --cat-mid: color-mix(in srgb, #918BC1 60%, #1B1A23);
   --cat-base: #918BC1;
   --cat-light: #B6B2D4;
-}
-
-/* ── kemuri-rust (OpenCode import) ── */
-html[data-theme="kemuri-rust"] {
-  --bg: #231F1A;
-  --bg-elev: #302921;
-  --fg: #F3F2F2;
-  --fg-dim: color-mix(in srgb, #F3F2F2 72%, #231F1A);
-  --accent: #C1A88B;
-  --accent-2: #D4C4B2;
-  --glass: color-mix(in srgb, #302921 55%, transparent);
-  --glass-hi: color-mix(in srgb, #302921 62%, transparent);
-  --line: color-mix(in srgb, #C1A88B 18%, transparent);
-  --line-hi: color-mix(in srgb, #C1A88B 46%, transparent);
-  --sheen: color-mix(in srgb, #C1A88B 8%, transparent);
-  --grid: color-mix(in srgb, #C1A88B 7%, transparent);
-  --glow: rgba(56, 52, 48, 0.3);
-  --halo-a: rgba(56, 52, 48, 0.16);
-  --halo-b: rgba(212, 196, 178, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #302921;
-  --bg-panel-alt: color-mix(in srgb, #302921 45%, #231F1A);
-  --bg-glow: color-mix(in srgb, #383430 22%, #231F1A);
-  --bg-core: #231F1A;
-  --fg-muted: color-mix(in srgb, #F3F2F2 55%, #231F1A);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #F3F2F2;
-  --accent-soft: #C1A88B;
-  --accent-dim: color-mix(in srgb, #C1A88B 45%, #231F1A);
-  --link: #D4C4B2;
-  --link-hover: #F3F2F2;
-  --focus-ring: #C1A88B;
-  --grid-fade: #231F1A;
-  --grid-line: color-mix(in srgb, #C1A88B 9%, transparent);
-  --grid-dot: color-mix(in srgb, #D4C4B2 30%, transparent);
-  --bar-a: #C1A88B;
-  --bar-b: #D4C4B2;
-  --bar-c: #F3F2F2;
-  --orange: #CCC03D;
-  --orange-deep: color-mix(in srgb, #CCC03D 55%, #231F1A);
-  --red: #FD4663;
-  --red-deep: color-mix(in srgb, #FD4663 55%, #231F1A);
-  --cyan: #C1A88B;
-  --cyan-deep: color-mix(in srgb, #C1A88B 55%, #231F1A);
-  --yellow: #CCC03D;
-  --cat-dark: color-mix(in srgb, #C1A88B 30%, #231F1A);
-  --cat-mid: color-mix(in srgb, #C1A88B 60%, #231F1A);
-  --cat-base: #C1A88B;
-  --cat-light: #D4C4B2;
 }
 
 /* ── kemuri-susu (OpenCode import) ── */
@@ -10482,57 +9264,6 @@ html[data-theme="macaron"] {
   --cat-light: #DFC0DD;
 }
 
-/* ── mainframe (OpenCode import) ── */
-html[data-theme="mainframe"] {
-  --bg: #000408;
-  --bg-elev: #000204;
-  --fg: #E1E9EF;
-  --fg-dim: color-mix(in srgb, #E1E9EF 72%, #000408);
-  --accent: #B87BFD;
-  --accent-2: #C8A5F8;
-  --glass: color-mix(in srgb, #000204 55%, transparent);
-  --glass-hi: color-mix(in srgb, #000204 62%, transparent);
-  --line: color-mix(in srgb, #B87BFD 18%, transparent);
-  --line-hi: color-mix(in srgb, #B87BFD 46%, transparent);
-  --sheen: color-mix(in srgb, #B87BFD 8%, transparent);
-  --grid: color-mix(in srgb, #B87BFD 7%, transparent);
-  --glow: rgba(22, 27, 31, 0.3);
-  --halo-a: rgba(22, 27, 31, 0.16);
-  --halo-b: rgba(200, 165, 248, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #000204;
-  --bg-panel-alt: color-mix(in srgb, #000204 45%, #000408);
-  --bg-glow: color-mix(in srgb, #161B1F 22%, #000408);
-  --bg-core: #000408;
-  --fg-muted: color-mix(in srgb, #E1E9EF 55%, #000408);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E1E9EF;
-  --accent-soft: #B87BFD;
-  --accent-dim: color-mix(in srgb, #B87BFD 45%, #000408);
-  --link: #C8A5F8;
-  --link-hover: #E1E9EF;
-  --focus-ring: #B87BFD;
-  --grid-fade: #000408;
-  --grid-line: color-mix(in srgb, #B87BFD 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C8A5F8 30%, transparent);
-  --bar-a: #B87BFD;
-  --bar-b: #C8A5F8;
-  --bar-c: #E1E9EF;
-  --orange: #C8A5F8;
-  --orange-deep: color-mix(in srgb, #C8A5F8 55%, #000408);
-  --red: #F4524A;
-  --red-deep: color-mix(in srgb, #F4524A 55%, #000408);
-  --cyan: #1090CD;
-  --cyan-deep: color-mix(in srgb, #1090CD 55%, #000408);
-  --yellow: #C8A5F8;
-  --cat-dark: color-mix(in srgb, #B87BFD 30%, #000408);
-  --cat-mid: color-mix(in srgb, #B87BFD 60%, #000408);
-  --cat-base: #B87BFD;
-  --cat-light: #C8A5F8;
-}
-
 /* ── mars (OpenCode import) ── */
 html[data-theme="mars"] {
   --bg: #140201;
@@ -10735,108 +9466,6 @@ html[data-theme="metal"] {
   --cat-mid: color-mix(in srgb, #FF5C89 60%, #020202);
   --cat-base: #FF5C89;
   --cat-light: #F990AD;
-}
-
-/* ── miami-night (OpenCode import) ── */
-html[data-theme="miami-night"] {
-  --bg: #0B0113;
-  --bg-elev: #06010A;
-  --fg: #EAE6EE;
-  --fg-dim: color-mix(in srgb, #EAE6EE 72%, #0B0113);
-  --accent: #EC4DF0;
-  --accent-2: #EB87EF;
-  --glass: color-mix(in srgb, #06010A 55%, transparent);
-  --glass-hi: color-mix(in srgb, #06010A 62%, transparent);
-  --line: color-mix(in srgb, #EC4DF0 18%, transparent);
-  --line-hi: color-mix(in srgb, #EC4DF0 46%, transparent);
-  --sheen: color-mix(in srgb, #EC4DF0 8%, transparent);
-  --grid: color-mix(in srgb, #EC4DF0 7%, transparent);
-  --glow: rgba(33, 24, 41, 0.3);
-  --halo-a: rgba(33, 24, 41, 0.16);
-  --halo-b: rgba(235, 135, 239, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #06010A;
-  --bg-panel-alt: color-mix(in srgb, #06010A 45%, #0B0113);
-  --bg-glow: color-mix(in srgb, #211829 22%, #0B0113);
-  --bg-core: #0B0113;
-  --fg-muted: color-mix(in srgb, #EAE6EE 55%, #0B0113);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EAE6EE;
-  --accent-soft: #EC4DF0;
-  --accent-dim: color-mix(in srgb, #EC4DF0 45%, #0B0113);
-  --link: #EB87EF;
-  --link-hover: #EAE6EE;
-  --focus-ring: #EC4DF0;
-  --grid-fade: #0B0113;
-  --grid-line: color-mix(in srgb, #EC4DF0 9%, transparent);
-  --grid-dot: color-mix(in srgb, #EB87EF 30%, transparent);
-  --bar-a: #EC4DF0;
-  --bar-b: #EB87EF;
-  --bar-c: #EAE6EE;
-  --orange: #EB87EF;
-  --orange-deep: color-mix(in srgb, #EB87EF 55%, #0B0113);
-  --red: #FE1E9C;
-  --red-deep: color-mix(in srgb, #FE1E9C 55%, #0B0113);
-  --cyan: #7B6BFD;
-  --cyan-deep: color-mix(in srgb, #7B6BFD 55%, #0B0113);
-  --yellow: #EB87EF;
-  --cat-dark: color-mix(in srgb, #EC4DF0 30%, #0B0113);
-  --cat-mid: color-mix(in srgb, #EC4DF0 60%, #0B0113);
-  --cat-base: #EC4DF0;
-  --cat-light: #EB87EF;
-}
-
-/* ── midnight (OpenCode import) ── */
-html[data-theme="midnight"] {
-  --bg: #010210;
-  --bg-elev: #010108;
-  --fg: #E4E8F0;
-  --fg-dim: color-mix(in srgb, #E4E8F0 72%, #010210);
-  --accent: #AF80FD;
-  --accent-2: #C3A8F8;
-  --glass: color-mix(in srgb, #010108 55%, transparent);
-  --glass-hi: color-mix(in srgb, #010108 62%, transparent);
-  --line: color-mix(in srgb, #AF80FD 18%, transparent);
-  --line-hi: color-mix(in srgb, #AF80FD 46%, transparent);
-  --sheen: color-mix(in srgb, #AF80FD 8%, transparent);
-  --grid: color-mix(in srgb, #AF80FD 7%, transparent);
-  --glow: rgba(24, 25, 38, 0.3);
-  --halo-a: rgba(24, 25, 38, 0.16);
-  --halo-b: rgba(195, 168, 248, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #010108;
-  --bg-panel-alt: color-mix(in srgb, #010108 45%, #010210);
-  --bg-glow: color-mix(in srgb, #181926 22%, #010210);
-  --bg-core: #010210;
-  --fg-muted: color-mix(in srgb, #E4E8F0 55%, #010210);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E4E8F0;
-  --accent-soft: #AF80FD;
-  --accent-dim: color-mix(in srgb, #AF80FD 45%, #010210);
-  --link: #C3A8F8;
-  --link-hover: #E4E8F0;
-  --focus-ring: #AF80FD;
-  --grid-fade: #010210;
-  --grid-line: color-mix(in srgb, #AF80FD 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C3A8F8 30%, transparent);
-  --bar-a: #AF80FD;
-  --bar-b: #C3A8F8;
-  --bar-c: #E4E8F0;
-  --orange: #C3A8F8;
-  --orange-deep: color-mix(in srgb, #C3A8F8 55%, #010210);
-  --red: #EB5968;
-  --red-deep: color-mix(in srgb, #EB5968 55%, #010210);
-  --cyan: #4181F1;
-  --cyan-deep: color-mix(in srgb, #4181F1 55%, #010210);
-  --yellow: #C3A8F8;
-  --cat-dark: color-mix(in srgb, #AF80FD 30%, #010210);
-  --cat-mid: color-mix(in srgb, #AF80FD 60%, #010210);
-  --cat-base: #AF80FD;
-  --cat-light: #C3A8F8;
 }
 
 /* ── mint (OpenCode import) ── */
@@ -11043,57 +9672,6 @@ html[data-theme="mushroom"] {
   --cat-light: #DA9CEE;
 }
 
-/* ── nebula (OpenCode import) ── */
-html[data-theme="nebula"] {
-  --bg: #040112;
-  --bg-elev: #020109;
-  --fg: #E7E7F0;
-  --fg-dim: color-mix(in srgb, #E7E7F0 72%, #040112);
-  --accent: #B77BFE;
-  --accent-2: #C9A4F9;
-  --glass: color-mix(in srgb, #020109 55%, transparent);
-  --glass-hi: color-mix(in srgb, #020109 62%, transparent);
-  --line: color-mix(in srgb, #B77BFE 18%, transparent);
-  --line-hi: color-mix(in srgb, #B77BFE 46%, transparent);
-  --sheen: color-mix(in srgb, #B77BFE 8%, transparent);
-  --grid: color-mix(in srgb, #B77BFE 7%, transparent);
-  --glow: rgba(27, 24, 40, 0.3);
-  --halo-a: rgba(27, 24, 40, 0.16);
-  --halo-b: rgba(201, 164, 249, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #020109;
-  --bg-panel-alt: color-mix(in srgb, #020109 45%, #040112);
-  --bg-glow: color-mix(in srgb, #1B1828 22%, #040112);
-  --bg-core: #040112;
-  --fg-muted: color-mix(in srgb, #E7E7F0 55%, #040112);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E7E7F0;
-  --accent-soft: #B77BFE;
-  --accent-dim: color-mix(in srgb, #B77BFE 45%, #040112);
-  --link: #C9A4F9;
-  --link-hover: #E7E7F0;
-  --focus-ring: #B77BFE;
-  --grid-fade: #040112;
-  --grid-line: color-mix(in srgb, #B77BFE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C9A4F9 30%, transparent);
-  --bar-a: #B77BFE;
-  --bar-b: #C9A4F9;
-  --bar-c: #E7E7F0;
-  --orange: #C9A4F9;
-  --orange-deep: color-mix(in srgb, #C9A4F9 55%, #040112);
-  --red: #ED3DB9;
-  --red-deep: color-mix(in srgb, #ED3DB9 55%, #040112);
-  --cyan: #0A8AE3;
-  --cyan-deep: color-mix(in srgb, #0A8AE3 55%, #040112);
-  --yellow: #C9A4F9;
-  --cat-dark: color-mix(in srgb, #B77BFE 30%, #040112);
-  --cat-mid: color-mix(in srgb, #B77BFE 60%, #040112);
-  --cat-base: #B77BFE;
-  --cat-light: #C9A4F9;
-}
-
 /* ── neon-tokyo (OpenCode import) ── */
 html[data-theme="neon-tokyo"] {
   --bg: #0B000F;
@@ -11143,57 +9721,6 @@ html[data-theme="neon-tokyo"] {
   --cat-mid: color-mix(in srgb, #F63DEF 60%, #0B000F);
   --cat-base: #F63DEF;
   --cat-light: #F27DEE;
-}
-
-/* ── neon-vegas (OpenCode import) ── */
-html[data-theme="neon-vegas"] {
-  --bg: #0A0006;
-  --bg-elev: #050003;
-  --fg: #EEE5EA;
-  --fg-dim: color-mix(in srgb, #EEE5EA 72%, #0A0006);
-  --accent: #FE26EF;
-  --accent-2: #F86FED;
-  --glass: color-mix(in srgb, #050003 55%, transparent);
-  --glass-hi: color-mix(in srgb, #050003 62%, transparent);
-  --line: color-mix(in srgb, #FE26EF 18%, transparent);
-  --line-hi: color-mix(in srgb, #FE26EF 46%, transparent);
-  --sheen: color-mix(in srgb, #FE26EF 8%, transparent);
-  --grid: color-mix(in srgb, #FE26EF 7%, transparent);
-  --glow: rgba(33, 23, 29, 0.3);
-  --halo-a: rgba(33, 23, 29, 0.16);
-  --halo-b: rgba(248, 111, 237, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #050003;
-  --bg-panel-alt: color-mix(in srgb, #050003 45%, #0A0006);
-  --bg-glow: color-mix(in srgb, #21171D 22%, #0A0006);
-  --bg-core: #0A0006;
-  --fg-muted: color-mix(in srgb, #EEE5EA 55%, #0A0006);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EEE5EA;
-  --accent-soft: #FE26EF;
-  --accent-dim: color-mix(in srgb, #FE26EF 45%, #0A0006);
-  --link: #F86FED;
-  --link-hover: #EEE5EA;
-  --focus-ring: #FE26EF;
-  --grid-fade: #0A0006;
-  --grid-line: color-mix(in srgb, #FE26EF 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F86FED 30%, transparent);
-  --bar-a: #FE26EF;
-  --bar-b: #F86FED;
-  --bar-c: #EEE5EA;
-  --orange: #F86FED;
-  --orange-deep: color-mix(in srgb, #F86FED 55%, #0A0006);
-  --red: #FF3964;
-  --red-deep: color-mix(in srgb, #FF3964 55%, #0A0006);
-  --cyan: #5C77FC;
-  --cyan-deep: color-mix(in srgb, #5C77FC 55%, #0A0006);
-  --yellow: #F86FED;
-  --cat-dark: color-mix(in srgb, #FE26EF 30%, #0A0006);
-  --cat-mid: color-mix(in srgb, #FE26EF 60%, #0A0006);
-  --cat-base: #FE26EF;
-  --cat-light: #F86FED;
 }
 
 /* ── neon-wave (OpenCode import) ── */
@@ -11400,57 +9927,6 @@ html[data-theme="nordic"] {
   --cat-light: #8294A7;
 }
 
-/* ── outrun (OpenCode import) ── */
-html[data-theme="outrun"] {
-  --bg: #06001F;
-  --bg-elev: #030010;
-  --fg: #E7E7F0;
-  --fg-dim: color-mix(in srgb, #E7E7F0 72%, #06001F);
-  --accent: #F146EF;
-  --accent-2: #ED83EF;
-  --glass: color-mix(in srgb, #030010 55%, transparent);
-  --glass-hi: color-mix(in srgb, #030010 62%, transparent);
-  --line: color-mix(in srgb, #F146EF 18%, transparent);
-  --line-hi: color-mix(in srgb, #F146EF 46%, transparent);
-  --sheen: color-mix(in srgb, #F146EF 8%, transparent);
-  --grid: color-mix(in srgb, #F146EF 7%, transparent);
-  --glow: rgba(28, 23, 52, 0.3);
-  --halo-a: rgba(28, 23, 52, 0.16);
-  --halo-b: rgba(237, 131, 239, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #030010;
-  --bg-panel-alt: color-mix(in srgb, #030010 45%, #06001F);
-  --bg-glow: color-mix(in srgb, #1C1734 22%, #06001F);
-  --bg-core: #06001F;
-  --fg-muted: color-mix(in srgb, #E7E7F0 55%, #06001F);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E7E7F0;
-  --accent-soft: #F146EF;
-  --accent-dim: color-mix(in srgb, #F146EF 45%, #06001F);
-  --link: #ED83EF;
-  --link-hover: #E7E7F0;
-  --focus-ring: #F146EF;
-  --grid-fade: #06001F;
-  --grid-line: color-mix(in srgb, #F146EF 9%, transparent);
-  --grid-dot: color-mix(in srgb, #ED83EF 30%, transparent);
-  --bar-a: #F146EF;
-  --bar-b: #ED83EF;
-  --bar-c: #E7E7F0;
-  --orange: #ED83EF;
-  --orange-deep: color-mix(in srgb, #ED83EF 55%, #06001F);
-  --red: #FD3E61;
-  --red-deep: color-mix(in srgb, #FD3E61 55%, #06001F);
-  --cyan: #5E75FF;
-  --cyan-deep: color-mix(in srgb, #5E75FF 55%, #06001F);
-  --yellow: #ED83EF;
-  --cat-dark: color-mix(in srgb, #F146EF 30%, #06001F);
-  --cat-mid: color-mix(in srgb, #F146EF 60%, #06001F);
-  --cat-base: #F146EF;
-  --cat-light: #ED83EF;
-}
-
 /* ── penguins (OpenCode import) ── */
 html[data-theme="penguins"] {
   --bg: #181717;
@@ -11604,108 +10080,6 @@ html[data-theme="pinball"] {
   --cat-light: #F983D3;
 }
 
-/* ── plasma-arc (OpenCode import) ── */
-html[data-theme="plasma-arc"] {
-  --bg: #00020E;
-  --bg-elev: #000107;
-  --fg: #E3E8F0;
-  --fg-dim: color-mix(in srgb, #E3E8F0 72%, #00020E);
-  --accent: #E74DFE;
-  --accent-2: #E588F9;
-  --glass: color-mix(in srgb, #000107 55%, transparent);
-  --glass-hi: color-mix(in srgb, #000107 62%, transparent);
-  --line: color-mix(in srgb, #E74DFE 18%, transparent);
-  --line-hi: color-mix(in srgb, #E74DFE 46%, transparent);
-  --sheen: color-mix(in srgb, #E74DFE 8%, transparent);
-  --grid: color-mix(in srgb, #E74DFE 7%, transparent);
-  --glow: rgba(23, 25, 37, 0.3);
-  --halo-a: rgba(23, 25, 37, 0.16);
-  --halo-b: rgba(229, 136, 249, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #000107;
-  --bg-panel-alt: color-mix(in srgb, #000107 45%, #00020E);
-  --bg-glow: color-mix(in srgb, #171925 22%, #00020E);
-  --bg-core: #00020E;
-  --fg-muted: color-mix(in srgb, #E3E8F0 55%, #00020E);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E3E8F0;
-  --accent-soft: #E74DFE;
-  --accent-dim: color-mix(in srgb, #E74DFE 45%, #00020E);
-  --link: #E588F9;
-  --link-hover: #E3E8F0;
-  --focus-ring: #E74DFE;
-  --grid-fade: #00020E;
-  --grid-line: color-mix(in srgb, #E74DFE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #E588F9 30%, transparent);
-  --bar-a: #E74DFE;
-  --bar-b: #E588F9;
-  --bar-c: #E3E8F0;
-  --orange: #E588F9;
-  --orange-deep: color-mix(in srgb, #E588F9 55%, #00020E);
-  --red: #A26FFE;
-  --red-deep: color-mix(in srgb, #A26FFE 55%, #00020E);
-  --cyan: #407DFC;
-  --cyan-deep: color-mix(in srgb, #407DFC 55%, #00020E);
-  --yellow: #E588F9;
-  --cat-dark: color-mix(in srgb, #E74DFE 30%, #00020E);
-  --cat-mid: color-mix(in srgb, #E74DFE 60%, #00020E);
-  --cat-base: #E74DFE;
-  --cat-light: #E588F9;
-}
-
-/* ── poison (OpenCode import) ── */
-html[data-theme="poison"] {
-  --bg: #000500;
-  --bg-elev: #000300;
-  --fg: #E4EAE2;
-  --fg-dim: color-mix(in srgb, #E4EAE2 72%, #000500);
-  --accent: #E550FE;
-  --accent-2: #E58BF3;
-  --glass: color-mix(in srgb, #000300 55%, transparent);
-  --glass-hi: color-mix(in srgb, #000300 62%, transparent);
-  --line: color-mix(in srgb, #E550FE 18%, transparent);
-  --line-hi: color-mix(in srgb, #E550FE 46%, transparent);
-  --sheen: color-mix(in srgb, #E550FE 8%, transparent);
-  --grid: color-mix(in srgb, #E550FE 7%, transparent);
-  --glow: rgba(23, 28, 23, 0.3);
-  --halo-a: rgba(23, 28, 23, 0.16);
-  --halo-b: rgba(229, 139, 243, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #000300;
-  --bg-panel-alt: color-mix(in srgb, #000300 45%, #000500);
-  --bg-glow: color-mix(in srgb, #171C17 22%, #000500);
-  --bg-core: #000500;
-  --fg-muted: color-mix(in srgb, #E4EAE2 55%, #000500);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E4EAE2;
-  --accent-soft: #E550FE;
-  --accent-dim: color-mix(in srgb, #E550FE 45%, #000500);
-  --link: #E58BF3;
-  --link-hover: #E4EAE2;
-  --focus-ring: #E550FE;
-  --grid-fade: #000500;
-  --grid-line: color-mix(in srgb, #E550FE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #E58BF3 30%, transparent);
-  --bar-a: #E550FE;
-  --bar-b: #E58BF3;
-  --bar-c: #E4EAE2;
-  --orange: #E58BF3;
-  --orange-deep: color-mix(in srgb, #E58BF3 55%, #000500);
-  --red: #69A701;
-  --red-deep: color-mix(in srgb, #69A701 55%, #000500);
-  --cyan: #0AA14E;
-  --cyan-deep: color-mix(in srgb, #0AA14E 55%, #000500);
-  --yellow: #E58BF3;
-  --cat-dark: color-mix(in srgb, #E550FE 30%, #000500);
-  --cat-mid: color-mix(in srgb, #E550FE 60%, #000500);
-  --cat-base: #E550FE;
-  --cat-light: #E58BF3;
-}
-
 /* ── polaroid (OpenCode import) ── */
 html[data-theme="polaroid"] {
   --bg: #19120D;
@@ -11755,108 +10129,6 @@ html[data-theme="polaroid"] {
   --cat-mid: color-mix(in srgb, #E08FC7 60%, #19120D);
   --cat-base: #E08FC7;
   --cat-light: #E5B0D0;
-}
-
-/* ── punk (OpenCode import) ── */
-html[data-theme="punk"] {
-  --bg: #050303;
-  --bg-elev: #030202;
-  --fg: #EFE5E7;
-  --fg-dim: color-mix(in srgb, #EFE5E7 72%, #050303);
-  --accent: #FE49C2;
-  --accent-2: #F884D0;
-  --glass: color-mix(in srgb, #030202 55%, transparent);
-  --glass-hi: color-mix(in srgb, #030202 62%, transparent);
-  --line: color-mix(in srgb, #FE49C2 18%, transparent);
-  --line-hi: color-mix(in srgb, #FE49C2 46%, transparent);
-  --sheen: color-mix(in srgb, #FE49C2 8%, transparent);
-  --grid: color-mix(in srgb, #FE49C2 7%, transparent);
-  --glow: rgba(28, 26, 26, 0.3);
-  --halo-a: rgba(28, 26, 26, 0.16);
-  --halo-b: rgba(248, 132, 208, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #030202;
-  --bg-panel-alt: color-mix(in srgb, #030202 45%, #050303);
-  --bg-glow: color-mix(in srgb, #1C1A1A 22%, #050303);
-  --bg-core: #050303;
-  --fg-muted: color-mix(in srgb, #EFE5E7 55%, #050303);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EFE5E7;
-  --accent-soft: #FE49C2;
-  --accent-dim: color-mix(in srgb, #FE49C2 45%, #050303);
-  --link: #F884D0;
-  --link-hover: #EFE5E7;
-  --focus-ring: #FE49C2;
-  --grid-fade: #050303;
-  --grid-line: color-mix(in srgb, #FE49C2 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F884D0 30%, transparent);
-  --bar-a: #FE49C2;
-  --bar-b: #F884D0;
-  --bar-c: #EFE5E7;
-  --orange: #F884D0;
-  --orange-deep: color-mix(in srgb, #F884D0 55%, #050303);
-  --red: #FE423B;
-  --red-deep: color-mix(in srgb, #FE423B 55%, #050303);
-  --cyan: #497CFD;
-  --cyan-deep: color-mix(in srgb, #497CFD 55%, #050303);
-  --yellow: #F884D0;
-  --cat-dark: color-mix(in srgb, #FE49C2 30%, #050303);
-  --cat-mid: color-mix(in srgb, #FE49C2 60%, #050303);
-  --cat-base: #FE49C2;
-  --cat-light: #F884D0;
-}
-
-/* ── racing (OpenCode import) ── */
-html[data-theme="racing"] {
-  --bg: #050303;
-  --bg-elev: #030202;
-  --fg: #EFE5E7;
-  --fg-dim: color-mix(in srgb, #EFE5E7 72%, #050303);
-  --accent: #FE42D1;
-  --accent-2: #F880D9;
-  --glass: color-mix(in srgb, #030202 55%, transparent);
-  --glass-hi: color-mix(in srgb, #030202 62%, transparent);
-  --line: color-mix(in srgb, #FE42D1 18%, transparent);
-  --line-hi: color-mix(in srgb, #FE42D1 46%, transparent);
-  --sheen: color-mix(in srgb, #FE42D1 8%, transparent);
-  --grid: color-mix(in srgb, #FE42D1 7%, transparent);
-  --glow: rgba(28, 26, 26, 0.3);
-  --halo-a: rgba(28, 26, 26, 0.16);
-  --halo-b: rgba(248, 128, 217, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #030202;
-  --bg-panel-alt: color-mix(in srgb, #030202 45%, #050303);
-  --bg-glow: color-mix(in srgb, #1C1A1A 22%, #050303);
-  --bg-core: #050303;
-  --fg-muted: color-mix(in srgb, #EFE5E7 55%, #050303);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EFE5E7;
-  --accent-soft: #FE42D1;
-  --accent-dim: color-mix(in srgb, #FE42D1 45%, #050303);
-  --link: #F880D9;
-  --link-hover: #EFE5E7;
-  --focus-ring: #FE42D1;
-  --grid-fade: #050303;
-  --grid-line: color-mix(in srgb, #FE42D1 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F880D9 30%, transparent);
-  --bar-a: #FE42D1;
-  --bar-b: #F880D9;
-  --bar-c: #EFE5E7;
-  --orange: #F880D9;
-  --orange-deep: color-mix(in srgb, #F880D9 55%, #050303);
-  --red: #FE423E;
-  --red-deep: color-mix(in srgb, #FE423E 55%, #050303);
-  --cyan: #1493BB;
-  --cyan-deep: color-mix(in srgb, #1493BB 55%, #050303);
-  --yellow: #F880D9;
-  --cat-dark: color-mix(in srgb, #FE42D1 30%, #050303);
-  --cat-mid: color-mix(in srgb, #FE42D1 60%, #050303);
-  --cat-base: #FE42D1;
-  --cat-light: #F880D9;
 }
 
 /* ── radioactive (OpenCode import) ── */
@@ -12063,108 +10335,6 @@ html[data-theme="reggae"] {
   --cat-light: #F388CF;
 }
 
-/* ── retrowave (OpenCode import) ── */
-html[data-theme="retrowave"] {
-  --bg: #110016;
-  --bg-elev: #09000B;
-  --fg: #ECE5ED;
-  --fg-dim: color-mix(in srgb, #ECE5ED 72%, #110016);
-  --accent: #F945D9;
-  --accent-2: #F482E1;
-  --glass: color-mix(in srgb, #09000B 55%, transparent);
-  --glass-hi: color-mix(in srgb, #09000B 62%, transparent);
-  --line: color-mix(in srgb, #F945D9 18%, transparent);
-  --line-hi: color-mix(in srgb, #F945D9 46%, transparent);
-  --sheen: color-mix(in srgb, #F945D9 8%, transparent);
-  --grid: color-mix(in srgb, #F945D9 7%, transparent);
-  --glow: rgba(39, 23, 44, 0.3);
-  --halo-a: rgba(39, 23, 44, 0.16);
-  --halo-b: rgba(244, 130, 225, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #09000B;
-  --bg-panel-alt: color-mix(in srgb, #09000B 45%, #110016);
-  --bg-glow: color-mix(in srgb, #27172C 22%, #110016);
-  --bg-core: #110016;
-  --fg-muted: color-mix(in srgb, #ECE5ED 55%, #110016);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #ECE5ED;
-  --accent-soft: #F945D9;
-  --accent-dim: color-mix(in srgb, #F945D9 45%, #110016);
-  --link: #F482E1;
-  --link-hover: #ECE5ED;
-  --focus-ring: #F945D9;
-  --grid-fade: #110016;
-  --grid-line: color-mix(in srgb, #F945D9 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F482E1 30%, transparent);
-  --bar-a: #F945D9;
-  --bar-b: #F482E1;
-  --bar-c: #ECE5ED;
-  --orange: #F482E1;
-  --orange-deep: color-mix(in srgb, #F482E1 55%, #110016);
-  --red: #FF3574;
-  --red-deep: color-mix(in srgb, #FF3574 55%, #110016);
-  --cyan: #6075FF;
-  --cyan-deep: color-mix(in srgb, #6075FF 55%, #110016);
-  --yellow: #F482E1;
-  --cat-dark: color-mix(in srgb, #F945D9 30%, #110016);
-  --cat-mid: color-mix(in srgb, #F945D9 60%, #110016);
-  --cat-base: #F945D9;
-  --cat-light: #F482E1;
-}
-
-/* ── rose-pine (OpenCode import) ── */
-html[data-theme="rose-pine"] {
-  --bg: #191724;
-  --bg-elev: #26233A;
-  --fg: #E0DEF4;
-  --fg-dim: color-mix(in srgb, #E0DEF4 72%, #191724);
-  --accent: #C4A7E7;
-  --accent-2: #CFBCEC;
-  --glass: color-mix(in srgb, #26233A 55%, transparent);
-  --glass-hi: color-mix(in srgb, #26233A 62%, transparent);
-  --line: color-mix(in srgb, #C4A7E7 18%, transparent);
-  --line-hi: color-mix(in srgb, #C4A7E7 46%, transparent);
-  --sheen: color-mix(in srgb, #C4A7E7 8%, transparent);
-  --grid: color-mix(in srgb, #C4A7E7 7%, transparent);
-  --glow: rgba(45, 43, 57, 0.3);
-  --halo-a: rgba(45, 43, 57, 0.16);
-  --halo-b: rgba(207, 188, 236, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #26233A;
-  --bg-panel-alt: color-mix(in srgb, #26233A 45%, #191724);
-  --bg-glow: color-mix(in srgb, #2D2B39 22%, #191724);
-  --bg-core: #191724;
-  --fg-muted: color-mix(in srgb, #E0DEF4 55%, #191724);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E0DEF4;
-  --accent-soft: #C4A7E7;
-  --accent-dim: color-mix(in srgb, #C4A7E7 45%, #191724);
-  --link: #CFBCEC;
-  --link-hover: #E0DEF4;
-  --focus-ring: #C4A7E7;
-  --grid-fade: #191724;
-  --grid-line: color-mix(in srgb, #C4A7E7 9%, transparent);
-  --grid-dot: color-mix(in srgb, #CFBCEC 30%, transparent);
-  --bar-a: #C4A7E7;
-  --bar-b: #CFBCEC;
-  --bar-c: #E0DEF4;
-  --orange: #CFBCEC;
-  --orange-deep: color-mix(in srgb, #CFBCEC 55%, #191724);
-  --red: #EB6F92;
-  --red-deep: color-mix(in srgb, #EB6F92 55%, #191724);
-  --cyan: #9CCFD8;
-  --cyan-deep: color-mix(in srgb, #9CCFD8 55%, #191724);
-  --yellow: #CFBCEC;
-  --cat-dark: color-mix(in srgb, #C4A7E7 30%, #191724);
-  --cat-mid: color-mix(in srgb, #C4A7E7 60%, #191724);
-  --cat-base: #C4A7E7;
-  --cat-light: #CFBCEC;
-}
-
 /* ── sakura-mochi (OpenCode import) ── */
 html[data-theme="sakura-mochi"] {
   --bg: #0B0D11;
@@ -12369,57 +10539,6 @@ html[data-theme="shinonome"] {
   --cat-light: #DDB9AC;
 }
 
-/* ── shoegaze (OpenCode import) ── */
-html[data-theme="shoegaze"] {
-  --bg: #161423;
-  --bg-elev: #0B0A12;
-  --fg: #E7E7F0;
-  --fg-dim: color-mix(in srgb, #E7E7F0 72%, #161423);
-  --accent: #DEA5F0;
-  --accent-2: #E1BEF0;
-  --glass: color-mix(in srgb, #0B0A12 55%, transparent);
-  --glass-hi: color-mix(in srgb, #0B0A12 62%, transparent);
-  --line: color-mix(in srgb, #DEA5F0 18%, transparent);
-  --line-hi: color-mix(in srgb, #DEA5F0 46%, transparent);
-  --sheen: color-mix(in srgb, #DEA5F0 8%, transparent);
-  --grid: color-mix(in srgb, #DEA5F0 7%, transparent);
-  --glow: rgba(43, 41, 56, 0.3);
-  --halo-a: rgba(43, 41, 56, 0.16);
-  --halo-b: rgba(225, 190, 240, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #0B0A12;
-  --bg-panel-alt: color-mix(in srgb, #0B0A12 45%, #161423);
-  --bg-glow: color-mix(in srgb, #2B2938 22%, #161423);
-  --bg-core: #161423;
-  --fg-muted: color-mix(in srgb, #E7E7F0 55%, #161423);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E7E7F0;
-  --accent-soft: #DEA5F0;
-  --accent-dim: color-mix(in srgb, #DEA5F0 45%, #161423);
-  --link: #E1BEF0;
-  --link-hover: #E7E7F0;
-  --focus-ring: #DEA5F0;
-  --grid-fade: #161423;
-  --grid-line: color-mix(in srgb, #DEA5F0 9%, transparent);
-  --grid-dot: color-mix(in srgb, #E1BEF0 30%, transparent);
-  --bar-a: #DEA5F0;
-  --bar-b: #E1BEF0;
-  --bar-c: #E7E7F0;
-  --orange: #E1BEF0;
-  --orange-deep: color-mix(in srgb, #E1BEF0 55%, #161423);
-  --red: #F297C1;
-  --red-deep: color-mix(in srgb, #F297C1 55%, #161423);
-  --cyan: #98ABFD;
-  --cyan-deep: color-mix(in srgb, #98ABFD 55%, #161423);
-  --yellow: #E1BEF0;
-  --cat-dark: color-mix(in srgb, #DEA5F0 30%, #161423);
-  --cat-mid: color-mix(in srgb, #DEA5F0 60%, #161423);
-  --cat-base: #DEA5F0;
-  --cat-light: #E1BEF0;
-}
-
 /* ── solar-flare (OpenCode import) ── */
 html[data-theme="solar-flare"] {
   --bg: #140200;
@@ -12573,57 +10692,6 @@ html[data-theme="stealth"] {
   --cat-light: #BDAEEA;
 }
 
-/* ── supernova (OpenCode import) ── */
-html[data-theme="supernova"] {
-  --bg: #0D0000;
-  --bg-elev: #070000;
-  --fg: #F0E5E3;
-  --fg-dim: color-mix(in srgb, #F0E5E3 72%, #0D0000);
-  --accent: #FE39DD;
-  --accent-2: #F97ADF;
-  --glass: color-mix(in srgb, #070000 55%, transparent);
-  --glass-hi: color-mix(in srgb, #070000 62%, transparent);
-  --line: color-mix(in srgb, #FE39DD 18%, transparent);
-  --line-hi: color-mix(in srgb, #FE39DD 46%, transparent);
-  --sheen: color-mix(in srgb, #FE39DD 8%, transparent);
-  --grid: color-mix(in srgb, #FE39DD 7%, transparent);
-  --glow: rgba(36, 23, 23, 0.3);
-  --halo-a: rgba(36, 23, 23, 0.16);
-  --halo-b: rgba(249, 122, 223, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #070000;
-  --bg-panel-alt: color-mix(in srgb, #070000 45%, #0D0000);
-  --bg-glow: color-mix(in srgb, #241717 22%, #0D0000);
-  --bg-core: #0D0000;
-  --fg-muted: color-mix(in srgb, #F0E5E3 55%, #0D0000);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #F0E5E3;
-  --accent-soft: #FE39DD;
-  --accent-dim: color-mix(in srgb, #FE39DD 45%, #0D0000);
-  --link: #F97ADF;
-  --link-hover: #F0E5E3;
-  --focus-ring: #FE39DD;
-  --grid-fade: #0D0000;
-  --grid-line: color-mix(in srgb, #FE39DD 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F97ADF 30%, transparent);
-  --bar-a: #FE39DD;
-  --bar-b: #F97ADF;
-  --bar-c: #F0E5E3;
-  --orange: #F97ADF;
-  --orange-deep: color-mix(in srgb, #F97ADF 55%, #0D0000);
-  --red: #D4052E;
-  --red-deep: color-mix(in srgb, #D4052E 55%, #0D0000);
-  --cyan: #C46C07;
-  --cyan-deep: color-mix(in srgb, #C46C07 55%, #0D0000);
-  --yellow: #F97ADF;
-  --cat-dark: color-mix(in srgb, #FE39DD 30%, #0D0000);
-  --cat-mid: color-mix(in srgb, #FE39DD 60%, #0D0000);
-  --cat-base: #FE39DD;
-  --cat-light: #F97ADF;
-}
-
 /* ── swamp (OpenCode import) ── */
 html[data-theme="swamp"] {
   --bg: #050700;
@@ -12673,108 +10741,6 @@ html[data-theme="swamp"] {
   --cat-mid: color-mix(in srgb, #FA695D 60%, #050700);
   --cat-base: #FA695D;
   --cat-light: #F39A8F;
-}
-
-/* ── synthwave (OpenCode import) ── */
-html[data-theme="synthwave"] {
-  --bg: #0C031F;
-  --bg-elev: #060210;
-  --fg: #E8E6EF;
-  --fg-dim: color-mix(in srgb, #E8E6EF 72%, #0C031F);
-  --accent: #D563FE;
-  --accent-2: #DC95F8;
-  --glass: color-mix(in srgb, #060210 55%, transparent);
-  --glass-hi: color-mix(in srgb, #060210 62%, transparent);
-  --line: color-mix(in srgb, #D563FE 18%, transparent);
-  --line-hi: color-mix(in srgb, #D563FE 46%, transparent);
-  --sheen: color-mix(in srgb, #D563FE 8%, transparent);
-  --grid: color-mix(in srgb, #D563FE 7%, transparent);
-  --glow: rgba(34, 26, 52, 0.3);
-  --halo-a: rgba(34, 26, 52, 0.16);
-  --halo-b: rgba(220, 149, 248, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #060210;
-  --bg-panel-alt: color-mix(in srgb, #060210 45%, #0C031F);
-  --bg-glow: color-mix(in srgb, #221A34 22%, #0C031F);
-  --bg-core: #0C031F;
-  --fg-muted: color-mix(in srgb, #E8E6EF 55%, #0C031F);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E8E6EF;
-  --accent-soft: #D563FE;
-  --accent-dim: color-mix(in srgb, #D563FE 45%, #0C031F);
-  --link: #DC95F8;
-  --link-hover: #E8E6EF;
-  --focus-ring: #D563FE;
-  --grid-fade: #0C031F;
-  --grid-line: color-mix(in srgb, #D563FE 9%, transparent);
-  --grid-dot: color-mix(in srgb, #DC95F8 30%, transparent);
-  --bar-a: #D563FE;
-  --bar-b: #DC95F8;
-  --bar-c: #E8E6EF;
-  --orange: #DC95F8;
-  --orange-deep: color-mix(in srgb, #DC95F8 55%, #0C031F);
-  --red: #FE288F;
-  --red-deep: color-mix(in srgb, #FE288F 55%, #0C031F);
-  --cyan: #766DFF;
-  --cyan-deep: color-mix(in srgb, #766DFF 55%, #0C031F);
-  --yellow: #DC95F8;
-  --cat-dark: color-mix(in srgb, #D563FE 30%, #0C031F);
-  --cat-mid: color-mix(in srgb, #D563FE 60%, #0C031F);
-  --cat-base: #D563FE;
-  --cat-light: #DC95F8;
-}
-
-/* ── techno (OpenCode import) ── */
-html[data-theme="techno"] {
-  --bg: #020202;
-  --bg-elev: #010101;
-  --fg: #EFE5E7;
-  --fg-dim: color-mix(in srgb, #EFE5E7 72%, #020202);
-  --accent: #D368F7;
-  --accent-2: #DE98F1;
-  --glass: color-mix(in srgb, #010101 55%, transparent);
-  --glass-hi: color-mix(in srgb, #010101 62%, transparent);
-  --line: color-mix(in srgb, #D368F7 18%, transparent);
-  --line-hi: color-mix(in srgb, #D368F7 46%, transparent);
-  --sheen: color-mix(in srgb, #D368F7 8%, transparent);
-  --grid: color-mix(in srgb, #D368F7 7%, transparent);
-  --glow: rgba(26, 25, 25, 0.3);
-  --halo-a: rgba(26, 25, 25, 0.16);
-  --halo-b: rgba(222, 152, 241, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #010101;
-  --bg-panel-alt: color-mix(in srgb, #010101 45%, #020202);
-  --bg-glow: color-mix(in srgb, #1A1919 22%, #020202);
-  --bg-core: #020202;
-  --fg-muted: color-mix(in srgb, #EFE5E7 55%, #020202);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #EFE5E7;
-  --accent-soft: #D368F7;
-  --accent-dim: color-mix(in srgb, #D368F7 45%, #020202);
-  --link: #DE98F1;
-  --link-hover: #EFE5E7;
-  --focus-ring: #D368F7;
-  --grid-fade: #020202;
-  --grid-line: color-mix(in srgb, #D368F7 9%, transparent);
-  --grid-dot: color-mix(in srgb, #DE98F1 30%, transparent);
-  --bar-a: #D368F7;
-  --bar-b: #DE98F1;
-  --bar-c: #EFE5E7;
-  --orange: #DE98F1;
-  --orange-deep: color-mix(in srgb, #DE98F1 55%, #020202);
-  --red: #FC4353;
-  --red-deep: color-mix(in srgb, #FC4353 55%, #020202);
-  --cyan: #0992C4;
-  --cyan-deep: color-mix(in srgb, #0992C4 55%, #020202);
-  --yellow: #DE98F1;
-  --cat-dark: color-mix(in srgb, #D368F7 30%, #020202);
-  --cat-mid: color-mix(in srgb, #D368F7 60%, #020202);
-  --cat-base: #D368F7;
-  --cat-light: #DE98F1;
 }
 
 /* ── tecito (OpenCode import) ── */
@@ -12930,108 +10896,6 @@ html[data-theme="terminal-green"] {
   --cat-light: #78CE68;
 }
 
-/* ── trance (OpenCode import) ── */
-html[data-theme="trance"] {
-  --bg: #00071A;
-  --bg-elev: #00040D;
-  --fg: #E2E9F0;
-  --fg-dim: color-mix(in srgb, #E2E9F0 72%, #00071A);
-  --accent: #B080FD;
-  --accent-2: #C3A8F8;
-  --glass: color-mix(in srgb, #00040D 55%, transparent);
-  --glass-hi: color-mix(in srgb, #00040D 62%, transparent);
-  --line: color-mix(in srgb, #B080FD 18%, transparent);
-  --line-hi: color-mix(in srgb, #B080FD 46%, transparent);
-  --sheen: color-mix(in srgb, #B080FD 8%, transparent);
-  --grid: color-mix(in srgb, #B080FD 7%, transparent);
-  --glow: rgba(23, 30, 47, 0.3);
-  --halo-a: rgba(23, 30, 47, 0.16);
-  --halo-b: rgba(195, 168, 248, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #00040D;
-  --bg-panel-alt: color-mix(in srgb, #00040D 45%, #00071A);
-  --bg-glow: color-mix(in srgb, #171E2F 22%, #00071A);
-  --bg-core: #00071A;
-  --fg-muted: color-mix(in srgb, #E2E9F0 55%, #00071A);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E2E9F0;
-  --accent-soft: #B080FD;
-  --accent-dim: color-mix(in srgb, #B080FD 45%, #00071A);
-  --link: #C3A8F8;
-  --link-hover: #E2E9F0;
-  --focus-ring: #B080FD;
-  --grid-fade: #00071A;
-  --grid-line: color-mix(in srgb, #B080FD 9%, transparent);
-  --grid-dot: color-mix(in srgb, #C3A8F8 30%, transparent);
-  --bar-a: #B080FD;
-  --bar-b: #C3A8F8;
-  --bar-c: #E2E9F0;
-  --orange: #C3A8F8;
-  --orange-deep: color-mix(in srgb, #C3A8F8 55%, #00071A);
-  --red: #EC3EBA;
-  --red-deep: color-mix(in srgb, #EC3EBA 55%, #00071A);
-  --cyan: #5C77FC;
-  --cyan-deep: color-mix(in srgb, #5C77FC 55%, #00071A);
-  --yellow: #C3A8F8;
-  --cat-dark: color-mix(in srgb, #B080FD 30%, #00071A);
-  --cat-mid: color-mix(in srgb, #B080FD 60%, #00071A);
-  --cat-base: #B080FD;
-  --cat-light: #C3A8F8;
-}
-
-/* ── trap (OpenCode import) ── */
-html[data-theme="trap"] {
-  --bg: #04020B;
-  --bg-elev: #020106;
-  --fg: #E9E6EF;
-  --fg-dim: color-mix(in srgb, #E9E6EF 72%, #04020B);
-  --accent: #EA53ED;
-  --accent-2: #EA8BEE;
-  --glass: color-mix(in srgb, #020106 55%, transparent);
-  --glass-hi: color-mix(in srgb, #020106 62%, transparent);
-  --line: color-mix(in srgb, #EA53ED 18%, transparent);
-  --line-hi: color-mix(in srgb, #EA53ED 46%, transparent);
-  --sheen: color-mix(in srgb, #EA53ED 8%, transparent);
-  --grid: color-mix(in srgb, #EA53ED 7%, transparent);
-  --glow: rgba(27, 25, 34, 0.3);
-  --halo-a: rgba(27, 25, 34, 0.16);
-  --halo-b: rgba(234, 139, 238, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #020106;
-  --bg-panel-alt: color-mix(in srgb, #020106 45%, #04020B);
-  --bg-glow: color-mix(in srgb, #1B1922 22%, #04020B);
-  --bg-core: #04020B;
-  --fg-muted: color-mix(in srgb, #E9E6EF 55%, #04020B);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E9E6EF;
-  --accent-soft: #EA53ED;
-  --accent-dim: color-mix(in srgb, #EA53ED 45%, #04020B);
-  --link: #EA8BEE;
-  --link-hover: #E9E6EF;
-  --focus-ring: #EA53ED;
-  --grid-fade: #04020B;
-  --grid-line: color-mix(in srgb, #EA53ED 9%, transparent);
-  --grid-dot: color-mix(in srgb, #EA8BEE 30%, transparent);
-  --bar-a: #EA53ED;
-  --bar-b: #EA8BEE;
-  --bar-c: #E9E6EF;
-  --orange: #EA8BEE;
-  --orange-deep: color-mix(in srgb, #EA8BEE 55%, #04020B);
-  --red: #FE396B;
-  --red-deep: color-mix(in srgb, #FE396B 55%, #04020B);
-  --cyan: #776CFF;
-  --cyan-deep: color-mix(in srgb, #776CFF 55%, #04020B);
-  --yellow: #EA8BEE;
-  --cat-dark: color-mix(in srgb, #EA53ED 30%, #04020B);
-  --cat-mid: color-mix(in srgb, #EA53ED 60%, #04020B);
-  --cat-base: #EA53ED;
-  --cat-light: #EA8BEE;
-}
-
 /* ── tropical (OpenCode import) ── */
 html[data-theme="tropical"] {
   --bg: #000D0D;
@@ -13081,57 +10945,6 @@ html[data-theme="tropical"] {
   --cat-mid: color-mix(in srgb, #FE48C2 60%, #000D0D);
   --cat-base: #FE48C2;
   --cat-light: #F286D1;
-}
-
-/* ── tundra (OpenCode import) ── */
-html[data-theme="tundra"] {
-  --bg: #0A1316;
-  --bg-elev: #050A0B;
-  --fg: #E0EAED;
-  --fg-dim: color-mix(in srgb, #E0EAED 72%, #0A1316);
-  --accent: #CBAEF3;
-  --accent-2: #D3C5F1;
-  --glass: color-mix(in srgb, #050A0B 55%, transparent);
-  --glass-hi: color-mix(in srgb, #050A0B 62%, transparent);
-  --line: color-mix(in srgb, #CBAEF3 18%, transparent);
-  --line-hi: color-mix(in srgb, #CBAEF3 46%, transparent);
-  --sheen: color-mix(in srgb, #CBAEF3 8%, transparent);
-  --grid: color-mix(in srgb, #CBAEF3 7%, transparent);
-  --glow: rgba(31, 40, 44, 0.3);
-  --halo-a: rgba(31, 40, 44, 0.16);
-  --halo-b: rgba(211, 197, 241, 0.1);
-  --blur: 14px;
-  --sat: 140%;
-  --bg-panel: #050A0B;
-  --bg-panel-alt: color-mix(in srgb, #050A0B 45%, #0A1316);
-  --bg-glow: color-mix(in srgb, #1F282C 22%, #0A1316);
-  --bg-core: #0A1316;
-  --fg-muted: color-mix(in srgb, #E0EAED 55%, #0A1316);
-  --border: var(--line);
-  --border-strong: var(--line-hi);
-  --accent-bright: #E0EAED;
-  --accent-soft: #CBAEF3;
-  --accent-dim: color-mix(in srgb, #CBAEF3 45%, #0A1316);
-  --link: #D3C5F1;
-  --link-hover: #E0EAED;
-  --focus-ring: #CBAEF3;
-  --grid-fade: #0A1316;
-  --grid-line: color-mix(in srgb, #CBAEF3 9%, transparent);
-  --grid-dot: color-mix(in srgb, #D3C5F1 30%, transparent);
-  --bar-a: #CBAEF3;
-  --bar-b: #D3C5F1;
-  --bar-c: #E0EAED;
-  --orange: #D3C5F1;
-  --orange-deep: color-mix(in srgb, #D3C5F1 55%, #0A1316);
-  --red: #F09DA2;
-  --red-deep: color-mix(in srgb, #F09DA2 55%, #0A1316);
-  --cyan: #6CBCE7;
-  --cyan-deep: color-mix(in srgb, #6CBCE7 55%, #0A1316);
-  --yellow: #D3C5F1;
-  --cat-dark: color-mix(in srgb, #CBAEF3 30%, #0A1316);
-  --cat-mid: color-mix(in srgb, #CBAEF3 60%, #0A1316);
-  --cat-base: #CBAEF3;
-  --cat-light: #D3C5F1;
 }
 
 /* ── ultraviolet (OpenCode import) ── */
@@ -13338,106 +11151,2300 @@ html[data-theme="volcano"] {
   --cat-light: #F990B0;
 }
 
-/* ── watermelon (OpenCode import) ── */
-html[data-theme="watermelon"] {
-  --bg: #010A03;
-  --bg-elev: #010502;
-  --fg: #E3EAE4;
-  --fg-dim: color-mix(in srgb, #E3EAE4 72%, #010A03);
-  --accent: #FF53A8;
-  --accent-2: #F48CBF;
-  --glass: color-mix(in srgb, #010502 55%, transparent);
-  --glass-hi: color-mix(in srgb, #010502 62%, transparent);
-  --line: color-mix(in srgb, #FF53A8 18%, transparent);
-  --line-hi: color-mix(in srgb, #FF53A8 46%, transparent);
-  --sheen: color-mix(in srgb, #FF53A8 8%, transparent);
-  --grid: color-mix(in srgb, #FF53A8 7%, transparent);
-  --glow: rgba(24, 32, 26, 0.3);
-  --halo-a: rgba(24, 32, 26, 0.16);
-  --halo-b: rgba(244, 140, 191, 0.1);
+/* ── Rebalance additions (45) ── */
+/* ── signal-red (rebalance addition) ── */
+html[data-theme="signal-red"] {
+  --bg: #120A0B;
+  --bg-elev: #1B0F10;
+  --fg: #ECE3E5;
+  --fg-dim: color-mix(in srgb, #ECE3E5 72%, #120A0B);
+  --accent: #F33C54;
+  --accent-2: #F07B8B;
+  --glass: color-mix(in srgb, #1B0F10 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1B0F10 62%, transparent);
+  --line: color-mix(in srgb, #F33C54 18%, transparent);
+  --line-hi: color-mix(in srgb, #F33C54 46%, transparent);
+  --sheen: color-mix(in srgb, #F33C54 8%, transparent);
+  --grid: color-mix(in srgb, #F33C54 7%, transparent);
+  --glow: rgba(49, 28, 30, 0.3);
+  --halo-a: rgba(49, 28, 30, 0.16);
+  --halo-b: rgba(240, 123, 139, 0.1);
   --blur: 14px;
   --sat: 140%;
-  --bg-panel: #010502;
-  --bg-panel-alt: color-mix(in srgb, #010502 45%, #010A03);
-  --bg-glow: color-mix(in srgb, #18201A 22%, #010A03);
-  --bg-core: #010A03;
-  --fg-muted: color-mix(in srgb, #E3EAE4 55%, #010A03);
+  --bg-panel: #1B0F10;
+  --bg-panel-alt: color-mix(in srgb, #1B0F10 45%, #120A0B);
+  --bg-glow: color-mix(in srgb, #311C1E 22%, #120A0B);
+  --bg-core: #120A0B;
+  --fg-muted: color-mix(in srgb, #ECE3E5 55%, #120A0B);
   --border: var(--line);
   --border-strong: var(--line-hi);
-  --accent-bright: #E3EAE4;
-  --accent-soft: #FF53A8;
-  --accent-dim: color-mix(in srgb, #FF53A8 45%, #010A03);
-  --link: #F48CBF;
-  --link-hover: #E3EAE4;
-  --focus-ring: #FF53A8;
-  --grid-fade: #010A03;
-  --grid-line: color-mix(in srgb, #FF53A8 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F48CBF 30%, transparent);
-  --bar-a: #FF53A8;
-  --bar-b: #F48CBF;
-  --bar-c: #E3EAE4;
-  --orange: #F48CBF;
-  --orange-deep: color-mix(in srgb, #F48CBF 55%, #010A03);
-  --red: #FE396B;
-  --red-deep: color-mix(in srgb, #FE396B 55%, #010A03);
-  --cyan: #109D75;
-  --cyan-deep: color-mix(in srgb, #109D75 55%, #010A03);
-  --yellow: #F48CBF;
-  --cat-dark: color-mix(in srgb, #FF53A8 30%, #010A03);
-  --cat-mid: color-mix(in srgb, #FF53A8 60%, #010A03);
-  --cat-base: #FF53A8;
-  --cat-light: #F48CBF;
+  --accent-bright: #ECE3E5;
+  --accent-soft: #F33C54;
+  --accent-dim: color-mix(in srgb, #F33C54 45%, #120A0B);
+  --link: #F07B8B;
+  --link-hover: #ECE3E5;
+  --focus-ring: #F33C54;
+  --grid-fade: #120A0B;
+  --grid-line: color-mix(in srgb, #F33C54 9%, transparent);
+  --grid-dot: color-mix(in srgb, #F07B8B 30%, transparent);
+  --bar-a: #F33C54;
+  --bar-b: #F07B8B;
+  --bar-c: #ECE3E5;
+  --orange: #A97807;
+  --orange-deep: color-mix(in srgb, #A97807 55%, #120A0B);
+  --red: #EF3A49;
+  --red-deep: color-mix(in srgb, #EF3A49 55%, #120A0B);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #120A0B);
+  --yellow: #A97807;
+  --cat-dark: color-mix(in srgb, #F33C54 30%, #120A0B);
+  --cat-mid: color-mix(in srgb, #F33C54 60%, #120A0B);
+  --cat-base: #F33C54;
+  --cat-light: #F07B8B;
 }
 
-/* ── xavier (OpenCode import) ── */
-html[data-theme="xavier"] {
-  --bg: #1D292A;
-  --bg-elev: #3F3E43;
-  --fg: #F2E6D8;
-  --fg-dim: color-mix(in srgb, #F2E6D8 72%, #1D292A);
-  --accent: #F4A06A;
-  --accent-2: #F3BB94;
-  --glass: color-mix(in srgb, #3F3E43 55%, transparent);
-  --glass-hi: color-mix(in srgb, #3F3E43 62%, transparent);
-  --line: color-mix(in srgb, #F4A06A 18%, transparent);
-  --line-hi: color-mix(in srgb, #F4A06A 46%, transparent);
-  --sheen: color-mix(in srgb, #F4A06A 8%, transparent);
-  --grid: color-mix(in srgb, #F4A06A 7%, transparent);
-  --glow: rgba(50, 60, 59, 0.3);
-  --halo-a: rgba(50, 60, 59, 0.16);
-  --halo-b: rgba(243, 187, 148, 0.1);
+/* ── ruby-dusk (rebalance addition) ── */
+html[data-theme="ruby-dusk"] {
+  --bg: #0D0609;
+  --bg-elev: #1C0F12;
+  --fg: #F1EAEC;
+  --fg-dim: color-mix(in srgb, #F1EAEC 72%, #0D0609);
+  --accent: #EC3E69;
+  --accent-2: #EE7F9B;
+  --glass: color-mix(in srgb, #1C0F12 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1C0F12 62%, transparent);
+  --line: color-mix(in srgb, #EC3E69 18%, transparent);
+  --line-hi: color-mix(in srgb, #EC3E69 46%, transparent);
+  --sheen: color-mix(in srgb, #EC3E69 8%, transparent);
+  --grid: color-mix(in srgb, #EC3E69 7%, transparent);
+  --glow: rgba(45, 26, 30, 0.3);
+  --halo-a: rgba(45, 26, 30, 0.16);
+  --halo-b: rgba(238, 127, 155, 0.1);
   --blur: 14px;
   --sat: 140%;
-  --bg-panel: #3F3E43;
-  --bg-panel-alt: color-mix(in srgb, #3F3E43 45%, #1D292A);
-  --bg-glow: color-mix(in srgb, #323C3B 22%, #1D292A);
-  --bg-core: #1D292A;
-  --fg-muted: color-mix(in srgb, #F2E6D8 55%, #1D292A);
+  --bg-panel: #1C0F12;
+  --bg-panel-alt: color-mix(in srgb, #1C0F12 45%, #0D0609);
+  --bg-glow: color-mix(in srgb, #2D1A1E 22%, #0D0609);
+  --bg-core: #0D0609;
+  --fg-muted: color-mix(in srgb, #F1EAEC 55%, #0D0609);
   --border: var(--line);
   --border-strong: var(--line-hi);
-  --accent-bright: #F2E6D8;
-  --accent-soft: #F4A06A;
-  --accent-dim: color-mix(in srgb, #F4A06A 45%, #1D292A);
-  --link: #F3BB94;
-  --link-hover: #F2E6D8;
-  --focus-ring: #F4A06A;
-  --grid-fade: #1D292A;
-  --grid-line: color-mix(in srgb, #F4A06A 9%, transparent);
-  --grid-dot: color-mix(in srgb, #F3BB94 30%, transparent);
-  --bar-a: #F4A06A;
-  --bar-b: #F3BB94;
-  --bar-c: #F2E6D8;
-  --orange: #F4A06A;
-  --orange-deep: color-mix(in srgb, #F4A06A 55%, #1D292A);
-  --red: #F15E5F;
-  --red-deep: color-mix(in srgb, #F15E5F 55%, #1D292A);
-  --cyan: #53453C;
-  --cyan-deep: color-mix(in srgb, #53453C 55%, #1D292A);
-  --yellow: #F4A06A;
-  --cat-dark: color-mix(in srgb, #F4A06A 30%, #1D292A);
-  --cat-mid: color-mix(in srgb, #F4A06A 60%, #1D292A);
-  --cat-base: #F4A06A;
-  --cat-light: #F3BB94;
+  --accent-bright: #F1EAEC;
+  --accent-soft: #EC3E69;
+  --accent-dim: color-mix(in srgb, #EC3E69 45%, #0D0609);
+  --link: #EE7F9B;
+  --link-hover: #F1EAEC;
+  --focus-ring: #EC3E69;
+  --grid-fade: #0D0609;
+  --grid-line: color-mix(in srgb, #EC3E69 9%, transparent);
+  --grid-dot: color-mix(in srgb, #EE7F9B 30%, transparent);
+  --bar-a: #EC3E69;
+  --bar-b: #EE7F9B;
+  --bar-c: #F1EAEC;
+  --orange: #A67707;
+  --orange-deep: color-mix(in srgb, #A67707 55%, #0D0609);
+  --red: #EF3443;
+  --red-deep: color-mix(in srgb, #EF3443 55%, #0D0609);
+  --cyan: #0B83D8;
+  --cyan-deep: color-mix(in srgb, #0B83D8 55%, #0D0609);
+  --yellow: #A67707;
+  --cat-dark: color-mix(in srgb, #EC3E69 30%, #0D0609);
+  --cat-mid: color-mix(in srgb, #EC3E69 60%, #0D0609);
+  --cat-base: #EC3E69;
+  --cat-light: #EE7F9B;
+}
+
+/* ── scarlet-ink (rebalance addition) ── */
+html[data-theme="scarlet-ink"] {
+  --bg: #130907;
+  --bg-elev: #231513;
+  --fg: #EBDEDC;
+  --fg-dim: color-mix(in srgb, #EBDEDC 72%, #130907);
+  --accent: #F34024;
+  --accent-2: #F07C6A;
+  --glass: color-mix(in srgb, #231513 55%, transparent);
+  --glass-hi: color-mix(in srgb, #231513 62%, transparent);
+  --line: color-mix(in srgb, #F34024 18%, transparent);
+  --line-hi: color-mix(in srgb, #F34024 46%, transparent);
+  --sheen: color-mix(in srgb, #F34024 8%, transparent);
+  --grid: color-mix(in srgb, #F34024 7%, transparent);
+  --glow: rgba(46, 29, 26, 0.3);
+  --halo-a: rgba(46, 29, 26, 0.16);
+  --halo-b: rgba(240, 124, 106, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #231513;
+  --bg-panel-alt: color-mix(in srgb, #231513 45%, #130907);
+  --bg-glow: color-mix(in srgb, #2E1D1A 22%, #130907);
+  --bg-core: #130907;
+  --fg-muted: color-mix(in srgb, #EBDEDC 55%, #130907);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EBDEDC;
+  --accent-soft: #F34024;
+  --accent-dim: color-mix(in srgb, #F34024 45%, #130907);
+  --link: #F07C6A;
+  --link-hover: #EBDEDC;
+  --focus-ring: #F34024;
+  --grid-fade: #130907;
+  --grid-line: color-mix(in srgb, #F34024 9%, transparent);
+  --grid-dot: color-mix(in srgb, #F07C6A 30%, transparent);
+  --bar-a: #F34024;
+  --bar-b: #F07C6A;
+  --bar-c: #EBDEDC;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #130907);
+  --red: #EF3949;
+  --red-deep: color-mix(in srgb, #EF3949 55%, #130907);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #130907);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #F34024 30%, #130907);
+  --cat-mid: color-mix(in srgb, #F34024 60%, #130907);
+  --cat-base: #F34024;
+  --cat-light: #F07C6A;
+}
+
+/* ── deep-current (rebalance addition) ── */
+html[data-theme="deep-current"] {
+  --bg: #080B0F;
+  --bg-elev: #121621;
+  --fg: #E7E9EE;
+  --fg-dim: color-mix(in srgb, #E7E9EE 72%, #080B0F);
+  --accent: #4C7EF1;
+  --accent-2: #87A7F0;
+  --glass: color-mix(in srgb, #121621 55%, transparent);
+  --glass-hi: color-mix(in srgb, #121621 62%, transparent);
+  --line: color-mix(in srgb, #4C7EF1 18%, transparent);
+  --line-hi: color-mix(in srgb, #4C7EF1 46%, transparent);
+  --sheen: color-mix(in srgb, #4C7EF1 8%, transparent);
+  --grid: color-mix(in srgb, #4C7EF1 7%, transparent);
+  --glow: rgba(27, 33, 47, 0.3);
+  --halo-a: rgba(27, 33, 47, 0.16);
+  --halo-b: rgba(135, 167, 240, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #121621;
+  --bg-panel-alt: color-mix(in srgb, #121621 45%, #080B0F);
+  --bg-glow: color-mix(in srgb, #1B212F 22%, #080B0F);
+  --bg-core: #080B0F;
+  --fg-muted: color-mix(in srgb, #E7E9EE 55%, #080B0F);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E7E9EE;
+  --accent-soft: #4C7EF1;
+  --accent-dim: color-mix(in srgb, #4C7EF1 45%, #080B0F);
+  --link: #87A7F0;
+  --link-hover: #E7E9EE;
+  --focus-ring: #4C7EF1;
+  --grid-fade: #080B0F;
+  --grid-line: color-mix(in srgb, #4C7EF1 9%, transparent);
+  --grid-dot: color-mix(in srgb, #87A7F0 30%, transparent);
+  --bar-a: #4C7EF1;
+  --bar-b: #87A7F0;
+  --bar-c: #E7E9EE;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #080B0F);
+  --red: #EF3847;
+  --red-deep: color-mix(in srgb, #EF3847 55%, #080B0F);
+  --cyan: #0B84DA;
+  --cyan-deep: color-mix(in srgb, #0B84DA 55%, #080B0F);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #4C7EF1 30%, #080B0F);
+  --cat-mid: color-mix(in srgb, #4C7EF1 60%, #080B0F);
+  --cat-base: #4C7EF1;
+  --cat-light: #87A7F0;
+}
+
+/* ── midnight-tide (rebalance addition) ── */
+html[data-theme="midnight-tide"] {
+  --bg: #07070C;
+  --bg-elev: #10121E;
+  --fg: #E3E5ED;
+  --fg-dim: color-mix(in srgb, #E3E5ED 72%, #07070C);
+  --accent: #6578EE;
+  --accent-2: #95A1EE;
+  --glass: color-mix(in srgb, #10121E 55%, transparent);
+  --glass-hi: color-mix(in srgb, #10121E 62%, transparent);
+  --line: color-mix(in srgb, #6578EE 18%, transparent);
+  --line-hi: color-mix(in srgb, #6578EE 46%, transparent);
+  --sheen: color-mix(in srgb, #6578EE 8%, transparent);
+  --grid: color-mix(in srgb, #6578EE 7%, transparent);
+  --glow: rgba(28, 31, 50, 0.3);
+  --halo-a: rgba(28, 31, 50, 0.16);
+  --halo-b: rgba(149, 161, 238, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #10121E;
+  --bg-panel-alt: color-mix(in srgb, #10121E 45%, #07070C);
+  --bg-glow: color-mix(in srgb, #1C1F32 22%, #07070C);
+  --bg-core: #07070C;
+  --fg-muted: color-mix(in srgb, #E3E5ED 55%, #07070C);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E3E5ED;
+  --accent-soft: #6578EE;
+  --accent-dim: color-mix(in srgb, #6578EE 45%, #07070C);
+  --link: #95A1EE;
+  --link-hover: #E3E5ED;
+  --focus-ring: #6578EE;
+  --grid-fade: #07070C;
+  --grid-line: color-mix(in srgb, #6578EE 9%, transparent);
+  --grid-dot: color-mix(in srgb, #95A1EE 30%, transparent);
+  --bar-a: #6578EE;
+  --bar-b: #95A1EE;
+  --bar-c: #E3E5ED;
+  --orange: #A67707;
+  --orange-deep: color-mix(in srgb, #A67707 55%, #07070C);
+  --red: #EF3443;
+  --red-deep: color-mix(in srgb, #EF3443 55%, #07070C);
+  --cyan: #0B83D8;
+  --cyan-deep: color-mix(in srgb, #0B83D8 55%, #07070C);
+  --yellow: #A67707;
+  --cat-dark: color-mix(in srgb, #6578EE 30%, #07070C);
+  --cat-mid: color-mix(in srgb, #6578EE 60%, #07070C);
+  --cat-base: #6578EE;
+  --cat-light: #95A1EE;
+}
+
+/* ── cobalt-depth (rebalance addition) ── */
+html[data-theme="cobalt-depth"] {
+  --bg: #0A0E14;
+  --bg-elev: #111620;
+  --fg: #E7E9EE;
+  --fg-dim: color-mix(in srgb, #E7E9EE 72%, #0A0E14);
+  --accent: #3C81F7;
+  --accent-2: #7DA9F4;
+  --glass: color-mix(in srgb, #111620 55%, transparent);
+  --glass-hi: color-mix(in srgb, #111620 62%, transparent);
+  --line: color-mix(in srgb, #3C81F7 18%, transparent);
+  --line-hi: color-mix(in srgb, #3C81F7 46%, transparent);
+  --sheen: color-mix(in srgb, #3C81F7 8%, transparent);
+  --grid: color-mix(in srgb, #3C81F7 7%, transparent);
+  --glow: rgba(30, 39, 54, 0.3);
+  --halo-a: rgba(30, 39, 54, 0.16);
+  --halo-b: rgba(125, 169, 244, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #111620;
+  --bg-panel-alt: color-mix(in srgb, #111620 45%, #0A0E14);
+  --bg-glow: color-mix(in srgb, #1E2736 22%, #0A0E14);
+  --bg-core: #0A0E14;
+  --fg-muted: color-mix(in srgb, #E7E9EE 55%, #0A0E14);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E7E9EE;
+  --accent-soft: #3C81F7;
+  --accent-dim: color-mix(in srgb, #3C81F7 45%, #0A0E14);
+  --link: #7DA9F4;
+  --link-hover: #E7E9EE;
+  --focus-ring: #3C81F7;
+  --grid-fade: #0A0E14;
+  --grid-line: color-mix(in srgb, #3C81F7 9%, transparent);
+  --grid-dot: color-mix(in srgb, #7DA9F4 30%, transparent);
+  --bar-a: #3C81F7;
+  --bar-b: #7DA9F4;
+  --bar-c: #E7E9EE;
+  --orange: #AA7907;
+  --orange-deep: color-mix(in srgb, #AA7907 55%, #0A0E14);
+  --red: #EF3D4B;
+  --red-deep: color-mix(in srgb, #EF3D4B 55%, #0A0E14);
+  --cyan: #0C86DD;
+  --cyan-deep: color-mix(in srgb, #0C86DD 55%, #0A0E14);
+  --yellow: #AA7907;
+  --cat-dark: color-mix(in srgb, #3C81F7 30%, #0A0E14);
+  --cat-mid: color-mix(in srgb, #3C81F7 60%, #0A0E14);
+  --cat-base: #3C81F7;
+  --cat-light: #7DA9F4;
+}
+
+/* ── arctic-blue (rebalance addition) ── */
+html[data-theme="arctic-blue"] {
+  --bg: #0B1116;
+  --bg-elev: #0F171C;
+  --fg: #E9EEF0;
+  --fg-dim: color-mix(in srgb, #E9EEF0 72%, #0B1116);
+  --accent: #0E8AE2;
+  --accent-2: #61B0E7;
+  --glass: color-mix(in srgb, #0F171C 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0F171C 62%, transparent);
+  --line: color-mix(in srgb, #0E8AE2 18%, transparent);
+  --line-hi: color-mix(in srgb, #0E8AE2 46%, transparent);
+  --sheen: color-mix(in srgb, #0E8AE2 8%, transparent);
+  --grid: color-mix(in srgb, #0E8AE2 7%, transparent);
+  --glow: rgba(27, 40, 49, 0.3);
+  --halo-a: rgba(27, 40, 49, 0.16);
+  --halo-b: rgba(97, 176, 231, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0F171C;
+  --bg-panel-alt: color-mix(in srgb, #0F171C 45%, #0B1116);
+  --bg-glow: color-mix(in srgb, #1B2831 22%, #0B1116);
+  --bg-core: #0B1116;
+  --fg-muted: color-mix(in srgb, #E9EEF0 55%, #0B1116);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E9EEF0;
+  --accent-soft: #0E8AE2;
+  --accent-dim: color-mix(in srgb, #0E8AE2 45%, #0B1116);
+  --link: #61B0E7;
+  --link-hover: #E9EEF0;
+  --focus-ring: #0E8AE2;
+  --grid-fade: #0B1116;
+  --grid-line: color-mix(in srgb, #0E8AE2 9%, transparent);
+  --grid-dot: color-mix(in srgb, #61B0E7 30%, transparent);
+  --bar-a: #0E8AE2;
+  --bar-b: #61B0E7;
+  --bar-c: #E9EEF0;
+  --orange: #AC7A07;
+  --orange-deep: color-mix(in srgb, #AC7A07 55%, #0B1116);
+  --red: #F0404E;
+  --red-deep: color-mix(in srgb, #F0404E 55%, #0B1116);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #0B1116);
+  --yellow: #AC7A07;
+  --cat-dark: color-mix(in srgb, #0E8AE2 30%, #0B1116);
+  --cat-mid: color-mix(in srgb, #0E8AE2 60%, #0B1116);
+  --cat-base: #0E8AE2;
+  --cat-light: #61B0E7;
+}
+
+/* ── slate-blue (rebalance addition) ── */
+html[data-theme="slate-blue"] {
+  --bg: #091015;
+  --bg-elev: #121921;
+  --fg: #E1E6ED;
+  --fg-dim: color-mix(in srgb, #E1E6ED 72%, #091015);
+  --accent: #5B89BC;
+  --accent-2: #8EACCF;
+  --glass: color-mix(in srgb, #121921 55%, transparent);
+  --glass-hi: color-mix(in srgb, #121921 62%, transparent);
+  --line: color-mix(in srgb, #5B89BC 18%, transparent);
+  --line-hi: color-mix(in srgb, #5B89BC 46%, transparent);
+  --sheen: color-mix(in srgb, #5B89BC 8%, transparent);
+  --grid: color-mix(in srgb, #5B89BC 7%, transparent);
+  --glow: rgba(28, 38, 50, 0.3);
+  --halo-a: rgba(28, 38, 50, 0.16);
+  --halo-b: rgba(142, 172, 207, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #121921;
+  --bg-panel-alt: color-mix(in srgb, #121921 45%, #091015);
+  --bg-glow: color-mix(in srgb, #1C2632 22%, #091015);
+  --bg-core: #091015;
+  --fg-muted: color-mix(in srgb, #E1E6ED 55%, #091015);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E1E6ED;
+  --accent-soft: #5B89BC;
+  --accent-dim: color-mix(in srgb, #5B89BC 45%, #091015);
+  --link: #8EACCF;
+  --link-hover: #E1E6ED;
+  --focus-ring: #5B89BC;
+  --grid-fade: #091015;
+  --grid-line: color-mix(in srgb, #5B89BC 9%, transparent);
+  --grid-dot: color-mix(in srgb, #8EACCF 30%, transparent);
+  --bar-a: #5B89BC;
+  --bar-b: #8EACCF;
+  --bar-c: #E1E6ED;
+  --orange: #AB7A07;
+  --orange-deep: color-mix(in srgb, #AB7A07 55%, #091015);
+  --red: #EF3F4D;
+  --red-deep: color-mix(in srgb, #EF3F4D 55%, #091015);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #091015);
+  --yellow: #AB7A07;
+  --cat-dark: color-mix(in srgb, #5B89BC 30%, #091015);
+  --cat-mid: color-mix(in srgb, #5B89BC 60%, #091015);
+  --cat-base: #5B89BC;
+  --cat-light: #8EACCF;
+}
+
+/* ── inkwell (rebalance addition) ── */
+html[data-theme="inkwell"] {
+  --bg: #0A0C15;
+  --bg-elev: #0F121B;
+  --fg: #E8E9EF;
+  --fg-dim: color-mix(in srgb, #E8E9EF 72%, #0A0C15);
+  --accent: #6780D3;
+  --accent-2: #98A8DE;
+  --glass: color-mix(in srgb, #0F121B 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0F121B 62%, transparent);
+  --line: color-mix(in srgb, #6780D3 18%, transparent);
+  --line-hi: color-mix(in srgb, #6780D3 46%, transparent);
+  --sheen: color-mix(in srgb, #6780D3 8%, transparent);
+  --grid: color-mix(in srgb, #6780D3 7%, transparent);
+  --glow: rgba(29, 34, 52, 0.3);
+  --halo-a: rgba(29, 34, 52, 0.16);
+  --halo-b: rgba(152, 168, 222, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0F121B;
+  --bg-panel-alt: color-mix(in srgb, #0F121B 45%, #0A0C15);
+  --bg-glow: color-mix(in srgb, #1D2234 22%, #0A0C15);
+  --bg-core: #0A0C15;
+  --fg-muted: color-mix(in srgb, #E8E9EF 55%, #0A0C15);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E8E9EF;
+  --accent-soft: #6780D3;
+  --accent-dim: color-mix(in srgb, #6780D3 45%, #0A0C15);
+  --link: #98A8DE;
+  --link-hover: #E8E9EF;
+  --focus-ring: #6780D3;
+  --grid-fade: #0A0C15;
+  --grid-line: color-mix(in srgb, #6780D3 9%, transparent);
+  --grid-dot: color-mix(in srgb, #98A8DE 30%, transparent);
+  --bar-a: #6780D3;
+  --bar-b: #98A8DE;
+  --bar-c: #E8E9EF;
+  --orange: #A97907;
+  --orange-deep: color-mix(in srgb, #A97907 55%, #0A0C15);
+  --red: #EF3B4A;
+  --red-deep: color-mix(in srgb, #EF3B4A 55%, #0A0C15);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #0A0C15);
+  --yellow: #A97907;
+  --cat-dark: color-mix(in srgb, #6780D3 30%, #0A0C15);
+  --cat-mid: color-mix(in srgb, #6780D3 60%, #0A0C15);
+  --cat-base: #6780D3;
+  --cat-light: #98A8DE;
+}
+
+/* ── mosslight (rebalance addition) ── */
+html[data-theme="mosslight"] {
+  --bg: #0E1608;
+  --bg-elev: #141B0E;
+  --fg: #EBEFE8;
+  --fg-dim: color-mix(in srgb, #EBEFE8 72%, #0E1608);
+  --accent: #59982C;
+  --accent-2: #90B973;
+  --glass: color-mix(in srgb, #141B0E 55%, transparent);
+  --glass-hi: color-mix(in srgb, #141B0E 62%, transparent);
+  --line: color-mix(in srgb, #59982C 18%, transparent);
+  --line-hi: color-mix(in srgb, #59982C 46%, transparent);
+  --sheen: color-mix(in srgb, #59982C 8%, transparent);
+  --grid: color-mix(in srgb, #59982C 7%, transparent);
+  --glow: rgba(36, 48, 27, 0.3);
+  --halo-a: rgba(36, 48, 27, 0.16);
+  --halo-b: rgba(144, 185, 115, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #141B0E;
+  --bg-panel-alt: color-mix(in srgb, #141B0E 45%, #0E1608);
+  --bg-glow: color-mix(in srgb, #24301B 22%, #0E1608);
+  --bg-core: #0E1608;
+  --fg-muted: color-mix(in srgb, #EBEFE8 55%, #0E1608);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EBEFE8;
+  --accent-soft: #59982C;
+  --accent-dim: color-mix(in srgb, #59982C 45%, #0E1608);
+  --link: #90B973;
+  --link-hover: #EBEFE8;
+  --focus-ring: #59982C;
+  --grid-fade: #0E1608;
+  --grid-line: color-mix(in srgb, #59982C 9%, transparent);
+  --grid-dot: color-mix(in srgb, #90B973 30%, transparent);
+  --bar-a: #59982C;
+  --bar-b: #90B973;
+  --bar-c: #EBEFE8;
+  --orange: #AE7C07;
+  --orange-deep: color-mix(in srgb, #AE7C07 55%, #0E1608);
+  --red: #F04654;
+  --red-deep: color-mix(in srgb, #F04654 55%, #0E1608);
+  --cyan: #0C89E2;
+  --cyan-deep: color-mix(in srgb, #0C89E2 55%, #0E1608);
+  --yellow: #AE7C07;
+  --cat-dark: color-mix(in srgb, #59982C 30%, #0E1608);
+  --cat-mid: color-mix(in srgb, #59982C 60%, #0E1608);
+  --cat-base: #59982C;
+  --cat-light: #90B973;
+}
+
+/* ── fern-grotto (rebalance addition) ── */
+html[data-theme="fern-grotto"] {
+  --bg: #070C08;
+  --bg-elev: #101E15;
+  --fg: #E2EAE5;
+  --fg-dim: color-mix(in srgb, #E2EAE5 72%, #070C08);
+  --accent: #329553;
+  --accent-2: #75B58A;
+  --glass: color-mix(in srgb, #101E15 55%, transparent);
+  --glass-hi: color-mix(in srgb, #101E15 62%, transparent);
+  --line: color-mix(in srgb, #329553 18%, transparent);
+  --line-hi: color-mix(in srgb, #329553 46%, transparent);
+  --sheen: color-mix(in srgb, #329553 8%, transparent);
+  --grid: color-mix(in srgb, #329553 7%, transparent);
+  --glow: rgba(30, 54, 38, 0.3);
+  --halo-a: rgba(30, 54, 38, 0.16);
+  --halo-b: rgba(117, 181, 138, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #101E15;
+  --bg-panel-alt: color-mix(in srgb, #101E15 45%, #070C08);
+  --bg-glow: color-mix(in srgb, #1E3626 22%, #070C08);
+  --bg-core: #070C08;
+  --fg-muted: color-mix(in srgb, #E2EAE5 55%, #070C08);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E2EAE5;
+  --accent-soft: #329553;
+  --accent-dim: color-mix(in srgb, #329553 45%, #070C08);
+  --link: #75B58A;
+  --link-hover: #E2EAE5;
+  --focus-ring: #329553;
+  --grid-fade: #070C08;
+  --grid-line: color-mix(in srgb, #329553 9%, transparent);
+  --grid-dot: color-mix(in srgb, #75B58A 30%, transparent);
+  --bar-a: #329553;
+  --bar-b: #75B58A;
+  --bar-c: #E2EAE5;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #070C08);
+  --red: #EF3847;
+  --red-deep: color-mix(in srgb, #EF3847 55%, #070C08);
+  --cyan: #0B84DA;
+  --cyan-deep: color-mix(in srgb, #0B84DA 55%, #070C08);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #329553 30%, #070C08);
+  --cat-mid: color-mix(in srgb, #329553 60%, #070C08);
+  --cat-base: #329553;
+  --cat-light: #75B58A;
+}
+
+/* ── jade-shadow (rebalance addition) ── */
+html[data-theme="jade-shadow"] {
+  --bg: #08120E;
+  --bg-elev: #101D19;
+  --fg: #EAF2F0;
+  --fg-dim: color-mix(in srgb, #EAF2F0 72%, #08120E);
+  --accent: #2C9773;
+  --accent-2: #74BAA2;
+  --glass: color-mix(in srgb, #101D19 55%, transparent);
+  --glass-hi: color-mix(in srgb, #101D19 62%, transparent);
+  --line: color-mix(in srgb, #2C9773 18%, transparent);
+  --line-hi: color-mix(in srgb, #2C9773 46%, transparent);
+  --sheen: color-mix(in srgb, #2C9773 8%, transparent);
+  --grid: color-mix(in srgb, #2C9773 7%, transparent);
+  --glow: rgba(27, 48, 41, 0.3);
+  --halo-a: rgba(27, 48, 41, 0.16);
+  --halo-b: rgba(116, 186, 162, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #101D19;
+  --bg-panel-alt: color-mix(in srgb, #101D19 45%, #08120E);
+  --bg-glow: color-mix(in srgb, #1B3029 22%, #08120E);
+  --bg-core: #08120E;
+  --fg-muted: color-mix(in srgb, #EAF2F0 55%, #08120E);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EAF2F0;
+  --accent-soft: #2C9773;
+  --accent-dim: color-mix(in srgb, #2C9773 45%, #08120E);
+  --link: #74BAA2;
+  --link-hover: #EAF2F0;
+  --focus-ring: #2C9773;
+  --grid-fade: #08120E;
+  --grid-line: color-mix(in srgb, #2C9773 9%, transparent);
+  --grid-dot: color-mix(in srgb, #74BAA2 30%, transparent);
+  --bar-a: #2C9773;
+  --bar-b: #74BAA2;
+  --bar-c: #EAF2F0;
+  --orange: #AB7A07;
+  --orange-deep: color-mix(in srgb, #AB7A07 55%, #08120E);
+  --red: #F0404E;
+  --red-deep: color-mix(in srgb, #F0404E 55%, #08120E);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #08120E);
+  --yellow: #AB7A07;
+  --cat-dark: color-mix(in srgb, #2C9773 30%, #08120E);
+  --cat-mid: color-mix(in srgb, #2C9773 60%, #08120E);
+  --cat-base: #2C9773;
+  --cat-light: #74BAA2;
+}
+
+/* ── pinemist (rebalance addition) ── */
+html[data-theme="pinemist"] {
+  --bg: #091710;
+  --bg-elev: #101D16;
+  --fg: #E2EAE5;
+  --fg-dim: color-mix(in srgb, #E2EAE5 72%, #091710);
+  --accent: #44986E;
+  --accent-2: #80B79B;
+  --glass: color-mix(in srgb, #101D16 55%, transparent);
+  --glass-hi: color-mix(in srgb, #101D16 62%, transparent);
+  --line: color-mix(in srgb, #44986E 18%, transparent);
+  --line-hi: color-mix(in srgb, #44986E 46%, transparent);
+  --sheen: color-mix(in srgb, #44986E 8%, transparent);
+  --grid: color-mix(in srgb, #44986E 7%, transparent);
+  --glow: rgba(27, 49, 38, 0.3);
+  --halo-a: rgba(27, 49, 38, 0.16);
+  --halo-b: rgba(128, 183, 155, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #101D16;
+  --bg-panel-alt: color-mix(in srgb, #101D16 45%, #091710);
+  --bg-glow: color-mix(in srgb, #1B3126 22%, #091710);
+  --bg-core: #091710;
+  --fg-muted: color-mix(in srgb, #E2EAE5 55%, #091710);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E2EAE5;
+  --accent-soft: #44986E;
+  --accent-dim: color-mix(in srgb, #44986E 45%, #091710);
+  --link: #80B79B;
+  --link-hover: #E2EAE5;
+  --focus-ring: #44986E;
+  --grid-fade: #091710;
+  --grid-line: color-mix(in srgb, #44986E 9%, transparent);
+  --grid-dot: color-mix(in srgb, #80B79B 30%, transparent);
+  --bar-a: #44986E;
+  --bar-b: #80B79B;
+  --bar-c: #E2EAE5;
+  --orange: #AF7C07;
+  --orange-deep: color-mix(in srgb, #AF7C07 55%, #091710);
+  --red: #F04654;
+  --red-deep: color-mix(in srgb, #F04654 55%, #091710);
+  --cyan: #0C8AE3;
+  --cyan-deep: color-mix(in srgb, #0C8AE3 55%, #091710);
+  --yellow: #AF7C07;
+  --cat-dark: color-mix(in srgb, #44986E 30%, #091710);
+  --cat-mid: color-mix(in srgb, #44986E 60%, #091710);
+  --cat-base: #44986E;
+  --cat-light: #80B79B;
+}
+
+/* ── chartreuse (rebalance addition) ── */
+html[data-theme="chartreuse"] {
+  --bg: #0A0C06;
+  --bg-elev: #1E2413;
+  --fg: #EBEEE6;
+  --fg-dim: color-mix(in srgb, #EBEEE6 72%, #0A0C06);
+  --accent: #629112;
+  --accent-2: #96B463;
+  --glass: color-mix(in srgb, #1E2413 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1E2413 62%, transparent);
+  --line: color-mix(in srgb, #629112 18%, transparent);
+  --line-hi: color-mix(in srgb, #629112 46%, transparent);
+  --sheen: color-mix(in srgb, #629112 8%, transparent);
+  --grid: color-mix(in srgb, #629112 7%, transparent);
+  --glow: rgba(43, 51, 29, 0.3);
+  --halo-a: rgba(43, 51, 29, 0.16);
+  --halo-b: rgba(150, 180, 99, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1E2413;
+  --bg-panel-alt: color-mix(in srgb, #1E2413 45%, #0A0C06);
+  --bg-glow: color-mix(in srgb, #2B331D 22%, #0A0C06);
+  --bg-core: #0A0C06;
+  --fg-muted: color-mix(in srgb, #EBEEE6 55%, #0A0C06);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EBEEE6;
+  --accent-soft: #629112;
+  --accent-dim: color-mix(in srgb, #629112 45%, #0A0C06);
+  --link: #96B463;
+  --link-hover: #EBEEE6;
+  --focus-ring: #629112;
+  --grid-fade: #0A0C06;
+  --grid-line: color-mix(in srgb, #629112 9%, transparent);
+  --grid-dot: color-mix(in srgb, #96B463 30%, transparent);
+  --bar-a: #629112;
+  --bar-b: #96B463;
+  --bar-c: #EBEEE6;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #0A0C06);
+  --red: #EF3948;
+  --red-deep: color-mix(in srgb, #EF3948 55%, #0A0C06);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #0A0C06);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #629112 30%, #0A0C06);
+  --cat-mid: color-mix(in srgb, #629112 60%, #0A0C06);
+  --cat-base: #629112;
+  --cat-light: #96B463;
+}
+
+/* ── sage-dark (rebalance addition) ── */
+html[data-theme="sage-dark"] {
+  --bg: #0B1409;
+  --bg-elev: #172313;
+  --fg: #EBF1E8;
+  --fg-dim: color-mix(in srgb, #EBF1E8 72%, #0B1409);
+  --accent: #60944F;
+  --accent-2: #95B789;
+  --glass: color-mix(in srgb, #172313 55%, transparent);
+  --glass-hi: color-mix(in srgb, #172313 62%, transparent);
+  --line: color-mix(in srgb, #60944F 18%, transparent);
+  --line-hi: color-mix(in srgb, #60944F 46%, transparent);
+  --sheen: color-mix(in srgb, #60944F 8%, transparent);
+  --grid: color-mix(in srgb, #60944F 7%, transparent);
+  --glow: rgba(36, 53, 30, 0.3);
+  --halo-a: rgba(36, 53, 30, 0.16);
+  --halo-b: rgba(149, 183, 137, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #172313;
+  --bg-panel-alt: color-mix(in srgb, #172313 45%, #0B1409);
+  --bg-glow: color-mix(in srgb, #24351E 22%, #0B1409);
+  --bg-core: #0B1409;
+  --fg-muted: color-mix(in srgb, #EBF1E8 55%, #0B1409);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EBF1E8;
+  --accent-soft: #60944F;
+  --accent-dim: color-mix(in srgb, #60944F 45%, #0B1409);
+  --link: #95B789;
+  --link-hover: #EBF1E8;
+  --focus-ring: #60944F;
+  --grid-fade: #0B1409;
+  --grid-line: color-mix(in srgb, #60944F 9%, transparent);
+  --grid-dot: color-mix(in srgb, #95B789 30%, transparent);
+  --bar-a: #60944F;
+  --bar-b: #95B789;
+  --bar-c: #EBF1E8;
+  --orange: #AD7B07;
+  --orange-deep: color-mix(in srgb, #AD7B07 55%, #0B1409);
+  --red: #F04250;
+  --red-deep: color-mix(in srgb, #F04250 55%, #0B1409);
+  --cyan: #0C88E0;
+  --cyan-deep: color-mix(in srgb, #0C88E0 55%, #0B1409);
+  --yellow: #AD7B07;
+  --cat-dark: color-mix(in srgb, #60944F 30%, #0B1409);
+  --cat-mid: color-mix(in srgb, #60944F 60%, #0B1409);
+  --cat-base: #60944F;
+  --cat-light: #95B789;
+}
+
+/* ── vernal (rebalance addition) ── */
+html[data-theme="vernal"] {
+  --bg: #060D07;
+  --bg-elev: #0F1D10;
+  --fg: #E0E8E1;
+  --fg-dim: color-mix(in srgb, #E0E8E1 72%, #060D07);
+  --accent: #24982D;
+  --accent-2: #6BB671;
+  --glass: color-mix(in srgb, #0F1D10 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0F1D10 62%, transparent);
+  --line: color-mix(in srgb, #24982D 18%, transparent);
+  --line-hi: color-mix(in srgb, #24982D 46%, transparent);
+  --sheen: color-mix(in srgb, #24982D 8%, transparent);
+  --grid: color-mix(in srgb, #24982D 7%, transparent);
+  --glow: rgba(25, 45, 27, 0.3);
+  --halo-a: rgba(25, 45, 27, 0.16);
+  --halo-b: rgba(107, 182, 113, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0F1D10;
+  --bg-panel-alt: color-mix(in srgb, #0F1D10 45%, #060D07);
+  --bg-glow: color-mix(in srgb, #192D1B 22%, #060D07);
+  --bg-core: #060D07;
+  --fg-muted: color-mix(in srgb, #E0E8E1 55%, #060D07);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E0E8E1;
+  --accent-soft: #24982D;
+  --accent-dim: color-mix(in srgb, #24982D 45%, #060D07);
+  --link: #6BB671;
+  --link-hover: #E0E8E1;
+  --focus-ring: #24982D;
+  --grid-fade: #060D07;
+  --grid-line: color-mix(in srgb, #24982D 9%, transparent);
+  --grid-dot: color-mix(in srgb, #6BB671 30%, transparent);
+  --bar-a: #24982D;
+  --bar-b: #6BB671;
+  --bar-c: #E0E8E1;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #060D07);
+  --red: #EF3948;
+  --red-deep: color-mix(in srgb, #EF3948 55%, #060D07);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #060D07);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #24982D 30%, #060D07);
+  --cat-mid: color-mix(in srgb, #24982D 60%, #060D07);
+  --cat-base: #24982D;
+  --cat-light: #6BB671;
+}
+
+/* ── bamboo-shade (rebalance addition) ── */
+html[data-theme="bamboo-shade"] {
+  --bg: #090C06;
+  --bg-elev: #151B0E;
+  --fg: #E8EBE4;
+  --fg-dim: color-mix(in srgb, #E8EBE4 72%, #090C06);
+  --accent: #649032;
+  --accent-2: #96B376;
+  --glass: color-mix(in srgb, #151B0E 55%, transparent);
+  --glass-hi: color-mix(in srgb, #151B0E 62%, transparent);
+  --line: color-mix(in srgb, #649032 18%, transparent);
+  --line-hi: color-mix(in srgb, #649032 46%, transparent);
+  --sheen: color-mix(in srgb, #649032 8%, transparent);
+  --grid: color-mix(in srgb, #649032 7%, transparent);
+  --glow: rgba(43, 54, 30, 0.3);
+  --halo-a: rgba(43, 54, 30, 0.16);
+  --halo-b: rgba(150, 179, 118, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #151B0E;
+  --bg-panel-alt: color-mix(in srgb, #151B0E 45%, #090C06);
+  --bg-glow: color-mix(in srgb, #2B361E 22%, #090C06);
+  --bg-core: #090C06;
+  --fg-muted: color-mix(in srgb, #E8EBE4 55%, #090C06);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E8EBE4;
+  --accent-soft: #649032;
+  --accent-dim: color-mix(in srgb, #649032 45%, #090C06);
+  --link: #96B376;
+  --link-hover: #E8EBE4;
+  --focus-ring: #649032;
+  --grid-fade: #090C06;
+  --grid-line: color-mix(in srgb, #649032 9%, transparent);
+  --grid-dot: color-mix(in srgb, #96B376 30%, transparent);
+  --bar-a: #649032;
+  --bar-b: #96B376;
+  --bar-c: #E8EBE4;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #090C06);
+  --red: #EF3948;
+  --red-deep: color-mix(in srgb, #EF3948 55%, #090C06);
+  --cyan: #0C84DB;
+  --cyan-deep: color-mix(in srgb, #0C84DB 55%, #090C06);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #649032 30%, #090C06);
+  --cat-mid: color-mix(in srgb, #649032 60%, #090C06);
+  --cat-base: #649032;
+  --cat-light: #96B376;
+}
+
+/* ── forest-floor (rebalance addition) ── */
+html[data-theme="forest-floor"] {
+  --bg: #080E09;
+  --bg-elev: #132317;
+  --fg: #E0E9E2;
+  --fg-dim: color-mix(in srgb, #E0E9E2 72%, #080E09);
+  --accent: #3D9553;
+  --accent-2: #7BB589;
+  --glass: color-mix(in srgb, #132317 55%, transparent);
+  --glass-hi: color-mix(in srgb, #132317 62%, transparent);
+  --line: color-mix(in srgb, #3D9553 18%, transparent);
+  --line-hi: color-mix(in srgb, #3D9553 46%, transparent);
+  --sheen: color-mix(in srgb, #3D9553 8%, transparent);
+  --grid: color-mix(in srgb, #3D9553 7%, transparent);
+  --glow: rgba(31, 55, 37, 0.3);
+  --halo-a: rgba(31, 55, 37, 0.16);
+  --halo-b: rgba(123, 181, 137, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #132317;
+  --bg-panel-alt: color-mix(in srgb, #132317 45%, #080E09);
+  --bg-glow: color-mix(in srgb, #1F3725 22%, #080E09);
+  --bg-core: #080E09;
+  --fg-muted: color-mix(in srgb, #E0E9E2 55%, #080E09);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E0E9E2;
+  --accent-soft: #3D9553;
+  --accent-dim: color-mix(in srgb, #3D9553 45%, #080E09);
+  --link: #7BB589;
+  --link-hover: #E0E9E2;
+  --focus-ring: #3D9553;
+  --grid-fade: #080E09;
+  --grid-line: color-mix(in srgb, #3D9553 9%, transparent);
+  --grid-dot: color-mix(in srgb, #7BB589 30%, transparent);
+  --bar-a: #3D9553;
+  --bar-b: #7BB589;
+  --bar-c: #E0E9E2;
+  --orange: #A97907;
+  --orange-deep: color-mix(in srgb, #A97907 55%, #080E09);
+  --red: #EF3B4A;
+  --red-deep: color-mix(in srgb, #EF3B4A 55%, #080E09);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #080E09);
+  --yellow: #A97907;
+  --cat-dark: color-mix(in srgb, #3D9553 30%, #080E09);
+  --cat-mid: color-mix(in srgb, #3D9553 60%, #080E09);
+  --cat-base: #3D9553;
+  --cat-light: #7BB589;
+}
+
+/* ── reef-light (rebalance addition) ── */
+html[data-theme="reef-light"] {
+  --bg: #060D0D;
+  --bg-elev: #132123;
+  --fg: #E2EBEB;
+  --fg-dim: color-mix(in srgb, #E2EBEB 72%, #060D0D);
+  --accent: #0D929E;
+  --accent-2: #5EB4BB;
+  --glass: color-mix(in srgb, #132123 55%, transparent);
+  --glass-hi: color-mix(in srgb, #132123 62%, transparent);
+  --line: color-mix(in srgb, #0D929E 18%, transparent);
+  --line-hi: color-mix(in srgb, #0D929E 46%, transparent);
+  --sheen: color-mix(in srgb, #0D929E 8%, transparent);
+  --grid: color-mix(in srgb, #0D929E 7%, transparent);
+  --glow: rgba(25, 43, 45, 0.3);
+  --halo-a: rgba(25, 43, 45, 0.16);
+  --halo-b: rgba(94, 180, 187, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #132123;
+  --bg-panel-alt: color-mix(in srgb, #132123 45%, #060D0D);
+  --bg-glow: color-mix(in srgb, #192B2D 22%, #060D0D);
+  --bg-core: #060D0D;
+  --fg-muted: color-mix(in srgb, #E2EBEB 55%, #060D0D);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E2EBEB;
+  --accent-soft: #0D929E;
+  --accent-dim: color-mix(in srgb, #0D929E 45%, #060D0D);
+  --link: #5EB4BB;
+  --link-hover: #E2EBEB;
+  --focus-ring: #0D929E;
+  --grid-fade: #060D0D;
+  --grid-line: color-mix(in srgb, #0D929E 9%, transparent);
+  --grid-dot: color-mix(in srgb, #5EB4BB 30%, transparent);
+  --bar-a: #0D929E;
+  --bar-b: #5EB4BB;
+  --bar-c: #E2EBEB;
+  --orange: #A97807;
+  --orange-deep: color-mix(in srgb, #A97807 55%, #060D0D);
+  --red: #EF3A49;
+  --red-deep: color-mix(in srgb, #EF3A49 55%, #060D0D);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #060D0D);
+  --yellow: #A97807;
+  --cat-dark: color-mix(in srgb, #0D929E 30%, #060D0D);
+  --cat-mid: color-mix(in srgb, #0D929E 60%, #060D0D);
+  --cat-base: #0D929E;
+  --cat-light: #5EB4BB;
+}
+
+/* ── glacier-melt (rebalance addition) ── */
+html[data-theme="glacier-melt"] {
+  --bg: #071113;
+  --bg-elev: #111C20;
+  --fg: #DEE7E9;
+  --fg-dim: color-mix(in srgb, #DEE7E9 72%, #071113);
+  --accent: #1590B9;
+  --accent-2: #61B1CB;
+  --glass: color-mix(in srgb, #111C20 55%, transparent);
+  --glass-hi: color-mix(in srgb, #111C20 62%, transparent);
+  --line: color-mix(in srgb, #1590B9 18%, transparent);
+  --line-hi: color-mix(in srgb, #1590B9 46%, transparent);
+  --sheen: color-mix(in srgb, #1590B9 8%, transparent);
+  --grid: color-mix(in srgb, #1590B9 7%, transparent);
+  --glow: rgba(31, 49, 55, 0.3);
+  --halo-a: rgba(31, 49, 55, 0.16);
+  --halo-b: rgba(97, 177, 203, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #111C20;
+  --bg-panel-alt: color-mix(in srgb, #111C20 45%, #071113);
+  --bg-glow: color-mix(in srgb, #1F3137 22%, #071113);
+  --bg-core: #071113;
+  --fg-muted: color-mix(in srgb, #DEE7E9 55%, #071113);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #DEE7E9;
+  --accent-soft: #1590B9;
+  --accent-dim: color-mix(in srgb, #1590B9 45%, #071113);
+  --link: #61B1CB;
+  --link-hover: #DEE7E9;
+  --focus-ring: #1590B9;
+  --grid-fade: #071113;
+  --grid-line: color-mix(in srgb, #1590B9 9%, transparent);
+  --grid-dot: color-mix(in srgb, #61B1CB 30%, transparent);
+  --bar-a: #1590B9;
+  --bar-b: #61B1CB;
+  --bar-c: #DEE7E9;
+  --orange: #AB7A07;
+  --orange-deep: color-mix(in srgb, #AB7A07 55%, #071113);
+  --red: #EF404E;
+  --red-deep: color-mix(in srgb, #EF404E 55%, #071113);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #071113);
+  --yellow: #AB7A07;
+  --cat-dark: color-mix(in srgb, #1590B9 30%, #071113);
+  --cat-mid: color-mix(in srgb, #1590B9 60%, #071113);
+  --cat-base: #1590B9;
+  --cat-light: #61B1CB;
+}
+
+/* ── ion-sea (rebalance addition) ── */
+html[data-theme="ion-sea"] {
+  --bg: #070D0F;
+  --bg-elev: #111D20;
+  --fg: #EAEFF0;
+  --fg-dim: color-mix(in srgb, #EAEFF0 72%, #070D0F);
+  --accent: #0B90AA;
+  --accent-2: #60B4C5;
+  --glass: color-mix(in srgb, #111D20 55%, transparent);
+  --glass-hi: color-mix(in srgb, #111D20 62%, transparent);
+  --line: color-mix(in srgb, #0B90AA 18%, transparent);
+  --line-hi: color-mix(in srgb, #0B90AA 46%, transparent);
+  --sheen: color-mix(in srgb, #0B90AA 8%, transparent);
+  --grid: color-mix(in srgb, #0B90AA 7%, transparent);
+  --glow: rgba(30, 49, 53, 0.3);
+  --halo-a: rgba(30, 49, 53, 0.16);
+  --halo-b: rgba(96, 180, 197, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #111D20;
+  --bg-panel-alt: color-mix(in srgb, #111D20 45%, #070D0F);
+  --bg-glow: color-mix(in srgb, #1E3135 22%, #070D0F);
+  --bg-core: #070D0F;
+  --fg-muted: color-mix(in srgb, #EAEFF0 55%, #070D0F);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EAEFF0;
+  --accent-soft: #0B90AA;
+  --accent-dim: color-mix(in srgb, #0B90AA 45%, #070D0F);
+  --link: #60B4C5;
+  --link-hover: #EAEFF0;
+  --focus-ring: #0B90AA;
+  --grid-fade: #070D0F;
+  --grid-line: color-mix(in srgb, #0B90AA 9%, transparent);
+  --grid-dot: color-mix(in srgb, #60B4C5 30%, transparent);
+  --bar-a: #0B90AA;
+  --bar-b: #60B4C5;
+  --bar-c: #EAEFF0;
+  --orange: #A97807;
+  --orange-deep: color-mix(in srgb, #A97807 55%, #070D0F);
+  --red: #EF3A49;
+  --red-deep: color-mix(in srgb, #EF3A49 55%, #070D0F);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #070D0F);
+  --yellow: #A97807;
+  --cat-dark: color-mix(in srgb, #0B90AA 30%, #070D0F);
+  --cat-mid: color-mix(in srgb, #0B90AA 60%, #070D0F);
+  --cat-base: #0B90AA;
+  --cat-light: #60B4C5;
+}
+
+/* ── cyanotype (rebalance addition) ── */
+html[data-theme="cyanotype"] {
+  --bg: #060C0E;
+  --bg-elev: #121E21;
+  --fg: #E9EEF0;
+  --fg-dim: color-mix(in srgb, #E9EEF0 72%, #060C0E);
+  --accent: #188FAA;
+  --accent-2: #67B3C5;
+  --glass: color-mix(in srgb, #121E21 55%, transparent);
+  --glass-hi: color-mix(in srgb, #121E21 62%, transparent);
+  --line: color-mix(in srgb, #188FAA 18%, transparent);
+  --line-hi: color-mix(in srgb, #188FAA 46%, transparent);
+  --sheen: color-mix(in srgb, #188FAA 8%, transparent);
+  --grid: color-mix(in srgb, #188FAA 7%, transparent);
+  --glow: rgba(27, 44, 48, 0.3);
+  --halo-a: rgba(27, 44, 48, 0.16);
+  --halo-b: rgba(103, 179, 197, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #121E21;
+  --bg-panel-alt: color-mix(in srgb, #121E21 45%, #060C0E);
+  --bg-glow: color-mix(in srgb, #1B2C30 22%, #060C0E);
+  --bg-core: #060C0E;
+  --fg-muted: color-mix(in srgb, #E9EEF0 55%, #060C0E);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E9EEF0;
+  --accent-soft: #188FAA;
+  --accent-dim: color-mix(in srgb, #188FAA 45%, #060C0E);
+  --link: #67B3C5;
+  --link-hover: #E9EEF0;
+  --focus-ring: #188FAA;
+  --grid-fade: #060C0E;
+  --grid-line: color-mix(in srgb, #188FAA 9%, transparent);
+  --grid-dot: color-mix(in srgb, #67B3C5 30%, transparent);
+  --bar-a: #188FAA;
+  --bar-b: #67B3C5;
+  --bar-c: #E9EEF0;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #060C0E);
+  --red: #EF3948;
+  --red-deep: color-mix(in srgb, #EF3948 55%, #060C0E);
+  --cyan: #0C84DB;
+  --cyan-deep: color-mix(in srgb, #0C84DB 55%, #060C0E);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #188FAA 30%, #060C0E);
+  --cat-mid: color-mix(in srgb, #188FAA 60%, #060C0E);
+  --cat-base: #188FAA;
+  --cat-light: #67B3C5;
+}
+
+/* ── tidepool (rebalance addition) ── */
+html[data-theme="tidepool"] {
+  --bg: #07100F;
+  --bg-elev: #101D1C;
+  --fg: #E3EAE9;
+  --fg-dim: color-mix(in srgb, #E3EAE9 72%, #07100F);
+  --accent: #1A958A;
+  --accent-2: #66B5AE;
+  --glass: color-mix(in srgb, #101D1C 55%, transparent);
+  --glass-hi: color-mix(in srgb, #101D1C 62%, transparent);
+  --line: color-mix(in srgb, #1A958A 18%, transparent);
+  --line-hi: color-mix(in srgb, #1A958A 46%, transparent);
+  --sheen: color-mix(in srgb, #1A958A 8%, transparent);
+  --grid: color-mix(in srgb, #1A958A 7%, transparent);
+  --glow: rgba(29, 51, 50, 0.3);
+  --halo-a: rgba(29, 51, 50, 0.16);
+  --halo-b: rgba(102, 181, 174, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #101D1C;
+  --bg-panel-alt: color-mix(in srgb, #101D1C 45%, #07100F);
+  --bg-glow: color-mix(in srgb, #1D3332 22%, #07100F);
+  --bg-core: #07100F;
+  --fg-muted: color-mix(in srgb, #E3EAE9 55%, #07100F);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E3EAE9;
+  --accent-soft: #1A958A;
+  --accent-dim: color-mix(in srgb, #1A958A 45%, #07100F);
+  --link: #66B5AE;
+  --link-hover: #E3EAE9;
+  --focus-ring: #1A958A;
+  --grid-fade: #07100F;
+  --grid-line: color-mix(in srgb, #1A958A 9%, transparent);
+  --grid-dot: color-mix(in srgb, #66B5AE 30%, transparent);
+  --bar-a: #1A958A;
+  --bar-b: #66B5AE;
+  --bar-c: #E3EAE9;
+  --orange: #AB7907;
+  --orange-deep: color-mix(in srgb, #AB7907 55%, #07100F);
+  --red: #EF3E4C;
+  --red-deep: color-mix(in srgb, #EF3E4C 55%, #07100F);
+  --cyan: #0C86DD;
+  --cyan-deep: color-mix(in srgb, #0C86DD 55%, #07100F);
+  --yellow: #AB7907;
+  --cat-dark: color-mix(in srgb, #1A958A 30%, #07100F);
+  --cat-mid: color-mix(in srgb, #1A958A 60%, #07100F);
+  --cat-base: #1A958A;
+  --cat-light: #66B5AE;
+}
+
+/* ── pulse-cyan (rebalance addition) ── */
+html[data-theme="pulse-cyan"] {
+  --bg: #0A1416;
+  --bg-elev: #0F1C1D;
+  --fg: #E2ECEE;
+  --fg-dim: color-mix(in srgb, #E2ECEE 72%, #0A1416);
+  --accent: #06979B;
+  --accent-2: #5AB7BB;
+  --glass: color-mix(in srgb, #0F1C1D 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0F1C1D 62%, transparent);
+  --line: color-mix(in srgb, #06979B 18%, transparent);
+  --line-hi: color-mix(in srgb, #06979B 46%, transparent);
+  --sheen: color-mix(in srgb, #06979B 8%, transparent);
+  --grid: color-mix(in srgb, #06979B 7%, transparent);
+  --glow: rgba(26, 45, 45, 0.3);
+  --halo-a: rgba(26, 45, 45, 0.16);
+  --halo-b: rgba(90, 183, 187, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0F1C1D;
+  --bg-panel-alt: color-mix(in srgb, #0F1C1D 45%, #0A1416);
+  --bg-glow: color-mix(in srgb, #1A2D2D 22%, #0A1416);
+  --bg-core: #0A1416;
+  --fg-muted: color-mix(in srgb, #E2ECEE 55%, #0A1416);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E2ECEE;
+  --accent-soft: #06979B;
+  --accent-dim: color-mix(in srgb, #06979B 45%, #0A1416);
+  --link: #5AB7BB;
+  --link-hover: #E2ECEE;
+  --focus-ring: #06979B;
+  --grid-fade: #0A1416;
+  --grid-line: color-mix(in srgb, #06979B 9%, transparent);
+  --grid-dot: color-mix(in srgb, #5AB7BB 30%, transparent);
+  --bar-a: #06979B;
+  --bar-b: #5AB7BB;
+  --bar-c: #E2ECEE;
+  --orange: #AD7C07;
+  --orange-deep: color-mix(in srgb, #AD7C07 55%, #0A1416);
+  --red: #F04351;
+  --red-deep: color-mix(in srgb, #F04351 55%, #0A1416);
+  --cyan: #0C88E1;
+  --cyan-deep: color-mix(in srgb, #0C88E1 55%, #0A1416);
+  --yellow: #AD7C07;
+  --cat-dark: color-mix(in srgb, #06979B 30%, #0A1416);
+  --cat-mid: color-mix(in srgb, #06979B 60%, #0A1416);
+  --cat-base: #06979B;
+  --cat-light: #5AB7BB;
+}
+
+/* ── abyssal-glow (rebalance addition) ── */
+html[data-theme="abyssal-glow"] {
+  --bg: #091211;
+  --bg-elev: #122121;
+  --fg: #E4EEEE;
+  --fg-dim: color-mix(in srgb, #E4EEEE 72%, #091211);
+  --accent: #209591;
+  --accent-2: #6AB7B4;
+  --glass: color-mix(in srgb, #122121 55%, transparent);
+  --glass-hi: color-mix(in srgb, #122121 62%, transparent);
+  --line: color-mix(in srgb, #209591 18%, transparent);
+  --line-hi: color-mix(in srgb, #209591 46%, transparent);
+  --sheen: color-mix(in srgb, #209591 8%, transparent);
+  --grid: color-mix(in srgb, #209591 7%, transparent);
+  --glow: rgba(30, 53, 52, 0.3);
+  --halo-a: rgba(30, 53, 52, 0.16);
+  --halo-b: rgba(106, 183, 180, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #122121;
+  --bg-panel-alt: color-mix(in srgb, #122121 45%, #091211);
+  --bg-glow: color-mix(in srgb, #1E3534 22%, #091211);
+  --bg-core: #091211;
+  --fg-muted: color-mix(in srgb, #E4EEEE 55%, #091211);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E4EEEE;
+  --accent-soft: #209591;
+  --accent-dim: color-mix(in srgb, #209591 45%, #091211);
+  --link: #6AB7B4;
+  --link-hover: #E4EEEE;
+  --focus-ring: #209591;
+  --grid-fade: #091211;
+  --grid-line: color-mix(in srgb, #209591 9%, transparent);
+  --grid-dot: color-mix(in srgb, #6AB7B4 30%, transparent);
+  --bar-a: #209591;
+  --bar-b: #6AB7B4;
+  --bar-c: #E4EEEE;
+  --orange: #AC7A07;
+  --orange-deep: color-mix(in srgb, #AC7A07 55%, #091211);
+  --red: #F0404E;
+  --red-deep: color-mix(in srgb, #F0404E 55%, #091211);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #091211);
+  --yellow: #AC7A07;
+  --cat-dark: color-mix(in srgb, #209591 30%, #091211);
+  --cat-mid: color-mix(in srgb, #209591 60%, #091211);
+  --cat-base: #209591;
+  --cat-light: #6AB7B4;
+}
+
+/* ── frostwire (rebalance addition) ── */
+html[data-theme="frostwire"] {
+  --bg: #0A1616;
+  --bg-elev: #0F1B1C;
+  --fg: #E4ECEE;
+  --fg-dim: color-mix(in srgb, #E4ECEE 72%, #0A1616);
+  --accent: #2995A5;
+  --accent-2: #70B6C1;
+  --glass: color-mix(in srgb, #0F1B1C 55%, transparent);
+  --glass-hi: color-mix(in srgb, #0F1B1C 62%, transparent);
+  --line: color-mix(in srgb, #2995A5 18%, transparent);
+  --line-hi: color-mix(in srgb, #2995A5 46%, transparent);
+  --sheen: color-mix(in srgb, #2995A5 8%, transparent);
+  --grid: color-mix(in srgb, #2995A5 7%, transparent);
+  --glow: rgba(30, 50, 53, 0.3);
+  --halo-a: rgba(30, 50, 53, 0.16);
+  --halo-b: rgba(112, 182, 193, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #0F1B1C;
+  --bg-panel-alt: color-mix(in srgb, #0F1B1C 45%, #0A1616);
+  --bg-glow: color-mix(in srgb, #1E3235 22%, #0A1616);
+  --bg-core: #0A1616;
+  --fg-muted: color-mix(in srgb, #E4ECEE 55%, #0A1616);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E4ECEE;
+  --accent-soft: #2995A5;
+  --accent-dim: color-mix(in srgb, #2995A5 45%, #0A1616);
+  --link: #70B6C1;
+  --link-hover: #E4ECEE;
+  --focus-ring: #2995A5;
+  --grid-fade: #0A1616;
+  --grid-line: color-mix(in srgb, #2995A5 9%, transparent);
+  --grid-dot: color-mix(in srgb, #70B6C1 30%, transparent);
+  --bar-a: #2995A5;
+  --bar-b: #70B6C1;
+  --bar-c: #E4ECEE;
+  --orange: #AF7C07;
+  --orange-deep: color-mix(in srgb, #AF7C07 55%, #0A1616);
+  --red: #F04654;
+  --red-deep: color-mix(in srgb, #F04654 55%, #0A1616);
+  --cyan: #0C89E3;
+  --cyan-deep: color-mix(in srgb, #0C89E3 55%, #0A1616);
+  --yellow: #AF7C07;
+  --cat-dark: color-mix(in srgb, #2995A5 30%, #0A1616);
+  --cat-mid: color-mix(in srgb, #2995A5 60%, #0A1616);
+  --cat-base: #2995A5;
+  --cat-light: #70B6C1;
+}
+
+/* ── neon-depths (rebalance addition) ── */
+html[data-theme="neon-depths"] {
+  --bg: #0A1715;
+  --bg-elev: #122220;
+  --fg: #ECF2F1;
+  --fg-dim: color-mix(in srgb, #ECF2F1 72%, #0A1715);
+  --accent: #089A86;
+  --accent-2: #5FBBAF;
+  --glass: color-mix(in srgb, #122220 55%, transparent);
+  --glass-hi: color-mix(in srgb, #122220 62%, transparent);
+  --line: color-mix(in srgb, #089A86 18%, transparent);
+  --line-hi: color-mix(in srgb, #089A86 46%, transparent);
+  --sheen: color-mix(in srgb, #089A86 8%, transparent);
+  --grid: color-mix(in srgb, #089A86 7%, transparent);
+  --glow: rgba(25, 45, 42, 0.3);
+  --halo-a: rgba(25, 45, 42, 0.16);
+  --halo-b: rgba(95, 187, 175, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #122220;
+  --bg-panel-alt: color-mix(in srgb, #122220 45%, #0A1715);
+  --bg-glow: color-mix(in srgb, #192D2A 22%, #0A1715);
+  --bg-core: #0A1715;
+  --fg-muted: color-mix(in srgb, #ECF2F1 55%, #0A1715);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #ECF2F1;
+  --accent-soft: #089A86;
+  --accent-dim: color-mix(in srgb, #089A86 45%, #0A1715);
+  --link: #5FBBAF;
+  --link-hover: #ECF2F1;
+  --focus-ring: #089A86;
+  --grid-fade: #0A1715;
+  --grid-line: color-mix(in srgb, #089A86 9%, transparent);
+  --grid-dot: color-mix(in srgb, #5FBBAF 30%, transparent);
+  --bar-a: #089A86;
+  --bar-b: #5FBBAF;
+  --bar-c: #ECF2F1;
+  --orange: #AF7D07;
+  --orange-deep: color-mix(in srgb, #AF7D07 55%, #0A1715);
+  --red: #F04755;
+  --red-deep: color-mix(in srgb, #F04755 55%, #0A1715);
+  --cyan: #0C8AE3;
+  --cyan-deep: color-mix(in srgb, #0C8AE3 55%, #0A1715);
+  --yellow: #AF7D07;
+  --cat-dark: color-mix(in srgb, #089A86 30%, #0A1715);
+  --cat-mid: color-mix(in srgb, #089A86 60%, #0A1715);
+  --cat-base: #089A86;
+  --cat-light: #5FBBAF;
+}
+
+/* ── aqua-veil (rebalance addition) ── */
+html[data-theme="aqua-veil"] {
+  --bg: #0B1512;
+  --bg-elev: #142421;
+  --fg: #EBF0EF;
+  --fg-dim: color-mix(in srgb, #EBF0EF 72%, #0B1512);
+  --accent: #19997F;
+  --accent-2: #69BAAA;
+  --glass: color-mix(in srgb, #142421 55%, transparent);
+  --glass-hi: color-mix(in srgb, #142421 62%, transparent);
+  --line: color-mix(in srgb, #19997F 18%, transparent);
+  --line-hi: color-mix(in srgb, #19997F 46%, transparent);
+  --sheen: color-mix(in srgb, #19997F 8%, transparent);
+  --grid: color-mix(in srgb, #19997F 7%, transparent);
+  --glow: rgba(29, 51, 47, 0.3);
+  --halo-a: rgba(29, 51, 47, 0.16);
+  --halo-b: rgba(105, 186, 170, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #142421;
+  --bg-panel-alt: color-mix(in srgb, #142421 45%, #0B1512);
+  --bg-glow: color-mix(in srgb, #1D332F 22%, #0B1512);
+  --bg-core: #0B1512;
+  --fg-muted: color-mix(in srgb, #EBF0EF 55%, #0B1512);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EBF0EF;
+  --accent-soft: #19997F;
+  --accent-dim: color-mix(in srgb, #19997F 45%, #0B1512);
+  --link: #69BAAA;
+  --link-hover: #EBF0EF;
+  --focus-ring: #19997F;
+  --grid-fade: #0B1512;
+  --grid-line: color-mix(in srgb, #19997F 9%, transparent);
+  --grid-dot: color-mix(in srgb, #69BAAA 30%, transparent);
+  --bar-a: #19997F;
+  --bar-b: #69BAAA;
+  --bar-c: #EBF0EF;
+  --orange: #AD7C07;
+  --orange-deep: color-mix(in srgb, #AD7C07 55%, #0B1512);
+  --red: #F04452;
+  --red-deep: color-mix(in srgb, #F04452 55%, #0B1512);
+  --cyan: #0C89E2;
+  --cyan-deep: color-mix(in srgb, #0C89E2 55%, #0B1512);
+  --yellow: #AD7C07;
+  --cat-dark: color-mix(in srgb, #19997F 30%, #0B1512);
+  --cat-mid: color-mix(in srgb, #19997F 60%, #0B1512);
+  --cat-base: #19997F;
+  --cat-light: #69BAAA;
+}
+
+/* ── signal-teal (rebalance addition) ── */
+html[data-theme="signal-teal"] {
+  --bg: #060E0B;
+  --bg-elev: #11201C;
+  --fg: #E6F0ED;
+  --fg-dim: color-mix(in srgb, #E6F0ED 72%, #060E0B);
+  --accent: #119674;
+  --accent-2: #62B8A2;
+  --glass: color-mix(in srgb, #11201C 55%, transparent);
+  --glass-hi: color-mix(in srgb, #11201C 62%, transparent);
+  --line: color-mix(in srgb, #119674 18%, transparent);
+  --line-hi: color-mix(in srgb, #119674 46%, transparent);
+  --sheen: color-mix(in srgb, #119674 8%, transparent);
+  --grid: color-mix(in srgb, #119674 7%, transparent);
+  --glow: rgba(31, 55, 49, 0.3);
+  --halo-a: rgba(31, 55, 49, 0.16);
+  --halo-b: rgba(98, 184, 162, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #11201C;
+  --bg-panel-alt: color-mix(in srgb, #11201C 45%, #060E0B);
+  --bg-glow: color-mix(in srgb, #1F3731 22%, #060E0B);
+  --bg-core: #060E0B;
+  --fg-muted: color-mix(in srgb, #E6F0ED 55%, #060E0B);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E6F0ED;
+  --accent-soft: #119674;
+  --accent-dim: color-mix(in srgb, #119674 45%, #060E0B);
+  --link: #62B8A2;
+  --link-hover: #E6F0ED;
+  --focus-ring: #119674;
+  --grid-fade: #060E0B;
+  --grid-line: color-mix(in srgb, #119674 9%, transparent);
+  --grid-dot: color-mix(in srgb, #62B8A2 30%, transparent);
+  --bar-a: #119674;
+  --bar-b: #62B8A2;
+  --bar-c: #E6F0ED;
+  --orange: #A97907;
+  --orange-deep: color-mix(in srgb, #A97907 55%, #060E0B);
+  --red: #EF3B4A;
+  --red-deep: color-mix(in srgb, #EF3B4A 55%, #060E0B);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #060E0B);
+  --yellow: #A97907;
+  --cat-dark: color-mix(in srgb, #119674 30%, #060E0B);
+  --cat-mid: color-mix(in srgb, #119674 60%, #060E0B);
+  --cat-base: #119674;
+  --cat-light: #62B8A2;
+}
+
+/* ── brine (rebalance addition) ── */
+html[data-theme="brine"] {
+  --bg: #091616;
+  --bg-elev: #101D1D;
+  --fg: #E3EBEA;
+  --fg-dim: color-mix(in srgb, #E3EBEA 72%, #091616);
+  --accent: #399696;
+  --accent-2: #7AB6B6;
+  --glass: color-mix(in srgb, #101D1D 55%, transparent);
+  --glass-hi: color-mix(in srgb, #101D1D 62%, transparent);
+  --line: color-mix(in srgb, #399696 18%, transparent);
+  --line-hi: color-mix(in srgb, #399696 46%, transparent);
+  --sheen: color-mix(in srgb, #399696 8%, transparent);
+  --grid: color-mix(in srgb, #399696 7%, transparent);
+  --glow: rgba(28, 50, 50, 0.3);
+  --halo-a: rgba(28, 50, 50, 0.16);
+  --halo-b: rgba(122, 182, 182, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #101D1D;
+  --bg-panel-alt: color-mix(in srgb, #101D1D 45%, #091616);
+  --bg-glow: color-mix(in srgb, #1C3232 22%, #091616);
+  --bg-core: #091616;
+  --fg-muted: color-mix(in srgb, #E3EBEA 55%, #091616);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E3EBEA;
+  --accent-soft: #399696;
+  --accent-dim: color-mix(in srgb, #399696 45%, #091616);
+  --link: #7AB6B6;
+  --link-hover: #E3EBEA;
+  --focus-ring: #399696;
+  --grid-fade: #091616;
+  --grid-line: color-mix(in srgb, #399696 9%, transparent);
+  --grid-dot: color-mix(in srgb, #7AB6B6 30%, transparent);
+  --bar-a: #399696;
+  --bar-b: #7AB6B6;
+  --bar-c: #E3EBEA;
+  --orange: #AF7C07;
+  --orange-deep: color-mix(in srgb, #AF7C07 55%, #091616);
+  --red: #F04654;
+  --red-deep: color-mix(in srgb, #F04654 55%, #091616);
+  --cyan: #0C89E2;
+  --cyan-deep: color-mix(in srgb, #0C89E2 55%, #091616);
+  --yellow: #AF7C07;
+  --cat-dark: color-mix(in srgb, #399696 30%, #091616);
+  --cat-mid: color-mix(in srgb, #399696 60%, #091616);
+  --cat-base: #399696;
+  --cat-light: #7AB6B6;
+}
+
+/* ── optic-cyan (rebalance addition) ── */
+html[data-theme="optic-cyan"] {
+  --bg: #060C0D;
+  --bg-elev: #111D20;
+  --fg: #E5EBED;
+  --fg-dim: color-mix(in srgb, #E5EBED 72%, #060C0D);
+  --accent: #058FB1;
+  --accent-2: #5AB2C8;
+  --glass: color-mix(in srgb, #111D20 55%, transparent);
+  --glass-hi: color-mix(in srgb, #111D20 62%, transparent);
+  --line: color-mix(in srgb, #058FB1 18%, transparent);
+  --line-hi: color-mix(in srgb, #058FB1 46%, transparent);
+  --sheen: color-mix(in srgb, #058FB1 8%, transparent);
+  --grid: color-mix(in srgb, #058FB1 7%, transparent);
+  --glow: rgba(31, 49, 54, 0.3);
+  --halo-a: rgba(31, 49, 54, 0.16);
+  --halo-b: rgba(90, 178, 200, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #111D20;
+  --bg-panel-alt: color-mix(in srgb, #111D20 45%, #060C0D);
+  --bg-glow: color-mix(in srgb, #1F3136 22%, #060C0D);
+  --bg-core: #060C0D;
+  --fg-muted: color-mix(in srgb, #E5EBED 55%, #060C0D);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E5EBED;
+  --accent-soft: #058FB1;
+  --accent-dim: color-mix(in srgb, #058FB1 45%, #060C0D);
+  --link: #5AB2C8;
+  --link-hover: #E5EBED;
+  --focus-ring: #058FB1;
+  --grid-fade: #060C0D;
+  --grid-line: color-mix(in srgb, #058FB1 9%, transparent);
+  --grid-dot: color-mix(in srgb, #5AB2C8 30%, transparent);
+  --bar-a: #058FB1;
+  --bar-b: #5AB2C8;
+  --bar-c: #E5EBED;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #060C0D);
+  --red: #EF3948;
+  --red-deep: color-mix(in srgb, #EF3948 55%, #060C0D);
+  --cyan: #0C84DB;
+  --cyan-deep: color-mix(in srgb, #0C84DB 55%, #060C0D);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #058FB1 30%, #060C0D);
+  --cat-mid: color-mix(in srgb, #058FB1 60%, #060C0D);
+  --cat-base: #058FB1;
+  --cat-light: #5AB2C8;
+}
+
+/* ── gilded (rebalance addition) ── */
+html[data-theme="gilded"] {
+  --bg: #120F07;
+  --bg-elev: #1F1C11;
+  --fg: #E9E6DE;
+  --fg-dim: color-mix(in srgb, #E9E6DE 72%, #120F07);
+  --accent: #A4810D;
+  --accent-2: #BEA75C;
+  --glass: color-mix(in srgb, #1F1C11 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1F1C11 62%, transparent);
+  --line: color-mix(in srgb, #A4810D 18%, transparent);
+  --line-hi: color-mix(in srgb, #A4810D 46%, transparent);
+  --sheen: color-mix(in srgb, #A4810D 8%, transparent);
+  --grid: color-mix(in srgb, #A4810D 7%, transparent);
+  --glow: rgba(45, 40, 25, 0.3);
+  --halo-a: rgba(45, 40, 25, 0.16);
+  --halo-b: rgba(190, 167, 92, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1F1C11;
+  --bg-panel-alt: color-mix(in srgb, #1F1C11 45%, #120F07);
+  --bg-glow: color-mix(in srgb, #2D2819 22%, #120F07);
+  --bg-core: #120F07;
+  --fg-muted: color-mix(in srgb, #E9E6DE 55%, #120F07);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E9E6DE;
+  --accent-soft: #A4810D;
+  --accent-dim: color-mix(in srgb, #A4810D 45%, #120F07);
+  --link: #BEA75C;
+  --link-hover: #E9E6DE;
+  --focus-ring: #A4810D;
+  --grid-fade: #120F07;
+  --grid-line: color-mix(in srgb, #A4810D 9%, transparent);
+  --grid-dot: color-mix(in srgb, #BEA75C 30%, transparent);
+  --bar-a: #A4810D;
+  --bar-b: #BEA75C;
+  --bar-c: #E9E6DE;
+  --orange: #AB7A07;
+  --orange-deep: color-mix(in srgb, #AB7A07 55%, #120F07);
+  --red: #EF3F4D;
+  --red-deep: color-mix(in srgb, #EF3F4D 55%, #120F07);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #120F07);
+  --yellow: #AB7A07;
+  --cat-dark: color-mix(in srgb, #A4810D 30%, #120F07);
+  --cat-mid: color-mix(in srgb, #A4810D 60%, #120F07);
+  --cat-base: #A4810D;
+  --cat-light: #BEA75C;
+}
+
+/* ── solar-dust (rebalance addition) ── */
+html[data-theme="solar-dust"] {
+  --bg: #15170A;
+  --bg-elev: #1A1B0E;
+  --fg: #E8E9DD;
+  --fg-dim: color-mix(in srgb, #E8E9DD 72%, #15170A);
+  --accent: #8C9306;
+  --accent-2: #AFB458;
+  --glass: color-mix(in srgb, #1A1B0E 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1A1B0E 62%, transparent);
+  --line: color-mix(in srgb, #8C9306 18%, transparent);
+  --line-hi: color-mix(in srgb, #8C9306 46%, transparent);
+  --sheen: color-mix(in srgb, #8C9306 8%, transparent);
+  --grid: color-mix(in srgb, #8C9306 7%, transparent);
+  --glow: rgba(48, 49, 27, 0.3);
+  --halo-a: rgba(48, 49, 27, 0.16);
+  --halo-b: rgba(175, 180, 88, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1A1B0E;
+  --bg-panel-alt: color-mix(in srgb, #1A1B0E 45%, #15170A);
+  --bg-glow: color-mix(in srgb, #30311B 22%, #15170A);
+  --bg-core: #15170A;
+  --fg-muted: color-mix(in srgb, #E8E9DD 55%, #15170A);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E8E9DD;
+  --accent-soft: #8C9306;
+  --accent-dim: color-mix(in srgb, #8C9306 45%, #15170A);
+  --link: #AFB458;
+  --link-hover: #E8E9DD;
+  --focus-ring: #8C9306;
+  --grid-fade: #15170A;
+  --grid-line: color-mix(in srgb, #8C9306 9%, transparent);
+  --grid-dot: color-mix(in srgb, #AFB458 30%, transparent);
+  --bar-a: #8C9306;
+  --bar-b: #AFB458;
+  --bar-c: #E8E9DD;
+  --orange: #B07E07;
+  --orange-deep: color-mix(in srgb, #B07E07 55%, #15170A);
+  --red: #F04957;
+  --red-deep: color-mix(in srgb, #F04957 55%, #15170A);
+  --cyan: #0C8BE5;
+  --cyan-deep: color-mix(in srgb, #0C8BE5 55%, #15170A);
+  --yellow: #B07E07;
+  --cat-dark: color-mix(in srgb, #8C9306 30%, #15170A);
+  --cat-mid: color-mix(in srgb, #8C9306 60%, #15170A);
+  --cat-base: #8C9306;
+  --cat-light: #AFB458;
+}
+
+/* ── honeyed (rebalance addition) ── */
+html[data-theme="honeyed"] {
+  --bg: #101008;
+  --bg-elev: #242414;
+  --fg: #E9E9E2;
+  --fg-dim: color-mix(in srgb, #E9E9E2 72%, #101008);
+  --accent: #8A8A0F;
+  --accent-2: #AEAE5F;
+  --glass: color-mix(in srgb, #242414 55%, transparent);
+  --glass-hi: color-mix(in srgb, #242414 62%, transparent);
+  --line: color-mix(in srgb, #8A8A0F 18%, transparent);
+  --line-hi: color-mix(in srgb, #8A8A0F 46%, transparent);
+  --sheen: color-mix(in srgb, #8A8A0F 8%, transparent);
+  --grid: color-mix(in srgb, #8A8A0F 7%, transparent);
+  --glow: rgba(49, 49, 28, 0.3);
+  --halo-a: rgba(49, 49, 28, 0.16);
+  --halo-b: rgba(174, 174, 95, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #242414;
+  --bg-panel-alt: color-mix(in srgb, #242414 45%, #101008);
+  --bg-glow: color-mix(in srgb, #31311C 22%, #101008);
+  --bg-core: #101008;
+  --fg-muted: color-mix(in srgb, #E9E9E2 55%, #101008);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E9E9E2;
+  --accent-soft: #8A8A0F;
+  --accent-dim: color-mix(in srgb, #8A8A0F 45%, #101008);
+  --link: #AEAE5F;
+  --link-hover: #E9E9E2;
+  --focus-ring: #8A8A0F;
+  --grid-fade: #101008;
+  --grid-line: color-mix(in srgb, #8A8A0F 9%, transparent);
+  --grid-dot: color-mix(in srgb, #AEAE5F 30%, transparent);
+  --bar-a: #8A8A0F;
+  --bar-b: #AEAE5F;
+  --bar-c: #E9E9E2;
+  --orange: #AB7A07;
+  --orange-deep: color-mix(in srgb, #AB7A07 55%, #101008);
+  --red: #EF404E;
+  --red-deep: color-mix(in srgb, #EF404E 55%, #101008);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #101008);
+  --yellow: #AB7A07;
+  --cat-dark: color-mix(in srgb, #8A8A0F 30%, #101008);
+  --cat-mid: color-mix(in srgb, #8A8A0F 60%, #101008);
+  --cat-base: #8A8A0F;
+  --cat-light: #AEAE5F;
+}
+
+/* ── ochre-night (rebalance addition) ── */
+html[data-theme="ochre-night"] {
+  --bg: #121107;
+  --bg-elev: #232213;
+  --fg: #EBEAE0;
+  --fg-dim: color-mix(in srgb, #EBEAE0 72%, #121107);
+  --accent: #948818;
+  --accent-2: #B5AD64;
+  --glass: color-mix(in srgb, #232213 55%, transparent);
+  --glass-hi: color-mix(in srgb, #232213 62%, transparent);
+  --line: color-mix(in srgb, #948818 18%, transparent);
+  --line-hi: color-mix(in srgb, #948818 46%, transparent);
+  --sheen: color-mix(in srgb, #948818 8%, transparent);
+  --grid: color-mix(in srgb, #948818 7%, transparent);
+  --glow: rgba(47, 45, 27, 0.3);
+  --halo-a: rgba(47, 45, 27, 0.16);
+  --halo-b: rgba(181, 173, 100, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #232213;
+  --bg-panel-alt: color-mix(in srgb, #232213 45%, #121107);
+  --bg-glow: color-mix(in srgb, #2F2D1B 22%, #121107);
+  --bg-core: #121107;
+  --fg-muted: color-mix(in srgb, #EBEAE0 55%, #121107);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EBEAE0;
+  --accent-soft: #948818;
+  --accent-dim: color-mix(in srgb, #948818 45%, #121107);
+  --link: #B5AD64;
+  --link-hover: #EBEAE0;
+  --focus-ring: #948818;
+  --grid-fade: #121107;
+  --grid-line: color-mix(in srgb, #948818 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B5AD64 30%, transparent);
+  --bar-a: #948818;
+  --bar-b: #B5AD64;
+  --bar-c: #EBEAE0;
+  --orange: #AC7B07;
+  --orange-deep: color-mix(in srgb, #AC7B07 55%, #121107);
+  --red: #F0404E;
+  --red-deep: color-mix(in srgb, #F0404E 55%, #121107);
+  --cyan: #0C87DF;
+  --cyan-deep: color-mix(in srgb, #0C87DF 55%, #121107);
+  --yellow: #AC7B07;
+  --cat-dark: color-mix(in srgb, #948818 30%, #121107);
+  --cat-mid: color-mix(in srgb, #948818 60%, #121107);
+  --cat-base: #948818;
+  --cat-light: #B5AD64;
+}
+
+/* ── brass (rebalance addition) ── */
+html[data-theme="brass"] {
+  --bg: #0E1009;
+  --bg-elev: #1C1E10;
+  --fg: #E8E8DE;
+  --fg-dim: color-mix(in srgb, #E8E8DE 72%, #0E1009);
+  --accent: #828C29;
+  --accent-2: #A9AF6E;
+  --glass: color-mix(in srgb, #1C1E10 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1C1E10 62%, transparent);
+  --line: color-mix(in srgb, #828C29 18%, transparent);
+  --line-hi: color-mix(in srgb, #828C29 46%, transparent);
+  --sheen: color-mix(in srgb, #828C29 8%, transparent);
+  --grid: color-mix(in srgb, #828C29 7%, transparent);
+  --glow: rgba(47, 49, 28, 0.3);
+  --halo-a: rgba(47, 49, 28, 0.16);
+  --halo-b: rgba(169, 175, 110, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1C1E10;
+  --bg-panel-alt: color-mix(in srgb, #1C1E10 45%, #0E1009);
+  --bg-glow: color-mix(in srgb, #2F311C 22%, #0E1009);
+  --bg-core: #0E1009;
+  --fg-muted: color-mix(in srgb, #E8E8DE 55%, #0E1009);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E8E8DE;
+  --accent-soft: #828C29;
+  --accent-dim: color-mix(in srgb, #828C29 45%, #0E1009);
+  --link: #A9AF6E;
+  --link-hover: #E8E8DE;
+  --focus-ring: #828C29;
+  --grid-fade: #0E1009;
+  --grid-line: color-mix(in srgb, #828C29 9%, transparent);
+  --grid-dot: color-mix(in srgb, #A9AF6E 30%, transparent);
+  --bar-a: #828C29;
+  --bar-b: #A9AF6E;
+  --bar-c: #E8E8DE;
+  --orange: #AB7A07;
+  --orange-deep: color-mix(in srgb, #AB7A07 55%, #0E1009);
+  --red: #EF3F4D;
+  --red-deep: color-mix(in srgb, #EF3F4D 55%, #0E1009);
+  --cyan: #0C87DE;
+  --cyan-deep: color-mix(in srgb, #0C87DE 55%, #0E1009);
+  --yellow: #AB7A07;
+  --cat-dark: color-mix(in srgb, #828C29 30%, #0E1009);
+  --cat-mid: color-mix(in srgb, #828C29 60%, #0E1009);
+  --cat-base: #828C29;
+  --cat-light: #A9AF6E;
+}
+
+/* ── saffron (rebalance addition) ── */
+html[data-theme="saffron"] {
+  --bg: #0E0D06;
+  --bg-elev: #242313;
+  --fg: #EDEDE2;
+  --fg-dim: color-mix(in srgb, #EDEDE2 72%, #0E0D06);
+  --accent: #958E04;
+  --accent-2: #B6B258;
+  --glass: color-mix(in srgb, #242313 55%, transparent);
+  --glass-hi: color-mix(in srgb, #242313 62%, transparent);
+  --line: color-mix(in srgb, #958E04 18%, transparent);
+  --line-hi: color-mix(in srgb, #958E04 46%, transparent);
+  --sheen: color-mix(in srgb, #958E04 8%, transparent);
+  --grid: color-mix(in srgb, #958E04 7%, transparent);
+  --glow: rgba(49, 48, 28, 0.3);
+  --halo-a: rgba(49, 48, 28, 0.16);
+  --halo-b: rgba(182, 178, 88, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #242313;
+  --bg-panel-alt: color-mix(in srgb, #242313 45%, #0E0D06);
+  --bg-glow: color-mix(in srgb, #31301C 22%, #0E0D06);
+  --bg-core: #0E0D06;
+  --fg-muted: color-mix(in srgb, #EDEDE2 55%, #0E0D06);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EDEDE2;
+  --accent-soft: #958E04;
+  --accent-dim: color-mix(in srgb, #958E04 45%, #0E0D06);
+  --link: #B6B258;
+  --link-hover: #EDEDE2;
+  --focus-ring: #958E04;
+  --grid-fade: #0E0D06;
+  --grid-line: color-mix(in srgb, #958E04 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B6B258 30%, transparent);
+  --bar-a: #958E04;
+  --bar-b: #B6B258;
+  --bar-c: #EDEDE2;
+  --orange: #A97907;
+  --orange-deep: color-mix(in srgb, #A97907 55%, #0E0D06);
+  --red: #EF3B4A;
+  --red-deep: color-mix(in srgb, #EF3B4A 55%, #0E0D06);
+  --cyan: #0C85DC;
+  --cyan-deep: color-mix(in srgb, #0C85DC 55%, #0E0D06);
+  --yellow: #A97907;
+  --cat-dark: color-mix(in srgb, #958E04 30%, #0E0D06);
+  --cat-mid: color-mix(in srgb, #958E04 60%, #0E0D06);
+  --cat-base: #958E04;
+  --cat-light: #B6B258;
+}
+
+/* ── wheat-dark (rebalance addition) ── */
+html[data-theme="wheat-dark"] {
+  --bg: #151109;
+  --bg-elev: #211E12;
+  --fg: #EFEEE9;
+  --fg-dim: color-mix(in srgb, #EFEEE9 72%, #151109);
+  --accent: #98863A;
+  --accent-2: #B9AE7C;
+  --glass: color-mix(in srgb, #211E12 55%, transparent);
+  --glass-hi: color-mix(in srgb, #211E12 62%, transparent);
+  --line: color-mix(in srgb, #98863A 18%, transparent);
+  --line-hi: color-mix(in srgb, #98863A 46%, transparent);
+  --sheen: color-mix(in srgb, #98863A 8%, transparent);
+  --grid: color-mix(in srgb, #98863A 7%, transparent);
+  --glow: rgba(44, 40, 25, 0.3);
+  --halo-a: rgba(44, 40, 25, 0.16);
+  --halo-b: rgba(185, 174, 124, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #211E12;
+  --bg-panel-alt: color-mix(in srgb, #211E12 45%, #151109);
+  --bg-glow: color-mix(in srgb, #2C2819 22%, #151109);
+  --bg-core: #151109;
+  --fg-muted: color-mix(in srgb, #EFEEE9 55%, #151109);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EFEEE9;
+  --accent-soft: #98863A;
+  --accent-dim: color-mix(in srgb, #98863A 45%, #151109);
+  --link: #B9AE7C;
+  --link-hover: #EFEEE9;
+  --focus-ring: #98863A;
+  --grid-fade: #151109;
+  --grid-line: color-mix(in srgb, #98863A 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B9AE7C 30%, transparent);
+  --bar-a: #98863A;
+  --bar-b: #B9AE7C;
+  --bar-c: #EFEEE9;
+  --orange: #AC7B07;
+  --orange-deep: color-mix(in srgb, #AC7B07 55%, #151109);
+  --red: #F04250;
+  --red-deep: color-mix(in srgb, #F04250 55%, #151109);
+  --cyan: #0C88E0;
+  --cyan-deep: color-mix(in srgb, #0C88E0 55%, #151109);
+  --yellow: #AC7B07;
+  --cat-dark: color-mix(in srgb, #98863A 30%, #151109);
+  --cat-mid: color-mix(in srgb, #98863A 60%, #151109);
+  --cat-base: #98863A;
+  --cat-light: #B9AE7C;
+}
+
+/* ── topaz (rebalance addition) ── */
+html[data-theme="topaz"] {
+  --bg: #0F0F06;
+  --bg-elev: #242214;
+  --fg: #EDEDE5;
+  --fg-dim: color-mix(in srgb, #EDEDE5 72%, #0F0F06);
+  --accent: #9C840A;
+  --accent-2: #BBAC5D;
+  --glass: color-mix(in srgb, #242214 55%, transparent);
+  --glass-hi: color-mix(in srgb, #242214 62%, transparent);
+  --line: color-mix(in srgb, #9C840A 18%, transparent);
+  --line-hi: color-mix(in srgb, #9C840A 46%, transparent);
+  --sheen: color-mix(in srgb, #9C840A 8%, transparent);
+  --grid: color-mix(in srgb, #9C840A 7%, transparent);
+  --glow: rgba(53, 49, 30, 0.3);
+  --halo-a: rgba(53, 49, 30, 0.16);
+  --halo-b: rgba(187, 172, 93, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #242214;
+  --bg-panel-alt: color-mix(in srgb, #242214 45%, #0F0F06);
+  --bg-glow: color-mix(in srgb, #35311E 22%, #0F0F06);
+  --bg-core: #0F0F06;
+  --fg-muted: color-mix(in srgb, #EDEDE5 55%, #0F0F06);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EDEDE5;
+  --accent-soft: #9C840A;
+  --accent-dim: color-mix(in srgb, #9C840A 45%, #0F0F06);
+  --link: #BBAC5D;
+  --link-hover: #EDEDE5;
+  --focus-ring: #9C840A;
+  --grid-fade: #0F0F06;
+  --grid-line: color-mix(in srgb, #9C840A 9%, transparent);
+  --grid-dot: color-mix(in srgb, #BBAC5D 30%, transparent);
+  --bar-a: #9C840A;
+  --bar-b: #BBAC5D;
+  --bar-c: #EDEDE5;
+  --orange: #AB7907;
+  --orange-deep: color-mix(in srgb, #AB7907 55%, #0F0F06);
+  --red: #EF3E4C;
+  --red-deep: color-mix(in srgb, #EF3E4C 55%, #0F0F06);
+  --cyan: #0C86DD;
+  --cyan-deep: color-mix(in srgb, #0C86DD 55%, #0F0F06);
+  --yellow: #AB7907;
+  --cat-dark: color-mix(in srgb, #9C840A 30%, #0F0F06);
+  --cat-mid: color-mix(in srgb, #9C840A 60%, #0F0F06);
+  --cat-base: #9C840A;
+  --cat-light: #BBAC5D;
+}
+
+/* ── gilt (rebalance addition) ── */
+html[data-theme="gilt"] {
+  --bg: #110F08;
+  --bg-elev: #222012;
+  --fg: #EBEAE3;
+  --fg-dim: color-mix(in srgb, #EBEAE3 72%, #110F08);
+  --accent: #978611;
+  --accent-2: #B7AC61;
+  --glass: color-mix(in srgb, #222012 55%, transparent);
+  --glass-hi: color-mix(in srgb, #222012 62%, transparent);
+  --line: color-mix(in srgb, #978611 18%, transparent);
+  --line-hi: color-mix(in srgb, #978611 46%, transparent);
+  --sheen: color-mix(in srgb, #978611 8%, transparent);
+  --grid: color-mix(in srgb, #978611 7%, transparent);
+  --glow: rgba(43, 40, 24, 0.3);
+  --halo-a: rgba(43, 40, 24, 0.16);
+  --halo-b: rgba(183, 172, 97, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #222012;
+  --bg-panel-alt: color-mix(in srgb, #222012 45%, #110F08);
+  --bg-glow: color-mix(in srgb, #2B2818 22%, #110F08);
+  --bg-core: #110F08;
+  --fg-muted: color-mix(in srgb, #EBEAE3 55%, #110F08);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EBEAE3;
+  --accent-soft: #978611;
+  --accent-dim: color-mix(in srgb, #978611 45%, #110F08);
+  --link: #B7AC61;
+  --link-hover: #EBEAE3;
+  --focus-ring: #978611;
+  --grid-fade: #110F08;
+  --grid-line: color-mix(in srgb, #978611 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B7AC61 30%, transparent);
+  --bar-a: #978611;
+  --bar-b: #B7AC61;
+  --bar-c: #EBEAE3;
+  --orange: #AB7A07;
+  --orange-deep: color-mix(in srgb, #AB7A07 55%, #110F08);
+  --red: #EF3F4D;
+  --red-deep: color-mix(in srgb, #EF3F4D 55%, #110F08);
+  --cyan: #0C86DE;
+  --cyan-deep: color-mix(in srgb, #0C86DE 55%, #110F08);
+  --yellow: #AB7A07;
+  --cat-dark: color-mix(in srgb, #978611 30%, #110F08);
+  --cat-mid: color-mix(in srgb, #978611 60%, #110F08);
+  --cat-base: #978611;
+  --cat-light: #B7AC61;
+}
+
+/* ── mustard-smoke (rebalance addition) ── */
+html[data-theme="mustard-smoke"] {
+  --bg: #0C0C06;
+  --bg-elev: #1B1A0F;
+  --fg: #EEEDE5;
+  --fg-dim: color-mix(in srgb, #EEEDE5 72%, #0C0C06);
+  --accent: #8E8621;
+  --accent-2: #B2AD6B;
+  --glass: color-mix(in srgb, #1B1A0F 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1B1A0F 62%, transparent);
+  --line: color-mix(in srgb, #8E8621 18%, transparent);
+  --line-hi: color-mix(in srgb, #8E8621 46%, transparent);
+  --sheen: color-mix(in srgb, #8E8621 8%, transparent);
+  --grid: color-mix(in srgb, #8E8621 7%, transparent);
+  --glow: rgba(55, 54, 31, 0.3);
+  --halo-a: rgba(55, 54, 31, 0.16);
+  --halo-b: rgba(178, 173, 107, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1B1A0F;
+  --bg-panel-alt: color-mix(in srgb, #1B1A0F 45%, #0C0C06);
+  --bg-glow: color-mix(in srgb, #37361F 22%, #0C0C06);
+  --bg-core: #0C0C06;
+  --fg-muted: color-mix(in srgb, #EEEDE5 55%, #0C0C06);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EEEDE5;
+  --accent-soft: #8E8621;
+  --accent-dim: color-mix(in srgb, #8E8621 45%, #0C0C06);
+  --link: #B2AD6B;
+  --link-hover: #EEEDE5;
+  --focus-ring: #8E8621;
+  --grid-fade: #0C0C06;
+  --grid-line: color-mix(in srgb, #8E8621 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B2AD6B 30%, transparent);
+  --bar-a: #8E8621;
+  --bar-b: #B2AD6B;
+  --bar-c: #EEEDE5;
+  --orange: #A87807;
+  --orange-deep: color-mix(in srgb, #A87807 55%, #0C0C06);
+  --red: #EF3A49;
+  --red-deep: color-mix(in srgb, #EF3A49 55%, #0C0C06);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #0C0C06);
+  --yellow: #A87807;
+  --cat-dark: color-mix(in srgb, #8E8621 30%, #0C0C06);
+  --cat-mid: color-mix(in srgb, #8E8621 60%, #0C0C06);
+  --cat-base: #8E8621;
+  --cat-light: #B2AD6B;
+}
+
+/* ── sunken-gold (rebalance addition) ── */
+html[data-theme="sunken-gold"] {
+  --bg: #0D0C05;
+  --bg-elev: #222212;
+  --fg: #ECEBE4;
+  --fg-dim: color-mix(in srgb, #ECEBE4 72%, #0D0C05);
+  --accent: #898818;
+  --accent-2: #AFAE66;
+  --glass: color-mix(in srgb, #222212 55%, transparent);
+  --glass-hi: color-mix(in srgb, #222212 62%, transparent);
+  --line: color-mix(in srgb, #898818 18%, transparent);
+  --line-hi: color-mix(in srgb, #898818 46%, transparent);
+  --sheen: color-mix(in srgb, #898818 8%, transparent);
+  --grid: color-mix(in srgb, #898818 7%, transparent);
+  --glow: rgba(47, 47, 26, 0.3);
+  --halo-a: rgba(47, 47, 26, 0.16);
+  --halo-b: rgba(175, 174, 102, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #222212;
+  --bg-panel-alt: color-mix(in srgb, #222212 45%, #0D0C05);
+  --bg-glow: color-mix(in srgb, #2F2F1A 22%, #0D0C05);
+  --bg-core: #0D0C05;
+  --fg-muted: color-mix(in srgb, #ECEBE4 55%, #0D0C05);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #ECEBE4;
+  --accent-soft: #898818;
+  --accent-dim: color-mix(in srgb, #898818 45%, #0D0C05);
+  --link: #AFAE66;
+  --link-hover: #ECEBE4;
+  --focus-ring: #898818;
+  --grid-fade: #0D0C05;
+  --grid-line: color-mix(in srgb, #898818 9%, transparent);
+  --grid-dot: color-mix(in srgb, #AFAE66 30%, transparent);
+  --bar-a: #898818;
+  --bar-b: #AFAE66;
+  --bar-c: #ECEBE4;
+  --orange: #A97807;
+  --orange-deep: color-mix(in srgb, #A97807 55%, #0D0C05);
+  --red: #EF3A49;
+  --red-deep: color-mix(in srgb, #EF3A49 55%, #0D0C05);
+  --cyan: #0C85DB;
+  --cyan-deep: color-mix(in srgb, #0C85DB 55%, #0D0C05);
+  --yellow: #A97807;
+  --cat-dark: color-mix(in srgb, #898818 30%, #0D0C05);
+  --cat-mid: color-mix(in srgb, #898818 60%, #0D0C05);
+  --cat-base: #898818;
+  --cat-light: #AFAE66;
+}
+
+/* ── old-brass (rebalance addition) ── */
+html[data-theme="old-brass"] {
+  --bg: #131308;
+  --bg-elev: #242313;
+  --fg: #EAEAE1;
+  --fg-dim: color-mix(in srgb, #EAEAE1 72%, #131308);
+  --accent: #908A32;
+  --accent-2: #B2AE74;
+  --glass: color-mix(in srgb, #242313 55%, transparent);
+  --glass-hi: color-mix(in srgb, #242313 62%, transparent);
+  --line: color-mix(in srgb, #908A32 18%, transparent);
+  --line-hi: color-mix(in srgb, #908A32 46%, transparent);
+  --sheen: color-mix(in srgb, #908A32 8%, transparent);
+  --grid: color-mix(in srgb, #908A32 7%, transparent);
+  --glow: rgba(45, 43, 25, 0.3);
+  --halo-a: rgba(45, 43, 25, 0.16);
+  --halo-b: rgba(178, 174, 116, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #242313;
+  --bg-panel-alt: color-mix(in srgb, #242313 45%, #131308);
+  --bg-glow: color-mix(in srgb, #2D2B19 22%, #131308);
+  --bg-core: #131308;
+  --fg-muted: color-mix(in srgb, #EAEAE1 55%, #131308);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #EAEAE1;
+  --accent-soft: #908A32;
+  --accent-dim: color-mix(in srgb, #908A32 45%, #131308);
+  --link: #B2AE74;
+  --link-hover: #EAEAE1;
+  --focus-ring: #908A32;
+  --grid-fade: #131308;
+  --grid-line: color-mix(in srgb, #908A32 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B2AE74 30%, transparent);
+  --bar-a: #908A32;
+  --bar-b: #B2AE74;
+  --bar-c: #EAEAE1;
+  --orange: #AD7C07;
+  --orange-deep: color-mix(in srgb, #AD7C07 55%, #131308);
+  --red: #F04351;
+  --red-deep: color-mix(in srgb, #F04351 55%, #131308);
+  --cyan: #0C88E1;
+  --cyan-deep: color-mix(in srgb, #0C88E1 55%, #131308);
+  --yellow: #AD7C07;
+  --cat-dark: color-mix(in srgb, #908A32 30%, #131308);
+  --cat-mid: color-mix(in srgb, #908A32 60%, #131308);
+  --cat-base: #908A32;
+  --cat-light: #B2AE74;
+}
+
+/* ── marigold (rebalance addition) ── */
+html[data-theme="marigold"] {
+  --bg: #0E0D07;
+  --bg-elev: #1E1E10;
+  --fg: #ECEBE0;
+  --fg-dim: color-mix(in srgb, #ECEBE0 72%, #0E0D07);
+  --accent: #938E06;
+  --accent-2: #B5B159;
+  --glass: color-mix(in srgb, #1E1E10 55%, transparent);
+  --glass-hi: color-mix(in srgb, #1E1E10 62%, transparent);
+  --line: color-mix(in srgb, #938E06 18%, transparent);
+  --line-hi: color-mix(in srgb, #938E06 46%, transparent);
+  --sheen: color-mix(in srgb, #938E06 8%, transparent);
+  --grid: color-mix(in srgb, #938E06 7%, transparent);
+  --glow: rgba(51, 51, 29, 0.3);
+  --halo-a: rgba(51, 51, 29, 0.16);
+  --halo-b: rgba(181, 177, 89, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #1E1E10;
+  --bg-panel-alt: color-mix(in srgb, #1E1E10 45%, #0E0D07);
+  --bg-glow: color-mix(in srgb, #33331D 22%, #0E0D07);
+  --bg-core: #0E0D07;
+  --fg-muted: color-mix(in srgb, #ECEBE0 55%, #0E0D07);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #ECEBE0;
+  --accent-soft: #938E06;
+  --accent-dim: color-mix(in srgb, #938E06 45%, #0E0D07);
+  --link: #B5B159;
+  --link-hover: #ECEBE0;
+  --focus-ring: #938E06;
+  --grid-fade: #0E0D07;
+  --grid-line: color-mix(in srgb, #938E06 9%, transparent);
+  --grid-dot: color-mix(in srgb, #B5B159 30%, transparent);
+  --bar-a: #938E06;
+  --bar-b: #B5B159;
+  --bar-c: #ECEBE0;
+  --orange: #A97907;
+  --orange-deep: color-mix(in srgb, #A97907 55%, #0E0D07);
+  --red: #EF3C4A;
+  --red-deep: color-mix(in srgb, #EF3C4A 55%, #0E0D07);
+  --cyan: #0C85DC;
+  --cyan-deep: color-mix(in srgb, #0C85DC 55%, #0E0D07);
+  --yellow: #A97907;
+  --cat-dark: color-mix(in srgb, #938E06 30%, #0E0D07);
+  --cat-mid: color-mix(in srgb, #938E06 60%, #0E0D07);
+  --cat-base: #938E06;
+  --cat-light: #B5B159;
+}
+
+/* ── graphite (rebalance addition) ── */
+html[data-theme="graphite"] {
+  --bg: #070A0D;
+  --bg-elev: #111720;
+  --fg: #E2E5EA;
+  --fg-dim: color-mix(in srgb, #E2E5EA 72%, #070A0D);
+  --accent: #7C8390;
+  --accent-2: #A3A8B2;
+  --glass: color-mix(in srgb, #111720 55%, transparent);
+  --glass-hi: color-mix(in srgb, #111720 62%, transparent);
+  --line: color-mix(in srgb, #7C8390 18%, transparent);
+  --line-hi: color-mix(in srgb, #7C8390 46%, transparent);
+  --sheen: color-mix(in srgb, #7C8390 8%, transparent);
+  --grid: color-mix(in srgb, #7C8390 7%, transparent);
+  --glow: rgba(30, 38, 52, 0.3);
+  --halo-a: rgba(30, 38, 52, 0.16);
+  --halo-b: rgba(163, 168, 178, 0.1);
+  --blur: 14px;
+  --sat: 140%;
+  --bg-panel: #111720;
+  --bg-panel-alt: color-mix(in srgb, #111720 45%, #070A0D);
+  --bg-glow: color-mix(in srgb, #1E2634 22%, #070A0D);
+  --bg-core: #070A0D;
+  --fg-muted: color-mix(in srgb, #E2E5EA 55%, #070A0D);
+  --border: var(--line);
+  --border-strong: var(--line-hi);
+  --accent-bright: #E2E5EA;
+  --accent-soft: #7C8390;
+  --accent-dim: color-mix(in srgb, #7C8390 45%, #070A0D);
+  --link: #A3A8B2;
+  --link-hover: #E2E5EA;
+  --focus-ring: #7C8390;
+  --grid-fade: #070A0D;
+  --grid-line: color-mix(in srgb, #7C8390 9%, transparent);
+  --grid-dot: color-mix(in srgb, #A3A8B2 30%, transparent);
+  --bar-a: #7C8390;
+  --bar-b: #A3A8B2;
+  --bar-c: #E2E5EA;
+  --orange: #A87707;
+  --orange-deep: color-mix(in srgb, #A87707 55%, #070A0D);
+  --red: #EF3746;
+  --red-deep: color-mix(in srgb, #EF3746 55%, #070A0D);
+  --cyan: #0B84D9;
+  --cyan-deep: color-mix(in srgb, #0B84D9 55%, #070A0D);
+  --yellow: #A87707;
+  --cat-dark: color-mix(in srgb, #7C8390 30%, #070A0D);
+  --cat-mid: color-mix(in srgb, #7C8390 60%, #070A0D);
+  --cat-base: #7C8390;
+  --cat-light: #A3A8B2;
 }
 
 /* ── Tao logo: always Iosevka (its grid is tuned to that face) ── */
