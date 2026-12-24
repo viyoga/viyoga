@@ -169,7 +169,7 @@ tile into view on open. Buttons are **built by `chapter-settings.js`** from
 `window.__THEMES__` — never hand-written in `page.html` — with `--sw-ink`
 swatch rules in `style.css`. The search lifts the sheet via `--cs-kb`
 (visualViewport) so the keyboard doesn't cover it. 167 schemes: 27 native +
-140 imported from OpenCode themes (12 lowest-contrast imports removed;
+140 imported themes (57 lowest-contrast/muddy imports removed across two passes, replaced with contrast-validated new themes;
 `~/.config/opencode/themes/*.json` mapped
 onto the §1 tokens: bg/panel/element→bg/bg-elev, text/muted→fg/fg-dim,
 primary→accent, secondary→accent-2/link, error/warning/info→red/orange/cyan).
