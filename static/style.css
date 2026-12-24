@@ -13324,3 +13324,51 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
 .viyoga-ruler-pool {
   background-color: color-mix(in srgb, var(--bg) 42%, transparent) !important;
 }
+
+/* === End-of-chapter Prev/Next match the top bars exactly ===
+   Desktop: same values as .nav-links a (35% panel, fg-16% border,
+   soft shadow, no backdrop blur, bloom + filament pseudos).
+   Mobile: same values as the chapter-bar buttons (finalized
+   15.98% chip stack, fg-14% border, fg text, weight 700). */
+@media (min-width: 769px) {
+  .page-nav a {
+    background-color: color-mix(in srgb, var(--bg-panel) 35%, transparent);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 50%, color-mix(in srgb, var(--bg-panel) 35%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), var(--glass-bevel-top);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--fg-dim);
+  }
+  .page-nav a::before {
+    content: "" !important; display: block !important; position: absolute !important;
+    top: auto !important; bottom: -2px !important; left: 50% !important; right: auto !important;
+    width: 22px !important; height: 55% !important;
+    transform: translateX(-50%) !important;
+    background: var(--flare-bloom) !important;
+    filter: blur(8px); opacity: 0.22; border-radius: 50%;
+    transition: opacity 0.2s ease, width 0.2s ease;
+  }
+  .page-nav a:hover::before { opacity: 0.65 !important; width: 32px !important; }
+  .page-nav a::after {
+    content: "" !important; display: block !important; position: absolute !important;
+    top: auto !important; bottom: 0 !important; left: 50% !important; right: auto !important;
+    width: 55% !important; height: 1px !important;
+    transform: translateX(-50%) !important;
+    background: var(--flare-filament) !important;
+    opacity: 0.55 !important;
+    transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  }
+  .page-nav a:hover::after { width: 82% !important; opacity: 0.95 !important; }
+}
+@media (max-width: 768px) {
+  .page-nav a {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--fg) 2.81%, transparent), color-mix(in srgb, var(--fg) 0.86%, transparent)),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.0108) 0%, rgba(255, 255, 255, 0.0032) 35%, color-mix(in srgb, var(--bg-panel) 9.94%, transparent) 100%),
+      color-mix(in srgb, var(--bg-panel) 15.98%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+    color: var(--fg);
+    font-weight: 700;
+  }
+}
