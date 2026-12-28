@@ -59,11 +59,7 @@ document.body.addEventListener("drop", (e) => {
 });
 
 function updateButtons() {
-  var has = queue.length > 0;
-  convertButton.disabled = converting || !has;
-  invertButton.disabled = converting || !has;
-  resetButton.disabled = converting || !has;
-  downloadButton.disabled = converting || !has;
+  // buttons stay visually active at all times; handlers no-op with no images
 }
 
 function preventDefaults(e) {
