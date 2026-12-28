@@ -62,6 +62,7 @@ function preventDefaults(e) {
   e.stopPropagation();
 }
 
+var stage = document.getElementById("image-stage");
 var canvas = document.getElementById("image-canvas");
 var ctx = canvas.getContext("2d");
 
@@ -118,17 +119,6 @@ menu.onchange = function () {
   scrollTheme();
 };
 
-function syncVisible() {
-  if (!queue.length) return;
-  var first = queue[0];
-  if (canvas.width !== first.canvas.width || canvas.height !== first.canvas.height) {
-    canvas.width = first.canvas.width;
-    canvas.height = first.canvas.height;
-  }
-  ctx.drawImage(first.canvas, 0, 0);
-  baseData = first.baseData;
-}
-
 function handleImages(files) {
   var list = Array.prototype.filter.call(files || [], function (f) {
     return f && f.type.indexOf("image/") === 0;
@@ -147,10 +137,19 @@ function handleImages(files) {
         reader.onload = function (event) {
           var img = new Image();
           img.onload = function () {
-            var c = document.createElement("canvas");
+            var c, cx;
+            if (!queue.length) {
+              // reuse the original #image-canvas for the first image
+              c = canvas;
+              cx = ctx;
+            } else {
+              c = document.createElement("canvas");
+              c.className = "walldiff-canvas";
+              stage.appendChild(c);
+              cx = c.getContext("2d");
+            }
             c.width = img.width;
             c.height = img.height;
-            var cx = c.getContext("2d");
             cx.drawImage(img, 0, 0);
             queue.push({
               file: file,
@@ -183,7 +182,6 @@ invertToggle.addEventListener("change", function () {
   rebuildAll();
   if (converted) {
     applyLutAll(function () {
-      syncVisible();
       finishConvert();
     });
   }
@@ -213,7 +211,6 @@ function rebuildItem(item) {
 
 function rebuildAll() {
   queue.forEach(rebuildItem);
-  syncVisible();
   if (!converting) {
     downloadButton.style.visibility = "hidden";
     resetButton.style.visibility = "hidden";
@@ -238,7 +235,6 @@ function initialize() {
       converted = true;
       rebuildAll();
       applyLutAll(function () {
-        syncVisible();
         finishConvert();
       });
     } catch (err) {
