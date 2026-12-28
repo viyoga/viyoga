@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 
+{% block head %}
+<link rel="preload" as="image" href="/walldiff/demo/demo-1.jpg">
+<link rel="preload" as="image" href="/walldiff/demo/demo-2.jpg">
+<link rel="preload" as="image" href="/walldiff/demo/demo-3.jpg">
+<link rel="preload" as="image" href="/walldiff/demo/demo-4.jpg">
+{% endblock head %}
+
 {% block title %}walldiff — {{ config.title }}{% endblock title %}
 
 {% block content %}
@@ -24,7 +31,7 @@
 
       <input type="file" id="image-loader" name="image-loader" accept="image/*" multiple hidden />
 
-      <div id="image-stage" class="walldiff-stage"><canvas id="image-canvas" class="walldiff-canvas"></canvas></div>
+      <div id="image-stage" class="walldiff-stage" data-count="4"><img class="walldiff-canvas" src="/walldiff/demo/demo-1.jpg" alt=""><img class="walldiff-canvas" src="/walldiff/demo/demo-2.jpg" alt=""><img class="walldiff-canvas" src="/walldiff/demo/demo-3.jpg" alt=""><img class="walldiff-canvas" src="/walldiff/demo/demo-4.jpg" alt=""><canvas id="image-canvas" class="walldiff-canvas" hidden></canvas></div>
 
 
 
@@ -55,5 +62,5 @@
 
 {% block extrascripts %}
 {{ super() }}
-<script defer src="/walldiff/assets/walldiff.js?v=20261228z"></script>
+<script defer src="/walldiff/assets/walldiff.js?v=20261229e"></script>
 {% endblock extrascripts %}

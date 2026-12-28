@@ -383,17 +383,33 @@ function downloadImage() {
   })();
 }
 
-// 4 demo wallpapers preloaded on open so the stage is never empty
-var DEMOS = [
-  "/walldiff/demo/demo-1.jpg",
-  "/walldiff/demo/demo-2.jpg",
-  "/walldiff/demo/demo-3.jpg",
-  "/walldiff/demo/demo-4.jpg"
-];
-(function loadDemos() {
-  DEMOS.forEach(function (url, i) {
-    fetch(url).then(function (r) { return r.blob(); }).then(function (blob) {
-      handleImages([new File([blob], "demo-" + (i + 1) + ".jpg", { type: "image/jpeg" })]);
-    }).catch(function () {});
+// Promote the 4 pre-rendered demo <img> elements into canvases without
+// any fetch/FileReader round-trip so the stage shows instantly on first paint.
+(function promoteDemos() {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('#image-stage > img.walldiff-canvas'));
+  imgs.forEach(function (img, idx) {
+    function adopt() {
+      var c, cx;
+      if (idx === 0 && !queue.length) {
+        c = canvas; cx = ctx; c.hidden = false;
+      } else {
+        c = document.createElement("canvas");
+        c.className = "walldiff-canvas";
+        stage.insertBefore(c, img);
+        cx = c.getContext("2d");
+      }
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      cx.drawImage(img, 0, 0);
+      queue.push({
+        file: { name: "demo-" + (idx + 1) + ".jpg" },
+        canvas: c, ctx: cx,
+        baseData: cx.getImageData(0, 0, c.width, c.height)
+      });
+      img.remove();
+      rebuildAll();
+    }
+    if (img.complete && img.naturalWidth) adopt();
+    else img.addEventListener("load", adopt, { once: true });
   });
 })();
