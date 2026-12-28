@@ -13373,164 +13373,149 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
   }
 }
 
-/* ===== VARNA (wallpaper recolour) — glassy translucent UI ===== */
+/* ===== VARNA — main window (hero uses untouched .terminal/TAO styles) ===== */
 .varna-page { max-width: 1180px; margin: 0 auto; padding-bottom: 56px; color: var(--fg); }
-.varna-page *, .varna-overlay { box-sizing: border-box; border-radius: 0; }
+.varna-page *, .varna-overlay { box-sizing: border-box; }
 .varna-page [hidden], .varna-overlay[hidden] { display: none; }
 
-/* Hero window: matches the homepage TAO terminal exactly */
-.varna-hero { margin: 18px auto 26px; max-width: 720px; }
-.varna-hero .terminal-body { align-items: center; gap: 14px; padding: 28px 24px 22px; }
-.varna-hero .ascii-logo {
-  font-family: "Iosevka", var(--font-mono);
-  font-size: clamp(0.42rem, 1.65vw, 0.76rem);
-  line-height: 1.15;
-  color: var(--accent);
-  text-shadow: 2px 2px 0 var(--border), 3px 3px 0 rgba(0, 0, 0, 0.8);
-  white-space: pre;
-  text-align: center;
-  max-width: 100%;
-  overflow-x: clip;
-}
-.varna-hero .tagline {
-  justify-content: center;
-  font-size: var(--text-sm);
-  letter-spacing: 0.06em;
-  color: var(--fg-dim);
-}
-
-/* Shared glassy translucent frame */
-.varna-glass {
-  background: var(--glass-bg-subtle);
-  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--sat, 155%));
-  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--sat, 155%));
-  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), var(--glass-bevel-top);
-}
-
-/* Drop bar — sketch: wide translucent bar with + at left, underlined label */
-.varna-drop {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  position: relative; min-height: 120px; padding: 18px 22px; cursor: pointer;
-  border: 2px dashed color-mix(in srgb, var(--fg) 22%, transparent);
-  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
-}
-.varna-drop:hover, .varna-drop:focus-within, .varna-drop.varna-over {
-  border-color: var(--accent);
-  background: var(--glass-bg-elev);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 28%, transparent), var(--glass-bevel-top);
-}
-.varna-plus {
-  position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
-  font-family: var(--font-mono); font-size: 26px; line-height: 1; font-weight: 300;
-  color: var(--accent); opacity: .85;
-}
-.varna-drop-title {
-  font-family: var(--font-mono); font-size: clamp(16px, 3vw, 24px);
-  letter-spacing: .18em; text-transform: uppercase; color: var(--fg);
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  padding-bottom: 4px;
-}
-.varna-drop-hint { font-size: var(--text-xs); color: var(--fg-muted); margin-top: 8px; font-family: var(--font-mono); }
-.varna-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-
-/* Controls bar */
-.varna-controls {
-  position: sticky; top: 56px; z-index: 12;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  margin: 16px 0 18px; padding: 12px 14px;
+.varna-main {
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  width: 100%; min-height: 620px; padding: 34px clamp(16px, 4vw, 56px) 30px;
+  border-radius: 28px;
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--sat, 155%));
   -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--sat, 155%));
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), var(--glass-bevel-top);
 }
-.varna-controls label { font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--fg-dim); }
-.varna-controls select, .varna-controls .varna-btn {
-  font-family: var(--font-mono); font-size: var(--text-sm);
-  background: var(--glass-bg-subtle); color: var(--fg);
-  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+.varna-btn {
+  font-family: var(--font-mono); font-size: clamp(15px, 2.4vw, 22px);
+  font-weight: 800; letter-spacing: .04em;
+  color: var(--red, #eb4b78);
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--orange, #ff9f2e);
+  border-radius: 14px;
+  padding: 10px 26px; cursor: pointer; outline: none;
   box-shadow: inset 0 1px 0 var(--glass-hi);
-  padding: 7px 12px; cursor: pointer; outline: none;
-  transition: border-color .14s ease, box-shadow .14s ease, color .14s ease;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
-.varna-controls select:hover, .varna-controls select:focus,
-.varna-controls .varna-btn:hover:not(:disabled) {
-  border-color: var(--accent);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 var(--glass-hi);
+.varna-btn:hover:not(:disabled), .varna-btn:focus-visible {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--orange, #ff9f2e) 45%, transparent), inset 0 1px 0 var(--glass-hi);
+  transform: translateY(-2px);
 }
-.varna-controls select option { background: var(--bg-panel); color: var(--fg); }
-.varna-controls .varna-btn:disabled { opacity: .38; cursor: not-allowed; }
-.varna-controls .varna-btn[aria-pressed="true"] {
-  border-color: var(--accent); color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+.varna-btn:active:not(:disabled) { transform: translateY(0); }
+.varna-btn:disabled { opacity: .45; cursor: not-allowed; }
+.varna-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--red, #eb4b78) 18%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--red, #eb4b78) 35%, transparent);
 }
-.varna-controls .varna-primary {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-  border-color: var(--line-hi); color: var(--fg); font-weight: 700;
+.varna-top-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.varna-upload { display: inline-block; position: relative; }
+.varna-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.varna-scheme-wrap { width: min(100%, 460px); position: relative; }
+.varna-scheme {
+  width: 100%; text-align: center; text-align-last: center;
+  font-family: var(--font-mono); font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 800; letter-spacing: .04em;
+  color: var(--red, #eb4b78);
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--orange, #ff9f2e); border-radius: 20px;
+  padding: 16px 20px; cursor: pointer; outline: none;
+  box-shadow: inset 0 1px 0 var(--glass-hi);
 }
-.varna-controls .varna-spacer { flex: 1; }
-.varna-progress { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-2); }
-.varna-meter { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .2s; }
-.varna-scheme-chips { display: flex; gap: 4px; margin-left: 4px; }
-.varna-scheme-chips i { display: block; width: 12px; height: 12px; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); }
+.varna-scheme:hover, .varna-scheme:focus-visible {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--orange, #ff9f2e) 45%, transparent), inset 0 1px 0 var(--glass-hi);
+}
+.varna-scheme option { background: var(--bg-panel); color: var(--fg); font-weight: 600; }
+.varna-scheme-chips { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+.varna-scheme-chips i { width: 14px; height: 14px; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); }
 
-/* Image gallery — 5 across on desktop like the sketch */
-.varna-empty {
-  padding: 36px 16px; text-align: center; color: var(--fg-muted);
-  font-family: var(--font-mono); font-size: var(--text-sm);
+/* preview stage — adaptive image tiling */
+.varna-stage {
+  width: min(100%, 780px); flex: 1; min-height: 380px;
+  display: grid; gap: 10px; padding: 10px;
+  border: 2px solid var(--orange, #ff9f2e); border-radius: 26px;
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  align-content: stretch;
 }
-.varna-grid {
-  display: grid; gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+.varna-stage[data-count="0"] { place-items: center; }
+.varna-stage[data-count="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.varna-stage[data-count="2"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
+.varna-stage[data-count="3"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
+.varna-stage[data-count="4"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+.varna-stage[data-count="5"], .varna-stage[data-count="6"] {
+  grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
 }
-.varna-card {
-  display: flex; flex-direction: column; padding: 8px;
-  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+.varna-stage[data-count="many"] {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-auto-rows: minmax(150px, 1fr); overflow-y: auto;
 }
-.varna-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), var(--glass-bevel-top);
+.varna-slot {
+  position: relative; min-width: 0; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .45);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  border-radius: 14px; overflow: hidden;
 }
-/* images stay fully opaque — only the chrome around them is glassy */
-.varna-card canvas {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain;
-  background: #000; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+.varna-slot canvas {
+  display: block; max-width: 100%; max-height: 100%;
+  width: auto; height: auto; object-fit: contain;
 }
-.varna-card-meta {
-  font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted);
-  padding: 6px 2px 2px; word-break: break-all;
+.varna-slot-tools {
+  position: absolute; top: 6px; right: 6px; display: flex; gap: 4px;
+  opacity: 0; transition: opacity .14s ease;
 }
-.varna-card-buttons { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 6px; }
-.varna-card-buttons button {
-  flex: 1; min-width: 54px; font-family: var(--font-mono); font-size: 10px;
-  text-transform: uppercase; letter-spacing: .06em; padding: 5px 6px; cursor: pointer;
-  background: var(--glass-bg-subtle); color: var(--fg-dim);
-  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+.varna-slot:hover .varna-slot-tools, .varna-slot:focus-within .varna-slot-tools { opacity: 1; }
+.varna-slot-tools button {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  color: var(--fg); background: var(--glass-bg-strong);
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 6px; padding: 3px 7px; cursor: pointer;
 }
-.varna-card-buttons button:hover:not(:disabled) { border-color: var(--accent); color: var(--fg); }
-.varna-card-buttons button:disabled { opacity: .35; cursor: not-allowed; }
-.varna-card-buttons .varna-remove { color: var(--red); }
-.varna-credit {
-  margin-top: 22px; padding-top: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
-  font-size: var(--text-xs); color: var(--fg-muted); text-align: center;
+.varna-slot-tools button:hover { border-color: var(--orange, #ff9f2e); color: var(--red, #eb4b78); }
+.varna-slot-name {
+  position: absolute; left: 8px; bottom: 6px; max-width: calc(100% - 16px);
+  font-family: var(--font-mono); font-size: 10px; color: var(--fg-dim);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  padding: 2px 6px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transition: opacity .14s ease; pointer-events: none;
 }
-.varna-credit a { color: var(--link); }
+.varna-slot:hover .varna-slot-name { opacity: 1; }
+.varna-stage-empty {
+  text-align: center; font-family: var(--font-mono); font-size: var(--text-sm);
+  color: var(--fg-muted); padding: 20px;
+}
+
+.varna-bottom-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.varna-action {
+  border-color: var(--cyan, #5fd06e); border-radius: 16px; padding: 12px 34px;
+}
+.varna-action:hover:not(:disabled), .varna-action:focus-visible {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cyan, #5fd06e) 45%, transparent);
+}
+.varna-progress {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--fg-muted); text-align: center; min-height: 1.2em;
+}
 .varna-overlay {
   position: fixed; inset: 0; z-index: 900; display: grid; place-items: center;
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  color: var(--accent); font-family: var(--font-mono); font-size: 20px;
-  letter-spacing: .18em; text-transform: uppercase; pointer-events: none;
+  color: var(--red, #eb4b78);
+  font-family: var(--font-mono); font-size: 22px; font-weight: 800; pointer-events: none;
 }
 .varna-overlay span {
-  padding: 30px 48px; border: 2px dashed var(--accent);
-  background: var(--glass-bg-elev);
+  padding: 30px 48px; border: 2px dashed var(--orange, #ff9f2e);
+  border-radius: 22px; background: var(--glass-bg-elev);
 }
 @media (max-width: 768px) {
-  .varna-controls { top: 62px; }
-  .varna-plus { left: 12px; font-size: 20px; }
-  .varna-progress { width: 100%; }
+  .varna-main { min-height: 520px; gap: 16px; padding: 24px 12px; border-radius: 20px; }
+  .varna-stage { min-height: 300px; }
+  .varna-stage[data-count="3"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .varna-page * { transition: none !important; animation: none !important; }

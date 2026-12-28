@@ -36,21 +36,20 @@ var GOWALL_THEMES = {
   var MAX_DIM = 2560;
   var EF_PALETTE = ['#161616', '#202020', '#292825', '#D3C6AA', '#A7C080', '#DBBC7F', '#7FBBB3', '#83C092', '#E67E80', '#E69875', '#D699B6', '#414B50'];
 
-  var grid = document.getElementById('grid');
+  var stage = document.getElementById('stage');
   var empty = document.getElementById('empty');
   var fileInput = document.getElementById('file');
   var menu = document.getElementById('theme-select');
   var invertBtn = document.getElementById('invert');
-  var convertAllBtn = document.getElementById('all');
-  var clearBtn = document.getElementById('clear');
+  var colorBtn = document.getElementById('color');
+  var downloadBtn = document.getElementById('download');
   var progress = document.getElementById('progress');
-  var meter = document.getElementById('meter');
   var overlay = document.getElementById('overlay');
   var schemeChips = document.getElementById('schemeChips');
 
   var items = [];
   var themeName = null;
-  var batchBusy = false;
+  var busy = false;
   var inverted = false;
 
   /* ---------- palette display ---------- */
@@ -80,24 +79,11 @@ var GOWALL_THEMES = {
     themeName = menu.value;
     paintSchemeChips();
     items.forEach(function (it) {
-      if (it.converted && !it.busy) {
-        applyLut(it, function () { syncCard(it); });
-      }
-      syncCard(it);
+      if (it.converted && !it.running) applyLut(it, function () {});
+      sync(it);
     });
     update();
   }
-  function scrollTheme(dir) {
-    var idx = themeKeys.indexOf(menu.value);
-    var nv = dir > 0 ? idx + 1 : idx - 1;
-    if (nv < 0) nv = themeKeys.length - 1;
-    else if (nv >= themeKeys.length) nv = 0;
-    menu.value = themeKeys[nv];
-    onSchemeChange();
-  }
-  document.getElementById('opt-up').addEventListener('click', function () { scrollTheme(-1); });
-  document.getElementById('opt-down').addEventListener('click', function () { scrollTheme(1); });
-  menu.addEventListener('wheel', function (e) { e.preventDefault(); scrollTheme(e.deltaY); }, { passive: false });
   menu.addEventListener('change', onSchemeChange);
 
   /* ---------- gowall LUT engine (verbatim core) ---------- */
@@ -206,39 +192,36 @@ function getLut(name) {
     }
     ctx.putImageData(imageData, 0, 0);
   }
-  function convertItem(item, done) {
-    if (item.busy) { if (done) done(); return; }
-    item.busy = true;
-    syncCard(item);
+  function colorOne(item, done) {
+    if (item.running) { if (done) done(); return; }
+    item.running = true;
     setTimeout(function () {
       try {
         item.converted = true;
         rebuild(item);
         applyLut(item, function () {
-          item.busy = false;
+          item.running = false;
           if (item.needsRebuild) { item.needsRebuild = false; rebuild(item); applyLut(item); }
-          syncCard(item);
-          update();
+          sync(item);
           if (done) done();
         });
       } catch (err) {
         console.error(err);
-        item.busy = false;
+        item.running = false;
         item.converted = false;
-        syncCard(item);
-        update();
+        sync(item);
         if (done) done();
       }
     }, 0);
   }
-  function resetItem(item) {
-    if (item.busy) return;
+  function resetOne(item) {
+    if (item.running) return;
     item.converted = false;
     rebuild(item);
-    syncCard(item);
+    sync(item);
     update();
   }
-  function downloadItem(item, done) {
+  function downloadOne(item, done) {
     var base = item.file.name.replace(/\.[^.]+$/, '') || 'image';
     var ext = 'png';
     if (item.file.name.indexOf('.') > -1) ext = item.file.name.split('.').pop().toLowerCase();
@@ -259,75 +242,56 @@ function getLut(name) {
     inverted = !inverted;
     invertBtn.setAttribute('aria-pressed', inverted ? 'true' : 'false');
     items.forEach(function (it) {
-      if (it.busy) { it.needsRebuild = true; return; }
+      if (it.running) { it.needsRebuild = true; return; }
       rebuild(it);
-      if (it.converted) applyLut(it, function () { syncCard(it); });
-      else syncCard(it);
+      if (it.converted) applyLut(it, function () { sync(it); });
+      else sync(it);
     });
     update();
   });
 
-  /* ---------- cards ---------- */
+  /* ---------- stage slots ---------- */
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
   }
-  function syncCard(item) {
-    if (item.metaEl) {
-      item.metaEl.textContent = item.label + ' · ' + themeName + (inverted ? ' · inverted' : '') + (item.converted ? ' · converted' : '');
-    }
-    if (item.dlBtn) item.dlBtn.disabled = !item.converted || item.busy;
-    if (item.cvBtn) {
-      item.cvBtn.disabled = item.busy;
-      item.cvBtn.textContent = item.busy ? 'Working…' : (item.converted ? 'Reconvert' : 'Convert');
-    }
-    if (item.rsBtn) item.rsBtn.disabled = !item.converted || item.busy;
+  function sync(item) {
+    if (item.nameEl) item.nameEl.textContent = item.file.name + (item.converted ? ' · ' + themeName : '');
   }
-  function buildCard(item) {
-    var card = el('article', 'varna-card varna-glass');
+  function buildSlot(item) {
+    var slot = el('div', 'varna-slot');
     item.canvas.className = 'walldiff-canvas';
-    card.appendChild(item.canvas);
-    card.appendChild(el('p', 'varna-card-meta', ''));
-    item.metaEl = card.querySelector('.varna-card-meta');
-    var acts = el('div', 'varna-card-buttons');
-    item.cvBtn = el('button', '', 'Convert');
-    item.cvBtn.type = 'button';
-    item.cvBtn.addEventListener('click', function () { convertItem(item); });
-    item.dlBtn = el('button', '', 'Download');
-    item.dlBtn.type = 'button';
-    item.dlBtn.disabled = true;
-    item.dlBtn.addEventListener('click', function () { downloadItem(item); });
-    item.rsBtn = el('button', '', 'Reset');
-    item.rsBtn.type = 'button';
-    item.rsBtn.disabled = true;
-    item.rsBtn.addEventListener('click', function () { resetItem(item); });
-    var rmBtn = el('button', 'varna-remove', 'Remove');
-    rmBtn.type = 'button';
-    rmBtn.addEventListener('click', function () {
+    slot.appendChild(item.canvas);
+    item.nameEl = el('span', 'varna-slot-name', item.file.name);
+    slot.appendChild(item.nameEl);
+    var tools = el('div', 'varna-slot-tools');
+    var dl = el('button', '', '↓');
+    dl.type = 'button'; dl.title = 'Download this image';
+    dl.addEventListener('click', function () { downloadOne(item); });
+    var reset = el('button', '', '↺');
+    reset.type = 'button'; reset.title = 'Reset this image';
+    reset.addEventListener('click', function () { resetOne(item); });
+    var rm = el('button', '', '×');
+    rm.type = 'button'; rm.title = 'Remove this image';
+    rm.addEventListener('click', function () {
       items = items.filter(function (it) { return it !== item; });
-      card.remove();
+      slot.remove();
       update();
     });
-    acts.append(item.cvBtn, item.dlBtn, item.rsBtn, rmBtn);
-    card.appendChild(acts);
-    syncCard(item);
-    return card;
+    tools.append(dl, reset, rm);
+    slot.appendChild(tools);
+    return slot;
   }
-
-  /* ---------- stats ---------- */
   function update() {
     var n = items.length;
-    var ready = items.filter(function (it) { return it.converted && !it.busy; }).length;
+    stage.dataset.count = n === 0 ? '0' : (n <= 6 ? String(n) : 'many');
     empty.hidden = !!n;
-    clearBtn.disabled = !n || batchBusy;
-    convertAllBtn.disabled = !n || batchBusy;
-    convertAllBtn.textContent = 'Convert all (' + n + ')';
-    if (!batchBusy) {
-      progress.textContent = n ? (ready + '/' + n + ' converted') : '';
-      meter.style.transform = 'scaleX(' + (n ? ready / n : 0) + ')';
-    }
+    colorBtn.disabled = !n || busy;
+    downloadBtn.disabled = !n || busy;
+    var converted = items.filter(function (it) { return it.converted; }).length;
+    progress.textContent = busy ? 'Working…' : (n ? (converted + '/' + n + ' coloured · scheme "' + themeName + '"' + (inverted ? ' · inverted' : '')) : '');
   }
 
   /* ---------- load many at once ---------- */
@@ -345,11 +309,7 @@ function getLut(name) {
         var ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
         URL.revokeObjectURL(url);
-        resolve({
-          canvas: canvas, ctx: ctx,
-          baseData: ctx.getImageData(0, 0, w, h),
-          label: img.naturalWidth + '×' + img.naturalHeight + (scale < 1 ? ' (' + w + '×' + h + ')' : '')
-        });
+        resolve({ canvas: canvas, ctx: ctx, baseData: ctx.getImageData(0, 0, w, h) });
       };
       img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
       img.src = url;
@@ -365,11 +325,12 @@ function getLut(name) {
           if (!loaded) return;
           var item = {
             file: file, canvas: loaded.canvas, ctx: loaded.ctx, baseData: loaded.baseData,
-            label: loaded.label, converted: false, busy: false, needsRebuild: false
+            converted: false, running: false, needsRebuild: false
           };
           items.push(item);
-          grid.appendChild(buildCard(item));
+          stage.appendChild(buildSlot(item));
           if (inverted) rebuild(item);
+          sync(item);
           update();
         });
       });
@@ -383,15 +344,13 @@ function getLut(name) {
   });
 
   /* ---------- drop anywhere ---------- */
-  var drop = document.getElementById('drop');
   var dragDepth = 0;
   function hasFiles(e) {
     return !!(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0);
   }
   window.addEventListener('dragenter', function (e) {
     if (!hasFiles(e)) return;
-    e.preventDefault(); dragDepth++;
-    overlay.hidden = false; drop.classList.add('varna-over');
+    e.preventDefault(); dragDepth++; overlay.hidden = false;
   });
   window.addEventListener('dragover', function (e) {
     if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; }
@@ -399,50 +358,50 @@ function getLut(name) {
   window.addEventListener('dragleave', function (e) {
     if (!hasFiles(e)) return;
     dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) { overlay.hidden = true; drop.classList.remove('varna-over'); }
+    if (!dragDepth) overlay.hidden = true;
   });
   window.addEventListener('drop', function (e) {
     if (!hasFiles(e)) return;
-    e.preventDefault(); dragDepth = 0;
-    overlay.hidden = true; drop.classList.remove('varna-over');
+    e.preventDefault(); dragDepth = 0; overlay.hidden = true;
     addFiles(e.dataTransfer.files);
   });
 
-  /* ---------- batch ---------- */
-  convertAllBtn.addEventListener('click', function () {
-    if (batchBusy || !items.length) return;
-    batchBusy = true;
-    update();
+  /* ---------- Color (convert all) + download all ---------- */
+  colorBtn.addEventListener('click', function () {
+    if (busy || !items.length) return;
+    busy = true; update();
     var queue = items.slice();
-    var doneCount = 0;
-    function next() {
-      if (!queue.length) {
-        var dl = items.filter(function (it) { return it.converted; });
-        var di = 0;
-        progress.textContent = 'Saving ' + dl.length + ' image' + (dl.length === 1 ? '' : 's') + '…';
-        (function saveNext() {
-          if (di >= dl.length) {
-            batchBusy = false; progress.textContent = ''; update(); return;
-          }
-          downloadItem(dl[di++], function () { setTimeout(saveNext, 250); });
-        })();
-        return;
-      }
+    (function next() {
+      if (!queue.length) { busy = false; update(); return; }
       var item = queue.shift();
-      progress.textContent = 'Converting ' + (doneCount + 1) + '/' + items.length + '…';
-      meter.style.transform = 'scaleX(' + (doneCount / items.length) + ')';
-      convertItem(item, function () {
-        doneCount++;
-        meter.style.transform = 'scaleX(' + (doneCount / items.length) + ')';
-        next();
-      });
+      progress.textContent = 'Colouring ' + (items.length - queue.length) + '/' + items.length + '…';
+      colorOne(item, next);
+    })();
+  });
+  downloadBtn.addEventListener('click', function () {
+    if (busy || !items.length) return;
+    var dl = items.filter(function (it) { return it.converted; });
+    if (!dl.length) {
+      // if nothing was coloured yet, colour everything first then download
+      busy = true; update();
+      var queue = items.slice();
+      (function next() {
+        if (!queue.length) { busy = false; downloadAll(); return; }
+        colorOne(queue.shift(), next);
+      })();
+      return;
     }
-    next();
+    downloadAll();
   });
-  clearBtn.addEventListener('click', function () {
-    if (batchBusy) return;
-    items = []; grid.innerHTML = ''; update();
-  });
+  function downloadAll() {
+    var dl = items.filter(function (it) { return it.converted; });
+    var i = 0;
+    (function next() {
+      if (i >= dl.length) return;
+      progress.textContent = 'Saving ' + (i + 1) + '/' + dl.length + '…';
+      downloadOne(dl[i++], function () { setTimeout(next, 250); });
+    })();
+  }
 
   update();
 })();
