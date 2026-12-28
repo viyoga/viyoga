@@ -86,7 +86,7 @@ var inverted = false;
 var converted = false;
 var baseData = null; // untouched copy of the loaded image
 
-var invertToggle = document.getElementById("invert-toggle");
+var invertButton = document.getElementById("invert-button");
 
 // same order as `gowall list`
 var themeKeys = Object.keys(GOWALL_THEMES).sort();
@@ -174,13 +174,11 @@ function handleImages(files) {
   });
 }
 
-// live toggle: re-render immediately, no convert press needed
-invertToggle.addEventListener("change", function () {
-  if (converting || !queue.length) {
-    invertToggle.checked = inverted; // snap back while busy / no image
-    return;
-  }
-  inverted = invertToggle.checked;
+// live toggle: invert all images immediately, no convert press needed
+invertButton.addEventListener("click", function () {
+  if (converting || !queue.length) return;
+  inverted = !inverted;
+  invertButton.setAttribute("aria-pressed", inverted ? "true" : "false");
   rebuildAll();
   if (converted) {
     applyLutAll(function () {
@@ -222,7 +220,8 @@ function rebuildAll() {
 
 function reset() {
   converted = false;
-  inverted = invertToggle.checked;
+  inverted = false;
+  invertButton.setAttribute("aria-pressed", "false");
   rebuildAll();
 }
 

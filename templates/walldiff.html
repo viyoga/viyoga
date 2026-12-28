@@ -38,13 +38,10 @@
         <button class="walldiff-btn" id="opt-down" onclick="scrollTheme(1)">▼</button>
       </div>
 
-      <label class="walldiff-invert" for="invert-toggle" title="invert colours before applying the colour scheme">
-        <input type="checkbox" id="invert-toggle"> invert
-      </label>
-
       <div class="walldiff-buttons">
         <button class="compress-btn" id="reset-button" type="button" onclick="reset()">reset</button>
         <button class="compress-btn walldiff-convert" id="convert" type="button" onclick="initialize()">convert</button>
+        <button class="compress-btn" id="invert-button" type="button" aria-pressed="false">invert</button>
         <button class="compress-btn" id="download-button" type="button" onclick="downloadImage()">download</button>
       </div>
 
@@ -61,5 +58,5 @@
 
 {% block extrascripts %}
 {{ super() }}
-<script defer src="/walldiff/assets/walldiff.js?v=20261228o"></script>
+<script defer src="/walldiff/assets/walldiff.js?v=20261228p"></script>
 {% endblock extrascripts %}

@@ -4090,13 +4090,27 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
   padding: 6px 28px;
 }
 .walldiff-drop[hidden] { display: none; }
+.walldiff-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 140px));
+  justify-content: center;
+  gap: 10px;
+}
 .walldiff-buttons .compress-btn {
-  display: inline-block;
+  display: block;
   width: auto;
-  min-width: 120px;
   margin-top: 12px;
 }
-.walldiff-buttons .walldiff-convert { min-width: 140px; }
+.walldiff-buttons #download-button {
+  grid-column: 1 / -1;
+  min-width: 300px;
+  justify-self: center;
+}
+.walldiff-buttons #invert-button[aria-pressed="true"] {
+  border-color: var(--line-hi);
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
 
 .walldiff-convert { margin-top: 16px; }
 .walldiff-credit {
