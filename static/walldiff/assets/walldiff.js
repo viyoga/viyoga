@@ -58,6 +58,14 @@ document.body.addEventListener("drop", (e) => {
   handleImages(e.dataTransfer.files);
 });
 
+function updateButtons() {
+  var has = queue.length > 0;
+  convertButton.disabled = converting || !has;
+  invertButton.disabled = converting || !has;
+  resetButton.disabled = converting || !has;
+  downloadButton.disabled = converting || !has;
+}
+
 function preventDefaults(e) {
   e.preventDefault();
   e.stopPropagation();
@@ -126,9 +134,6 @@ function handleImages(files) {
   });
   if (!list.length) return;
 
-  downloadButton.style.visibility = "hidden";
-  resetButton.style.visibility = "hidden";
-  canvas.style.visibility = "visible";
 
   var chain = Promise.resolve();
   list.forEach(function (file) {
@@ -212,10 +217,7 @@ function rebuildItem(item) {
 function rebuildAll() {
   queue.forEach(rebuildItem);
   imageLoader.hidden = queue.length > 0;
-  if (!converting) {
-    downloadButton.style.visibility = "hidden";
-    resetButton.style.visibility = "hidden";
-  }
+  updateButtons();
 }
 
 function reset() {
@@ -228,9 +230,7 @@ function reset() {
 function initialize() {
   if (converting || !queue.length) return;
   converting = true;
-  convertButton.disabled = true;
-  downloadButton.style.visibility = "hidden";
-  resetButton.style.visibility = "hidden";
+  updateButtons();
 
   setTimeout(function () {
     try {
@@ -248,9 +248,7 @@ function initialize() {
 
 function finishConvert() {
   converting = false;
-  convertButton.disabled = false;
-  downloadButton.style.visibility = "visible";
-  resetButton.style.visibility = "visible";
+  updateButtons();
 }
 
 function hexToRgb(hex) {
