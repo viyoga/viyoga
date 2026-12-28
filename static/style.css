@@ -13503,3 +13503,17 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
   font-family: "Iosevka", var(--font-mono); font-size: var(--text-sm);
   padding: 8px 16px; cursor: pointer; outline: none;
 }
+
+/* walldiff controls: label text a touch brighter and bolder than the
+   chapter Prev/Next parity (glass/blur/border stay identical). */
+@media (min-width: 769px) {
+  .walldiff-buttons button, .walldiff-options .walldiff-btn, .walldiff-select {
+    color: color-mix(in srgb, var(--fg) 78%, var(--fg-dim)) !important;
+    font-weight: 700 !important;
+  }
+}
+@media (max-width: 768px) {
+  .walldiff-buttons button, .walldiff-options .walldiff-btn, .walldiff-select {
+    font-weight: 700 !important;
+  }
+}
