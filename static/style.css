@@ -13525,7 +13525,9 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
    Desktop: the pair spans the reading window's full width (outer button edges
    flush with the panel above) and each button is a pane of the same glass as
    .chapter-body — --glass-bg fill, 12px blur + saturate, fg-14% border,
-   glass shadow + bevels — with no bloom/filament pseudo layers.
+   glass shadow + bevels. The site-wide button flare (Chips UNIFIED: hover
+   spotlight ::before + centred 68% bottom filament ::after) is left intact
+   so they match every other glass button on the site.
    Mobile: unchanged; same values as the chapter-bar buttons (finalized
    15.98% chip stack, fg-14% border, fg text, weight 700). */
 @media (min-width: 769px) {
@@ -13540,11 +13542,6 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%)) !important;
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%)) !important;
     color: var(--fg-dim);
-  }
-  .page-nav a::before,
-  .page-nav a::after {
-    display: none !important;
-    content: none !important;
   }
   .page-nav a:hover {
     border-color: var(--accent) !important;
