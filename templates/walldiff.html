@@ -1,74 +1,55 @@
 {% extends "base.html" %}
 
-{% block title %}HUE — {{ config.title }}{% endblock title %}
+{% block title %}VARNA — {{ config.title }}{% endblock title %}
 
 {% block content %}
 <main>
 
-<div id="hero" class="wrap reveal">
-  <div class="terminal spot">
-    <div class="terminal-bar">
-      <span>tty1</span>
-      <div class="terminal-dots">
-        <span class="dot dot-red"></span>
-        <span class="dot dot-yellow"></span>
-        <span class="dot dot-cyan"></span>
-      </div>
-    </div>
-    <div class="terminal-body">
-      <pre class="ascii-logo" aria-label="HUE"> ██░ ██    █    ██   ▓█████ 
-▓██░ ██▒   ██  ▓██▒  ▓█   ▀ 
-▒██▀▀██░  ▓██  ▒██░  ▒███   
-░▓█ ░██   ▓▓█  ░██░  ▒▓█  ▄ 
-░▓█▒░██▓  ▒▒█████▓   ░▒████▒
- ▒ ░░▒░▒  ░▒▓▒ ▒ ▒   ░░ ▒░ ░
- ▒ ░▒░ ░  ░░▒░ ░ ░    ░ ░  ░
- ░  ░░ ░   ░░░ ░ ░      ░   
- ░  ░  ░     ░          ░  ░</pre>
-      <div class="tagline" aria-label="recolor ur wallpapers...">
-        <span class="dollar" aria-hidden="true"><span class="prompt-mobile">$</span><span class="prompt-desktop">&lambda;</span></span>
-        <span class="typewriter-wrap">
-          <span class="typewriter" id="typewriter" data-text="recolor ur wallpapers..." aria-hidden="true">recolor ur wallpapers...</span>
-          <span class="cursor" id="cursor" aria-hidden="true"></span>
-        </span>
-        <noscript><style>.typewriter{width:auto!important}</style></noscript>
-      </div>
-      <div class="cursor-row" id="cursor-row" aria-hidden="true"></div>
-    </div>
-  </div>
-</div>
-
 <div class="wrap wrap-wide varna-page">
-  <div class="terminal varna-main">
 
-    <div class="varna-top-row">
-      <label class="varna-btn varna-upload">upload<input type="file" id="file" accept="image/*" multiple></label>
-      <button type="button" class="varna-btn" id="invert" aria-pressed="false">invert</button>
+  <header class="varna-masthead">
+    <div class="varna-brand">
+      <span class="varna-devanagari">वर्ण</span>
+      <span class="varna-brand-name">VARNA</span>
     </div>
+    <span class="varna-privacy">Images never leave your browser</span>
+  </header>
 
-    <div class="varna-scheme-wrap">
-      <select id="theme-select" class="varna-scheme" aria-label="colour scheme"></select>
-      <div class="varna-scheme-chips" id="schemeChips" aria-hidden="true"></div>
+  <section class="terminal varna-stage" id="stage" aria-label="Wallpaper stage">
+    <div class="varna-empty" id="empty">
+      <span class="varna-empty-title">Drop or paste wallpapers</span>
+      <button type="button" class="varna-btn" id="choose">Choose files</button>
+      <span class="varna-empty-sub">one fills the stage &middot; more divide it</span>
     </div>
+    <div class="varna-grid" id="grid" data-count="0"></div>
+  </section>
 
-    <div class="terminal varna-stage" id="stage" data-count="0">
-      <p class="varna-stage-empty" id="empty">upload wallpapers — one fills the stage, more divide it</p>
+  <div class="terminal varna-dock" aria-label="Recolour controls">
+    <div class="varna-dock-group">
+      <select id="theme-select" class="varna-btn" aria-label="Colour scheme"></select>
+      <span class="varna-scheme-chips" id="schemeChips" aria-hidden="true"></span>
+      <label class="varna-btn" for="file">Add</label>
+      <input type="file" id="file" class="varna-hidden-file" accept="image/*" multiple>
+      <button type="button" class="varna-btn" id="invert" aria-pressed="false">Invert</button>
     </div>
-
-    <div class="varna-bottom-row">
-      <button type="button" class="varna-btn varna-action" id="color" disabled>Color</button>
-      <button type="button" class="varna-btn varna-action" id="download" disabled>download</button>
+    <div class="varna-dock-status" id="status" role="status" aria-live="polite">No wallpapers loaded</div>
+    <div class="varna-dock-group">
+      <button type="button" class="varna-btn" id="color" disabled>Color</button>
+      <button type="button" class="varna-btn" id="download" disabled>Download</button>
     </div>
-    <p class="varna-progress" id="progress" role="status" aria-live="polite"></p>
   </div>
+
+  <footer class="varna-footer">
+    VARNA (वर्ण) &middot; colour &middot; engine — <a href="https://github.com/Achno/gowall" target="_blank" rel="noopener noreferrer">gowall</a> (browser port, MIT)
+  </footer>
 </div>
 
-<div class="varna-overlay" id="overlay" hidden><span>drop wallpapers</span></div>
+<div class="varna-overlay" id="overlay" hidden><span>Drop to add wallpapers</span></div>
 
 </main>
 {% endblock content %}
 
 {% block extrascripts %}
 {{ super() }}
-<script defer src="/walldiff/assets/walldiff.js?v=20261228c"></script>
+<script defer src="/walldiff/assets/walldiff.js?v=20261228k"></script>
 {% endblock extrascripts %}

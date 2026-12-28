@@ -1,4 +1,4 @@
-// VARNA (वर्ण) — wallpaper recolour, multi-image at once.
+// VARNA (वर्ण) — wallpaper recolour (Claude light-table blueprint).
 // Engine: faithful browser port of gowall v0.2.4 (Hald CLUT level 8,
 // Gaussian RBF interpolation, sigma 50). Full palettes below.
 
@@ -38,50 +38,51 @@ var GOWALL_THEMES = {
 
   var stage = document.getElementById('stage');
   var empty = document.getElementById('empty');
+  var grid = document.getElementById('grid');
   var fileInput = document.getElementById('file');
   var menu = document.getElementById('theme-select');
+  var schemeChips = document.getElementById('schemeChips');
   var invertBtn = document.getElementById('invert');
   var colorBtn = document.getElementById('color');
   var downloadBtn = document.getElementById('download');
-  var progress = document.getElementById('progress');
+  var status = document.getElementById('status');
   var overlay = document.getElementById('overlay');
-  var schemeChips = document.getElementById('schemeChips');
 
   var items = [];
   var themeName = null;
   var busy = false;
   var inverted = false;
 
-  /* ---------- palette display ---------- */
-  function paintSchemeChips() {
-    var pal = GOWALL_THEMES[themeName] || [];
-    schemeChips.innerHTML = '';
-    [pal[0], pal[1], pal[3], pal[4]].forEach(function (c) {
-      if (!c) return;
-      var i = document.createElement('i');
-      i.style.background = c;
-      schemeChips.appendChild(i);
-    });
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
   }
 
   /* ---------- scheme select ---------- */
+  function paintChips(name) {
+    var pal = (GOWALL_THEMES[name] || EF_PALETTE);
+    schemeChips.innerHTML = '';
+    [pal[0], pal[1], pal[3], pal[4]].forEach(function (c) {
+      if (!c) return;
+      var i = el('i'); i.style.background = c; schemeChips.appendChild(i);
+    });
+  }
   var themeKeys = Object.keys(GOWALL_THEMES).sort();
   themeKeys.forEach(function (k) {
-    var opt = document.createElement('option');
-    opt.value = k; opt.textContent = k;
+    var opt = el('option', '', k);
+    opt.value = k;
     menu.appendChild(opt);
   });
   menu.value = 'everforest-material';
   themeName = menu.value;
-  paintSchemeChips();
+  paintChips(themeName);
 
   function onSchemeChange() {
     themeName = menu.value;
-    paintSchemeChips();
-    items.forEach(function (it) {
-      if (it.converted && !it.running) applyLut(it, function () {});
-      sync(it);
-    });
+    paintChips(themeName);
+    items.forEach(function (it) { sync(it); });
     update();
   }
   menu.addEventListener('change', onSchemeChange);
@@ -151,7 +152,7 @@ function getLut(name) {
     var w = canvas.width, h = canvas.height;
     var imageData = ctx.getImageData(0, 0, w, h);
     var pixels = imageData.data;
-    var lut = getLut(themeName);
+    var lut = getLut(item.scheme);
     var y = 0;
     var batchSizeRows = window.innerWidth > 800
       ? Math.max(1, Math.floor(h / 16))
@@ -178,7 +179,7 @@ function getLut(name) {
     processBatch();
   }
 
-  /* ---------- image pipeline ---------- */
+  /* ---------- per-image pipeline ---------- */
   function rebuild(item) {
     var canvas = item.canvas, ctx = item.ctx;
     var imageData = new ImageData(new Uint8ClampedArray(item.baseData.data), canvas.width, canvas.height);
@@ -195,6 +196,8 @@ function getLut(name) {
   function colorOne(item, done) {
     if (item.running) { if (done) done(); return; }
     item.running = true;
+    item.scheme = themeName;
+    sync(item);
     setTimeout(function () {
       try {
         item.converted = true;
@@ -203,6 +206,7 @@ function getLut(name) {
           item.running = false;
           if (item.needsRebuild) { item.needsRebuild = false; rebuild(item); applyLut(item); }
           sync(item);
+          update();
           if (done) done();
         });
       } catch (err) {
@@ -210,13 +214,29 @@ function getLut(name) {
         item.running = false;
         item.converted = false;
         sync(item);
+        update();
         if (done) done();
       }
+    }, 0);
+  }
+  function recolorOne(item) {
+    if (item.running) return;
+    item.running = true;
+    sync(item);
+    setTimeout(function () {
+      rebuild(item);
+      applyLut(item, function () {
+        item.running = false;
+        if (item.needsRebuild) { item.needsRebuild = false; rebuild(item); applyLut(item); }
+        sync(item);
+        update();
+      });
     }, 0);
   }
   function resetOne(item) {
     if (item.running) return;
     item.converted = false;
+    item.scheme = null;
     rebuild(item);
     sync(item);
     update();
@@ -230,7 +250,7 @@ function getLut(name) {
       if (!blob) { if (done) done(); return; }
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = base + '-' + themeName + (inverted ? '-inverted' : '') + '.' + ext;
+      a.download = base + '-' + (item.scheme || themeName) + (inverted ? '-inverted' : '') + '.' + ext;
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); if (done) done(); }, 350);
@@ -250,48 +270,64 @@ function getLut(name) {
     update();
   });
 
-  /* ---------- stage slots ---------- */
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
+  /* ---------- cells ---------- */
   function sync(item) {
-    if (item.nameEl) item.nameEl.textContent = item.file.name + (item.converted ? ' · ' + themeName : '');
+    if (item.nameEl) item.nameEl.textContent = item.file.name + (item.converted && item.scheme ? ' · ' + item.scheme : '');
+    if (item.flagEl) {
+      item.flagEl.textContent = item.running ? 'working'
+        : (item.converted && item.scheme && item.scheme !== themeName ? 'scheme: ' + item.scheme : '');
+      item.flagEl.hidden = !item.flagEl.textContent;
+    }
   }
-  function buildSlot(item) {
-    var slot = el('div', 'varna-slot');
+  function buildCell(item) {
+    var cell = el('div', 'varna-cell');
+    cell.setAttribute('data-count', String(items.length));
     item.canvas.className = 'walldiff-canvas';
-    slot.appendChild(item.canvas);
-    item.nameEl = el('span', 'varna-slot-name', item.file.name);
-    slot.appendChild(item.nameEl);
-    var tools = el('div', 'varna-slot-tools');
-    var dl = el('button', '', '↓');
-    dl.type = 'button'; dl.title = 'Download this image';
-    dl.addEventListener('click', function () { downloadOne(item); });
-    var reset = el('button', '', '↺');
-    reset.type = 'button'; reset.title = 'Reset this image';
-    reset.addEventListener('click', function () { resetOne(item); });
-    var rm = el('button', '', '×');
-    rm.type = 'button'; rm.title = 'Remove this image';
-    rm.addEventListener('click', function () {
+    cell.appendChild(item.canvas);
+    item.flagEl = el('span', 'varna-cell-flag');
+    item.flagEl.hidden = true;
+    cell.appendChild(item.flagEl);
+
+    var tools = el('div', 'varna-cell-tools');
+    item.nameEl = el('span', 'varna-cell-name');
+    tools.appendChild(item.nameEl);
+    function mk(label, fn, cls) {
+      var b = el('button', cls || '', label);
+      b.type = 'button';
+      b.addEventListener('click', function (e) { e.stopPropagation(); fn(); });
+      tools.appendChild(b);
+      return b;
+    }
+    mk('Reset', function () { resetOne(item); });
+    item.dlBtn = mk('Download', function () { downloadOne(item); });
+    mk('Remove', function () {
       items = items.filter(function (it) { return it !== item; });
-      slot.remove();
+      cell.remove();
       update();
-    });
-    tools.append(dl, reset, rm);
-    slot.appendChild(tools);
-    return slot;
+    }, 'varna-remove');
+    cell.appendChild(tools);
+    // mobile: tap a cell to reveal its action strip
+    cell.addEventListener('click', function () { cell.classList.toggle('varna-tools-open'); });
+    return cell;
   }
   function update() {
     var n = items.length;
-    stage.dataset.count = n === 0 ? '0' : (n <= 6 ? String(n) : 'many');
+    grid.dataset.count = n === 0 ? '0' : (n <= 6 ? String(n) : 'many');
     empty.hidden = !!n;
+    grid.hidden = !n;
     colorBtn.disabled = !n || busy;
     downloadBtn.disabled = !n || busy;
     var converted = items.filter(function (it) { return it.converted; }).length;
-    progress.textContent = busy ? 'Working…' : (n ? (converted + '/' + n + ' coloured · scheme "' + themeName + '"' + (inverted ? ' · inverted' : '')) : '');
+    var failed = items.filter(function (it) { return it.failed; }).length;
+    if (busy) status.textContent = 'Colouring…';
+    else if (!n) status.textContent = 'No wallpapers loaded';
+    else {
+      status.textContent = converted + ' of ' + n + ' coloured'
+        + (n > converted && !busy ? ' · ' + (n - converted) + ' ready' : '')
+        + (failed ? ' · ' + failed + ' failed' : '')
+        + (inverted ? ' · inverted' : '');
+      downloadBtn.textContent = converted ? 'Download all (' + converted + ')' : 'Download';
+    }
   }
 
   /* ---------- load many at once ---------- */
@@ -325,10 +361,10 @@ function getLut(name) {
           if (!loaded) return;
           var item = {
             file: file, canvas: loaded.canvas, ctx: loaded.ctx, baseData: loaded.baseData,
-            converted: false, running: false, needsRebuild: false
+            converted: false, scheme: null, running: false, needsRebuild: false, failed: false
           };
           items.push(item);
-          stage.appendChild(buildSlot(item));
+          grid.appendChild(buildCell(item));
           if (inverted) rebuild(item);
           sync(item);
           update();
@@ -336,6 +372,7 @@ function getLut(name) {
       });
     });
   }
+  document.getElementById('choose').addEventListener('click', function () { fileInput.click(); });
   fileInput.addEventListener('change', function () { addFiles(fileInput.files); fileInput.value = ''; });
   window.addEventListener('paste', function (e) {
     if (e.clipboardData && e.clipboardData.files.length) {
@@ -350,7 +387,8 @@ function getLut(name) {
   }
   window.addEventListener('dragenter', function (e) {
     if (!hasFiles(e)) return;
-    e.preventDefault(); dragDepth++; overlay.hidden = false;
+    e.preventDefault(); dragDepth++;
+    overlay.hidden = false; stage.classList.add('varna-over');
   });
   window.addEventListener('dragover', function (e) {
     if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; }
@@ -358,15 +396,16 @@ function getLut(name) {
   window.addEventListener('dragleave', function (e) {
     if (!hasFiles(e)) return;
     dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) overlay.hidden = true;
+    if (!dragDepth) { overlay.hidden = true; stage.classList.remove('varna-over'); }
   });
   window.addEventListener('drop', function (e) {
     if (!hasFiles(e)) return;
-    e.preventDefault(); dragDepth = 0; overlay.hidden = true;
+    e.preventDefault(); dragDepth = 0;
+    overlay.hidden = true; stage.classList.remove('varna-over');
     addFiles(e.dataTransfer.files);
   });
 
-  /* ---------- Color (convert all) + download all ---------- */
+  /* ---------- Color (batch) + Download all ---------- */
   colorBtn.addEventListener('click', function () {
     if (busy || !items.length) return;
     busy = true; update();
@@ -374,7 +413,7 @@ function getLut(name) {
     (function next() {
       if (!queue.length) { busy = false; update(); return; }
       var item = queue.shift();
-      progress.textContent = 'Colouring ' + (items.length - queue.length) + '/' + items.length + '…';
+      status.textContent = 'Colouring ' + (items.length - queue.length) + ' of ' + items.length + '…';
       colorOne(item, next);
     })();
   });
@@ -382,7 +421,6 @@ function getLut(name) {
     if (busy || !items.length) return;
     var dl = items.filter(function (it) { return it.converted; });
     if (!dl.length) {
-      // if nothing was coloured yet, colour everything first then download
       busy = true; update();
       var queue = items.slice();
       (function next() {
@@ -398,7 +436,7 @@ function getLut(name) {
     var i = 0;
     (function next() {
       if (i >= dl.length) return;
-      progress.textContent = 'Saving ' + (i + 1) + '/' + dl.length + '…';
+      status.textContent = 'Saving ' + (i + 1) + ' of ' + dl.length + '…';
       downloadOne(dl[i++], function () { setTimeout(next, 250); });
     })();
   }

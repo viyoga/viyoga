@@ -13373,25 +13373,105 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
   }
 }
 
-/* ===== VARNA — main window: square, .terminal glass, chapter-nav buttons ===== */
-.varna-page { max-width: 1180px; margin: 0 auto; padding-bottom: 56px; color: var(--fg); }
+/* ===== VARNA — Claude blueprint: masthead / light-table stage / sticky dock ===== */
+.varna-page { max-width: 1200px; margin: 0 auto; padding: 76px 24px 56px; color: var(--fg); }
+body:not(.chapter-page) .wrap.varna-page { padding-left: 24px; padding-right: 24px; }
 .varna-page *, .varna-overlay { box-sizing: border-box; border-radius: 0 !important; }
 .varna-page [hidden], .varna-overlay[hidden] { display: none; }
 
-/* .terminal supplies the exact TAO hero glass/blur/opacity/border at every breakpoint */
-.varna-main, .varna-stage { margin: 0 auto; }
-.varna-main:hover, .varna-stage:hover { transform: none !important; }
-.varna-main {
-  display: flex; flex-direction: column; align-items: center; gap: 24px;
-  width: 100%; max-width: 720px;
-  min-height: 620px; padding: 34px clamp(16px, 4vw, 44px) 30px;
+/* masthead */
+.varna-masthead {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px;
 }
-.varna-top-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.varna-upload { display: inline-block; position: relative; }
-.varna-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.varna-scheme-wrap { width: min(100%, 460px); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.varna-brand { display: flex; align-items: baseline; gap: 12px; }
+.varna-devanagari { font-size: 36px; font-weight: 800; line-height: 1; color: var(--fg); letter-spacing: .04em; }
+.varna-brand-name { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+.varna-privacy { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-muted); }
 
-/* buttons: exact .page-nav a values (duplicated onto .varna-btn above) + base metrics */
+/* stage + dock carry .terminal -> exact TAO hero glass/blur/opacity/border */
+.varna-stage, .varna-dock { margin: 0; max-width: 100%; }
+.varna-stage:hover, .varna-dock:hover { transform: none !important; }
+.varna-stage {
+  padding: 16px; height: calc(100vh - 56px - 184px); min-height: 420px;
+  display: flex; flex-direction: column;
+}
+.varna-stage.varna-over { border-color: var(--accent) !important; }
+
+/* empty drop prompt */
+.varna-empty {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; text-align: center; font-family: var(--font-mono); color: var(--fg-dim);
+  cursor: pointer;
+}
+.varna-empty-title { font-size: clamp(18px, 3vw, 26px); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }
+.varna-empty-sub { font-size: var(--text-xs); color: var(--fg-muted); }
+
+/* adaptive cell grid — hairline cells, images opaque */
+.varna-grid {
+  flex: 1; min-height: 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(1, 1fr); grid-template-rows: 1fr;
+}
+.varna-grid[data-count="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.varna-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
+.varna-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
+.varna-grid[data-count="4"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+.varna-grid[data-count="5"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+.varna-grid[data-count="6"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+.varna-grid[data-count="many"] {
+  grid-template-columns: repeat(3, 1fr); grid-auto-rows: 230px; overflow-y: auto;
+}
+.varna-cell {
+  position: relative; min-width: 0; min-height: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .38); border: 1px solid var(--border);
+}
+.varna-cell canvas {
+  display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain;
+}
+.varna-cell-flag {
+  position: absolute; top: 6px; left: 6px; font-family: var(--font-mono); font-size: 10px;
+  color: var(--fg-dim); background: color-mix(in srgb, var(--bg) 72%, transparent);
+  padding: 2px 6px; pointer-events: none;
+}
+.varna-cell-tools {
+  position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px; padding: 6px 8px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-top: 1px solid var(--border);
+  opacity: 0; transition: opacity .14s ease;
+}
+.varna-cell:hover .varna-cell-tools,
+.varna-cell:focus-within .varna-cell-tools,
+.varna-cell.varna-tools-open .varna-cell-tools { opacity: 1; }
+.varna-cell-name {
+  font-family: var(--font-mono); font-size: 10px; color: var(--fg-dim);
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.varna-cell-tools button {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  padding: 3px 7px; cursor: pointer;
+  background: var(--glass-bg-subtle); color: var(--fg-dim);
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+}
+.varna-cell-tools button:hover { border-color: var(--line-hi); color: var(--fg); }
+
+/* sticky bottom dock: choices left, status middle, actions right */
+.varna-dock {
+  position: sticky; bottom: 12px; z-index: 20; margin-top: 12px;
+  min-height: 64px; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+}
+.varna-dock-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.varna-dock-status {
+  flex: 1; text-align: center; font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--fg-muted); min-width: 120px;
+}
+.varna-scheme-chips { display: flex; gap: 4px; }
+.varna-scheme-chips i { width: 12px; height: 12px; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); }
+
+/* buttons: exact .page-nav a values duplicated onto .varna-btn above */
 .varna-btn {
   position: relative; overflow: visible;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -13401,96 +13481,44 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
 }
 .varna-btn:disabled { opacity: .45; cursor: not-allowed; }
 .varna-btn[aria-pressed="true"] { color: var(--fg); border-color: var(--line-hi); }
-.varna-scheme {
-  width: 100%; text-align: center; text-align-last: center;
-  font-family: "Iosevka", var(--font-mono); font-size: var(--text-sm);
-  padding: 8px 16px; cursor: pointer; outline: none;
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-hi);
-  color: var(--fg-dim);
+.varna-upload { position: relative; }
+.varna-hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.varna-footer {
+  margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--border);
+  text-align: center; font-size: var(--text-xs); color: var(--fg-muted);
 }
-.varna-scheme:hover, .varna-scheme:focus-visible { border-color: var(--line-hi); color: var(--fg); }
-.varna-scheme option { background: var(--bg-panel); color: var(--fg); }
-.varna-scheme-chips { display: flex; justify-content: center; gap: 5px; }
-.varna-scheme-chips i { width: 14px; height: 14px; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); }
+.varna-footer a { color: var(--link); }
 
-/* preview stage — adaptive image tiling */
-.varna-stage {
-  width: min(100%, 720px); flex: 1; min-height: 380px;
-  display: grid; gap: 10px; padding: 10px;
-  align-content: stretch;
-}
-.varna-stage[data-count="0"] { place-items: center; }
-.varna-stage[data-count="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-.varna-stage[data-count="2"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
-.varna-stage[data-count="3"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
-.varna-stage[data-count="4"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-.varna-stage[data-count="5"], .varna-stage[data-count="6"] {
-  grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
-}
-.varna-stage[data-count="many"] {
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  grid-auto-rows: minmax(150px, 1fr); overflow-y: auto;
-}
-.varna-slot {
-  position: relative; min-width: 0; min-height: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(0, 0, 0, .45);
-  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
-  overflow: hidden;
-}
-.varna-slot canvas {
-  display: block; max-width: 100%; max-height: 100%;
-  width: auto; height: auto; object-fit: contain;
-}
-.varna-slot-tools {
-  position: absolute; top: 6px; right: 6px; display: flex; gap: 4px;
-  opacity: 0; transition: opacity .14s ease;
-}
-.varna-slot:hover .varna-slot-tools, .varna-slot:focus-within .varna-slot-tools { opacity: 1; }
-.varna-slot-tools button {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  color: var(--fg); background: var(--glass-bg-strong);
-  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
-  padding: 3px 7px; cursor: pointer;
-}
-.varna-slot-tools button:hover { border-color: var(--line-hi); color: var(--fg); }
-.varna-slot-name {
-  position: absolute; left: 8px; bottom: 6px; max-width: calc(100% - 16px);
-  font-family: var(--font-mono); font-size: 10px; color: var(--fg-dim);
-  background: color-mix(in srgb, var(--bg) 65%, transparent);
-  padding: 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  opacity: 0; transition: opacity .14s ease; pointer-events: none;
-}
-.varna-slot:hover .varna-slot-name { opacity: 1; }
-.varna-stage-empty {
-  text-align: center; font-family: var(--font-mono); font-size: var(--text-sm);
-  color: var(--fg-muted); padding: 20px;
-}
-
-.varna-bottom-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.varna-progress {
-  font-family: var(--font-mono); font-size: var(--text-xs);
-  color: var(--fg-muted); text-align: center; min-height: 1.2em;
-}
+/* full-page drop overlay */
 .varna-overlay {
   position: fixed; inset: 0; z-index: 900; display: grid; place-items: center;
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  color: var(--fg); font-family: var(--font-mono); font-size: 18px;
-  pointer-events: none;
+  color: var(--fg); font-family: var(--font-mono); font-size: 18px; pointer-events: none;
 }
 .varna-overlay span {
-  padding: 24px 36px; border: 1px dashed var(--line-hi);
-  background: var(--glass-bg);
+  padding: 24px 36px; border: 1px dashed var(--line-hi); background: var(--glass-bg);
 }
+
 @media (max-width: 768px) {
-  .varna-main { min-height: 520px; gap: 16px; padding: 24px 12px; }
-  .varna-stage { min-height: 300px; }
-  .varna-stage[data-count="3"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .varna-page { padding: 76px 12px 150px; }
+  .varna-masthead { margin-bottom: 12px; }
+  .varna-devanagari { font-size: 28px; }
+  .varna-privacy { width: 100%; }
+  .varna-stage { height: auto; min-height: 55vh; }
+  .varna-grid[data-count="1"], .varna-grid[data-count="2"] { grid-template-columns: 1fr; grid-auto-rows: minmax(180px, 1fr); }
+  .varna-grid[data-count="3"], .varna-grid[data-count="4"],
+  .varna-grid[data-count="5"], .varna-grid[data-count="6"],
+  .varna-grid[data-count="many"] { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(150px, 1fr); }
+  .varna-cell[data-count="1"] .varna-cell-tools,
+  .varna-cell[data-count="2"] .varna-cell-tools { opacity: 1; }
+  .varna-cell-tools { opacity: 0; }
+  .varna-cell.varna-tools-open .varna-cell-tools { opacity: 1; }
+  .varna-dock {
+    position: fixed; inset: auto 0 0 0; margin: 0; min-height: 112px;
+    padding: 10px 12px; justify-content: center;
+  }
+  .varna-dock-status { order: -1; flex: 1 0 100%; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   .varna-page * { transition: none !important; animation: none !important; }
