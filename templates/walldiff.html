@@ -1,55 +1,64 @@
 {% extends "base.html" %}
 
-{% block title %}VARNA — {{ config.title }}{% endblock title %}
+{% block title %}walldiff — {{ config.title }}{% endblock title %}
 
 {% block content %}
 <main>
 
-<div class="wrap wrap-wide varna-page">
+<div class="wrap wrap-wide">
+  <nav class="back-link">
+    <a href="/">&larr; Home</a>
+  </nav>
 
-  <header class="varna-masthead">
-    <div class="varna-brand">
-      <span class="varna-devanagari">वर्ण</span>
-      <span class="varna-brand-name">VARNA</span>
+  <div class="terminal terminal-walldiff">
+    <div class="terminal-bar">
+      <span>tty5</span>
+      <div class="terminal-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-cyan"></span>
+      </div>
     </div>
-    <span class="varna-privacy">Images never leave your browser</span>
-  </header>
+    <div class="terminal-body" style="align-items:stretch;">
+      <div class="prompt"><span>$</span> walldiff</div>
 
-  <section class="terminal varna-stage" id="stage" aria-label="Wallpaper stage">
-    <div class="varna-empty" id="empty">
-      <span class="varna-empty-title">Drop or paste wallpapers</span>
-      <button type="button" class="varna-btn" id="choose">Choose files</button>
-      <span class="varna-empty-sub">one fills the stage &middot; more divide it</span>
-    </div>
-    <div class="varna-grid" id="grid" data-count="0"></div>
-  </section>
+      <div id="drop-zone" class="walldiff-drop">
+        <label for="image-loader">drop an image <span class="walldiff-drop-or">or</span> <u>browse</u></label>
+        <input type="file" id="image-loader" name="image-loader" accept=".jpg,.jpeg,.png,.webp" multiple />
+      </div>
 
-  <div class="terminal varna-dock" aria-label="Recolour controls">
-    <div class="varna-dock-group">
-      <select id="theme-select" class="varna-btn" aria-label="Colour scheme"></select>
-      <span class="varna-scheme-chips" id="schemeChips" aria-hidden="true"></span>
-      <label class="varna-btn" for="file">Add</label>
-      <input type="file" id="file" class="varna-hidden-file" accept="image/*" multiple>
-      <button type="button" class="varna-btn" id="invert" aria-pressed="false">Invert</button>
-    </div>
-    <div class="varna-dock-status" id="status" role="status" aria-live="polite">No wallpapers loaded</div>
-    <div class="varna-dock-group">
-      <button type="button" class="varna-btn" id="color" disabled>Color</button>
-      <button type="button" class="varna-btn" id="download" disabled>Download</button>
+      <canvas id="image-canvas" class="walldiff-canvas"></canvas>
+
+      <div class="walldiff-buttons">
+        <button class="compress-btn" id="download-button" type="button" onclick="downloadImage()">download</button>
+        <button class="compress-btn" id="reset-button" type="button" onclick="reset()">reset image</button>
+      </div>
+
+      <div class="walldiff-options">
+        <button class="walldiff-btn" id="opt-up" onclick="scrollTheme(-1)">▲</button>
+        <select name="Colour Scheme" id="theme-select" class="walldiff-select" aria-label="theme">
+        </select>
+        <button class="walldiff-btn" id="opt-down" onclick="scrollTheme(1)">▼</button>
+      </div>
+
+      <label class="walldiff-invert" for="invert-toggle" title="invert colours before applying the colour scheme">
+        <input type="checkbox" id="invert-toggle"> invert
+      </label>
+
+      <button class="compress-btn walldiff-convert" id="convert" type="button" onclick="initialize()">convert</button>
+
+      <div class="walldiff-credit">
+        engine —
+        <a href="https://github.com/Achno/gowall" target="_blank" rel="noopener noreferrer">gowall</a>
+      </div>
     </div>
   </div>
-
-  <footer class="varna-footer">
-    VARNA (वर्ण) &middot; colour &middot; engine — <a href="https://github.com/Achno/gowall" target="_blank" rel="noopener noreferrer">gowall</a> (browser port, MIT)
-  </footer>
 </div>
-
-<div class="varna-overlay" id="overlay" hidden><span>Drop to add wallpapers</span></div>
 
 </main>
 {% endblock content %}
 
 {% block extrascripts %}
 {{ super() }}
-<script defer src="/walldiff/assets/walldiff.js?v=20261228k"></script>
+<script defer src="/walldiff/assets/walldiff.js"></script>
 {% endblock extrascripts %}

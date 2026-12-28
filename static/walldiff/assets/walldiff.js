@@ -1,6 +1,17 @@
-// VARNA (वर्ण) — wallpaper recolour (Claude light-table blueprint).
-// Engine: faithful browser port of gowall v0.2.4 (Hald CLUT level 8,
-// Gaussian RBF interpolation, sigma 50). Full palettes below.
+// walldiff — wallpaper recolor via gowall's exact engine.
+//
+// Faithful browser port of gowall v0.2.4 (github.com/Achno/gowall, MIT):
+// default pipeline = Hald CLUT (level 8) with Gaussian RBF interpolation
+// (sigma 50) over the theme palette. Instead of materialising the 512x512
+// CLUT image we precompute the same mapping for all 64^3 quantised colours
+// into a flat lookup table, which is bit-identical to what gowall produces:
+//
+//   identity colour for index i:   uint8(i * 255 / 63)   (Go truncates)
+//   pixel -> clut index:           floor(v * 63 / 255)   per channel
+//   mapping:                       rbfInterpolation(target, palette, 50)
+//
+// Theme palettes are transcribed verbatim from internal/image/themes.go
+// (v0.2.4), keyed by the same names `gowall list` prints.
 
 var GOWALL_THEMES = {
   "caelus": ["#ef934d", "#0f0f0f", "#7ec97e", "#7ec9a3", "#f16e65", "#f4decd", "#1e1e1e", "#bfaf9e", "#353535", "#000000", "#292929", "#efbf71", "#71b4d6", "#e28dc6"],
@@ -8,7 +19,6 @@ var GOWALL_THEMES = {
   "cyberpunk": ["#c4a82e", "#0e1015", "#d14358", "#00a66c", "#b32d2d", "#0a0d14", "#5c8ac4", "#11151d", "#9b6bc1", "#45a0d6", "#090d13", "#d8e0ff", "#0c0e14", "#e64572", "#89d36a", "#d7a23a", "#4f8fff", "#9d6dff", "#43c9ff", "#b7c4f2", "#2b314a"],
   "dusky": ["#d85d7b", "#13111a", "#9b74b8", "#629cb8", "#e05a5a", "#e2deea", "#1f1b29", "#9c96aa", "#40394f", "#0c0a12", "#2d273a", "#d89d6a", "#5b8fac", "#9b6db8"],
   "everforest": ["#a7c080", "#272e33", "#7fbbb3", "#d699b6", "#e67e80", "#d3c6aa", "#374145", "#9da9a0", "#495156", "#1f262a", "#e69875", "#dbbc7f", "#83c092"],
-  "everforest-material": ["#a7c080", "#161616", "#202020", "#292825", "#d3c6aa", "#dbbc7f", "#7fbbb3", "#83c092", "#e67e80", "#e69875", "#d699b6", "#414b50"],
   "evergreen": ["#4a9a68", "#080d0a", "#6aae52", "#52987a", "#c87a5c", "#101913", "#a1af9c", "#28302b", "#798375", "#4a684a", "#c4a64e", "#8a7856", "#d89268", "#82c45a", "#d4ba60", "#5aae7a", "#a08e66", "#48aa82", "#b9c3b5"],
   "gruvbox": ["#d79921", "#282828", "#8ec07c", "#458588", "#cc241d", "#fbf1c7", "#ebdbb2", "#3c3836", "#a89984", "#504945", "#1d2021", "#689d6a", "#d3869b", "#83a598"],
   "gruvbox-material": ["#a9b665", "#282828", "#d8a657", "#7daea3", "#ea6962", "#ddc7a1", "#32302f", "#a89984", "#45403d", "#1b1b1b", "#e78a4e", "#d3869b", "#89b482", "#928374", "#d4be98"],
@@ -30,64 +40,221 @@ var GOWALL_THEMES = {
   "rose-pine": ["#ea9a97", "#232136", "#9ccfd8", "#3e8fb0", "#e0def4", "#eb6f92", "#393552", "#908caa", "#44415a", "#56526e", "#f6c177", "#c4a7e7", "#6e6a86"],
 };
 
-(function () {
-  'use strict';
+var imageLoader = document.getElementById("drop-zone");
+imageLoader.addEventListener("change", (e) => {
+  handleImages(e.target.files);
+});
 
-  var MAX_DIM = 2560;
-  var EF_PALETTE = ['#161616', '#202020', '#292825', '#D3C6AA', '#A7C080', '#DBBC7F', '#7FBBB3', '#83C092', '#E67E80', '#E69875', '#D699B6', '#414B50'];
+window.addEventListener("paste", (e) => {
+  handleImages(e.clipboardData.files);
+});
 
-  var stage = document.getElementById('stage');
-  var empty = document.getElementById('empty');
-  var grid = document.getElementById('grid');
-  var fileInput = document.getElementById('file');
-  var menu = document.getElementById('theme-select');
-  var schemeChips = document.getElementById('schemeChips');
-  var invertBtn = document.getElementById('invert');
-  var colorBtn = document.getElementById('color');
-  var downloadBtn = document.getElementById('download');
-  var status = document.getElementById('status');
-  var overlay = document.getElementById('overlay');
+["dragenter", "dragover", "dragleave", "drop"].forEach((e) => {
+  document.body.addEventListener(e, preventDefaults, false);
+});
 
-  var items = [];
-  var themeName = null;
-  var busy = false;
-  var inverted = false;
+document.body.addEventListener("drop", (e) => {
+  handleImages(e.dataTransfer.files);
+});
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
+function preventDefaults(e) {
+  e.preventDefault();
+  e.stopPropagation();
+}
+
+var canvas = document.getElementById("image-canvas");
+var ctx = canvas.getContext("2d");
+
+const downloadButton = document.getElementById("download-button");
+const resetButton = document.getElementById("reset-button");
+const convertButton = document.getElementById("convert");
+const menu = document.getElementById("theme-select");
+
+canvas.style.visibility = "hidden";
+
+// All loaded images live in `queue`; the first one is mirrored in the
+// visible #image-canvas so the original single-window UI stays intact.
+var queue = [];
+var ogimage;
+var themeName = null;
+var converting = false;
+
+// render state: canvas = original -> (invert?) -> (theme?)
+var inverted = false;
+var converted = false;
+var baseData = null; // untouched copy of the loaded image
+
+var invertToggle = document.getElementById("invert-toggle");
+
+// same order as `gowall list`
+var themeKeys = Object.keys(GOWALL_THEMES).sort();
+themeKeys.forEach(function (k) {
+  var opt = document.createElement("option");
+  opt.value = k;
+  opt.textContent = k;
+  menu.appendChild(opt);
+});
+menu.value = themeKeys[0];
+themeName = menu.value;
+
+function scrollTheme(scrollDirection = 0) {
+  const idx = themeKeys.indexOf(menu.value);
+  var nv = scrollDirection > 0 ? idx + 1 : idx - 1;
+  if (scrollDirection === 0) nv = idx;
+
+  if (nv < 0) nv = themeKeys.length - 1;
+  else if (nv >= themeKeys.length) nv = 0;
+
+  menu.value = themeKeys[nv];
+  themeName = menu.value;
+}
+
+menu.addEventListener("wheel", (event) => {
+  event.preventDefault();
+  scrollTheme(event.deltaY);
+});
+
+menu.onchange = function () {
+  scrollTheme();
+};
+
+function syncVisible() {
+  if (!queue.length) return;
+  var first = queue[0];
+  if (canvas.width !== first.canvas.width || canvas.height !== first.canvas.height) {
+    canvas.width = first.canvas.width;
+    canvas.height = first.canvas.height;
   }
+  ctx.drawImage(first.canvas, 0, 0);
+  baseData = first.baseData;
+}
 
-  /* ---------- scheme select ---------- */
-  function paintChips(name) {
-    var pal = (GOWALL_THEMES[name] || EF_PALETTE);
-    schemeChips.innerHTML = '';
-    [pal[0], pal[1], pal[3], pal[4]].forEach(function (c) {
-      if (!c) return;
-      var i = el('i'); i.style.background = c; schemeChips.appendChild(i);
+function handleImages(files) {
+  var list = Array.prototype.filter.call(files || [], function (f) {
+    return f && f.type.indexOf("image/") === 0;
+  });
+  if (!list.length) return;
+
+  downloadButton.style.visibility = "hidden";
+  resetButton.style.visibility = "hidden";
+  canvas.style.visibility = "visible";
+
+  var chain = Promise.resolve();
+  list.forEach(function (file) {
+    chain = chain.then(function () {
+      return new Promise(function (resolve) {
+        var reader = new FileReader();
+        reader.onload = function (event) {
+          var img = new Image();
+          img.onload = function () {
+            var c = document.createElement("canvas");
+            c.width = img.width;
+            c.height = img.height;
+            var cx = c.getContext("2d");
+            cx.drawImage(img, 0, 0);
+            queue.push({
+              file: file,
+              canvas: c,
+              ctx: cx,
+              baseData: cx.getImageData(0, 0, c.width, c.height)
+            });
+            ogimage = file;
+            resolve();
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  });
+  chain.then(function () {
+    converted = false;
+    rebuildAll();
+  });
+}
+
+// live toggle: re-render immediately, no convert press needed
+invertToggle.addEventListener("change", function () {
+  if (converting || !queue.length) {
+    invertToggle.checked = inverted; // snap back while busy / no image
+    return;
+  }
+  inverted = invertToggle.checked;
+  rebuildAll();
+  if (converted) {
+    applyLutAll(function () {
+      syncVisible();
+      finishConvert();
     });
   }
-  var themeKeys = Object.keys(GOWALL_THEMES).sort();
-  themeKeys.forEach(function (k) {
-    var opt = el('option', '', k);
-    opt.value = k;
-    menu.appendChild(opt);
-  });
-  menu.value = 'everforest-material';
-  themeName = menu.value;
-  paintChips(themeName);
+});
 
-  function onSchemeChange() {
-    themeName = menu.value;
-    paintChips(themeName);
-    items.forEach(function (it) { sync(it); });
-    update();
+function rebuildItem(item) {
+  var imageData = new ImageData(
+    new Uint8ClampedArray(item.baseData.data),
+    item.canvas.width,
+    item.canvas.height
+  );
+
+  if (inverted) {
+    // gowall's `invert` filter (internal/image/invert.go → imaging.Invert):
+    // per-channel 255 - v, alpha untouched. Applied before the CLUT so the
+    // colour scheme maps over the inverted colours.
+    var px = imageData.data;
+    for (var i = 0; i < px.length; i += 4) {
+      px[i] = 255 - px[i];
+      px[i + 1] = 255 - px[i + 1];
+      px[i + 2] = 255 - px[i + 2];
+    }
   }
-  menu.addEventListener('change', onSchemeChange);
 
-  /* ---------- gowall LUT engine (verbatim core) ---------- */
+  item.ctx.putImageData(imageData, 0, 0);
+}
+
+function rebuildAll() {
+  queue.forEach(rebuildItem);
+  syncVisible();
+  if (!converting) {
+    downloadButton.style.visibility = "hidden";
+    resetButton.style.visibility = "hidden";
+  }
+}
+
+function reset() {
+  converted = false;
+  inverted = invertToggle.checked;
+  rebuildAll();
+}
+
+function initialize() {
+  if (converting || !queue.length) return;
+  converting = true;
+  convertButton.disabled = true;
+  downloadButton.style.visibility = "hidden";
+  resetButton.style.visibility = "hidden";
+
+  setTimeout(function () {
+    try {
+      converted = true;
+      rebuildAll();
+      applyLutAll(function () {
+        syncVisible();
+        finishConvert();
+      });
+    } catch (err) {
+      console.error(err);
+      finishConvert();
+    }
+  }, 0);
+}
+
+function finishConvert() {
+  converting = false;
+  convertButton.disabled = false;
+  downloadButton.style.visibility = "visible";
+  resetButton.style.visibility = "visible";
+}
+
 function hexToRgb(hex) {
   var h = hex.replace(/^#/, "");
   return [
@@ -146,300 +313,76 @@ function getLut(name) {
   return lutCache[name];
 }
 
+function applyLut(item, done) {
+  var cv = item.canvas, c = item.ctx;
+  var w = cv.width;
+  var h = cv.height;
+  var imageData = c.getImageData(0, 0, w, h);
+  var pixels = imageData.data;
+  var lut = getLut(themeName);
 
-  function applyLut(item, done) {
-    var canvas = item.canvas, ctx = item.ctx;
-    var w = canvas.width, h = canvas.height;
-    var imageData = ctx.getImageData(0, 0, w, h);
-    var pixels = imageData.data;
-    var lut = getLut(item.scheme);
-    var y = 0;
-    var batchSizeRows = window.innerWidth > 800
-      ? Math.max(1, Math.floor(h / 16))
-      : Math.max(1, Math.floor(h / 10));
-    function processBatch() {
-      var maxY = Math.min(y + batchSizeRows, h);
-      for (; y < maxY; y++) {
-        var rowOff = y * w * 4;
-        for (var x = 0; x < w; x++) {
-          var idx = rowOff + x * 4;
-          var rq = (pixels[idx] * 63 / 255) | 0;
-          var gq = (pixels[idx + 1] * 63 / 255) | 0;
-          var bq = (pixels[idx + 2] * 63 / 255) | 0;
-          var lo = ((bq << 12) | (gq << 6) | rq) * 3;
-          pixels[idx] = lut[lo];
-          pixels[idx + 1] = lut[lo + 1];
-          pixels[idx + 2] = lut[lo + 2];
-        }
-      }
-      ctx.putImageData(imageData, 0, 0);
-      if (y < h) setTimeout(processBatch, 0);
-      else if (done) done();
-    }
-    processBatch();
-  }
+  var y = 0;
+  var batchSizeRows = window.innerWidth > 800
+    ? Math.max(1, Math.floor(h / 16))
+    : Math.max(1, Math.floor(h / 10));
 
-  /* ---------- per-image pipeline ---------- */
-  function rebuild(item) {
-    var canvas = item.canvas, ctx = item.ctx;
-    var imageData = new ImageData(new Uint8ClampedArray(item.baseData.data), canvas.width, canvas.height);
-    if (inverted) {
-      var px = imageData.data;
-      for (var i = 0; i < px.length; i += 4) {
-        px[i] = 255 - px[i];
-        px[i + 1] = 255 - px[i + 1];
-        px[i + 2] = 255 - px[i + 2];
+  function processBatch() {
+    var maxY = Math.min(y + batchSizeRows, h);
+    for (; y < maxY; y++) {
+      var rowOff = y * w * 4;
+      for (var x = 0; x < w; x++) {
+        var idx = rowOff + x * 4;
+        // floor(v * 63 / 255) — identical to gowall's correctPixel();
+        // index layout matches the identity CLUT: blue-major, red-minor
+        var rq = (pixels[idx] * 63 / 255) | 0;
+        var gq = (pixels[idx + 1] * 63 / 255) | 0;
+        var bq = (pixels[idx + 2] * 63 / 255) | 0;
+        var lo = ((bq << 12) | (gq << 6) | rq) * 3;
+        pixels[idx] = lut[lo];
+        pixels[idx + 1] = lut[lo + 1];
+        pixels[idx + 2] = lut[lo + 2];
       }
     }
-    ctx.putImageData(imageData, 0, 0);
-  }
-  function colorOne(item, done) {
-    if (item.running) { if (done) done(); return; }
-    item.running = true;
-    item.scheme = themeName;
-    sync(item);
-    setTimeout(function () {
-      try {
-        item.converted = true;
-        rebuild(item);
-        applyLut(item, function () {
-          item.running = false;
-          if (item.needsRebuild) { item.needsRebuild = false; rebuild(item); applyLut(item); }
-          sync(item);
-          update();
-          if (done) done();
-        });
-      } catch (err) {
-        console.error(err);
-        item.running = false;
-        item.converted = false;
-        sync(item);
-        update();
-        if (done) done();
-      }
-    }, 0);
-  }
-  function recolorOne(item) {
-    if (item.running) return;
-    item.running = true;
-    sync(item);
-    setTimeout(function () {
-      rebuild(item);
-      applyLut(item, function () {
-        item.running = false;
-        if (item.needsRebuild) { item.needsRebuild = false; rebuild(item); applyLut(item); }
-        sync(item);
-        update();
-      });
-    }, 0);
-  }
-  function resetOne(item) {
-    if (item.running) return;
-    item.converted = false;
-    item.scheme = null;
-    rebuild(item);
-    sync(item);
-    update();
-  }
-  function downloadOne(item, done) {
-    var base = item.file.name.replace(/\.[^.]+$/, '') || 'image';
-    var ext = 'png';
-    if (item.file.name.indexOf('.') > -1) ext = item.file.name.split('.').pop().toLowerCase();
-    var mime = ext === 'jpg' ? 'image/jpeg' : 'image/' + ext;
-    item.canvas.toBlob(function (blob) {
-      if (!blob) { if (done) done(); return; }
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = base + '-' + (item.scheme || themeName) + (inverted ? '-inverted' : '') + '.' + ext;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); if (done) done(); }, 350);
-    }, mime);
-  }
+    c.putImageData(imageData, 0, 0);
 
-  /* ---------- instant invert for ALL images, any time ---------- */
-  invertBtn.addEventListener('click', function () {
-    inverted = !inverted;
-    invertBtn.setAttribute('aria-pressed', inverted ? 'true' : 'false');
-    items.forEach(function (it) {
-      if (it.running) { it.needsRebuild = true; return; }
-      rebuild(it);
-      if (it.converted) applyLut(it, function () { sync(it); });
-      else sync(it);
-    });
-    update();
-  });
-
-  /* ---------- cells ---------- */
-  function sync(item) {
-    if (item.nameEl) item.nameEl.textContent = item.file.name + (item.converted && item.scheme ? ' · ' + item.scheme : '');
-    if (item.flagEl) {
-      item.flagEl.textContent = item.running ? 'working'
-        : (item.converted && item.scheme && item.scheme !== themeName ? 'scheme: ' + item.scheme : '');
-      item.flagEl.hidden = !item.flagEl.textContent;
-    }
-  }
-  function buildCell(item) {
-    var cell = el('div', 'varna-cell');
-    cell.setAttribute('data-count', String(items.length));
-    item.canvas.className = 'walldiff-canvas';
-    cell.appendChild(item.canvas);
-    item.flagEl = el('span', 'varna-cell-flag');
-    item.flagEl.hidden = true;
-    cell.appendChild(item.flagEl);
-
-    var tools = el('div', 'varna-cell-tools');
-    item.nameEl = el('span', 'varna-cell-name');
-    tools.appendChild(item.nameEl);
-    function mk(label, fn, cls) {
-      var b = el('button', cls || '', label);
-      b.type = 'button';
-      b.addEventListener('click', function (e) { e.stopPropagation(); fn(); });
-      tools.appendChild(b);
-      return b;
-    }
-    mk('Reset', function () { resetOne(item); });
-    item.dlBtn = mk('Download', function () { downloadOne(item); });
-    mk('Remove', function () {
-      items = items.filter(function (it) { return it !== item; });
-      cell.remove();
-      update();
-    }, 'varna-remove');
-    cell.appendChild(tools);
-    // mobile: tap a cell to reveal its action strip
-    cell.addEventListener('click', function () { cell.classList.toggle('varna-tools-open'); });
-    return cell;
-  }
-  function update() {
-    var n = items.length;
-    grid.dataset.count = n === 0 ? '0' : (n <= 6 ? String(n) : 'many');
-    empty.hidden = !!n;
-    grid.hidden = !n;
-    colorBtn.disabled = !n || busy;
-    downloadBtn.disabled = !n || busy;
-    var converted = items.filter(function (it) { return it.converted; }).length;
-    var failed = items.filter(function (it) { return it.failed; }).length;
-    if (busy) status.textContent = 'Colouring…';
-    else if (!n) status.textContent = 'No wallpapers loaded';
-    else {
-      status.textContent = converted + ' of ' + n + ' coloured'
-        + (n > converted && !busy ? ' · ' + (n - converted) + ' ready' : '')
-        + (failed ? ' · ' + failed + ' failed' : '')
-        + (inverted ? ' · inverted' : '');
-      downloadBtn.textContent = converted ? 'Download all (' + converted + ')' : 'Download';
+    if (y < h) {
+      setTimeout(processBatch, 0);
+    } else if (done) {
+      done();
     }
   }
 
-  /* ---------- load many at once ---------- */
-  function loadOne(file) {
-    return new Promise(function (resolve) {
-      if (!file || file.type.indexOf('image/') !== 0) return resolve(null);
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () {
-        var scale = Math.min(1, MAX_DIM / Math.max(img.naturalWidth, img.naturalHeight));
-        var w = Math.max(1, Math.round(img.naturalWidth * scale));
-        var h = Math.max(1, Math.round(img.naturalHeight * scale));
-        var canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
-        var ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-        resolve({ canvas: canvas, ctx: ctx, baseData: ctx.getImageData(0, 0, w, h) });
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
-      img.src = url;
-    });
-  }
-  function addFiles(list) {
-    var files = Array.prototype.filter.call(list || [], function (f) { return f && f.type.indexOf('image/') === 0; });
-    if (!files.length) return;
-    var chain = Promise.resolve();
-    files.forEach(function (file) {
-      chain = chain.then(function () {
-        return loadOne(file).then(function (loaded) {
-          if (!loaded) return;
-          var item = {
-            file: file, canvas: loaded.canvas, ctx: loaded.ctx, baseData: loaded.baseData,
-            converted: false, scheme: null, running: false, needsRebuild: false, failed: false
-          };
-          items.push(item);
-          grid.appendChild(buildCell(item));
-          if (inverted) rebuild(item);
-          sync(item);
-          update();
-        });
-      });
-    });
-  }
-  document.getElementById('choose').addEventListener('click', function () { fileInput.click(); });
-  fileInput.addEventListener('change', function () { addFiles(fileInput.files); fileInput.value = ''; });
-  window.addEventListener('paste', function (e) {
-    if (e.clipboardData && e.clipboardData.files.length) {
-      e.preventDefault(); addFiles(e.clipboardData.files);
+  processBatch();
+}
+
+function applyLutAll(done) {
+  var i = 0;
+  (function next() {
+    if (i >= queue.length) { if (done) done(); return; }
+    applyLut(queue[i++], next);
+  })();
+}
+
+// ── download ──
+
+function downloadImage() {
+  var i = 0;
+  (function next() {
+    if (i >= queue.length) return;
+    var item = queue[i++];
+    var base = "image";
+    if (item.file && item.file.name) {
+      base = item.file.name.replace(/\.[^.]+$/, "");
     }
-  });
-
-  /* ---------- drop anywhere ---------- */
-  var dragDepth = 0;
-  function hasFiles(e) {
-    return !!(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0);
-  }
-  window.addEventListener('dragenter', function (e) {
-    if (!hasFiles(e)) return;
-    e.preventDefault(); dragDepth++;
-    overlay.hidden = false; stage.classList.add('varna-over');
-  });
-  window.addEventListener('dragover', function (e) {
-    if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; }
-  });
-  window.addEventListener('dragleave', function (e) {
-    if (!hasFiles(e)) return;
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) { overlay.hidden = true; stage.classList.remove('varna-over'); }
-  });
-  window.addEventListener('drop', function (e) {
-    if (!hasFiles(e)) return;
-    e.preventDefault(); dragDepth = 0;
-    overlay.hidden = true; stage.classList.remove('varna-over');
-    addFiles(e.dataTransfer.files);
-  });
-
-  /* ---------- Color (batch) + Download all ---------- */
-  colorBtn.addEventListener('click', function () {
-    if (busy || !items.length) return;
-    busy = true; update();
-    var queue = items.slice();
-    (function next() {
-      if (!queue.length) { busy = false; update(); return; }
-      var item = queue.shift();
-      status.textContent = 'Colouring ' + (items.length - queue.length) + ' of ' + items.length + '…';
-      colorOne(item, next);
-    })();
-  });
-  downloadBtn.addEventListener('click', function () {
-    if (busy || !items.length) return;
-    var dl = items.filter(function (it) { return it.converted; });
-    if (!dl.length) {
-      busy = true; update();
-      var queue = items.slice();
-      (function next() {
-        if (!queue.length) { busy = false; downloadAll(); return; }
-        colorOne(queue.shift(), next);
-      })();
-      return;
+    var ext = "png";
+    if (item.file && item.file.name && item.file.name.indexOf(".") > -1) {
+      ext = item.file.name.split(".").pop().toLowerCase();
     }
-    downloadAll();
-  });
-  function downloadAll() {
-    var dl = items.filter(function (it) { return it.converted; });
-    var i = 0;
-    (function next() {
-      if (i >= dl.length) return;
-      status.textContent = 'Saving ' + (i + 1) + ' of ' + dl.length + '…';
-      downloadOne(dl[i++], function () { setTimeout(next, 250); });
-    })();
-  }
-
-  update();
-})();
+    var data = item.canvas.toDataURL("image/" + (ext === "jpg" ? "jpeg" : ext));
+    var link = document.createElement("a");
+    link.download = base + "-" + themeName + "." + ext;
+    link.href = data;
+    link.click();
+    setTimeout(next, 350);
+  })();
+}
