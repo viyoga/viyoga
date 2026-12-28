@@ -72,7 +72,7 @@ const resetButton = document.getElementById("reset-button");
 const convertButton = document.getElementById("convert");
 const menu = document.getElementById("theme-select");
 
-canvas.style.visibility = "hidden";
+canvas.hidden = true;
 
 // All loaded images live in `queue`; the first one is mirrored in the
 // visible #image-canvas so the original single-window UI stays intact.
@@ -143,6 +143,7 @@ function handleImages(files) {
               // reuse the original #image-canvas for the first image
               c = canvas;
               cx = ctx;
+              c.hidden = false;
             } else {
               c = document.createElement("canvas");
               c.className = "walldiff-canvas";

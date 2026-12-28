@@ -4052,6 +4052,10 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 }
 .walldiff-stage:empty { display: none; }
 .walldiff-stage .walldiff-canvas { width: 100%; height: auto; max-height: 55vh; margin: 14px 0 0; object-fit: contain; }
+.walldiff-stage .walldiff-canvas[hidden] { display: none; }
+.walldiff-stage:not(:has(> .walldiff-canvas:not([hidden]))) { display: none; }
+.walldiff-drop { min-height: 110px; display: flex; align-items: center; justify-content: center; }
+
 
 .walldiff-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 .walldiff-options { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
