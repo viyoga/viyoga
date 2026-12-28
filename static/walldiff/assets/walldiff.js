@@ -1,8 +1,6 @@
-// walldiff v2 — multi-image wallpaper recolours with gowall's exact engine.
-// UI: hero/dropzone/sticky toolbar/cards (Claude redesign, integrated).
+// VARNA (वर्ण) — wallpaper recolour, multi-image at once.
 // Engine: faithful browser port of gowall v0.2.4 (Hald CLUT level 8,
-// Gaussian RBF interpolation, sigma 50) — see LUT section below.
-// Schemes include every gowall v0.2.4 theme plus everforest-material.
+// Gaussian RBF interpolation, sigma 50). Full palettes below.
 
 var GOWALL_THEMES = {
   "caelus": ["#ef934d", "#0f0f0f", "#7ec97e", "#7ec9a3", "#f16e65", "#f4decd", "#1e1e1e", "#bfaf9e", "#353535", "#000000", "#292929", "#efbf71", "#71b4d6", "#e28dc6"],
@@ -35,39 +33,63 @@ var GOWALL_THEMES = {
 (function () {
   'use strict';
 
-  var MAX_DIM = 2560; // working/download cap per image (batch-friendly)
-  var EF_PALETTE = ["#161616", "#202020", "#292825", "#D3C6AA", "#A7C080", "#DBBC7F", "#7FBBB3", "#83C092", "#E67E80", "#E69875", "#D699B6", "#414B50"];
+  var MAX_DIM = 2560;
+  var EF_PALETTE = ['#161616', '#202020', '#292825', '#D3C6AA', '#A7C080', '#DBBC7F', '#7FBBB3', '#83C092', '#E67E80', '#E69875', '#D699B6', '#414B50'];
 
   var grid = document.getElementById('grid');
   var empty = document.getElementById('empty');
   var fileInput = document.getElementById('file');
   var menu = document.getElementById('theme-select');
-  var invertToggle = document.getElementById('invert');
+  var invertBtn = document.getElementById('invert');
   var convertAllBtn = document.getElementById('all');
   var clearBtn = document.getElementById('clear');
   var progress = document.getElementById('progress');
   var meter = document.getElementById('meter');
   var overlay = document.getElementById('overlay');
+  var schemeChips = document.getElementById('schemeChips');
 
   var items = [];
-  var uid = 0;
   var themeName = null;
   var batchBusy = false;
+  var inverted = false;
 
-  /* ---------- scheme menu (same order/behaviour as v1) ---------- */
+  /* ---------- palette display ---------- */
+  function paintSchemeChips() {
+    var pal = GOWALL_THEMES[themeName] || [];
+    schemeChips.innerHTML = '';
+    [pal[0], pal[1], pal[3], pal[4]].forEach(function (c) {
+      if (!c) return;
+      var i = document.createElement('i');
+      i.style.background = c;
+      schemeChips.appendChild(i);
+    });
+  }
+
+  /* ---------- scheme select ---------- */
   var themeKeys = Object.keys(GOWALL_THEMES).sort();
   themeKeys.forEach(function (k) {
     var opt = document.createElement('option');
-    opt.value = k;
-    opt.textContent = k;
+    opt.value = k; opt.textContent = k;
     menu.appendChild(opt);
   });
   menu.value = 'everforest-material';
   themeName = menu.value;
+  paintSchemeChips();
 
-  function scrollTheme(scrollDirection) {
+  function onSchemeChange() {
+    themeName = menu.value;
+    paintSchemeChips();
+    items.forEach(function (it) {
+      if (it.converted && !it.busy) {
+        applyLut(it, function () { syncCard(it); });
+      }
+      syncCard(it);
+    });
+    update();
+  }
+  function scrollTheme(dir) {
     var idx = themeKeys.indexOf(menu.value);
-    var nv = scrollDirection > 0 ? idx + 1 : idx - 1;
+    var nv = dir > 0 ? idx + 1 : idx - 1;
     if (nv < 0) nv = themeKeys.length - 1;
     else if (nv >= themeKeys.length) nv = 0;
     menu.value = themeKeys[nv];
@@ -75,21 +97,8 @@ var GOWALL_THEMES = {
   }
   document.getElementById('opt-up').addEventListener('click', function () { scrollTheme(-1); });
   document.getElementById('opt-down').addEventListener('click', function () { scrollTheme(1); });
-  menu.addEventListener('wheel', function (event) {
-    event.preventDefault();
-    scrollTheme(event.deltaY);
-  }, { passive: false });
+  menu.addEventListener('wheel', function (e) { e.preventDefault(); scrollTheme(e.deltaY); }, { passive: false });
   menu.addEventListener('change', onSchemeChange);
-
-  function onSchemeChange() {
-    themeName = menu.value;
-    // re-apply to already-converted cards so the preview matches the scheme
-    items.forEach(function (it) {
-      if (it.converted && !it.busy) { rebuild(it); applyLut(it, function () { syncCard(it); }); }
-      syncCard(it);
-    });
-    update();
-  }
 
   /* ---------- gowall LUT engine (verbatim core) ---------- */
 function hexToRgb(hex) {
@@ -183,11 +192,11 @@ function getLut(name) {
     processBatch();
   }
 
-  /* ---------- render pipeline per item (v1 semantics) ---------- */
+  /* ---------- image pipeline ---------- */
   function rebuild(item) {
     var canvas = item.canvas, ctx = item.ctx;
     var imageData = new ImageData(new Uint8ClampedArray(item.baseData.data), canvas.width, canvas.height);
-    if (invertToggle.checked) {
+    if (inverted) {
       var px = imageData.data;
       for (var i = 0; i < px.length; i += 4) {
         px[i] = 255 - px[i];
@@ -207,6 +216,7 @@ function getLut(name) {
         rebuild(item);
         applyLut(item, function () {
           item.busy = false;
+          if (item.needsRebuild) { item.needsRebuild = false; rebuild(item); applyLut(item); }
           syncCard(item);
           update();
           if (done) done();
@@ -237,12 +247,25 @@ function getLut(name) {
       if (!blob) { if (done) done(); return; }
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = base + '-' + themeName + '.' + ext;
+      a.download = base + '-' + themeName + (inverted ? '-inverted' : '') + '.' + ext;
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); if (done) done(); }, 350);
     }, mime);
   }
+
+  /* ---------- instant invert for ALL images, any time ---------- */
+  invertBtn.addEventListener('click', function () {
+    inverted = !inverted;
+    invertBtn.setAttribute('aria-pressed', inverted ? 'true' : 'false');
+    items.forEach(function (it) {
+      if (it.busy) { it.needsRebuild = true; return; }
+      rebuild(it);
+      if (it.converted) applyLut(it, function () { syncCard(it); });
+      else syncCard(it);
+    });
+    update();
+  });
 
   /* ---------- cards ---------- */
   function el(tag, cls, text) {
@@ -253,36 +276,34 @@ function getLut(name) {
   }
   function syncCard(item) {
     if (item.metaEl) {
-      item.metaEl.textContent = item.label + ' · scheme "' + themeName + '"' + (item.converted ? ' · converted' : '');
+      item.metaEl.textContent = item.label + ' · ' + themeName + (inverted ? ' · inverted' : '') + (item.converted ? ' · converted' : '');
     }
     if (item.dlBtn) item.dlBtn.disabled = !item.converted || item.busy;
     if (item.cvBtn) {
       item.cvBtn.disabled = item.busy;
-      item.cvBtn.textContent = item.busy ? 'Converting…' : (item.converted ? 'Re-convert' : 'Convert');
+      item.cvBtn.textContent = item.busy ? 'Working…' : (item.converted ? 'Reconvert' : 'Convert');
     }
     if (item.rsBtn) item.rsBtn.disabled = !item.converted || item.busy;
   }
   function buildCard(item) {
-    var card = el('article', 'wd-card');
+    var card = el('article', 'varna-card varna-glass');
     item.canvas.className = 'walldiff-canvas';
     card.appendChild(item.canvas);
-    card.appendChild(el('p', 'wd-name', item.file.name));
-    item.metaEl = el('p', 'wd-meta', item.label);
-    card.appendChild(item.metaEl);
-
-    var acts = el('div', 'walldiff-buttons');
-    item.cvBtn = el('button', 'walldiff-btn walldiff-convert', 'Convert');
+    card.appendChild(el('p', 'varna-card-meta', ''));
+    item.metaEl = card.querySelector('.varna-card-meta');
+    var acts = el('div', 'varna-card-buttons');
+    item.cvBtn = el('button', '', 'Convert');
     item.cvBtn.type = 'button';
     item.cvBtn.addEventListener('click', function () { convertItem(item); });
-    item.dlBtn = el('button', 'walldiff-btn', 'Download');
+    item.dlBtn = el('button', '', 'Download');
     item.dlBtn.type = 'button';
     item.dlBtn.disabled = true;
     item.dlBtn.addEventListener('click', function () { downloadItem(item); });
-    item.rsBtn = el('button', 'walldiff-btn', 'Reset');
+    item.rsBtn = el('button', '', 'Reset');
     item.rsBtn.type = 'button';
     item.rsBtn.disabled = true;
     item.rsBtn.addEventListener('click', function () { resetItem(item); });
-    var rmBtn = el('button', 'walldiff-btn', 'Remove');
+    var rmBtn = el('button', 'varna-remove', 'Remove');
     rmBtn.type = 'button';
     rmBtn.addEventListener('click', function () {
       items = items.filter(function (it) { return it !== item; });
@@ -291,16 +312,14 @@ function getLut(name) {
     });
     acts.append(item.cvBtn, item.dlBtn, item.rsBtn, rmBtn);
     card.appendChild(acts);
+    syncCard(item);
     return card;
   }
 
-  /* ---------- stats / toolbar state ---------- */
+  /* ---------- stats ---------- */
   function update() {
     var n = items.length;
-    var ready = items.filter(function (it) { return it.converted; }).length;
-    document.getElementById('sQueue').textContent = String(n);
-    document.getElementById('sReady').textContent = String(ready);
-    document.getElementById('sScheme').textContent = themeName;
+    var ready = items.filter(function (it) { return it.converted && !it.busy; }).length;
     empty.hidden = !!n;
     clearBtn.disabled = !n || batchBusy;
     convertAllBtn.disabled = !n || batchBusy;
@@ -311,7 +330,7 @@ function getLut(name) {
     }
   }
 
-  /* ---------- loading (multiple at once) ---------- */
+  /* ---------- load many at once ---------- */
   function loadOne(file) {
     return new Promise(function (resolve) {
       if (!file || file.type.indexOf('image/') !== 0) return resolve(null);
@@ -329,7 +348,7 @@ function getLut(name) {
         resolve({
           canvas: canvas, ctx: ctx,
           baseData: ctx.getImageData(0, 0, w, h),
-          label: img.naturalWidth + '×' + img.naturalHeight + (scale < 1 ? ' (resized to ' + w + '×' + h + ')' : '')
+          label: img.naturalWidth + '×' + img.naturalHeight + (scale < 1 ? ' (' + w + '×' + h + ')' : '')
         });
       };
       img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
@@ -345,41 +364,34 @@ function getLut(name) {
         return loadOne(file).then(function (loaded) {
           if (!loaded) return;
           var item = {
-            id: ++uid, file: file,
-            canvas: loaded.canvas, ctx: loaded.ctx, baseData: loaded.baseData,
-            label: loaded.label, converted: false, busy: false
+            file: file, canvas: loaded.canvas, ctx: loaded.ctx, baseData: loaded.baseData,
+            label: loaded.label, converted: false, busy: false, needsRebuild: false
           };
           items.push(item);
           grid.appendChild(buildCard(item));
-          if (invertToggle.checked) rebuild(item);
-          syncCard(item);
+          if (inverted) rebuild(item);
           update();
         });
       });
     });
-    return chain;
   }
-  fileInput.addEventListener('change', function () {
-    addFiles(fileInput.files);
-    fileInput.value = '';
-  });
+  fileInput.addEventListener('change', function () { addFiles(fileInput.files); fileInput.value = ''; });
   window.addEventListener('paste', function (e) {
     if (e.clipboardData && e.clipboardData.files.length) {
-      e.preventDefault();
-      addFiles(e.clipboardData.files);
+      e.preventDefault(); addFiles(e.clipboardData.files);
     }
   });
 
-  /* full-window drag overlay */
+  /* ---------- drop anywhere ---------- */
+  var drop = document.getElementById('drop');
   var dragDepth = 0;
   function hasFiles(e) {
     return !!(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0);
   }
   window.addEventListener('dragenter', function (e) {
     if (!hasFiles(e)) return;
-    e.preventDefault();
-    dragDepth++;
-    overlay.hidden = false;
+    e.preventDefault(); dragDepth++;
+    overlay.hidden = false; drop.classList.add('varna-over');
   });
   window.addEventListener('dragover', function (e) {
     if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; }
@@ -387,26 +399,16 @@ function getLut(name) {
   window.addEventListener('dragleave', function (e) {
     if (!hasFiles(e)) return;
     dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) overlay.hidden = true;
+    if (!dragDepth) { overlay.hidden = true; drop.classList.remove('varna-over'); }
   });
   window.addEventListener('drop', function (e) {
     if (!hasFiles(e)) return;
-    e.preventDefault();
-    dragDepth = 0;
-    overlay.hidden = true;
+    e.preventDefault(); dragDepth = 0;
+    overlay.hidden = true; drop.classList.remove('varna-over');
     addFiles(e.dataTransfer.files);
   });
 
-  /* invert: live re-render (v1 behaviour) */
-  invertToggle.addEventListener('change', function () {
-    items.forEach(function (it) {
-      if (it.busy) return;
-      rebuild(it);
-      if (it.converted) applyLut(it, function () { syncCard(it); });
-    });
-  });
-
-  /* ---------- batch convert + download ---------- */
+  /* ---------- batch ---------- */
   convertAllBtn.addEventListener('click', function () {
     if (batchBusy || !items.length) return;
     batchBusy = true;
@@ -415,16 +417,12 @@ function getLut(name) {
     var doneCount = 0;
     function next() {
       if (!queue.length) {
-        // download phase, sequential with a small gap between saves
         var dl = items.filter(function (it) { return it.converted; });
         var di = 0;
         progress.textContent = 'Saving ' + dl.length + ' image' + (dl.length === 1 ? '' : 's') + '…';
         (function saveNext() {
           if (di >= dl.length) {
-            batchBusy = false;
-            progress.textContent = '';
-            update();
-            return;
+            batchBusy = false; progress.textContent = ''; update(); return;
           }
           downloadItem(dl[di++], function () { setTimeout(saveNext, 250); });
         })();
@@ -443,50 +441,8 @@ function getLut(name) {
   });
   clearBtn.addEventListener('click', function () {
     if (batchBusy) return;
-    items = [];
-    grid.innerHTML = '';
-    update();
+    items = []; grid.innerHTML = ''; update();
   });
-
-  /* ---------- everforest-material preset section ---------- */
-  var presetSw = document.getElementById('presetSw');
-  EF_PALETTE.forEach(function (hexVal) {
-    var b = el('button', 'wd-chip', hexVal.toLowerCase());
-    b.type = 'button';
-    b.style.setProperty('--c', hexVal);
-    b.setAttribute('aria-label', 'Copy ' + hexVal);
-    b.addEventListener('click', function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(hexVal.toUpperCase());
-      b.dataset.note = 'Copied';
-      setTimeout(function () { delete b.dataset.note; }, 1200);
-    });
-    presetSw.appendChild(b);
-  });
-  var applyBtn = document.getElementById('applyPreset');
-  var previousTheme = '';
-  function syncPresetBtn() {
-    var on = document.documentElement.dataset.theme === 'everforest-material';
-    applyBtn.textContent = on ? 'Revert scheme' : 'Apply scheme';
-    applyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  applyBtn.addEventListener('click', function () {
-    var next;
-    if (document.documentElement.dataset.theme === 'everforest-material') {
-      next = previousTheme;
-    } else {
-      previousTheme = document.documentElement.dataset.theme || '';
-      next = 'everforest-material';
-    }
-    if (next) document.documentElement.dataset.theme = next;
-    else delete document.documentElement.dataset.theme;
-    try {
-      if (next) localStorage.setItem('theme', next);
-      else localStorage.removeItem('theme');
-      if (sessionStorage.getItem('theme-session') !== null) sessionStorage.setItem('theme-session', next);
-    } catch (e) {}
-  });
-  new MutationObserver(syncPresetBtn).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  syncPresetBtn();
 
   update();
 })();

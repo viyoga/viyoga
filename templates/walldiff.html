@@ -1,72 +1,75 @@
 {% extends "base.html" %}
 
-{% block title %}walldiff — {{ config.title }}{% endblock title %}
+{% block title %}VARNA — {{ config.title }}{% endblock title %}
 
 {% block content %}
 <main>
 
-<div class="wrap wrap-wide">
+<div class="wrap wrap-wide varna-page">
   <nav class="back-link">
     <a href="/">&larr; Home</a>
   </nav>
 
-  <div class="terminal terminal-walldiff wd-page" style="--wd-top:56px">
-    <header class="wd-hero">
-      <div>
-        <h1>walldiff</h1>
-        <p>Turn a folder of wallpapers into recoloured wallpapers. Pick a colour scheme, convert — every image stays in your browser.</p>
+  <div class="terminal varna-hero">
+    <div class="terminal-bar">
+      <span>tty5</span>
+      <div class="terminal-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-cyan"></span>
       </div>
-      <dl class="wd-stats">
-        <div><dt>Queued</dt><dd id="sQueue">0</dd></div>
-        <div><dt>Converted</dt><dd id="sReady">0</dd></div>
-        <div><dt>Scheme</dt><dd id="sScheme" style="font-size:.85rem;padding-top:8px">everforest-material</dd></div>
-      </dl>
-    </header>
-
-    <label class="walldiff-drop wd-drop" id="drop" for="file">
-      <input type="file" id="file" class="wd-file" accept="image/*" multiple>
-      <strong>Drop wallpapers here</strong>
-      <span class="walldiff-drop-or">or <u>browse files</u>, or paste with Ctrl/⌘ V — as many as you like at once</span>
-    </label>
-
-    <div class="wd-bar walldiff-options">
-      <button class="walldiff-btn" id="opt-up" type="button" aria-label="Previous colour scheme">▲</button>
-      <select id="theme-select" class="walldiff-select" aria-label="Colour scheme"></select>
-      <button class="walldiff-btn" id="opt-down" type="button" aria-label="Next colour scheme">▼</button>
-      <label class="walldiff-invert"><input type="checkbox" id="invert"> Invert first</label>
-      <span class="wd-progress" id="progress" role="status" aria-live="polite"></span>
-      <button type="button" class="walldiff-btn" id="clear" disabled>Clear queue</button>
-      <button type="button" class="walldiff-btn walldiff-convert" id="all" disabled>Convert all (0)</button>
-      <i class="wd-meter" id="meter"></i>
     </div>
-    <p class="walldiff-mode-hint" id="hint">One scheme for the whole batch (gowall engine). Convert all recolours every queued wallpaper and downloads each as <code>name-scheme.ext</code>.</p>
-
-    <section class="wd-preset" aria-labelledby="presetName">
-      <div>
-        <h2 id="presetName">everforest-material</h2>
-        <p>Built-in scheme — also added to walldiff&rsquo;s scheme list below. Softer contrast (fg/bg about 10.7:1), kept faithful. Apply it as the whole site theme, or pick it in the scheme select and hit Convert.</p>
+    <div class="terminal-body">
+      <pre class="ascii-logo varna-logo" aria-label="VARNA">██    ██ ▄████▄ ██████▄ ██▄  ██ ▄████▄
+██▓▒  ██ ██▓▒░██ ██▓░ ██ ██▀▄ ██ ██▓▒░██
+██▒░  ██ ██   ██ ██   ██ ██ ▀███ ██   ██
+██░   ██ ████████ ██████▀ ██  ▀██ ████████
+ ██▒ ██  ██▓▒░██ ██▒  ██ ██   ██ ██▓▒░██
+ ██▓▄██  ██   ██ ██   ██ ██   ██ ██   ██
+  ▀██▀   ██░  ██ ██░  ██ ██░  ██ ██░  ██
+   ▀     ▀████▀  ▀     ▀  ▀    ▀  ▀████▀</pre>
+      <div class="tagline">
+        <span class="dollar" aria-hidden="true">$</span>
+        <span>recolor ur wallpapers<span class="cursor" aria-hidden="true"></span></span>
       </div>
-      <div class="wd-chips" id="presetSw"></div>
-      <div class="walldiff-buttons">
-        <button type="button" class="walldiff-btn" id="applyPreset" aria-pressed="false">Apply scheme</button>
-      </div>
-    </section>
-
-    <p class="wd-empty" id="empty">No wallpapers queued. Drop one or a whole folder&rsquo;s worth — each gets its own card, and Convert all handles the batch.</p>
-    <div class="wd-grid" id="grid"></div>
-
-    <div class="walldiff-credit">
-      engine — <a href="https://github.com/Achno/gowall" target="_blank" rel="noopener noreferrer">gowall</a> (browser port, MIT)
     </div>
+  </div>
+
+  <label class="varna-glass varna-drop" id="drop" for="file">
+    <input type="file" id="file" class="varna-file" accept="image/*" multiple>
+    <span class="varna-plus" aria-hidden="true">+</span>
+    <span class="varna-drop-title">Drop wallpapers</span>
+    <span class="varna-drop-hint">as many as you like &middot; or <u>browse</u> &middot; or paste (Ctrl/⌘ V)</span>
+  </label>
+
+  <div class="varna-controls" aria-label="Recolour controls">
+    <label for="theme-select">Scheme</label>
+    <button class="varna-btn" id="opt-up" type="button" aria-label="Previous scheme">▲</button>
+    <select id="theme-select" class="walldiff-select" aria-label="Colour scheme"></select>
+    <button class="varna-btn" id="opt-down" type="button" aria-label="Next scheme">▼</button>
+    <span class="varna-scheme-chips" id="schemeChips" aria-hidden="true"></span>
+    <button class="varna-btn" id="invert" type="button" aria-pressed="false" title="Invert every image immediately">Invert</button>
+    <span class="varna-spacer"></span>
+    <span class="varna-progress" id="progress" role="status" aria-live="polite"></span>
+    <button class="varna-btn" id="clear" type="button" disabled>Clear</button>
+    <button class="varna-btn varna-primary" id="all" type="button" disabled>Convert all (0)</button>
+    <i class="varna-meter" id="meter"></i>
+  </div>
+
+  <p class="varna-empty" id="empty">No wallpapers yet — drop a few above.</p>
+  <div class="varna-grid" id="grid"></div>
+
+  <div class="varna-credit">
+    VARNA (वर्ण) &middot; colour &middot; engine — <a href="https://github.com/Achno/gowall" target="_blank" rel="noopener noreferrer">gowall</a> (browser port, MIT)
   </div>
 </div>
 
-<div class="wd-overlay" id="overlay" hidden><span>Drop to add wallpapers to the queue</span></div>
+<div class="varna-overlay" id="overlay" hidden><span>Drop wallpapers</span></div>
 
 </main>
 {% endblock content %}
 
 {% block extrascripts %}
 {{ super() }}
-<script defer src="/walldiff/assets/walldiff.js?v=20261228a"></script>
+<script defer src="/walldiff/assets/walldiff.js?v=20261228b"></script>
 {% endblock extrascripts %}
