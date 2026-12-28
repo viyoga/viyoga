@@ -4803,19 +4803,32 @@ html.is-changing {
 }
 #swup.transition-content {
   width: 100%;
-  transition: opacity 200ms ease, transform 200ms ease;
+  transform-origin: 50% 42%;
+  transition:
+    opacity 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 html.is-changing #swup.transition-content {
-  will-change: opacity, transform;
+  will-change: opacity, transform, filter;
 }
-html.is-animating #swup.transition-content {
+/* Blur + scale: the outgoing page recedes slightly, the incoming page
+   settles in from a touch larger, both dissolving through an 8px blur. */
+html.is-animating.is-leaving #swup.transition-content {
   opacity: 0;
-  transform: translateY(4px);
+  filter: blur(8px);
+  transform: scale(0.985);
+}
+html.is-animating.is-rendering #swup.transition-content {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(1.015);
 }
 @media (prefers-reduced-motion: reduce) {
   #swup.transition-content { transition: none; }
   html.is-animating #swup.transition-content {
     opacity: 1;
+    filter: none;
     transform: none;
   }
 }
