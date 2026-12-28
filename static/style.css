@@ -13373,9 +13373,6 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
   }
 }
 
-/* VARNA: wider letterforms, TAO physics/hover untouched */
-.varna-hero-host .ascii-logo-wrap canvas { transform: translateX(-50%) scaleX(1.28) !important; }
-
 /* ===== VARNA — main window: square, .terminal glass, chapter-nav buttons ===== */
 .varna-page { max-width: 1180px; margin: 0 auto; padding-bottom: 56px; color: var(--fg); }
 .varna-page *, .varna-overlay { box-sizing: border-box; border-radius: 0 !important; }
