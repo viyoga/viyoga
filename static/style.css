@@ -13517,3 +13517,14 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
     font-weight: 700 !important;
   }
 }
+
+/* walldiff: match the novel-page back button spacing to its window.
+   The tool terminals normally carry margin-top: 40px on top of the
+   back-link's 20px bottom padding (60px gap), and on phones the wrap
+   plus back-link side padding double up. Pin the gap to the novel
+   pages' 20px and keep the button flush with the terminal's left edge. */
+.wrap:has(> .terminal-walldiff) > .back-link {
+  padding-left: 0;
+  padding-right: 0;
+}
+.terminal-walldiff { margin-top: 0; }
