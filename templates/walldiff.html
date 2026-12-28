@@ -9,6 +9,8 @@
 
 {% block title %}walldiff — {{ config.title }}{% endblock title %}
 
+{% block body_class %}content-page{% endblock body_class %}
+
 {% block content %}
 <main>
 
@@ -59,8 +61,3 @@
 
 </main>
 {% endblock content %}
-
-{% block extrascripts %}
-{{ super() }}
-<script defer src="/walldiff/assets/walldiff.js?v=20261229e"></script>
-{% endblock extrascripts %}
