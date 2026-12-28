@@ -40,8 +40,7 @@ var GOWALL_THEMES = {
   "rose-pine": ["#ea9a97", "#232136", "#9ccfd8", "#3e8fb0", "#e0def4", "#eb6f92", "#393552", "#908caa", "#44415a", "#56526e", "#f6c177", "#c4a7e7", "#6e6a86"],
 };
 
-var imageLoader = document.getElementById("drop-zone");
-imageLoader.hidden = false;
+var imageLoader = document.getElementById("image-loader");
 imageLoader.addEventListener("change", (e) => {
   handleImages(e.target.files);
 });
@@ -61,6 +60,11 @@ document.body.addEventListener("drop", (e) => {
 function updateButtons() {
   // buttons stay visually active at all times; handlers no-op with no images
 }
+
+document.querySelector(".terminal-body").addEventListener("dblclick", function (e) {
+  if (e.target.closest("button, select, input, label")) return;
+  imageLoader.click();
+});
 
 function preventDefaults(e) {
   e.preventDefault();
@@ -212,7 +216,7 @@ function rebuildItem(item) {
 
 function rebuildAll() {
   queue.forEach(rebuildItem);
-  imageLoader.hidden = queue.length > 0;
+  stage.dataset.count = queue.length ? (queue.length <= 6 ? String(queue.length) : "many") : "0";
   updateButtons();
 }
 
@@ -378,3 +382,18 @@ function downloadImage() {
     setTimeout(next, 350);
   })();
 }
+
+// 4 demo wallpapers preloaded on open so the stage is never empty
+var DEMOS = [
+  "/walldiff/demo/demo-1.jpg",
+  "/walldiff/demo/demo-2.jpg",
+  "/walldiff/demo/demo-3.jpg",
+  "/walldiff/demo/demo-4.jpg"
+];
+(function loadDemos() {
+  DEMOS.forEach(function (url, i) {
+    fetch(url).then(function (r) { return r.blob(); }).then(function (blob) {
+      handleImages([new File([blob], "demo-" + (i + 1) + ".jpg", { type: "image/jpeg" })]);
+    }).catch(function () {});
+  });
+})();

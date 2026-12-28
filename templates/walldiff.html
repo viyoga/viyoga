@@ -19,13 +19,10 @@
         <span class="dot dot-cyan"></span>
       </div>
     </div>
-    <div class="terminal-body" style="align-items:stretch;">
+    <div class="terminal-body" style="align-items:stretch;" title="Double-click empty space to add wallpapers, or drag &amp; drop">
       <div class="prompt"><span>$</span> walldiff</div>
 
-      <div id="drop-zone" class="walldiff-drop">
-        <label for="image-loader">drop an image <span class="walldiff-drop-or">or</span> <u>browse</u></label>
-        <input type="file" id="image-loader" name="image-loader" accept=".jpg,.jpeg,.png,.webp" multiple />
-      </div>
+      <input type="file" id="image-loader" name="image-loader" accept="image/*" multiple hidden />
 
       <div id="image-stage" class="walldiff-stage"><canvas id="image-canvas" class="walldiff-canvas"></canvas></div>
 
@@ -58,5 +55,5 @@
 
 {% block extrascripts %}
 {{ super() }}
-<script defer src="/walldiff/assets/walldiff.js?v=20261228r"></script>
+<script defer src="/walldiff/assets/walldiff.js?v=20261228w"></script>
 {% endblock extrascripts %}
