@@ -368,8 +368,11 @@ void main() {
     addEventListener('pointerdown', aim, { passive: true });
   }
 
+  // Reading-page dimming is a mobile-only CSS treatment on #flue-canvas.
+  // Keep the shader at full brightness everywhere so desktop chapter pages
+  // match every other page.
   function targetBrightness() {
-    return (!isMobile && document.body.classList.contains('chapter-page')) ? 0.68 : 1.0;
+    return 1.0;
   }
 
   function drawStatic() {

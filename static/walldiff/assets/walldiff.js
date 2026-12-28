@@ -58,10 +58,14 @@ var GOWALL_THEMES = {
     destroy();
     var imageLoader = document.getElementById("image-loader");
     var stage = document.getElementById("image-stage");
-    var canvas = document.getElementById("image-canvas");
-    if (!imageLoader || !stage || !canvas) return;
-    var ctx = canvas.getContext("2d");
+    if (!imageLoader || !stage) return;
     var alive = true;
+    var opGen = 0;
+    var live = document.getElementById("walldiff-status");
+    var emptyEl = document.querySelector(".walldiff-empty");
+    function announce(msg) {
+      if (live) live.textContent = msg;
+    }
     var cleanupFns = [];
     function on(target, type, fn, opts) {
       if (!target) return;
@@ -70,6 +74,7 @@ var GOWALL_THEMES = {
     }
     teardown = function () {
       alive = false;
+      opGen++;
       for (var i = cleanupFns.length - 1; i >= 0; i--) {
         try { cleanupFns[i](); } catch (e) {}
       }
@@ -97,8 +102,35 @@ var GOWALL_THEMES = {
     }
 
     on(document.querySelector(".terminal-body"), "dblclick", function (e) {
-      if (e.target.closest("button, select, input, label")) return;
+      if (e.target.closest("button, select, input, label, .walldiff-empty")) return;
       imageLoader.click();
+    });
+
+    // The empty state is a real control: tap/click, Enter or Space re-opens
+    // the picker. Ignore the second click of a double-click (detail > 1) so
+    // one gesture opens exactly one dialog.
+    if (emptyEl) {
+      on(emptyEl, "click", function (e) {
+        if (e.detail > 1) return;
+        imageLoader.click();
+      });
+      on(emptyEl, "keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          imageLoader.click();
+        }
+      });
+    }
+
+    on(stage, "click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".walldiff-remove") : null;
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var tile = btn.closest(".walldiff-tile");
+      if (!tile) return;
+      ensureDemos();
+      removeTile(tile);
     });
 
     function preventDefaults(e) {
@@ -111,10 +143,8 @@ var GOWALL_THEMES = {
     const convertButton = document.getElementById("convert");
     const menu = document.getElementById("theme-select");
 
-    canvas.hidden = true;
-
-    // All loaded images live in `queue`; the first one is mirrored in the
-    // visible #image-canvas so the original single-window UI stays intact.
+    // All loaded images live in `queue`; each entry owns one `.walldiff-tile`
+    // in the stage grid (canvas + hover remove button).
     var queue = [];
     var ogimage;
     var themeName = null;
@@ -169,6 +199,37 @@ var GOWALL_THEMES = {
       promoteDemos();
     }
 
+    function makeRemoveButton() {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "walldiff-remove";
+      btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+      return btn;
+    }
+
+    /* Everything that decides layout and the empty state counts the tiles
+       actually in the stage, never `queue.length`: demos waiting on their
+       load event are still tiles on screen but not in the queue yet. */
+    function syncStageCount() {
+      var tiles = stage.querySelectorAll(":scope > .walldiff-tile");
+      stage.dataset.count = tiles.length
+        ? (tiles.length <= 6 ? String(tiles.length) : "many")
+        : "0";
+      for (var i = 0; i < tiles.length; i++) {
+        var b = tiles[i].querySelector(".walldiff-remove");
+        if (b) b.setAttribute("aria-label", "Remove wallpaper " + (i + 1));
+      }
+      return tiles.length;
+    }
+
+    function createTile(c) {
+      var tile = document.createElement("div");
+      tile.className = "walldiff-tile";
+      tile.appendChild(c);
+      tile.appendChild(makeRemoveButton());
+      return tile;
+    }
+
     function handleImages(files) {
       ensureDemos();
       var list = Array.prototype.filter.call(files || [], function (f) {
@@ -186,40 +247,39 @@ var GOWALL_THEMES = {
               var img = new Image();
               img.onload = function () {
                 if (!alive) { resolve(); return; }
-                var c, cx;
-                if (!queue.length) {
-                  // reuse the original #image-canvas for the first image
-                  c = canvas;
-                  cx = ctx;
-                  c.hidden = false;
-                } else {
-                  c = document.createElement("canvas");
-                  c.className = "walldiff-canvas";
-                  stage.appendChild(c);
-                  cx = c.getContext("2d");
-                }
+                var c = document.createElement("canvas");
+                c.className = "walldiff-canvas";
+                var cx = c.getContext("2d");
                 c.width = img.width;
                 c.height = img.height;
                 cx.drawImage(img, 0, 0);
+                var tile = createTile(c);
+                stage.appendChild(tile);
                 queue.push({
                   file: file,
                   canvas: c,
                   ctx: cx,
-                  baseData: cx.getImageData(0, 0, c.width, c.height)
+                  baseData: cx.getImageData(0, 0, c.width, c.height),
+                  tile: tile
                 });
                 ogimage = file;
                 resolve();
               };
+              img.onerror = function () { resolve(); };
               img.src = event.target.result;
             };
+            reader.onerror = function () { resolve(); };
             reader.readAsDataURL(file);
           });
         });
       });
       chain.then(function () {
         if (!alive) return;
+        opGen++;
+        converting = false;
         converted = false;
-        rebuildAll();
+        var n = rebuildAll();
+        if (n) announce(n + (n === 1 ? " wallpaper ready." : " wallpapers ready."));
       });
     }
 
@@ -231,9 +291,12 @@ var GOWALL_THEMES = {
       invertButton.setAttribute("aria-pressed", inverted ? "true" : "false");
       rebuildAll();
       if (converted) {
+        converting = true;
+        updateButtons();
+        var g = ++opGen;
         applyLutAll(function () {
-          finishConvert();
-        });
+          if (g === opGen) finishConvert();
+        }, g);
       }
     });
 
@@ -266,12 +329,14 @@ var GOWALL_THEMES = {
 
     function rebuildAll() {
       queue.forEach(rebuildItem);
-      stage.dataset.count = queue.length ? (queue.length <= 6 ? String(queue.length) : "many") : "0";
       updateButtons();
+      return syncStageCount();
     }
 
     function reset() {
       ensureDemos();
+      opGen++;
+      converting = false;
       converted = false;
       inverted = false;
       invertButton.setAttribute("aria-pressed", "false");
@@ -283,18 +348,19 @@ var GOWALL_THEMES = {
       if (converting || !queue.length) return;
       converting = true;
       updateButtons();
+      var g = ++opGen;
 
       setTimeout(function () {
-        if (!alive) return;
+        if (!alive || g !== opGen) return;
         try {
           converted = true;
           rebuildAll();
           applyLutAll(function () {
-            finishConvert();
-          });
+            if (g === opGen) finishConvert();
+          }, g);
         } catch (err) {
           console.error(err);
-          finishConvert();
+          if (g === opGen) finishConvert();
         }
       }, 0);
     }
@@ -302,6 +368,54 @@ var GOWALL_THEMES = {
     function finishConvert() {
       converting = false;
       updateButtons();
+    }
+
+    function removeTile(tile) {
+      if (!tile || !tile.parentNode) return;
+      var idx = -1;
+      for (var i = 0; i < queue.length; i++) {
+        if (queue[i].tile === tile) { idx = i; break; }
+      }
+      /* only a conversion still in flight needs restarting for the remaining
+         tiles; an already-converted idle set keeps its rendered pixels and
+         just gets its layout/button state refreshed below. */
+      var wasBusy = converting;
+      var hadFocus = tile.contains(document.activeElement);
+      var nextTile = tile.nextElementSibling || tile.previousElementSibling;
+      opGen++;
+      converting = false;
+      if (idx >= 0) {
+        var item = queue.splice(idx, 1)[0];
+        item.baseData = null;
+        item.canvas.width = 0;
+        item.canvas.height = 0;
+      }
+      tile.parentNode.removeChild(tile);
+      var remaining = syncStageCount();
+      if (!remaining) {
+        converted = false;
+        inverted = false;
+        ogimage = null;
+        invertButton.setAttribute("aria-pressed", "false");
+        updateButtons();
+        announce("Wallpaper removed. No wallpapers left. Double-click, drop, or paste to add.");
+        if (hadFocus && emptyEl && emptyEl.focus) {
+          try { emptyEl.focus({ preventScroll: true }); } catch (e) {}
+        }
+        return;
+      }
+      ogimage = queue.length ? queue[queue.length - 1].file || null : null;
+      if (wasBusy) {
+        if (queue.length) initialize();
+        else { converted = false; updateButtons(); }
+      } else {
+        updateButtons();
+      }
+      if (hadFocus && nextTile && nextTile.parentNode) {
+        var nb = nextTile.querySelector(".walldiff-remove");
+        if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      announce("Wallpaper removed. " + remaining + " remaining.");
     }
 
     function hexToRgb(hex) {
@@ -362,7 +476,8 @@ var GOWALL_THEMES = {
       return lutCache[name];
     }
 
-    function applyLut(item, done) {
+    function applyLut(item, done, g) {
+      if (!alive || g !== opGen) return;
       var cv = item.canvas, c = item.ctx;
       var w = cv.width;
       var h = cv.height;
@@ -376,7 +491,7 @@ var GOWALL_THEMES = {
         : Math.max(1, Math.floor(h / 10));
 
       function processBatch() {
-        if (!alive) return;
+        if (!alive || g !== opGen) return;
         var maxY = Math.min(y + batchSizeRows, h);
         for (; y < maxY; y++) {
           var rowOff = y * w * 4;
@@ -405,11 +520,13 @@ var GOWALL_THEMES = {
       processBatch();
     }
 
-    function applyLutAll(done) {
+    function applyLutAll(done, g) {
+      if (g === undefined) g = opGen;
       var i = 0;
       (function next() {
+        if (!alive || g !== opGen) return;
         if (i >= queue.length) { if (done) done(); return; }
-        applyLut(queue[i++], next);
+        applyLut(queue[i++], next, g);
       })();
     }
 
@@ -445,30 +562,28 @@ var GOWALL_THEMES = {
     // snapshotted lazily on the first convert/invert/reset, keeping
     // page:view as light as a novel page so the Swup transition timing matches.
     function promoteDemos() {
-      var imgs = Array.prototype.slice.call(stage.querySelectorAll(":scope > img.walldiff-canvas"));
-      imgs.forEach(function (img, idx) {
+      var tiles = Array.prototype.slice.call(stage.querySelectorAll(":scope > .walldiff-tile"));
+      tiles.forEach(function (tile, idx) {
+        var img = tile.querySelector(":scope > img.walldiff-canvas");
+        if (!img) return;
         function adopt() {
-          if (!alive || !img.parentNode) return;
-          var c, cx;
-          if (idx === 0 && !queue.length) {
-            c = canvas; cx = ctx; c.hidden = false;
-            stage.insertBefore(c, img);
-          } else {
-            c = document.createElement("canvas");
-            c.className = "walldiff-canvas";
-            stage.insertBefore(c, img);
-            cx = c.getContext("2d");
-          }
+          if (!alive || !img.parentNode || !tile.parentNode) return;
+          var c = document.createElement("canvas");
+          c.className = "walldiff-canvas";
+          var cx = c.getContext("2d");
           c.width = img.naturalWidth;
           c.height = img.naturalHeight;
           cx.drawImage(img, 0, 0);
+          tile.insertBefore(c, img);
+          img.remove();
+          if (!tile.querySelector(".walldiff-remove")) tile.appendChild(makeRemoveButton());
           queue.push({
             file: { name: "demo-" + (idx + 1) + ".jpg" },
             canvas: c, ctx: cx,
-            baseData: null
+            baseData: null,
+            tile: tile
           });
-          img.remove();
-          stage.dataset.count = queue.length <= 6 ? String(queue.length) : "many";
+          syncStageCount();
         }
         if (img.complete && img.naturalWidth) adopt();
         else on(img, "load", adopt, { once: true });

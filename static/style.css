@@ -928,9 +928,12 @@ nav.top .logo:active {
    reallocation mid-scroll). Falls back to 100vh where lvh is unsupported. */
 #grid-canvas, #flue-canvas { height: 100vh; height: 100lvh; }
 html.flue-live #flue-canvas { opacity: 0.82; }
-/* Reading pages keep the shader, but dimmed so body copy stays dominant.
+/* Mobile reading pages keep the shader dimmed so body copy stays dominant.
+   Desktop reading pages stay at full strength, matching every other page.
    The base canvas transition makes the index <-> chapter swap fade smoothly. */
-html.flue-live body.chapter-page #flue-canvas { opacity: 0.50; filter: brightness(0.68); }
+@media (max-width: 768px) {
+  html.flue-live body.chapter-page #flue-canvas { opacity: 0.50; filter: brightness(0.68); }
+}
 /* The smoke is a full-bleed field, so the reading surfaces get a little more
    fill than usual — the panels stay glassy, but body copy keeps its contrast. */
 html.flue-live {
@@ -4104,7 +4107,7 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 .walldiff-stage[data-count="3"] {
   grid-template-columns: repeat(2, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 }
-.walldiff-stage[data-count="3"] > .walldiff-canvas:nth-child(3) {
+.walldiff-stage[data-count="3"] > .walldiff-tile:nth-child(3) {
   grid-column: 1 / -1; width: 50%; justify-self: center;
 }
 .walldiff-stage[data-count="4"] {
@@ -4117,12 +4120,113 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 .walldiff-stage[data-count="many"] {
   grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(0, 1fr);
 }
-.walldiff-stage:empty { display: none; }
+.walldiff-stage:empty,
+.walldiff-stage[data-count="0"] { display: none; }
+.walldiff-tile {
+  position: relative; min-width: 0; min-height: 0;
+}
 .walldiff-stage .walldiff-canvas {
   width: 100%; height: 100%; max-height: none;
   margin: 0; object-fit: contain;
 }
 .walldiff-stage .walldiff-canvas[hidden] { display: none; }
+
+/* per-tile remove button: revealed only while its own image tile is hovered
+   (or keyboard-focused); touch devices get a visible fallback since hover
+   does not exist there. */
+.walldiff-remove {
+  position: absolute; top: 8px; right: 8px; z-index: 3;
+  width: 28px; height: 28px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; cursor: pointer;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg-panel) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(10px) saturate(var(--sat, 155%));
+          backdrop-filter: blur(10px) saturate(var(--sat, 155%));
+  opacity: 0; transform: scale(0.86);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease,
+    border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.walldiff-remove svg {
+  width: 13px; height: 13px; display: block; pointer-events: none;
+}
+.walldiff-remove svg path {
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+}
+.walldiff-tile:hover > .walldiff-remove,
+.walldiff-tile:focus-within > .walldiff-remove,
+.walldiff-remove:focus-visible {
+  opacity: 1; transform: scale(1); pointer-events: auto;
+}
+.walldiff-remove:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+}
+.walldiff-remove:active { transform: scale(0.92); }
+.walldiff-remove:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (hover: none), (pointer: coarse) {
+  .walldiff-remove { opacity: 0.92; transform: none; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walldiff-remove { transition: none; }
+}
+
+/* decorative empty state shown when every wallpaper has been removed */
+.walldiff-empty {
+  display: none;
+  width: 100%;
+  height: clamp(240px, calc(100vh - 590px), 620px);
+  min-height: 240px;
+  padding: 24px;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; text-align: center;
+  color: var(--fg-dim);
+  border: 1px dashed color-mix(in srgb, var(--fg) 14%, transparent);
+  background:
+    radial-gradient(60% 70% at 50% 38%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%),
+    color-mix(in srgb, var(--bg-panel) 26%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  user-select: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+@media (hover: hover) {
+  .walldiff-empty:hover {
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    color: color-mix(in srgb, var(--fg) 82%, var(--fg-dim));
+  }
+  .walldiff-empty:hover .walldiff-empty-title { color: var(--fg); }
+}
+.walldiff-empty:active { border-color: color-mix(in srgb, var(--accent) 58%, transparent); }
+.walldiff-stage[data-count="0"] ~ .walldiff-empty { display: flex; }
+.walldiff-empty:focus { outline: none; }
+.walldiff-empty:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.walldiff-empty-art {
+  width: min(220px, 72%); height: auto; margin-bottom: 10px;
+  display: block; overflow: visible;
+}
+.walldiff-empty-title {
+  margin: 0;
+  font-family: var(--font-mono); font-size: var(--text-sm);
+  letter-spacing: 0.14em; text-transform: lowercase;
+  color: color-mix(in srgb, var(--fg) 72%, var(--fg-dim));
+}
+.walldiff-empty-hint {
+  margin: 0;
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.04em; color: var(--fg-muted);
+}
+/* persistent polite live region (the decorative empty state toggles display,
+   so it cannot announce itself reliably) */
+.walldiff-sr {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px;
+  padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0);
+  clip-path: inset(50%); white-space: nowrap;
+}
 .walldiff-buttons {
   display: grid;
   grid-template-columns: repeat(3, minmax(100px, 140px));
@@ -4795,7 +4899,7 @@ body.chapter-page .chapter-head::after {
   text-overflow: ellipsis;
 }
 /* ── Page transitions ──
-   Swup handles same-document content swaps with a CSS transition so the
+   Swup handles same-document content swaps with a CSS animation so the
    shell, canvases and scrollers stay alive. Cross-document navigation keeps
    the View Transition rules below as a full-load fallback. */
 html.is-changing {
@@ -4803,32 +4907,38 @@ html.is-changing {
 }
 #swup.transition-content {
   width: 100%;
-  transform-origin: 50% 42%;
-  transition:
-    opacity 200ms ease,
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* No CSS transition on the container: the push keyframes own the motion,
+     and Swup measures their duration to time the visit. */
+  transition: none;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
 }
 html.is-changing #swup.transition-content {
-  will-change: opacity, transform, filter;
+  /* Promote the swapping page to its own compositor layer before the first
+     animated frame; transform + opacity only, so the slide stays on the
+     compositor with no layout or paint per frame. */
+  will-change: transform, opacity;
 }
-/* Blur + scale: the outgoing page recedes slightly, the incoming page
-   settles in from a touch larger, both dissolving through an 8px blur. */
-html.is-animating.is-leaving #swup.transition-content {
-  opacity: 0;
-  filter: blur(8px);
-  transform: scale(0.985);
+/* Push slide: the outgoing page slides out to the left while fading, then
+   the incoming page slides in from the right and settles at rest. */
+@keyframes page-push-out {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to   { transform: translate3d(-42%, 0, 0); opacity: 0; }
 }
-html.is-animating.is-rendering #swup.transition-content {
-  opacity: 0;
-  filter: blur(8px);
-  transform: scale(1.015);
+@keyframes page-push-in {
+  from { transform: translate3d(42%, 0, 0); opacity: 0; }
+  to   { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+html.is-leaving #swup.transition-content {
+  animation: page-push-out 320ms cubic-bezier(0.55, 0, 0.85, 0.36) both;
+}
+html.is-rendering #swup.transition-content {
+  animation: page-push-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  #swup.transition-content { transition: none; }
-  html.is-animating #swup.transition-content {
+  #swup.transition-content { animation: none !important; transition: none; }
+  html.is-changing #swup.transition-content {
     opacity: 1;
-    filter: none;
     transform: none;
   }
 }
@@ -4841,18 +4951,19 @@ html.is-animating.is-rendering #swup.transition-content {
   ::view-transition-new(root) { animation: none; }
 }
 @keyframes vt-page-out {
-  to { opacity: 0; filter: blur(6px); transform: scale(0.996); }
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to   { transform: translate3d(-42%, 0, 0); opacity: 0; }
 }
 @keyframes vt-page-in {
-  from { opacity: 0; filter: blur(8px); transform: scale(1.004); }
-  to { opacity: 1; filter: blur(0); transform: none; }
+  from { transform: translate3d(42%, 0, 0); opacity: 0; }
+  to   { transform: translate3d(0, 0, 0); opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) {
-    animation: vt-page-out 220ms ease both;
+    animation: vt-page-out 320ms cubic-bezier(0.55, 0, 0.85, 0.36) both;
   }
   ::view-transition-new(root) {
-    animation: vt-page-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: vt-page-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .logo-planet [fill],
   .logo-planet [stroke],
@@ -5017,12 +5128,6 @@ nav.top .logo {
   html.flue-live {
     background-image: none;
     background-attachment: scroll;
-  }
-
-  /* Chapter-page dimming runs inside the Flue fragment shader (uBrightness),
-     avoiding an extra fullscreen CSS filter pass every frame. */
-  html.flue-live body.chapter-page #flue-canvas {
-    filter: none;
   }
 
   #flue-canvas,
@@ -13416,41 +13521,39 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
   background-color: color-mix(in srgb, var(--bg) 42%, transparent) !important;
 }
 
-/* === End-of-chapter Prev/Next match the top bars exactly ===
-   Desktop: same values as .nav-links a (35% panel, fg-16% border,
-   soft shadow, no backdrop blur, bloom + filament pseudos).
-   Mobile: same values as the chapter-bar buttons (finalized
+/* === End-of-chapter Prev/Next ===
+   Desktop: the pair spans the reading window's full width (outer button edges
+   flush with the panel above) and each button is a pane of the same glass as
+   .chapter-body — --glass-bg fill, 12px blur + saturate, fg-14% border,
+   glass shadow + bevels — with no bloom/filament pseudo layers.
+   Mobile: unchanged; same values as the chapter-bar buttons (finalized
    15.98% chip stack, fg-14% border, fg text, weight 700). */
 @media (min-width: 769px) {
+  .page-nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
   .page-nav a {
-    background-color: color-mix(in srgb, var(--bg-panel) 35%, transparent);
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 50%, color-mix(in srgb, var(--bg-panel) 35%, transparent) 100%);
-    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), var(--glass-bevel-top);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background: var(--glass-bg) !important;
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent) !important;
+    box-shadow: var(--glass-shadow), var(--glass-bevel-top), var(--glass-bevel-bottom) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%)) !important;
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%)) !important;
     color: var(--fg-dim);
   }
-  .page-nav a::before {
-    content: "" !important; display: block !important; position: absolute !important;
-    top: auto !important; bottom: -2px !important; left: 50% !important; right: auto !important;
-    width: 22px !important; height: 55% !important;
-    transform: translateX(-50%) !important;
-    background: var(--flare-bloom) !important;
-    filter: blur(8px); opacity: 0.22; border-radius: 50%;
-    transition: opacity 0.2s ease, width 0.2s ease;
-  }
-  .page-nav a:hover::before { opacity: 0.65 !important; width: 32px !important; }
+  .page-nav a::before,
   .page-nav a::after {
-    content: "" !important; display: block !important; position: absolute !important;
-    top: auto !important; bottom: 0 !important; left: 50% !important; right: auto !important;
-    width: 55% !important; height: 1px !important;
-    transform: translateX(-50%) !important;
-    background: var(--flare-filament) !important;
-    opacity: 0.55 !important;
-    transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    display: none !important;
+    content: none !important;
   }
-  .page-nav a:hover::after { width: 82% !important; opacity: 0.95 !important; }
+  .page-nav a:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 20%, transparent), var(--glass-shadow), var(--glass-bevel-top), var(--glass-bevel-bottom) !important;
+  }
+  .page-nav a:active {
+    box-shadow: var(--glass-shadow), var(--glass-bevel-top), var(--glass-bevel-bottom) !important;
+  }
 }
 @media (max-width: 768px) {
   .page-nav a {
@@ -13541,3 +13644,54 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
   padding-right: 0;
 }
 .terminal-walldiff { margin-top: 0; }
+
+/* ── Scroll reveal: slide in from the side ──
+   Targets wait hidden (translated 44px left or right) until they scroll into
+   view (or are in view on page:view), then glide to rest with an ease-out
+   curve. Only transform + opacity animate. html.reveal-armed/reveal-ready
+   keep fresh Swup content hidden between insertion and JS tagging; finished
+   items carry .rv-done. Alternate directions come from --rv-dx. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.reveal-armed:not(.reveal-ready) :is(
+    .back-link a,
+    #hero .terminal,
+    .novel-hero .novel-hero-terminal,
+    .chapter-bar,
+    #notes .section-header,
+    #notes .novel-card,
+    #stack .section-header,
+    #stack .stack-card,
+    #dictionary .section-header,
+    #dictionary .terminal,
+    #stats .section-header,
+    #stats .stat-card,
+    .chapter-list .section-header,
+    .chapter-list .chapter-card,
+    .terminal-walldiff,
+    .chapter-body > .chapter-name,
+    .chapter-body > .chapter-divider,
+    .page-nav a
+  ):not(.rv):not(.rv-done):not(.rv-in) {
+    opacity: 0 !important;
+    transform: translate3d(-44px, 0, 0) !important;
+  }
+  .rv {
+    opacity: 0 !important;
+    transform: translate3d(var(--rv-dx, -44px), 0, 0) !important;
+  }
+  .rv.rv-in {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+    will-change: transform, opacity;
+    transition:
+      opacity 480ms ease-out var(--rv-delay, 0ms),
+      transform 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-armed :is(.rv, .rv.rv-in) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
