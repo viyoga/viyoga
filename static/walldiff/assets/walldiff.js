@@ -41,6 +41,7 @@ var GOWALL_THEMES = {
 };
 
 var imageLoader = document.getElementById("drop-zone");
+imageLoader.hidden = false;
 imageLoader.addEventListener("change", (e) => {
   handleImages(e.target.files);
 });
@@ -211,6 +212,7 @@ function rebuildItem(item) {
 
 function rebuildAll() {
   queue.forEach(rebuildItem);
+  imageLoader.hidden = queue.length > 0;
   if (!converting) {
     downloadButton.style.visibility = "hidden";
     resetButton.style.visibility = "hidden";

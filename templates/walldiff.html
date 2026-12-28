@@ -29,10 +29,7 @@
 
       <div id="image-stage" class="walldiff-stage"><canvas id="image-canvas" class="walldiff-canvas"></canvas></div>
 
-      <div class="walldiff-buttons">
-        <button class="compress-btn" id="download-button" type="button" onclick="downloadImage()">download</button>
-        <button class="compress-btn" id="reset-button" type="button" onclick="reset()">reset image</button>
-      </div>
+
 
       <div class="walldiff-options">
         <button class="walldiff-btn" id="opt-up" onclick="scrollTheme(-1)">▲</button>
@@ -45,7 +42,11 @@
         <input type="checkbox" id="invert-toggle"> invert
       </label>
 
-      <button class="compress-btn walldiff-convert" id="convert" type="button" onclick="initialize()">convert</button>
+      <div class="walldiff-buttons">
+        <button class="compress-btn" id="reset-button" type="button" onclick="reset()">reset</button>
+        <button class="compress-btn walldiff-convert" id="convert" type="button" onclick="initialize()">convert</button>
+        <button class="compress-btn" id="download-button" type="button" onclick="downloadImage()">download</button>
+      </div>
 
       <div class="walldiff-credit">
         engine —
