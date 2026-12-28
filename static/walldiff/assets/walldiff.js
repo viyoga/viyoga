@@ -159,7 +159,18 @@ var GOWALL_THEMES = {
       scrollTheme();
     };
 
+    // Demos stay as the static <img> tags rendered in the HTML until the
+    // user actually acts; swapping them to canvases on load costs ~50ms of
+    // paint on 4x 1920px images and would stall the Swup enter transition.
+    var demosRequested = false;
+    function ensureDemos() {
+      if (demosRequested) return;
+      demosRequested = true;
+      promoteDemos();
+    }
+
     function handleImages(files) {
+      ensureDemos();
       var list = Array.prototype.filter.call(files || [], function (f) {
         return f && f.type.indexOf("image/") === 0;
       });
@@ -214,6 +225,7 @@ var GOWALL_THEMES = {
 
     // live toggle: invert all images immediately, no convert press needed
     on(invertButton, "click", function () {
+      ensureDemos();
       if (converting || !queue.length) return;
       inverted = !inverted;
       invertButton.setAttribute("aria-pressed", inverted ? "true" : "false");
@@ -226,6 +238,11 @@ var GOWALL_THEMES = {
     });
 
     function rebuildItem(item) {
+      // Capture the untouched pixels lazily on the first edit; promotion just
+      // draws the decoded image so navigating in stays as cheap as a novel.
+      if (!item.baseData) {
+        item.baseData = item.ctx.getImageData(0, 0, item.canvas.width, item.canvas.height);
+      }
       var imageData = new ImageData(
         new Uint8ClampedArray(item.baseData.data),
         item.canvas.width,
@@ -254,6 +271,7 @@ var GOWALL_THEMES = {
     }
 
     function reset() {
+      ensureDemos();
       converted = false;
       inverted = false;
       invertButton.setAttribute("aria-pressed", "false");
@@ -261,6 +279,7 @@ var GOWALL_THEMES = {
     }
 
     function initialize() {
+      ensureDemos();
       if (converting || !queue.length) return;
       converting = true;
       updateButtons();
@@ -397,6 +416,7 @@ var GOWALL_THEMES = {
     // ── download ──
 
     function downloadImage() {
+      ensureDemos();
       var i = 0;
       (function next() {
         if (!alive || i >= queue.length) return;
@@ -419,15 +439,20 @@ var GOWALL_THEMES = {
     }
 
     // Promote the 4 pre-rendered demo <img> elements into canvases without
-    // any fetch/FileReader round-trip so the stage shows instantly on first paint.
-    (function promoteDemos() {
-      var imgs = Array.prototype.slice.call(document.querySelectorAll('#image-stage > img.walldiff-canvas'));
+    // any fetch/FileReader round-trip so the stage shows instantly on first
+    // paint. Deliberately does NO pixel reads or canvas redraws here: the
+    // swap paints the static <img> pixels immediately and base pixels are
+    // snapshotted lazily on the first convert/invert/reset, keeping
+    // page:view as light as a novel page so the Swup transition timing matches.
+    function promoteDemos() {
+      var imgs = Array.prototype.slice.call(stage.querySelectorAll(":scope > img.walldiff-canvas"));
       imgs.forEach(function (img, idx) {
         function adopt() {
-          if (!alive) return;
+          if (!alive || !img.parentNode) return;
           var c, cx;
           if (idx === 0 && !queue.length) {
             c = canvas; cx = ctx; c.hidden = false;
+            stage.insertBefore(c, img);
           } else {
             c = document.createElement("canvas");
             c.className = "walldiff-canvas";
@@ -440,22 +465,21 @@ var GOWALL_THEMES = {
           queue.push({
             file: { name: "demo-" + (idx + 1) + ".jpg" },
             canvas: c, ctx: cx,
-            baseData: cx.getImageData(0, 0, c.width, c.height)
+            baseData: null
           });
           img.remove();
-          rebuildAll();
+          stage.dataset.count = queue.length <= 6 ? String(queue.length) : "many";
         }
         if (img.complete && img.naturalWidth) adopt();
         else on(img, "load", adopt, { once: true });
       });
-    })();
+    }
 
     // Inline onclick handlers used by templates/walldiff.html
     window.scrollTheme = scrollTheme;
     window.reset = reset;
     window.initialize = initialize;
     window.downloadImage = downloadImage;
-
   }
 
   if (window.ViyogaPage) {
