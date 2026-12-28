@@ -4120,7 +4120,7 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 .walldiff-stage:empty { display: none; }
 .walldiff-stage .walldiff-canvas {
   width: 100%; height: 100%; max-height: none;
-  margin: 0; object-fit: contain;
+  margin: 0; object-fit: cover;
 }
 .walldiff-stage .walldiff-canvas[hidden] { display: none; }
 .walldiff-drop[hidden] { display: none; }
