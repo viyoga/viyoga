@@ -120,7 +120,7 @@
         paintTheme(name);
         syncSchemeCurrent();
         if (announce) document.dispatchEvent(new Event('themechange'));
-      });
+      }, name);
     }
 
     /* ── Size ──
@@ -292,7 +292,15 @@
     }, { capture: true, signal: signal });
 
     setFont(root.getAttribute('data-font') || load('font') || 'iosevka', false);
-    setTheme(root.getAttribute('data-theme') || load('theme') || 'nyctrophilia', false);
+    /* Paint the already-active theme without calling setTheme(): its
+       __themeSwap() runs document.startViewTransition(), and this init fires
+       on every Swup visit into a chapter page. A View Transition snapshots
+       the whole viewport — shader + grid background included — and slides
+       it over the Push Slide. Only an explicit theme pick should swap. */
+    var activeTheme = root.getAttribute('data-theme') || load('theme') || 'nyctrophilia';
+    if (activeTheme === 'nyctophobia') activeTheme = 'nyctrophilia';
+    if (THEMES.indexOf(activeTheme) < 0) activeTheme = 'nyctrophilia';
+    paintTheme(activeTheme);
     setWeight(load('rweight') || 'regular', false);
     paintSize();
 

@@ -64,7 +64,13 @@
       if (!window.__revealBoot) root.classList.remove('reveal-armed');
     }, 2500);
   })();
-  window.__themeSwap = function (apply) {
+  window.__themeSwap = function (apply, incomingTheme) {
+    /* A same-theme "swap" is a no-op: skip the View Transition so it never
+       snapshots the fixed shader + grid along with the page content. */
+    if (incomingTheme && document.documentElement.getAttribute('data-theme') === incomingTheme) {
+      apply();
+      return;
+    }
     var reduced = false;
     try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (!reduced && document.startViewTransition) {
@@ -76,7 +82,7 @@
     apply();
   };</script>
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  <link rel="stylesheet" href="/style.css?v=20261229o">
+  <link rel="stylesheet" href="/style.css?v=20261229p">
   <link rel="icon" href="/favicon.svg?v=20261221kit5" type="image/svg+xml" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261221kit5">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261221kit5">
@@ -118,13 +124,13 @@
 <script defer src="/js/scroll-reveal.js?v=20261229k"></script>
 <script defer src="/walldiff/assets/walldiff.js?v=20261229m"></script>
 <script defer src="/js/copy.js?v=20261127a"></script>
-  <script defer src="/js/theme.js?v=20261219z"></script>
+  <script defer src="/js/theme.js?v=20261229a"></script>
   <script defer src="/js/font.js?v=20261218o"></script>
 <script defer src="/js/anim.js?v=20261209a"></script>
 <script defer src="/js/spotlight.js?v=20261209a"></script>
 <script defer src="/js/flue.js?v=20261229i"></script>
 {% block extrascripts %}<script defer src="/js/grid.js?v=20261209a"></script>{% endblock extrascripts %}
-  <script defer src="/js/chapter-settings.js?v=20261222d"></script>
+  <script defer src="/js/chapter-settings.js?v=20261229a"></script>
 <script defer src="/js/chapter-bar.js?v=20261218c"></script>
 <script defer src="/js/home.js?v=20261202a"></script>
 <script defer src="/js/tao-hover.js?v=20261219z"></script>

@@ -5023,20 +5023,15 @@ html.is-rendering #swup.transition-content {
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
 }
-@keyframes vt-page-out {
-  from { transform: translate3d(0, 0, 0); opacity: 1; }
-  to   { transform: translate3d(-42%, 0, 0); opacity: 0; }
-}
-@keyframes vt-page-in {
-  from { transform: translate3d(42%, 0, 0); opacity: 0; }
-  to   { transform: translate3d(0, 0, 0); opacity: 1; }
-}
+/* Root View Transitions are a quiet in-place crossfade, never a slide:
+   root snapshots include the fixed shader + grid canvases, which must stay
+   put. The push slide belongs to Swup's #swup container (above the fixed
+   background); theme swaps use this same quiet crossfade. */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) {
-    animation: vt-page-out 320ms cubic-bezier(0.55, 0, 0.85, 0.36) both;
-  }
+  ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation: vt-page-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-duration: 180ms;
+    animation-timing-function: ease;
   }
   .logo-planet [fill],
   .logo-planet [stroke],

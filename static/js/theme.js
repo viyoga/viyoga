@@ -66,6 +66,6 @@
       try { sessionStorage.setItem('theme-manual', '1'); sessionStorage.setItem('theme-session', current); } catch (err) {}
       describe();
       document.dispatchEvent(new Event('themechange'));
-    });
+    }, current);
   });
 })();
