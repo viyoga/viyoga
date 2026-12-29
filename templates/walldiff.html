@@ -1,12 +1,5 @@
 {% extends "base.html" %}
 
-{% block head %}
-<link rel="preload" as="image" href="/walldiff/demo/demo-1.jpg">
-<link rel="preload" as="image" href="/walldiff/demo/demo-2.jpg">
-<link rel="preload" as="image" href="/walldiff/demo/demo-3.jpg">
-<link rel="preload" as="image" href="/walldiff/demo/demo-4.jpg">
-{% endblock head %}
-
 {% block title %}walldiff — {{ config.title }}{% endblock title %}
 
 {% block body_class %}content-page{% endblock body_class %}
@@ -33,12 +26,7 @@
 
       <input type="file" id="image-loader" name="image-loader" accept="image/*" multiple hidden />
 
-      <div id="image-stage" class="walldiff-stage" data-count="4">
-        <div class="walldiff-tile"><img class="walldiff-canvas" decoding="async" src="/walldiff/demo/demo-1.jpg" alt=""><button class="walldiff-remove" type="button" aria-label="Remove wallpaper 1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-        <div class="walldiff-tile"><img class="walldiff-canvas" decoding="async" src="/walldiff/demo/demo-2.jpg" alt=""><button class="walldiff-remove" type="button" aria-label="Remove wallpaper 2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-        <div class="walldiff-tile"><img class="walldiff-canvas" decoding="async" src="/walldiff/demo/demo-3.jpg" alt=""><button class="walldiff-remove" type="button" aria-label="Remove wallpaper 3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-        <div class="walldiff-tile"><img class="walldiff-canvas" decoding="async" src="/walldiff/demo/demo-4.jpg" alt=""><button class="walldiff-remove" type="button" aria-label="Remove wallpaper 4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-      </div>
+      <div id="image-stage" class="walldiff-stage" data-count="0"></div>
 
       <p class="walldiff-sr" id="walldiff-status" role="status" aria-live="polite"></p>
 

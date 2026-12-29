@@ -25,48 +25,6 @@
     });
   }
 
-
-  // Warm the walldiff demo wallpapers as soon as its link is hovered,
-  // focused or tapped so the Swup swap paints with images already cached.
-  var walldiffWarmed = false;
-  function warmWalldiff() {
-    if (walldiffWarmed) return;
-    walldiffWarmed = true;
-    for (var i = 1; i <= 4; i++) {
-      var l = document.createElement('link');
-      l.rel = 'preload';
-      l.as = 'image';
-      l.href = '/walldiff/demo/demo-' + i + '.jpg';
-      document.head.appendChild(l);
-    }
-  }
-  function maybeWarmWalldiff(e) {
-    var t = e.target;
-    if (t && t.closest && t.closest('a[href="/walldiff/"]')) warmWalldiff();
-  }
-  document.addEventListener('pointerover', maybeWarmWalldiff, { passive: true });
-  document.addEventListener('touchstart', maybeWarmWalldiff, { passive: true });
-  document.addEventListener('focusin', maybeWarmWalldiff);
-
-  var walldiffObserver = null;
-  function watchWalldiffLinks() {
-    if (!('IntersectionObserver' in window)) return;
-    if (walldiffObserver) { walldiffObserver.disconnect(); walldiffObserver = null; }
-    var links = document.querySelectorAll('a[href="/walldiff/"]');
-    if (!links.length) return;
-    walldiffObserver = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) {
-          warmWalldiff();
-          if (walldiffObserver) { walldiffObserver.disconnect(); walldiffObserver = null; }
-          break;
-        }
-      }
-    }, { rootMargin: '200px' });
-    for (var i = 0; i < links.length; i++) walldiffObserver.observe(links[i]);
-  }
-  watchWalldiffLinks();
-
   if (window.Swup && document.body.classList.contains('content-page')) {
     var plugins = [];
     if (window.SwupPreloadPlugin) {
@@ -116,7 +74,6 @@
     swup.hooks.on('page:view', function () {
       if (window.ViyogaPage) window.ViyogaPage.refresh();
       if (window.__refreshDesignOverrides) window.__refreshDesignOverrides();
-      watchWalldiffLinks();
       syncLenis();
     });
 

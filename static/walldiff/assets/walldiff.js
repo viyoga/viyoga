@@ -122,6 +122,8 @@ var GOWALL_THEMES = {
       });
     }
 
+    syncStageCount();
+
     on(stage, "click", function (e) {
       var btn = e.target && e.target.closest ? e.target.closest(".walldiff-remove") : null;
       if (!btn) return;
@@ -129,7 +131,6 @@ var GOWALL_THEMES = {
       e.stopPropagation();
       var tile = btn.closest(".walldiff-tile");
       if (!tile) return;
-      ensureDemos();
       removeTile(tile);
     });
 
@@ -189,16 +190,6 @@ var GOWALL_THEMES = {
       scrollTheme();
     };
 
-    // Demos stay as the static <img> tags rendered in the HTML until the
-    // user actually acts; swapping them to canvases on load costs ~50ms of
-    // paint on 4x 1920px images and would stall the Swup enter transition.
-    var demosRequested = false;
-    function ensureDemos() {
-      if (demosRequested) return;
-      demosRequested = true;
-      promoteDemos();
-    }
-
     function makeRemoveButton() {
       var btn = document.createElement("button");
       btn.type = "button";
@@ -208,8 +199,8 @@ var GOWALL_THEMES = {
     }
 
     /* Everything that decides layout and the empty state counts the tiles
-       actually in the stage, never `queue.length`: demos waiting on their
-       load event are still tiles on screen but not in the queue yet. */
+       actually in the stage, never `queue.length` (a tile may still be
+       waiting on its image decode before joining the queue). */
     function syncStageCount() {
       var tiles = stage.querySelectorAll(":scope > .walldiff-tile");
       stage.dataset.count = tiles.length
@@ -231,7 +222,6 @@ var GOWALL_THEMES = {
     }
 
     function handleImages(files) {
-      ensureDemos();
       var list = Array.prototype.filter.call(files || [], function (f) {
         return f && f.type.indexOf("image/") === 0;
       });
@@ -285,7 +275,6 @@ var GOWALL_THEMES = {
 
     // live toggle: invert all images immediately, no convert press needed
     on(invertButton, "click", function () {
-      ensureDemos();
       if (converting || !queue.length) return;
       inverted = !inverted;
       invertButton.setAttribute("aria-pressed", inverted ? "true" : "false");
@@ -334,7 +323,6 @@ var GOWALL_THEMES = {
     }
 
     function reset() {
-      ensureDemos();
       opGen++;
       converting = false;
       converted = false;
@@ -344,7 +332,6 @@ var GOWALL_THEMES = {
     }
 
     function initialize() {
-      ensureDemos();
       if (converting || !queue.length) return;
       converting = true;
       updateButtons();
@@ -533,7 +520,6 @@ var GOWALL_THEMES = {
     // ── download ──
 
     function downloadImage() {
-      ensureDemos();
       var i = 0;
       (function next() {
         if (!alive || i >= queue.length) return;
@@ -553,41 +539,6 @@ var GOWALL_THEMES = {
         link.click();
         setTimeout(next, 350);
       })();
-    }
-
-    // Promote the 4 pre-rendered demo <img> elements into canvases without
-    // any fetch/FileReader round-trip so the stage shows instantly on first
-    // paint. Deliberately does NO pixel reads or canvas redraws here: the
-    // swap paints the static <img> pixels immediately and base pixels are
-    // snapshotted lazily on the first convert/invert/reset, keeping
-    // page:view as light as a novel page so the Swup transition timing matches.
-    function promoteDemos() {
-      var tiles = Array.prototype.slice.call(stage.querySelectorAll(":scope > .walldiff-tile"));
-      tiles.forEach(function (tile, idx) {
-        var img = tile.querySelector(":scope > img.walldiff-canvas");
-        if (!img) return;
-        function adopt() {
-          if (!alive || !img.parentNode || !tile.parentNode) return;
-          var c = document.createElement("canvas");
-          c.className = "walldiff-canvas";
-          var cx = c.getContext("2d");
-          c.width = img.naturalWidth;
-          c.height = img.naturalHeight;
-          cx.drawImage(img, 0, 0);
-          tile.insertBefore(c, img);
-          img.remove();
-          if (!tile.querySelector(".walldiff-remove")) tile.appendChild(makeRemoveButton());
-          queue.push({
-            file: { name: "demo-" + (idx + 1) + ".jpg" },
-            canvas: c, ctx: cx,
-            baseData: null,
-            tile: tile
-          });
-          syncStageCount();
-        }
-        if (img.complete && img.naturalWidth) adopt();
-        else on(img, "load", adopt, { once: true });
-      });
     }
 
     // Inline onclick handlers used by templates/walldiff.html
