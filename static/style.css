@@ -4131,14 +4131,15 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 }
 .walldiff-stage .walldiff-canvas[hidden] { display: none; }
 
-/* per-tile remove button: revealed only while its own image tile is hovered
-   (or keyboard-focused); touch devices get a visible fallback since hover
-   does not exist there. */
-.walldiff-remove {
-  position: absolute; top: 8px; right: 8px; z-index: 3;
+/* per-tile controls (remove × top-right, fullscreen ⤢ bottom-right):
+   revealed only while their own image tile is hovered (or keyboard-focused);
+   touch devices get a visible fallback since hover does not exist there. */
+.walldiff-remove,
+.walldiff-expand {
+  position: absolute; z-index: 3;
   width: 28px; height: 28px; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 999px; cursor: pointer;
+  border-radius: 0; cursor: pointer;
   color: var(--fg);
   background: color-mix(in srgb, var(--bg-panel) 74%, transparent);
   border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
@@ -4150,29 +4151,96 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
   transition: opacity 0.16s ease, transform 0.16s ease,
     border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
-.walldiff-remove svg {
+.walldiff-remove { top: 8px; right: 8px; }
+.walldiff-expand { bottom: 8px; right: 8px; }
+.walldiff-remove svg,
+.walldiff-expand svg {
   width: 13px; height: 13px; display: block; pointer-events: none;
 }
-.walldiff-remove svg path {
+.walldiff-remove svg path,
+.walldiff-expand svg path {
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
 }
+.walldiff-expand svg path { stroke-linejoin: round; }
 .walldiff-tile:hover > .walldiff-remove,
+.walldiff-tile:hover > .walldiff-expand,
 .walldiff-tile:focus-within > .walldiff-remove,
-.walldiff-remove:focus-visible {
+.walldiff-tile:focus-within > .walldiff-expand,
+.walldiff-remove:focus-visible,
+.walldiff-expand:focus-visible {
   opacity: 1; transform: scale(1); pointer-events: auto;
 }
-.walldiff-remove:hover {
+.walldiff-remove:hover,
+.walldiff-expand:hover {
   color: var(--accent);
   border-color: var(--accent);
   background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
 }
-.walldiff-remove:active { transform: scale(0.92); }
-.walldiff-remove:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.walldiff-remove:active,
+.walldiff-expand:active { transform: scale(0.92); }
+.walldiff-remove:focus-visible,
+.walldiff-expand:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (hover: none), (pointer: coarse) {
-  .walldiff-remove { opacity: 0.92; transform: none; pointer-events: auto; }
+  .walldiff-remove,
+  .walldiff-expand { opacity: 0.92; transform: none; pointer-events: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .walldiff-remove { transition: none; }
+  .walldiff-remove,
+  .walldiff-expand { transition: none; }
+}
+
+/* fullscreen preview: the image is fitted to 95% of the viewport */
+html.walldiff-lightbox-open { overflow: hidden; }
+.walldiff-lightbox {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+          backdrop-filter: blur(12px) saturate(120%);
+  touch-action: manipulation;
+  overscroll-behavior: contain;
+  animation: walldiff-lightbox-in 0.16s ease-out;
+}
+.walldiff-lightbox[hidden] { display: none; }
+.walldiff-lightbox-canvas {
+  display: block; max-width: none; max-height: none;
+  border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  background: #000;
+  cursor: default;
+}
+.walldiff-lightbox-close {
+  position: fixed; top: 12px; right: 12px; z-index: 1;
+  width: 34px; height: 34px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 0; cursor: pointer;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg-panel) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(10px) saturate(var(--sat, 155%));
+          backdrop-filter: blur(10px) saturate(var(--sat, 155%));
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.walldiff-lightbox-close svg {
+  width: 14px; height: 14px; display: block; pointer-events: none;
+}
+.walldiff-lightbox-close svg path {
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+}
+.walldiff-lightbox-close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+}
+.walldiff-lightbox-close:active { transform: scale(0.92); }
+.walldiff-lightbox-close:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px;
+}
+@keyframes walldiff-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .walldiff-lightbox { animation: none; }
+  .walldiff-lightbox-close { transition: none; }
 }
 
 /* decorative empty state shown when every wallpaper has been removed */

@@ -75,6 +75,9 @@ var GOWALL_THEMES = {
     teardown = function () {
       alive = false;
       opGen++;
+      closeLightbox(false);
+      if (lightbox && lightbox.parentNode) lightbox.parentNode.removeChild(lightbox);
+      lightbox = lbCanvas = lbClose = null;
       for (var i = cleanupFns.length - 1; i >= 0; i--) {
         try { cleanupFns[i](); } catch (e) {}
       }
@@ -125,7 +128,16 @@ var GOWALL_THEMES = {
     syncStageCount();
 
     on(stage, "click", function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest(".walldiff-remove") : null;
+      if (!e.target || !e.target.closest) return;
+      var expand = e.target.closest(".walldiff-expand");
+      if (expand) {
+        e.preventDefault();
+        e.stopPropagation();
+        var et = expand.closest(".walldiff-tile");
+        if (et) openLightbox(et, expand);
+        return;
+      }
+      var btn = e.target.closest(".walldiff-remove");
       if (!btn) return;
       e.preventDefault();
       e.stopPropagation();
@@ -133,6 +145,108 @@ var GOWALL_THEMES = {
       if (!tile) return;
       removeTile(tile);
     });
+
+    // ── fullscreen preview: a fixed overlay showing the tile's current
+    // (converted / inverted) pixels fitted to 95% of the viewport ──
+    var lightbox = null, lbCanvas = null, lbClose = null, lbOpener = null, lbTile = null;
+
+    function buildLightbox() {
+      if (lightbox) return;
+      lightbox = document.createElement("div");
+      lightbox.className = "walldiff-lightbox";
+      lightbox.setAttribute("role", "dialog");
+      lightbox.setAttribute("aria-modal", "true");
+      lightbox.setAttribute("aria-label", "Wallpaper preview");
+      lightbox.hidden = true;
+      lbCanvas = document.createElement("canvas");
+      lbCanvas.className = "walldiff-lightbox-canvas";
+      lbClose = document.createElement("button");
+      lbClose.type = "button";
+      lbClose.className = "walldiff-lightbox-close";
+      lbClose.setAttribute("aria-label", "Close preview");
+      lbClose.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+      lightbox.appendChild(lbCanvas);
+      lightbox.appendChild(lbClose);
+      document.body.appendChild(lightbox);
+      on(lightbox, "click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      on(lbClose, "click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLightbox();
+      });
+      on(document, "keydown", function (e) {
+        if (!lightbox || lightbox.hidden) return;
+        if (e.key === "Escape" || e.key === "Esc") {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          try { lbClose.focus({ preventScroll: true }); } catch (err) {}
+        }
+      });
+      on(window, "resize", function () {
+        if (lightbox && !lightbox.hidden) fitLightbox();
+      });
+    }
+
+    function fitLightbox() {
+      if (!lbCanvas || !lbCanvas.width || !lbCanvas.height) return;
+      var vw = Math.max(1, window.innerWidth * 0.95);
+      var vh = Math.max(1, window.innerHeight * 0.95);
+      var scale = Math.min(vw / lbCanvas.width, vh / lbCanvas.height);
+      lbCanvas.style.width = Math.max(1, Math.round(lbCanvas.width * scale)) + "px";
+      lbCanvas.style.height = Math.max(1, Math.round(lbCanvas.height * scale)) + "px";
+    }
+
+    function drawLightboxFrom(tile) {
+      if (!lightbox || lightbox.hidden || !lbCanvas) return;
+      var src = tile && tile.querySelector("canvas.walldiff-canvas");
+      if (!src || !src.width || !src.height) return;
+      if (lbCanvas.width !== src.width) lbCanvas.width = src.width;
+      if (lbCanvas.height !== src.height) lbCanvas.height = src.height;
+      lbCanvas.getContext("2d").drawImage(src, 0, 0);
+    }
+
+    function openLightbox(tile, opener) {
+      var src = tile && tile.querySelector("canvas.walldiff-canvas");
+      if (!src || !src.width || !src.height) return;
+      buildLightbox();
+      lbTile = tile;
+      lbOpener = opener || null;
+      lightbox.hidden = false;
+      lbCanvas.width = src.width;
+      lbCanvas.height = src.height;
+      lbCanvas.getContext("2d").drawImage(src, 0, 0);
+      fitLightbox();
+      document.documentElement.classList.add("walldiff-lightbox-open");
+      try { lbClose.focus({ preventScroll: true }); } catch (e) {}
+      announce("Previewing wallpaper fullscreen. Press Escape to close.");
+    }
+
+    function closeLightbox(restoreFocus) {
+      if (!lightbox || lightbox.hidden) return;
+      lightbox.hidden = true;
+      if (lbCanvas) {
+        lbCanvas.width = 0;
+        lbCanvas.height = 0;
+        lbCanvas.style.width = "";
+        lbCanvas.style.height = "";
+      }
+      document.documentElement.classList.remove("walldiff-lightbox-open");
+      var op = lbOpener;
+      lbOpener = null;
+      lbTile = null;
+      if (restoreFocus !== false && op && op.isConnected) {
+        try { op.focus({ preventScroll: true }); } catch (e) {}
+      }
+      announce("Preview closed.");
+    }
+
+    function refreshLightboxFor(tile) {
+      if (lightbox && !lightbox.hidden && lbTile === tile) drawLightboxFrom(tile);
+    }
 
     function preventDefaults(e) {
       e.preventDefault();
@@ -198,6 +312,15 @@ var GOWALL_THEMES = {
       return btn;
     }
 
+    function makeExpandButton() {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "walldiff-expand";
+      btn.setAttribute("aria-haspopup", "dialog");
+      btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>';
+      return btn;
+    }
+
     /* Everything that decides layout and the empty state counts the tiles
        actually in the stage, never `queue.length` (a tile may still be
        waiting on its image decode before joining the queue). */
@@ -209,6 +332,8 @@ var GOWALL_THEMES = {
       for (var i = 0; i < tiles.length; i++) {
         var b = tiles[i].querySelector(".walldiff-remove");
         if (b) b.setAttribute("aria-label", "Remove wallpaper " + (i + 1));
+        var f = tiles[i].querySelector(".walldiff-expand");
+        if (f) f.setAttribute("aria-label", "View wallpaper " + (i + 1) + " fullscreen");
       }
       return tiles.length;
     }
@@ -218,6 +343,7 @@ var GOWALL_THEMES = {
       tile.className = "walldiff-tile";
       tile.appendChild(c);
       tile.appendChild(makeRemoveButton());
+      tile.appendChild(makeExpandButton());
       return tile;
     }
 
@@ -314,6 +440,7 @@ var GOWALL_THEMES = {
       }
 
       item.ctx.putImageData(imageData, 0, 0);
+      refreshLightboxFor(item.tile);
     }
 
     function rebuildAll() {
@@ -359,6 +486,7 @@ var GOWALL_THEMES = {
 
     function removeTile(tile) {
       if (!tile || !tile.parentNode) return;
+      if (lbTile === tile) closeLightbox(false);
       var idx = -1;
       for (var i = 0; i < queue.length; i++) {
         if (queue[i].tile === tile) { idx = i; break; }
@@ -496,6 +624,7 @@ var GOWALL_THEMES = {
           }
         }
         c.putImageData(imageData, 0, 0);
+        refreshLightboxFor(item.tile);
 
         if (y < h) {
           setTimeout(processBatch, 0);
