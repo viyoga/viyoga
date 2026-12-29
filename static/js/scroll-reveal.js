@@ -32,6 +32,7 @@
     '.chapter-list .section-header',
     { sel: '.chapter-list .chapter-card', grid: true },
     '.terminal-walldiff',
+    '.terminal-dict',
     '.chapter-body > .chapter-name',
     '.chapter-body > .chapter-divider',
     /* target the glass links themselves (not their wrappers): an ancestor

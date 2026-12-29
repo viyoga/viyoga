@@ -187,6 +187,19 @@
     return { autoMatch: null, alternatives: alts };
   }
 
+  function prefetch(word) {
+    var query = normalizeQuery(word);
+    if (query.length < 2) return;
+    var key = shardKey(query);
+    if (!key || shardPromises[key]) return;
+    loadShard(key).catch(function() {});
+  }
+
+  function prefetchSuggestions() {
+    if (suggestionsPromise) return;
+    loadSuggestions().catch(function() {});
+  }
+
   function suggest(word) {
     var target = String(word || '').toLowerCase().trim();
     if (!target) return Promise.resolve({ autoMatch: null, alternatives: [] });
@@ -197,6 +210,8 @@
 
   var engine = {
     lookup: lookup,
+    prefetch: prefetch,
+    prefetchSuggestions: prefetchSuggestions,
     suggest: suggest,
     shardKey: shardKey,
     sourceLabel: function() { return SOURCE_LABEL; }

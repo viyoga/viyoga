@@ -1030,13 +1030,11 @@ html.grid-live body:has(#grid-canvas)::before { opacity: 0; }
   pointer-events: none;
 }
 #hero .terminal-bar,
-#dictionary .terminal-bar,
-.terminal-dict .terminal-bar {
+#dictionary .terminal-bar {
   border-bottom-color: transparent;
 }
 #hero .terminal-bar::after,
-#dictionary .terminal-bar::after,
-.terminal-dict .terminal-bar::after {
+#dictionary .terminal-bar::after {
   bottom: 0;
   left: 0;
   width: 100%;
@@ -13762,11 +13760,13 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
    back-link's 20px bottom padding (60px gap), and on phones the wrap
    plus back-link side padding double up. Pin the gap to the novel
    pages' 20px and keep the button flush with the terminal's left edge. */
-.wrap:has(> .terminal-walldiff) > .back-link {
+.wrap:has(> .terminal-walldiff) > .back-link,
+.wrap:has(> .terminal-dict) > .back-link {
   padding-left: 0;
   padding-right: 0;
 }
-.terminal-walldiff { margin-top: 0; }
+.terminal-walldiff,
+.terminal-dict { margin-top: 0; }
 
 /* ── Scroll reveal: slide in from the side ──
    Targets wait hidden (translated 44px left or right) until they scroll into
@@ -13791,6 +13791,7 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
     .chapter-list .section-header,
     .chapter-list .chapter-card,
     .terminal-walldiff,
+    .terminal-dict,
     .chapter-body > .chapter-name,
     .chapter-body > .chapter-divider,
     .page-nav a
@@ -13816,5 +13817,477 @@ nav.top .logo:has(.logo-kitten) .logo-mark.logo-kitten {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* ══ Dictionary page — walldiff terminal parity ══
+   Same stage panel, control surfaces (desktop glass / mobile chip stack),
+   flare treatment, credit line and back-link gap as /walldiff/. */
+.terminal-dict .dict-search {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.terminal-dict .dict-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  cursor: text;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.terminal-dict .dict-field:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent), var(--glass-bevel-top) !important;
+}
+.terminal-dict .dict-prompt {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  user-select: none;
+}
+.terminal-dict .dict-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  padding: 10px 0;
+  transform: none;
+}
+.terminal-dict .dict-input:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+.terminal-dict .dict-input::placeholder { color: var(--fg-muted); }
+.terminal-dict .dict-submit,
+.terminal-dict .dict-retry {
+  position: relative;
+  overflow: visible !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  font-family: "Iosevka", var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  border-radius: 0;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+.terminal-dict .dict-submit-key {
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+
+/* Stage: one dashed panel like walldiff's empty stage */
+.terminal-dict .dict-output {
+  width: 100%;
+  margin-top: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  color: var(--fg-dim);
+  border: 1px dashed color-mix(in srgb, var(--fg) 14%, transparent);
+  background:
+    radial-gradient(60% 70% at 50% 38%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%),
+    color-mix(in srgb, var(--bg-panel) 26%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.terminal-dict .dict-output[data-state="result"] {
+  padding: 22px 24px;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--fg) 12%, transparent);
+  background:
+    radial-gradient(60% 90% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%),
+    color-mix(in srgb, var(--bg-panel) 26%, transparent);
+}
+.terminal-dict .dict-output[data-state="empty"],
+.terminal-dict .dict-output[data-state="notfound"],
+.terminal-dict .dict-output[data-state="error"] {
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(240px, calc(100vh - 590px), 620px);
+}
+.terminal-dict .dict-output[data-state="loading"] {
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(200px, calc(100vh - 590px), 420px);
+}
+
+/* Empty state — walldiff empty-state typography + line art */
+.dict-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  user-select: none;
+}
+.dict-empty-art {
+  width: min(220px, 72%);
+  height: auto;
+  margin-bottom: 10px;
+  display: block;
+  overflow: visible;
+}
+.dict-empty-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: color-mix(in srgb, var(--fg) 72%, var(--fg-dim));
+}
+.dict-empty-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+}
+
+/* Result card is flattened inside the stage (no nested glass box) */
+.terminal-dict .dict-result {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+}
+.terminal-dict .dict-word-row {
+  display: flex;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.terminal-dict .dict-word {
+  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.terminal-dict .dict-phonetic {
+  color: var(--fg-dim);
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  background: color-mix(in srgb, var(--bg-panel) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  padding: 3px 8px;
+}
+.terminal-dict .dict-audio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--bg-panel) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), var(--glass-bevel-top);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.terminal-dict .dict-audio:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent), var(--glass-bevel-top);
+}
+.terminal-dict .dict-audio:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 0 var(--accent);
+}
+.terminal-dict .dict-meaning {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.terminal-dict .dict-pos {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  box-shadow: none;
+}
+.terminal-dict .dict-def {
+  color: var(--fg);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  margin-top: 8px;
+  max-width: 78ch;
+  text-wrap: pretty;
+}
+.terminal-dict .dict-example {
+  color: var(--fg-dim);
+  font-size: var(--text-sm);
+  font-style: italic;
+  line-height: 1.6;
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  max-width: 78ch;
+}
+.terminal-dict .dict-syns {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.terminal-dict .dict-syn-lbl {
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-right: 2px;
+}
+.terminal-dict .dict-chip,
+.terminal-dict .dict-syn-tag,
+.terminal-dict .dict-ant-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-dim);
+  background: color-mix(in srgb, var(--bg-panel) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), var(--glass-bevel-top);
+  cursor: pointer;
+  transition: color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease,
+              transform 0.12s ease, background 0.12s ease;
+}
+.terminal-dict .dict-ant-tag {
+  cursor: default;
+  color: var(--fg-muted);
+}
+.terminal-dict .dict-chip:hover,
+.terminal-dict .dict-syn-tag:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, color-mix(in srgb, var(--bg-panel) 35%, transparent));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 30%, transparent), var(--glass-bevel-top);
+  transform: translateY(-1px);
+}
+.terminal-dict .dict-chip:active,
+.terminal-dict .dict-syn-tag:active {
+  transform: scale(0.97);
+}
+.terminal-dict .dict-source-badge {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.6875rem;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  opacity: 1;
+}
+
+/* Skeleton + status live in the same stage, not a second glass card */
+.terminal-dict .dict-skeleton {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.terminal-dict .dict-status {
+  color: var(--fg-dim);
+  font-size: var(--text-sm);
+  text-align: center;
+  margin: 0;
+}
+
+/* Not-found / error mocks */
+.terminal-dict .dict-mock {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 0;
+  text-align: center;
+}
+.terminal-dict .dict-jab {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.4;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.terminal-dict .dict-kao {
+  font-size: clamp(1.3rem, 2.4vw, 1.55rem);
+  color: var(--fg-dim);
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+.terminal-dict .dict-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Footer credit — same line walldiff sits under its controls */
+.terminal-dict .dict-credit {
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+.terminal-dict .dict-credit a { color: var(--link); }
+.terminal-dict .dict-credit a:hover { color: var(--link-hover); }
+
+/* Search input + submit/retry buttons: exact walldiff control surfaces */
+@media (min-width: 769px) {
+  .terminal-dict .dict-field,
+  .terminal-dict .dict-submit,
+  .terminal-dict .dict-retry {
+    background-color: color-mix(in srgb, var(--bg-panel) 35%, transparent) !important;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 50%, color-mix(in srgb, var(--bg-panel) 35%, transparent) 100%) !important;
+    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), var(--glass-bevel-top) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    color: color-mix(in srgb, var(--fg) 78%, var(--fg-dim)) !important;
+    font-weight: 700 !important;
+  }
+  .terminal-dict .dict-submit::before,
+  .terminal-dict .dict-retry::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: auto !important;
+    bottom: -2px !important;
+    left: 50% !important;
+    right: auto !important;
+    width: 22px !important;
+    height: 55% !important;
+    transform: translateX(-50%) !important;
+    background: var(--flare-bloom) !important;
+    filter: blur(8px);
+    opacity: 0.22;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .terminal-dict .dict-submit:hover::before,
+  .terminal-dict .dict-retry:hover::before {
+    opacity: 0.65 !important;
+    width: 32px !important;
+  }
+  .terminal-dict .dict-submit::after,
+  .terminal-dict .dict-retry::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    right: auto !important;
+    width: 55% !important;
+    height: 1px !important;
+    transform: translateX(-50%) !important;
+    background: var(--flare-filament) !important;
+    opacity: 0.55 !important;
+    pointer-events: none;
+  }
+  .terminal-dict .dict-submit:hover::after,
+  .terminal-dict .dict-retry:hover::after {
+    width: 82% !important;
+    opacity: 0.95 !important;
+  }
+  .terminal-dict .dict-field:focus-within {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent), var(--glass-bevel-top) !important;
+  }
+  .terminal-dict .dict-submit:hover,
+  .terminal-dict .dict-retry:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+  }
+}
+@media (max-width: 768px) {
+  .terminal-dict .dict-field,
+  .terminal-dict .dict-submit,
+  .terminal-dict .dict-retry {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--fg) 2.81%, transparent), color-mix(in srgb, var(--fg) 0.86%, transparent)),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.0108) 0%, rgba(255, 255, 255, 0.0032) 35%, color-mix(in srgb, var(--bg-panel) 9.94%, transparent) 100%),
+      color-mix(in srgb, var(--bg-panel) 15.98%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.42), var(--glass-bevel-top), inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(var(--sat, 155%)) !important;
+    backdrop-filter: blur(12px) saturate(var(--sat, 155%)) !important;
+    color: var(--fg) !important;
+    font-weight: 700 !important;
+  }
+  .terminal-dict .dict-field:focus-within {
+    border-color: var(--accent) !important;
+  }
+}
+@media (max-width: 640px) {
+  .terminal-dict .dict-output { padding: 18px 16px; }
+  .terminal-dict .dict-output[data-state="result"] { padding: 18px 16px; }
+  .terminal-dict .dict-search { gap: 8px; }
+  .terminal-dict .dict-submit { padding: 8px 12px; }
+  .terminal-dict .dict-output[data-state="empty"],
+  .terminal-dict .dict-output[data-state="notfound"],
+  .terminal-dict .dict-output[data-state="error"] {
+    min-height: clamp(200px, calc(100vh - 540px), 460px);
   }
 }

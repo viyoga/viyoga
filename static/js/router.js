@@ -4,7 +4,10 @@
 (function () {
   'use strict';
 
-  var APP_PATH = /^\/(?:dictionary|studio|typing|tool1|abeyant)(?:\/|$)/;
+  /* Dictionary now runs as a Swup content page with a ViyogaPage module
+     (dict-page.js), the same instant swap walldiff uses. Only true app pages
+     that need a fresh document stay on full-page navigation. */
+  var APP_PATH = /^\/(?:studio|typing|tool1|abeyant)(?:\/|$)/;
 
   function isAppPath(url) {
     var path;

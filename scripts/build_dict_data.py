@@ -40,6 +40,10 @@ from pathlib import Path
 POS_ORDER = {"n": 0, "v": 1, "a": 2, "s": 2, "r": 3}
 POS_LABEL = {"n": "noun", "v": "verb", "a": "adjective", "s": "adjective", "r": "adverb"}
 MAX_DEFS_PER_POS = 3
+SOURCE_LABEL = "WordNet 2026"
+# Rendered into templates/dictionary.html at build time so the page paints its
+# first entry without waiting for JS or a shard fetch (walldiff demo parity).
+SHOWCASE_WORD = "susurrus"
 
 
 def shard_key(word: str) -> str | None:
@@ -197,6 +201,47 @@ def build_entry(word: str, pos_map: dict, synsets: dict) -> dict | None:
     return out
 
 
+def client_entry(word: str, raw: dict) -> dict:
+    """Mirror dt-dict.js parseEntry so the pre-rendered seed matches JS output."""
+    meanings = []
+    for raw_meaning in raw.get("m") or []:
+        definitions = []
+        synonyms = []
+        seen: set[str] = set()
+        for row in raw_meaning.get("d") or []:
+            if not row or not row[0]:
+                continue
+            row_syns = row[1] if len(row) > 1 and isinstance(row[1], list) else []
+            item = {"definition": row[0], "synonyms": row_syns, "antonyms": []}
+            if len(row) > 2 and row[2]:
+                item["example"] = row[2]
+            definitions.append(item)
+            for syn in row_syns:
+                syn = str(syn).strip()
+                key = syn.lower()
+                if syn and key != word.lower() and key not in seen:
+                    seen.add(key)
+                    synonyms.append(syn)
+        if not definitions:
+            continue
+        meanings.append(
+            {
+                "partOfSpeech": raw_meaning.get("p") or "",
+                "definitions": definitions,
+                "synonyms": synonyms,
+                "antonyms": [],
+            }
+        )
+    pronunciation = raw.get("p") or ""
+    return {
+        "word": word,
+        "phonetic": f"/{pronunciation}/" if pronunciation else "",
+        "audioUrl": "",
+        "source": SOURCE_LABEL,
+        "meanings": meanings,
+    }
+
+
 def is_suggestion_word(word: str) -> bool:
     word = word.lower()
     return 2 <= len(word) <= 30 and re.fullmatch(r"[a-z][a-z'-]*", word) is not None
@@ -241,6 +286,14 @@ def main() -> None:
 
     suggestion_payload = json.dumps(sorted(suggestions), separators=(",", ":"))
     (args.out / "suggest.json").write_text(suggestion_payload, encoding="utf-8")
+
+    seed_key = shard_key(SHOWCASE_WORD)
+    seed_raw = shards.get(seed_key, {}).get(SHOWCASE_WORD) if seed_key else None
+    if seed_raw is not None:
+        seed = {"word": SHOWCASE_WORD, "entry": client_entry(SHOWCASE_WORD, seed_raw)}
+        (args.out / "seed.json").write_text(
+            json.dumps(seed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
 
     word_count = sum(len(words) for words in shards.values())
     print(

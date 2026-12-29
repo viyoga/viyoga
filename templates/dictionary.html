@@ -2,7 +2,11 @@
 
 {% block title %}dictionary — {{ config.title }}{% endblock title %}
 
+{% block body_class %}content-page{% endblock body_class %}
+
 {% block content %}
+{% set seed_data = load_data(path="static/data/dict/seed.json") %}
+{% set seed = seed_data.entry %}
 <main>
 
 <div class="wrap wrap-wide">
@@ -22,341 +26,54 @@
     <div class="terminal-body" style="align-items:stretch;">
       <div class="prompt"><span>$</span> dict</div>
 
-      <form id="dict-form" class="dict-search">
-        <span class="dict-prompt">></span>
-        <input type="text" id="dict-input" class="dict-input" value="susurrus" autocomplete="off" autofocus>
-        <button type="submit" class="dict-submit">↵</button>
+      <form id="dict-form" class="dict-search" role="search">
+        <label class="dict-field" for="dict-input">
+          <span class="dict-prompt" aria-hidden="true">&gt;</span>
+          <input type="text" id="dict-input" class="dict-input" value="susurrus" placeholder="look up a word" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+        </label>
+        <button type="submit" class="dict-submit">look up <span class="dict-submit-key" aria-hidden="true">↵</span></button>
       </form>
 
-      <div id="dict-output" class="dict-output"></div>
+      <div id="dict-output" class="dict-output" data-state="result">
+        <div class="dict-result" data-word="{{ seed.word }}">
+          <div class="dict-word-row">
+            <span class="dict-word">{{ seed.word }}</span>
+            {% if seed.phonetic %}<span class="dict-phonetic">{{ seed.phonetic }}</span>{% endif %}
+          </div>
+          {% for meaning in seed.meanings %}
+          <div class="dict-meaning">
+            <span class="dict-pos">{{ meaning.partOfSpeech }}</span>
+            {% for def in meaning.definitions %}
+            {% if loop.index <= 3 %}
+            <p class="dict-def">{{ def.definition }}</p>
+            {% if def.example %}<p class="dict-example">“{{ def.example }}”</p>{% endif %}
+            {% endif %}
+            {% endfor %}
+            {% if meaning.synonyms %}
+            <div class="dict-syns"><span class="dict-syn-lbl">SYN:</span>
+              {% for syn in meaning.synonyms %}{% if loop.index <= 6 %}<button type="button" class="dict-syn-tag" data-word="{{ syn }}">{{ syn }}</button>{% endif %}{% endfor %}
+            </div>
+            {% endif %}
+            {% if meaning.antonyms %}
+            <div class="dict-syns"><span class="dict-syn-lbl">ANT:</span>
+              {% for ant in meaning.antonyms %}{% if loop.index <= 6 %}<span class="dict-ant-tag">{{ ant }}</span>{% endif %}{% endfor %}
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+          {% if seed.source %}<div class="dict-source-badge">({{ seed.source }})</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="dict-credit">
+        engine —
+        <a href="https://codeberg.org/zacoons/dt" target="_blank" rel="noopener noreferrer">dt</a>
+        · wordnet 2026
+      </div>
     </div>
   </div>
 </div>
 
 </main>
-
-<script src="/js/dt-dict.js"></script>
-<script>
-(function() {
-  var FETCH_TIMEOUT_MS = 8000;
-  var MAX_DEFS_PER_POS = 3;
-
-  var form = document.getElementById('dict-form');
-  var input = document.getElementById('dict-input');
-  var submitBtn = form.querySelector('.dict-submit');
-  var output = document.getElementById('dict-output');
-
-  // Tracks the request currently allowed to write to the DOM. Any older,
-  // superseded request checks against this before rendering.
-  var requestSeq = 0;
-
-  var jabs = [
-    'nice try. did you mean to spell that correctly?',
-    'that\'s not a word. try again, genius.',
-    'spell check is free, you know.',
-    'did you hit the keyboard with your face?',
-    'not in the dictionary. shocking.',
-    'maybe try English next time.',
-    'i looked it up. it doesn\'t exist. just like— nevermind.',
-    'you call that a word?',
-    'are you sure you know how to read?',
-    'that word is as real as your plans.',
-    'congratulations. you invented a word nobody uses.',
-    'error 404: word not found. skill issue.',
-    'did you have a stroke while typing?',
-    'the dictionary said "lol no".',
-    'that\'s not a word. try harder.',
-    'are you typing with your elbows?',
-    'even autocorrect gave up on that one.',
-    'i googled it. nothing. embarrassing.',
-  ];
-  var kaomoji = [
-    '(◍•ᴗ•◍)♡ ✧*。', '(つ◉益◉)つ', '(╯°□°）╯︵ ┻━┻',
-    '(⊙_⊙)', '(¬_¬)', '(￣ヘ￣)', 'ಠ_ಠ', '(；一_一)',
-    '(▀̿̿Ĺ̯̿̿▀̿ ̿)', '( ͡° ͜ʖ ͡°)', '(ʘ‿ʘ)', 'ʕ•ᴥ•ʔ',
-    '(ノಠ益ಠ)ノ', '︵ヽ(`Д´)ﾉ︵', '┐(\'～`;)┌',
-    '(◔_◔)', '(-_-;)', '(＃￣ω￣)', '＜（－︿－）＞',
-    '(◕‿◕)', '(ᗒᗨᗕ)', 'ヽ(´ー｀)ノ', '＼(◎o◎)／',
-    '(＾▽＾)', 'ᕙ(▀̿̿Ĺ̯̿̿▀̿ ̿)ᕗ', '┬─┬ノ( º _ ºノ)',
-    '(ಥ_ಥ)', '(◞‸◟)', '〳◔Ĺ̯◔〵', '(;´Д`)',
-    '(´-ω-`)', '〜(꒪꒳꒪)〜', '(˘̩̩̩̩̩̩̩̩˘)', '(个_个)',
-    'ヽ(￣д￣;)ノ', '(￣□￣;)', '∑(O_O;)', '(╯▽╰)',
-  ];
-
-  function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g, function(c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  function setLoading(isLoading, keepInputActive) {
-    if (!keepInputActive) {
-      input.disabled = isLoading;
-    }
-    submitBtn.disabled = isLoading;
-  }
-
-  var dictCache = {};
-  try {
-    var saved = sessionStorage.getItem('viyoga_dt_cache');
-    if (saved) dictCache = JSON.parse(saved);
-  } catch (e) {}
-
-  function saveCache(word, entry) {
-    try {
-      dictCache[word] = entry;
-      var keys = Object.keys(dictCache);
-      if (keys.length > 80) delete dictCache[keys[0]];
-      sessionStorage.setItem('viyoga_dt_cache', JSON.stringify(dictCache));
-    } catch (e) {}
-  }
-
-  function renderSkeleton(word) {
-    return '<div class="dict-result dict-skeleton-result" aria-busy="true" aria-label="Loading definition">'
-      + '<div class="skeleton-line skeleton-title"></div>'
-      + '<div class="skeleton-line skeleton-subtitle"></div>'
-      + '<div class="skeleton-block"></div>'
-      + '<div class="skeleton-line skeleton-text"></div>'
-      + '<div class="skeleton-line skeleton-text-short"></div>'
-      + '</div>';
-  }
-
-  function bindRetry() {
-    var btn = output.querySelector('.dict-retry');
-    if (btn) {
-      btn.addEventListener('click', function() {
-        output.innerHTML = '';
-        input.value = '';
-        input.focus();
-      });
-    }
-  }
-
-  // case-insensitive lookup: check cache, then dt's WordNet shards
-  function lookup(word) {
-    var key = word.trim().toLowerCase().replace(/\s+/g, ' ');
-    if (dictCache[key]) {
-      return Promise.resolve(dictCache[key]);
-    }
-
-    return DTDict.lookup(word).then(function(entry) {
-      saveCache(key, entry);
-      return entry;
-    });
-  }
-
-  function renderNotFoundWithSuggestions(word) {
-    DTDict.suggest(word).then(function(fuzzy) {
-      if (fuzzy && fuzzy.autoMatch) {
-        output.innerHTML = '<p class="dict-status"><span class="live-dot"></span> did you mean “'
-          + escapeHTML(fuzzy.autoMatch) + '”? looking that up…</p>';
-        doLookup(fuzzy.autoMatch, output.innerHTML);
-        return;
-      }
-      if (fuzzy && fuzzy.alternatives && fuzzy.alternatives.length) {
-        var html = '<div class="dict-mock">'
-          + '<p class="dict-jab">not found. did you mean:</p>'
-          + '<p class="dict-chips">';
-        for (var i = 0; i < fuzzy.alternatives.length; i++) {
-          html += '<button type="button" class="dict-chip" data-word="'
-            + escapeHTML(fuzzy.alternatives[i]) + '">' + escapeHTML(fuzzy.alternatives[i]) + '</button>';
-        }
-        html += '</p><button class="dict-retry">try again ↵</button></div>';
-        output.innerHTML = html;
-        var chips = output.querySelectorAll('.dict-chip');
-        for (var c = 0; c < chips.length; c++) {
-          chips[c].addEventListener('click', function() {
-            doLookup(this.getAttribute('data-word'), false);
-          });
-        }
-        bindRetry();
-        return;
-      }
-      renderNotFound();
-    }).catch(renderNotFound);
-  }
-
-  function renderNotFound() {
-    var jab = jabs[Math.floor(Math.random() * jabs.length)];
-    var kao = kaomoji[Math.floor(Math.random() * kaomoji.length)];
-    output.innerHTML = '<div class="dict-mock">'
-      + '<p class="dict-jab">' + escapeHTML(jab) + '</p>'
-      + '<p class="dict-kao">' + escapeHTML(kao) + '</p>'
-      + '<button class="dict-retry">try again ↵</button>'
-      + '</div>';
-    bindRetry();
-  }
-
-  function renderServerError() {
-    output.innerHTML = '<div class="dict-mock">'
-      + '<p class="dict-jab">dictionary\'s not answering right now. not your fault.</p>'
-      + '<p class="dict-kao">(￣ヘ￣)</p>'
-      + '<button class="dict-retry">try again ↵</button>'
-      + '</div>';
-    bindRetry();
-  }
-
-  function renderTimeoutError() {
-    output.innerHTML = '<div class="dict-mock">'
-      + '<p class="dict-jab">that took too long. try again?</p>'
-      + '<p class="dict-kao">(-_-;)</p>'
-      + '<button class="dict-retry">try again ↵</button>'
-      + '</div>';
-    bindRetry();
-  }
-
-  function renderResult(entry) {
-    var html = '<div class="dict-result">';
-    html += '<div class="dict-word-row">';
-    html += '<span class="dict-word">' + escapeHTML(entry.word) + '</span>';
-    if (entry.phonetic) html += '<span class="dict-phonetic">' + escapeHTML(entry.phonetic) + '</span>';
-    html += '</div>';
-
-    for (var m = 0; m < entry.meanings.length; m++) {
-      var meaning = entry.meanings[m];
-      html += '<div class="dict-meaning">';
-      html += '<span class="dict-pos">' + escapeHTML(meaning.partOfSpeech || '') + '</span>';
-
-      var defs = meaning.definitions || [];
-      for (var d = 0; d < Math.min(defs.length, MAX_DEFS_PER_POS); d++) {
-        var def = defs[d];
-        html += '<p class="dict-def">' + escapeHTML(def.definition) + '</p>';
-        if (def.example) {
-          html += '<p class="dict-example">“' + escapeHTML(def.example) + '”</p>';
-        }
-        if (def.translation) {
-          html += '<p class="dict-example dict-trans">→ ' + escapeHTML(def.translation) + '</p>';
-        }
-      }
-
-      if (meaning.synonyms && meaning.synonyms.length) {
-        html += '<div class="dict-syns"><span class="dict-syn-lbl">SYN:</span> ';
-        for (var s = 0; s < Math.min(6, meaning.synonyms.length); s++) {
-          html += '<span class="dict-syn-tag">' + escapeHTML(meaning.synonyms[s]) + '</span> ';
-        }
-        html += '</div>';
-      }
-
-      if (meaning.antonyms && meaning.antonyms.length) {
-        html += '<div class="dict-syns"><span class="dict-syn-lbl">ANT:</span> ';
-        for (var a = 0; a < Math.min(6, meaning.antonyms.length); a++) {
-          html += '<span class="dict-ant-tag">' + escapeHTML(meaning.antonyms[a]) + '</span> ';
-        }
-        html += '</div>';
-      }
-
-      html += '</div>';
-    }
-
-    if (entry.source) {
-      html += '<div class="dict-source-badge">(' + escapeHTML(entry.source) + ')</div>';
-    }
-
-    html += '</div>';
-    output.innerHTML = html;
-
-    attachAudioButton(entry.word);
-  }
-
-  function attachAudioButton(word) {
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'dict-audio';
-    btn.setAttribute('aria-label', 'play pronunciation');
-    btn.innerHTML = '&#9658;';
-
-    var busy = false;
-    btn.addEventListener('click', function() {
-      if (busy) return;
-      busy = true;
-      btn.innerHTML = '…';
-
-      function done() {
-        btn.innerHTML = '&#9658;';
-        busy = false;
-      }
-
-      try {
-        window.speechSynthesis.cancel();
-        var utter = new SpeechSynthesisUtterance(word);
-        utter.lang = 'en-US';
-        utter.onend = done;
-        utter.onerror = done;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        done();
-      }
-    });
-
-    var row = output.querySelector('.dict-word-row');
-    if (row) row.appendChild(btn);
-  }
-
-  function doLookup(word, statusOverride, isAuto) {
-    setLoading(true, isAuto);
-    output.innerHTML = statusOverride || renderSkeleton(word);
-
-    var seq = ++requestSeq;
-    var finished = false;
-    var timeoutId = setTimeout(function() {
-      if (finished || seq !== requestSeq) return;
-      finished = true;
-      renderTimeoutError();
-      setLoading(false, false);
-    }, FETCH_TIMEOUT_MS);
-
-    lookup(word)
-      .then(function(entry) {
-        if (finished || seq !== requestSeq) return;
-        finished = true;
-        clearTimeout(timeoutId);
-        renderResult(entry);
-      })
-      .catch(function(err) {
-        if (finished || seq !== requestSeq) return;
-        finished = true;
-        clearTimeout(timeoutId);
-        if (err && err.notFound) {
-          renderNotFoundWithSuggestions(word);
-        } else {
-          renderServerError();
-        }
-      })
-      .then(function() {
-        if (seq === requestSeq) setLoading(false, false);
-      });
-  }
-
-  var debounceTimer = null;
-  input.addEventListener('input', function() {
-    clearTimeout(debounceTimer);
-    var word = input.value.trim();
-    if (!word) {
-      requestSeq++;
-      setLoading(false, false);
-      output.innerHTML = '';
-      return;
-    }
-    if (word.length >= 2) {
-      debounceTimer = setTimeout(function() {
-        doLookup(word, null, true);
-      }, 350);
-    }
-  });
-
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    clearTimeout(debounceTimer);
-    var word = input.value.trim();
-    if (!word) return;
-    doLookup(word);
-  });
-
-  // Pre-loaded showcase: "susurrus" is already typed; show its entry at once.
-  input.value = 'susurrus';
-  doLookup('susurrus');
-})();
-</script>
+<script type="application/json" id="dict-seed">{{ seed_data | json_encode | replace(from="<", to="\\u003c") | safe }}</script>
 {% endblock content %}
