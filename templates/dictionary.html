@@ -24,7 +24,7 @@
 
       <form id="dict-form" class="dict-search">
         <span class="dict-prompt">></span>
-        <input type="text" id="dict-input" class="dict-input" value="apricity" autocomplete="off" autofocus>
+        <input type="text" id="dict-input" class="dict-input" value="susurrus" autocomplete="off" autofocus>
         <button type="submit" class="dict-submit">↵</button>
       </form>
 
@@ -35,11 +35,10 @@
 
 </main>
 
-<script src="/js/dict-engine.js"></script>
+<script src="/js/dt-dict.js"></script>
 <script>
 (function() {
   var FETCH_TIMEOUT_MS = 8000;
-  var WORDLIST_URL = '/js/dict-wordlist.js';
   var MAX_DEFS_PER_POS = 3;
 
   var form = document.getElementById('dict-form');
@@ -49,8 +48,7 @@
 
   // Tracks the request currently allowed to write to the DOM. Any older,
   // superseded request checks against this before rendering.
-  var currentController = null;
-  var wordlistLoaded = false;
+  var requestSeq = 0;
 
   var jabs = [
     'nice try. did you mean to spell that correctly?',
@@ -100,7 +98,7 @@
 
   var dictCache = {};
   try {
-    var saved = sessionStorage.getItem('viyoga_dict_cache');
+    var saved = sessionStorage.getItem('viyoga_dt_cache');
     if (saved) dictCache = JSON.parse(saved);
   } catch (e) {}
 
@@ -109,7 +107,7 @@
       dictCache[word] = entry;
       var keys = Object.keys(dictCache);
       if (keys.length > 80) delete dictCache[keys[0]];
-      sessionStorage.setItem('viyoga_dict_cache', JSON.stringify(dictCache));
+      sessionStorage.setItem('viyoga_dt_cache', JSON.stringify(dictCache));
     } catch (e) {}
   }
 
@@ -134,60 +132,21 @@
     }
   }
 
-  function currentLang() {
-    return DictEngine.defaultLanguage();
-  }
-
-  function fetchExtract(word, controller) {
-    var url = DictEngine.lookupUrl(word, currentLang());
-    if (!url) return Promise.reject(new Error('empty query'));
-    return fetch(url, { signal: controller.signal })
-      .then(function(r) {
-        if (!r.ok) throw new Error('server error: ' + r.status);
-        return r.text();
-      });
-  }
-
-  // case-insensitive lookup: check cache, then multi-tier hybrid engine
-  function lookup(word, controller) {
-    var key = word.trim().toLowerCase();
+  // case-insensitive lookup: check cache, then dt's WordNet shards
+  function lookup(word) {
+    var key = word.trim().toLowerCase().replace(/\s+/g, ' ');
     if (dictCache[key]) {
       return Promise.resolve(dictCache[key]);
     }
 
-    return DictEngine.lookup(word, currentLang()).then(function(res) {
-      if (res && res.ok && res.entry) {
-        saveCache(key, res.entry);
-        return res.entry;
-      }
-      var nf = new Error(res && res.error ? res.error : 'no entry for "' + word + '"');
-      nf.notFound = true;
-      throw nf;
-    });
-  }
-
-  function loadWordlist() {
-    if (wordlistLoaded) return Promise.resolve();
-    if (typeof ENGLISH_WORDLIST !== 'undefined') {
-      DictEngine.setWordlist(ENGLISH_WORDLIST);
-      wordlistLoaded = true;
-      return Promise.resolve();
-    }
-    return new Promise(function(resolve, reject) {
-      var s = document.createElement('script');
-      s.src = WORDLIST_URL;
-      s.onload = function() {
-        DictEngine.setWordlist(typeof ENGLISH_WORDLIST !== 'undefined' ? ENGLISH_WORDLIST : []);
-        wordlistLoaded = true;
-        resolve();
-      };
-      s.onerror = function() { reject(new Error('wordlist failed to load')); };
-      document.head.appendChild(s);
+    return DTDict.lookup(word).then(function(entry) {
+      saveCache(key, entry);
+      return entry;
     });
   }
 
   function renderNotFoundWithSuggestions(word) {
-    DictEngine.suggest(word).then(function(fuzzy) {
+    DTDict.suggest(word).then(function(fuzzy) {
       if (fuzzy && fuzzy.autoMatch) {
         output.innerHTML = '<p class="dict-status"><span class="live-dot"></span> did you mean “'
           + escapeHTML(fuzzy.autoMatch) + '”? looking that up…</p>';
@@ -296,10 +255,12 @@
     html += '</div>';
     output.innerHTML = html;
 
-    attachAudioButton(entry.word, entry.audioUrl);
+    attachAudioButton(entry.word);
   }
 
-  function attachAudioButton(word, audioUrl) {
+  function attachAudioButton(word) {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'dict-audio';
@@ -317,30 +278,15 @@
         busy = false;
       }
 
-      function fallbackAudio() {
-        var gs = 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/'
-          + encodeURIComponent(word.toLowerCase()) + '--_us_1.mp3';
-        var ga = new Audio(gs);
-        ga.play().then(done).catch(function() {
-          fetch('https://api.tts.ai/v1/tts/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model: 'kokoro', text: word, voice: 'af_bella', format: 'mp3' })
-          })
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-              if (data && data.result_url) return new Audio(data.result_url).play();
-            })
-            .catch(function() {})
-            .then(done);
-        });
-      }
-
-      if (audioUrl) {
-        var a = new Audio(audioUrl);
-        a.play().then(done).catch(fallbackAudio);
-      } else {
-        fallbackAudio();
+      try {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(word);
+        utter.lang = 'en-US';
+        utter.onend = done;
+        utter.onerror = done;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        done();
       }
     });
 
@@ -352,33 +298,34 @@
     setLoading(true, isAuto);
     output.innerHTML = statusOverride || renderSkeleton(word);
 
-    if (currentController) currentController.abort();
-    var controller = new AbortController();
-    currentController = controller;
-    var timeoutId = setTimeout(function() { controller.abort(); }, FETCH_TIMEOUT_MS);
+    var seq = ++requestSeq;
+    var finished = false;
+    var timeoutId = setTimeout(function() {
+      if (finished || seq !== requestSeq) return;
+      finished = true;
+      renderTimeoutError();
+      setLoading(false, false);
+    }, FETCH_TIMEOUT_MS);
 
-    lookup(word, controller)
+    lookup(word)
       .then(function(entry) {
+        if (finished || seq !== requestSeq) return;
+        finished = true;
         clearTimeout(timeoutId);
         renderResult(entry);
       })
       .catch(function(err) {
+        if (finished || seq !== requestSeq) return;
+        finished = true;
         clearTimeout(timeoutId);
-        // A newer submit already took over — let it own the output.
-        if (controller !== currentController) return;
-
-        if (err && err.name === 'AbortError') {
-          renderTimeoutError();
-        } else if (err && err.notFound) {
-          loadWordlist()
-            .then(function() { renderNotFoundWithSuggestions(word); })
-            .catch(renderNotFound);
+        if (err && err.notFound) {
+          renderNotFoundWithSuggestions(word);
         } else {
           renderServerError();
         }
       })
       .then(function() {
-        if (controller === currentController) setLoading(false, false);
+        if (seq === requestSeq) setLoading(false, false);
       });
   }
 
@@ -387,7 +334,8 @@
     clearTimeout(debounceTimer);
     var word = input.value.trim();
     if (!word) {
-      if (currentController) currentController.abort();
+      requestSeq++;
+      setLoading(false, false);
       output.innerHTML = '';
       return;
     }
@@ -406,9 +354,9 @@
     doLookup(word);
   });
 
-  // Pre-loaded showcase: "apricity" is already typed; show its entry at once.
-  input.value = 'apricity';
-  doLookup('apricity');
+  // Pre-loaded showcase: "susurrus" is already typed; show its entry at once.
+  input.value = 'susurrus';
+  doLookup('susurrus');
 })();
 </script>
 {% endblock content %}
