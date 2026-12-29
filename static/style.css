@@ -4131,37 +4131,124 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 }
 .walldiff-stage .walldiff-canvas[hidden] { display: none; }
 
-/* per-tile controls (remove × top-right, fullscreen ⤢ bottom-right):
-   revealed only while their own image tile is hovered (or keyboard-focused);
-   touch devices get a visible fallback since hover does not exist there. */
+/* per-tile controls (remove × top-right, fullscreen ⤢ bottom-right) and the
+   fullscreen close ×: same glass chip as every site button — --glass-bg fill,
+   12px blur, square corners, bevels, centred ::before hover spotlight and
+   ::after bottom filament flare. Tile controls stay revealed only while their
+   own image tile is hovered (or keyboard-focused); touch devices get a visible
+   fallback since hover does not exist there. */
 .walldiff-remove,
-.walldiff-expand {
-  position: absolute; z-index: 3;
-  width: 28px; height: 28px; padding: 0;
+.walldiff-expand,
+.walldiff-lightbox-close {
   display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 0; cursor: pointer;
+  padding: 0; cursor: pointer;
+  border-radius: 0; overflow: hidden;
   color: var(--fg);
-  background: color-mix(in srgb, var(--bg-panel) 74%, transparent);
-  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-hi);
-  -webkit-backdrop-filter: blur(10px) saturate(var(--sat, 155%));
-          backdrop-filter: blur(10px) saturate(var(--sat, 155%));
-  opacity: 0; transform: scale(0.86);
-  pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.16s ease,
-    border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  background: var(--glass-bg);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: var(--glass-shadow), var(--glass-bevel-top), var(--glass-bevel-bottom);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+          backdrop-filter: blur(var(--glass-blur)) saturate(var(--sat, 155%));
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease, background 0.2s ease,
+              box-shadow 0.2s ease, color 0.15s ease;
 }
-.walldiff-remove { top: 8px; right: 8px; }
-.walldiff-expand { bottom: 8px; right: 8px; }
 .walldiff-remove svg,
-.walldiff-expand svg {
-  width: 13px; height: 13px; display: block; pointer-events: none;
+.walldiff-expand svg,
+.walldiff-lightbox-close svg {
+  position: relative; z-index: 1;
+  display: block; pointer-events: none;
 }
+.walldiff-remove svg,
+.walldiff-expand svg { width: 13px; height: 13px; }
+.walldiff-lightbox-close svg { width: 14px; height: 14px; }
 .walldiff-remove svg path,
-.walldiff-expand svg path {
+.walldiff-expand svg path,
+.walldiff-lightbox-close svg path {
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
 }
 .walldiff-expand svg path { stroke-linejoin: round; }
+/* Chips UNIFIED 1:1 hover — pinned centre spotlight + centred filament */
+.walldiff-remove::before,
+.walldiff-expand::before,
+.walldiff-lightbox-close::before {
+  content: ""; display: block; position: absolute;
+  inset: 0; width: auto; height: auto;
+  border: none; box-shadow: none; padding: 0; margin: 0;
+  transform: none; animation: none;
+  background: radial-gradient(130px circle at 50% 50%, color-mix(in srgb, var(--fg) 26%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none; z-index: 0;
+}
+.walldiff-remove::after,
+.walldiff-expand::after,
+.walldiff-lightbox-close::after {
+  content: ""; display: block; position: absolute;
+  top: auto; bottom: 0; left: 50%; right: auto;
+  width: 68%; height: 1px; padding: 0; margin: 0;
+  border: none; box-shadow: none; animation: none;
+  transform-origin: 50% 50%;
+  transform: translateX(-50%) scaleX(0.55);
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 10%,
+    color-mix(in srgb, var(--accent) 28%, transparent) 20%,
+    color-mix(in srgb, var(--accent-bright) 55%, transparent) 30%,
+    color-mix(in srgb, var(--accent-bright) 82%, transparent) 40%,
+    var(--accent-bright) 50%,
+    color-mix(in srgb, var(--accent-bright) 82%, transparent) 60%,
+    color-mix(in srgb, var(--accent-bright) 55%, transparent) 70%,
+    color-mix(in srgb, var(--accent) 28%, transparent) 80%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 90%,
+    transparent 100%);
+  opacity: 0.55;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none; z-index: 2;
+}
+.walldiff-remove:hover,
+.walldiff-expand:hover,
+.walldiff-lightbox-close:hover,
+.walldiff-remove:focus-visible,
+.walldiff-expand:focus-visible,
+.walldiff-lightbox-close:focus-visible {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 35%, color-mix(in srgb, var(--bg-panel) 52%, transparent) 100%),
+              color-mix(in srgb, var(--bg-panel) 74%, transparent);
+  border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 22%, transparent), var(--glass-shadow-hover);
+}
+.walldiff-remove:hover::before,
+.walldiff-expand:hover::before,
+.walldiff-lightbox-close:hover::before,
+.walldiff-remove:focus-visible::before,
+.walldiff-expand:focus-visible::before,
+.walldiff-lightbox-close:focus-visible::before { opacity: 1; }
+.walldiff-remove:hover::after,
+.walldiff-expand:hover::after,
+.walldiff-lightbox-close:hover::after,
+.walldiff-remove:focus-visible::after,
+.walldiff-expand:focus-visible::after,
+.walldiff-lightbox-close:focus-visible::after {
+  transform: translateX(-50%) scaleX(1); opacity: 1;
+}
+.walldiff-remove:focus-visible,
+.walldiff-expand:focus-visible,
+.walldiff-lightbox-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.walldiff-remove,
+.walldiff-expand {
+  position: absolute; z-index: 3;
+  width: 28px; height: 28px;
+  opacity: 0; transform: scale(0.86);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease, background 0.2s ease,
+              box-shadow 0.2s ease, color 0.15s ease;
+}
+.walldiff-remove { top: 8px; right: 8px; }
+.walldiff-expand { bottom: 8px; right: 8px; }
 .walldiff-tile:hover > .walldiff-remove,
 .walldiff-tile:hover > .walldiff-expand,
 .walldiff-tile:focus-within > .walldiff-remove,
@@ -4170,23 +4257,11 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 .walldiff-expand:focus-visible {
   opacity: 1; transform: scale(1); pointer-events: auto;
 }
-.walldiff-remove:hover,
-.walldiff-expand:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
-}
-.walldiff-remove:active,
-.walldiff-expand:active { transform: scale(0.92); }
-.walldiff-remove:focus-visible,
-.walldiff-expand:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.walldiff-tile > .walldiff-remove:active,
+.walldiff-tile > .walldiff-expand:active { transform: scale(0.94); }
 @media (hover: none), (pointer: coarse) {
   .walldiff-remove,
   .walldiff-expand { opacity: 0.92; transform: none; pointer-events: auto; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .walldiff-remove,
-  .walldiff-expand { transition: none; }
 }
 
 /* fullscreen preview: the image is fitted to 95% of the viewport */
@@ -4211,36 +4286,19 @@ html.walldiff-lightbox-open { overflow: hidden; }
 }
 .walldiff-lightbox-close {
   position: fixed; top: 12px; right: 12px; z-index: 1;
-  width: 34px; height: 34px; padding: 0;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 0; cursor: pointer;
-  color: var(--fg);
-  background: color-mix(in srgb, var(--bg-panel) 74%, transparent);
-  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-hi);
-  -webkit-backdrop-filter: blur(10px) saturate(var(--sat, 155%));
-          backdrop-filter: blur(10px) saturate(var(--sat, 155%));
-  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  width: 34px; height: 34px;
 }
-.walldiff-lightbox-close svg {
-  width: 14px; height: 14px; display: block; pointer-events: none;
-}
-.walldiff-lightbox-close svg path {
-  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
-}
-.walldiff-lightbox-close:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
-}
-.walldiff-lightbox-close:active { transform: scale(0.92); }
-.walldiff-lightbox-close:focus-visible {
-  outline: 2px solid var(--focus-ring); outline-offset: 2px;
-}
+.walldiff-lightbox-close:hover,
+.walldiff-lightbox-close:focus-visible { transform: translateY(-1.5px); }
+.walldiff-lightbox-close:active { transform: scale(0.94); }
 @keyframes walldiff-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .walldiff-lightbox { animation: none; }
-  .walldiff-lightbox-close { transition: none; }
+  .walldiff-remove, .walldiff-expand, .walldiff-lightbox-close,
+  .walldiff-remove::before, .walldiff-expand::before, .walldiff-lightbox-close::before,
+  .walldiff-remove::after, .walldiff-expand::after, .walldiff-lightbox-close::after {
+    transition: none;
+  }
 }
 
 /* decorative empty state shown when every wallpaper has been removed */
