@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 32
 +++
+
 Astrange period began for Raskolnikov: it was as though a fog had fallen upon him and wrapped him in a dreary solitude from which there was no escape. Recalling that period long after, he believed that his mind had been clouded at times, and that it had continued so, with intervals, till the final catastrophe. He was convinced that he had been mistaken about many things at that time, for instance as to the date of certain events.
 
 Anyway, when he tried later on to piece his recollections together, he learnt a great deal about himself from what other people told him. He had mixed up incidents and had explained events as due to circumstances which existed only in his imagination. At times he was a prey to agonies of morbid uneasiness, amounting sometimes to panic.
@@ -14,17 +15,18 @@ How glad he would have been to be free from some cares, the neglect of which wou
 
 But although this new fact caused him extreme uneasiness, Raskolnikov was in no hurry for an explanation of it. At times, finding himself in a solitary and remote part of the town, in some wretched eating-house, sitting alone lost in thought, hardly knowing how he had come there, he suddenly thought of Svidrigaïlov. He recognised suddenly, clearly, and with dismay that he ought at once to come to an understanding with that man and to make what terms he could.
 
-Walking outside the city gates one day, he positively fancied that they had fixed a meeting there, that he was waiting for Svidrigaïlov. Another time he woke up before daybreak lying on the ground under some bushes and could not at first understand how he had come there. But during the two or three days after Katerina Ivanovna’s death, he had two or three times met Svidrigaïlov at
-Sonia’s lodging, where he had gone aimlessly for a moment.
+Walking outside the city gates one day, he positively fancied that they had fixed a meeting there, that he was waiting for Svidrigaïlov. Another time he woke up before daybreak lying on the ground under some bushes and could not at first understand how he had come there. But during the two or three days after Katerina Ivanovna’s death, he had two or three times met Svidrigaïlov at Sonia’s lodging, where he had gone aimlessly for a moment.
 
 They exchanged a few words and made no reference to the vital subject, as though they were tacitly agreed not to speak of it for a time. Katerina Ivanovna’s body was still lying in the coffin, Svidrigaïlov was busy making arrangements for the funeral. Sonia too was very busy.
 
 At their last meeting Svidrigaïlov informed Raskolnikov that he had made an arrangement, and a very satisfactory one, for Katerina Ivanovna’s children; that he had, through certain connections, succeeded in getting hold of certain personages by whose help the three orphans could be at once placed in very suitable institutions; that the money he had settled on them had been of great assistance, as it is much easier to place orphans with some property than destitute ones. He said something too about Sonia and promised to come himself in a day or two to see Raskolnikov, mentioning that ‘he would like to consult with him, that there were things they must talk over….’
+
 This conversation took place in the passage on the stairs. Svidrigaïlov looked intently at Raskolnikov and suddenly, after a brief pause, dropping his voice, asked: ‘But how is it, Rodion Romanovitch; you don’t seem yourself?
 
 You look and you listen, but you don’t seem to understand. Cheer up! We’ll talk things over; I am only sorry, I’ve so much to do of my own business and other people’s.
 
 Ah, Rodion Romanovitch,’ he added suddenly, ‘what all men need is fresh air, fresh air … more than anything!’
+
 He moved to one side to make way for the priest and server, who were coming up the stairs. They had come for the requiem service. By Svidrigaïlov’s orders it was sung twice a day punctually.
 
 Svidrigaïlov went his way. Raskolnikov stood still a moment, thought, and followed the priest into Sonia’s room. He stood at the door.
@@ -47,11 +49,9 @@ One day at dusk he sat for an hour listening to songs in a tavern and he remembe
 
 Yet he felt at once that that was not the only cause of his uneasiness; there was something requiring immediate decision, but it was something he could not clearly understand or put into words. It was a hopeless tangle. ‘No, better the struggle again!
 
-Better
-Porfiry again … or Svidrigaïlov…. Better some challenge again … some attack. Yes, yes!’ he thought.
+Better Porfiry again … or Svidrigaïlov…. Better some challenge again … some attack. Yes, yes!’ he thought.
 
-He went out of the tavern and rushed away almost at a run. The thought of
-Dounia and his mother suddenly reduced him almost to a panic. That night he woke up before morning among some bushes in Krestovsky Island, trembling all over with fever; he walked home, and it was early morning when he arrived.
+He went out of the tavern and rushed away almost at a run. The thought of Dounia and his mother suddenly reduced him almost to a panic. That night he woke up before morning among some bushes in Krestovsky Island, trembling all over with fever; he walked home, and it was early morning when he arrived.
 
 After some hours’ sleep the fever left him, but he woke up late, two o’clock in the afternoon. He remembered that Katerina Ivanovna’s funeral had been fixed for that day, and was glad that he was not present at it. Nastasya brought him some food; he ate and drank with appetite, almost with greediness.
 
@@ -79,13 +79,14 @@ I looked round, I saw the coffin, the children crying, and Sofya Semyonovna tryi
 
 So that’s all nonsense and you haven’t got a girl; the most likely thing is that you are mad. But here you sit, guzzling boiled beef as though you’d not had a bite for three days. Though as far as that goes, madmen eat too, but though you have not said a word to me yet … you are not mad!
 
-That I’d swear! Above all, you are not mad! So you may go to hell, all of you, for there’s some mystery, some secret about it, and
-I don’t intend to worry my brains over your secrets.
+That I’d swear! Above all, you are not mad! So you may go to hell, all of you, for there’s some mystery, some secret about it, and I don’t intend to worry my brains over your secrets.
 
 So I’ve simply come to swear at you,’ he finished, getting up, ‘to relieve my mind. And I know what to do now.’ ‘What do you mean to do now?’ ‘What business is it of yours what I mean to do?’ ‘You are going in for a drinking bout.’ ‘How … how did you know?’ ‘Why, it’s pretty plain.’
+
 Razumihin paused for a minute. ‘You always have been a very rational person and you’ve never been mad, never,’ he observed suddenly with warmth.
 
 ‘You’re right: I shall drink. Good-bye!’
+
 And he moved to go out. ‘I was talking with my sister—the day before yesterday, I think it was—about you, Razumihin.’
 
 ‘About me! But … where can you have seen her the day before yesterday?’ Razumihin stopped short and even turned a little pale. One could see that his heart was throbbing slowly and violently.
@@ -101,6 +102,7 @@ But where do you mean to go? Of course, if it’s all a secret, never mind…. B
 Anyway you are a capital fellow, a capital fellow! …’ ‘That was just what I wanted to add, only you interrupted, that that was a very good decision of yours not to find out these secrets. Leave it to time, don’t worry about it.
 
 You’ll know it all in time when it must be. Yesterday a man said to me that what a man needs is fresh air, fresh air, fresh air. I mean to go to him directly to find out what he meant by that.’
+
 Razumihin stood lost in thought and excitement, making a silent conclusion.
 
 ‘He’s a political conspirator! He must be. And he’s on the eve of some desperate step, that’s certain.
@@ -112,6 +114,7 @@ It can only be that! And … and Dounia knows,’ he thought suddenly. ‘So Avd
 I began speaking of you, she begged me not to. Then … then she said that perhaps we should very soon have to part … then she began warmly thanking me for something; then she went to her room and locked herself in.’ ‘She got a letter?’ Raskolnikov asked thoughtfully. ‘Yes, and you didn’t know?
 
 hm …’
+
 They were both silent. ‘Good-bye, Rodion. There was a time, brother, when I….
 
 Never mind, good-bye. You see, there was a time…. Well, good-bye!
@@ -119,8 +122,8 @@ Never mind, good-bye. You see, there was a time…. Well, good-bye!
 I must be off too. I am not going to drink. There’s no need now….
 
 That’s all stuff!’
-He hurried out; but when he had almost closed the door behind him, he suddenly opened it again, and said, looking away: ‘Oh, by the way, do you remember that murder, you know
-Porfiry’s, that old woman? Do you know the murderer has been found, he has confessed and given the proofs. It’s one of those very workmen, the painter, only fancy!
+
+He hurried out; but when he had almost closed the door behind him, he suddenly opened it again, and said, looking away: ‘Oh, by the way, do you remember that murder, you know Porfiry’s, that old woman? Do you know the murderer has been found, he has confessed and given the proofs. It’s one of those very workmen, the painter, only fancy!
 
 Do you remember I defended them here? Would you believe it, all that scene of fighting and laughing with his companions on the stairs while the porter and the two witnesses were going up, he got up on purpose to disarm suspicion. The cunning, the presence of mind of the young dog!
 
@@ -137,6 +140,7 @@ Explained it himself?’ ‘Yes, yes; good-bye. I’ll tell you all about it ano
 … What need is there for me to drink now? You have made me drunk without wine. I am drunk, Rodya!
 
 Good-bye, I’m going. I’ll come again very soon.’
+
 He went out. ‘He’s a political conspirator, there’s not a doubt about it,’ Razumihin decided, as he slowly descended the stairs.
 
 ‘And he’s drawn his sister in; that’s quite, quite in keeping with Avdotya Romanovna’s character. There are interviews between them! … She hinted at it too … So many of her words….
@@ -147,12 +151,12 @@ And I was almost thinking … Good heavens, what I thought! Yes, I took leave of
 
 Pfoo! What a crude, nasty, vile idea on my part! Nikolay is a brick, for confessing….
 
-And how clear it all is now! His illness then, all his strange actions
-… before this, in the university, how morose he used to be, how gloomy…. But what’s the meaning now of that letter?
+And how clear it all is now! His illness then, all his strange actions … before this, in the university, how morose he used to be, how gloomy…. But what’s the meaning now of that letter?
 
 There’s something in that, too, perhaps. Whom was it from? I suspect …!
 
 No, I must find out!’
+
 He thought of Dounia, realising all he had heard and his heart throbbed, and he suddenly broke into a run. As soon as Razumihin went out, Raskolnikov got up, turned to the window, walked into one corner and then into another, as though forgetting the smallness of his room, and sat down again on the sofa. He felt, so to speak, renewed; again the struggle, so a means of escape had come.
 
 ‘Yes, a means of escape had come! It had been too stifling, too cramping, the burden had been too agonising. A lethargy had come upon him at times.
@@ -163,16 +167,15 @@ From the moment of the scene with Nikolay at Porfiry’s he had been suffocating
 
 ‘And so Porfiry himself had explained it to Razumihin, had explained it psychologically. He had begun bringing in his damned psychology again! Porfiry?
 
-But to think that
-Porfiry should for one moment believe that Nikolay was guilty, after what had passed between them before Nikolay’s appearance, after that tête-à-tête interview, which could have only one explanation? (During those days Raskolnikov had often recalled passages in that scene with Porfiry; he could not bear to let his mind rest on it.) Such words, such gestures had passed between them, they had exchanged such glances, things had been said in such a tone and had reached such a pass, that Nikolay, whom Porfiry had seen through at the first word, at the first gesture, could not have shaken his conviction. ‘And to think that even Razumihin had begun to suspect!
+But to think that Porfiry should for one moment believe that Nikolay was guilty, after what had passed between them before Nikolay’s appearance, after that tête-à-tête interview, which could have only one explanation? (During those days Raskolnikov had often recalled passages in that scene with Porfiry; he could not bear to let his mind rest on it.) Such words, such gestures had passed between them, they had exchanged such glances, things had been said in such a tone and had reached such a pass, that Nikolay, whom Porfiry had seen through at the first word, at the first gesture, could not have shaken his conviction. ‘And to think that even Razumihin had begun to suspect!
 
 The scene in the corridor under the lamp had produced its effect then. He had rushed to Porfiry…. But what had induced the latter to receive him like that?
 
 What had been his object in putting Razumihin off with Nikolay? He must have some plan; there was some design, but what was it? It was true that a long time had passed since that morning— too long a time—and no sight nor sound of Porfiry.
 
 Well, that was a bad sign….’
-Raskolnikov took his cap and went out of the room, still pondering. It was the first time for a long while that he had felt clear in his mind, at least. ‘I must settle Svidrigaïlov,’ he thought, ‘and as soon as possible; he, too, seems to be waiting for me to come to him of my own accord.’ And at that moment there was such a rush of hate in his weary heart that he might have killed either of those two—Porfiry or
-Svidrigaïlov.
+
+Raskolnikov took his cap and went out of the room, still pondering. It was the first time for a long while that he had felt clear in his mind, at least. ‘I must settle Svidrigaïlov,’ he thought, ‘and as soon as possible; he, too, seems to be waiting for me to come to him of my own accord.’ And at that moment there was such a rush of hate in his weary heart that he might have killed either of those two—Porfiry or Svidrigaïlov.
 
 At least he felt that he would be capable of doing it later, if not now. ‘We shall see, we shall see,’ he repeated to himself. But no sooner had he opened the door than he stumbled upon Porfiry himself in the passage.
 
@@ -186,7 +189,6 @@ He was simply startled, but was quickly, instantly, on his guard.
 
 Just let me have one cigarette.’ ‘Sit down, Porfiry Petrovitch, sit down.’ Raskolnikov gave his visitor a seat with so pleased and friendly an expression that he would have marvelled at himself, if he could have seen it. The last moment had come, the last drops had to be drained! So a man will sometimes go through half an hour of mortal terror with a brigand, yet when the knife is at his throat at last, he feels no fear.
 
-Raskolnikov seated himself directly facing Porfiry, and looked at him without flinching. Porfiry screwed up his eyes and began lighting a cigarette. ‘Speak, speak,’ seemed as though it would burst from
-Raskolnikov’s heart.
+Raskolnikov seated himself directly facing Porfiry, and looked at him without flinching. Porfiry screwed up his eyes and began lighting a cigarette. ‘Speak, speak,’ seemed as though it would burst from Raskolnikov’s heart.
 
 ‘Come, why don’t you speak?’

@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 21
 +++
+
 ‘C an this be still a dream?’v Raskolnikov thought once more. He looked carefully and suspiciously at the unexpected visitor. ‘Svidrigaïlov!
 
 What nonsense! It can’t be!’ he said at last aloud in bewilderment. His visitor did not seem at all surprised at this exclamation.
@@ -11,27 +12,31 @@ What nonsense! It can’t be!’ he said at last aloud in bewilderment. His visi
 ‘I’ve come to you for two reasons. In the first place, I wanted to make your personal acquaintance, as I have already heard a great deal about you that is interesting and flattering; secondly, I cherish the hope that you may not refuse to assist me in a matter directly concerning the welfare of your sister, Avdotya Romanovna. For without your support she might not let me come near her now, for she is prejudiced against me, but with your assistance I reckon on …’ ‘You reckon wrongly,’ interrupted Raskolnikov.
 
 ‘They only arrived yesterday, may I ask you?’
+
 Raskolnikov made no reply. ‘It was yesterday, I know. I only arrived myself the day before.
 
 Well, let me tell you this, Rodion Romanovitch, I don’t consider it necessary to justify myself, but kindly tell me what was there particularly criminal on my part in all this business, speaking without prejudice, with common sense?’
+
 Raskolnikov continued to look at him in silence. ‘That in my own house I persecuted a defenceless girl and ‘insulted her with my infamous proposals’—is that it? (I am anticipating you.) But you’ve only to assume that I, too, am a man et nihil humanum … in a word, that I am capable of being attracted and falling in love (which does not depend on our will), then everything can be explained in the most natural manner.
 
-The question is, am I a monster, or am I myself a victim? And what if I am a victim? In proposing to the object of my passion to elope with me to America or
-Switzerland, I may have cherished the deepest respect for her and may have thought that I was promoting our mutual happiness!
+The question is, am I a monster, or am I myself a victim? And what if I am a victim? In proposing to the object of my passion to elope with me to America or Switzerland, I may have cherished the deepest respect for her and may have thought that I was promoting our mutual happiness!
 
 Reason is the slave of passion, you know; why, probably, I was doing more harm to myself than anyone!’ ‘But that’s not the point,’ Raskolnikov interrupted with disgust. ‘It’s simply that whether you are right or wrong, we dislike you. We don’t want to have anything to do with you.
 
 We show you the door. Go out!’
+
 Svidrigaïlov broke into a sudden laugh. ‘But you’re … but there’s no getting round you,’ he said, laughing in the frankest way.
 
 ‘I hoped to get round you, but you took up the right line at once!’ ‘But you are trying to get round me still!’ ‘What of it? What of it?’ cried Svidrigaïlov, laughing openly. ‘But this is what the French call bonne guerre and the most innocent form of deception!
 
 … But still you have interrupted me; one way or another, I repeat again: there would never have been any unpleasantness except for what happened in the garden. Marfa Petrovna …’ ‘You have got rid of Marfa Petrovna, too, so they say?’
+
 Raskolnikov interrupted rudely. ‘Oh, you’ve heard that, too, then?
 
 You’d be sure to, though…. But as for your question, I really don’t know what to say, though my own conscience is quite at rest on that score. Don’t suppose that I am in any apprehension about it.
 
 All was regular and in order; the medical inquiry diagnosed apoplexy due to bathing immediately after a heavy dinner and a bottle of wine, and indeed it could have proved nothing else. But I’ll tell you what I have been thinking to myself of late, on my way here in the train, especially: didn’t I contribute to all that … calamity, morally, in a way, by irritation or something of the sort. But I came to the conclusion that that, too, was quite out of the question.’
+
 Raskolnikov laughed.
 
 ‘I wonder you trouble yourself about it!’ ‘But what are you laughing at? Only consider, I struck her just twice with a switch—there were no marks even … don’t regard me as a cynic, please; I am perfectly aware how atrocious it was of me and all that; but I know for certain, too, that Marfa Petrovna was very likely pleased at my, so to say, warmth. The story of your sister had been wrung out to the last drop; for the last three days Marfa Petrovna had been forced to sit at home; she had nothing to show herself with in the town.
@@ -41,10 +46,10 @@ Besides, she had bored them so with that letter (you heard about her reading the
 Not to speak of the fact that there are cases when women are very, very glad to be insulted in spite of all their show of indignation. There are instances of it with everyone; human beings in general, indeed, greatly love to be insulted, have you noticed that? But it’s particularly so with women.
 
 One might even say it’s their only amusement.’
+
 At one time Raskolnikov thought of getting up and walking out and so finishing the interview. But some curiosity and even a sort of prudence made him linger for a moment. ‘You are fond of fighting?’ he asked carelessly.
 
-‘No, not very,’ Svidrigaïlov answered, calmly. ‘And Marfa
-Petrovna and I scarcely ever fought. We lived very harmoniously, and she was always pleased with me.
+‘No, not very,’ Svidrigaïlov answered, calmly. ‘And Marfa Petrovna and I scarcely ever fought. We lived very harmoniously, and she was always pleased with me.
 
 I only used the whip twice in all our seven years (not counting a third occasion of a very ambiguous character). The first time, two months after our marriage, immediately after we arrived in the country, and the last time was that of which we are speaking. Did you suppose I was such a monster, such a reactionary, such a slave driver?
 
@@ -53,19 +58,19 @@ Ha, ha! By the way, do you remember, Rodion Romanovitch, how a few years ago, in
 It was in those days, that very year I believe, the ‘disgraceful action of the Age’ took place (you know, ‘The Egyptian Nights,’ that public reading, you remember? The dark eyes, you know! Ah, the golden days of our youth, where are they?).
 
 Well, as for the gentleman who thrashed the German, I feel no sympathy with him, because after all what need is there for sympathy? But I must say that there are sometimes such provoking ‘Germans’ that I don’t believe there is a progressive who could quite answer for himself. No one looked at the subject from that point of view then, but that’s the truly humane point of view, I assure you.’
+
 After saying this, Svidrigaïlov broke into a sudden laugh again.
 
 Raskolnikov saw clearly that this was a man with a firm purpose in his mind and able to keep it to himself. ‘I expect you’ve not talked to anyone for some days?’ he asked. ‘Scarcely anyone.
 
 I suppose you are wondering at my being such an adaptable man?’ ‘No, I am only wondering at your being too adaptable a man.’ ‘Because I am not offended at the rudeness of your questions? Is that it? But why take offence?
 
-As you asked, so I answered,’ he replied, with a surprising expression of simplicity. ‘You know, there’s hardly anything I take interest in,’ he went on, as it were dreamily, ‘especially now, I’ve nothing to do…. You are quite at liberty to imagine though that I am making up to you with a motive, particularly as I told you
-I want to see your sister about something.
+As you asked, so I answered,’ he replied, with a surprising expression of simplicity. ‘You know, there’s hardly anything I take interest in,’ he went on, as it were dreamily, ‘especially now, I’ve nothing to do…. You are quite at liberty to imagine though that I am making up to you with a motive, particularly as I told you I want to see your sister about something.
 
-But I’ll confess frankly, I am very much bored. The last three days especially, so I am delighted to see you…. Don’t be angry, Rodion
-Romanovitch, but you seem to be somehow awfully strange yourself.
+But I’ll confess frankly, I am very much bored. The last three days especially, so I am delighted to see you…. Don’t be angry, Rodion Romanovitch, but you seem to be somehow awfully strange yourself.
 
 Say what you like, there’s something wrong with you, and now, too … not this very minute, I mean, but now, generally…. Well, well, I won’t, I won’t, don’t scowl! I am not such a bear, you know, as you think.’
+
 Raskolnikov looked gloomily at him.
 
 ‘You are not a bear, perhaps, at all,’ he said. ‘I fancy indeed that you are a man of very good breeding, or at least know how on occasion to behave like one.’ ‘I am not particularly interested in anyone’s opinion,’ Svidrigaïlov answered, dryly and even with a shade of haughtiness, ‘and therefore why not be vulgar at times when vulgarity is such a convenient cloak for our climate … and especially if one has a natural propensity that way,’ he added, laughing again. ‘But I’ve heard you have many friends here.
@@ -92,8 +97,7 @@ It was scarcely the document restrained me. I didn’t want to go anywhere else.
 
 For no reason, but the sunrise, the bay of Naples, the sea—you look at them and it makes you sad. What’s most revolting is that one is really sad! No, it’s better at home.
 
-Here at least one blames others for everything and excuses oneself. I should have gone perhaps on an expedition to the
-North Pole, because j’ai le vin mauvais and hate drinking, and there’s nothing left but wine. I have tried it.
+Here at least one blames others for everything and excuses oneself. I should have gone perhaps on an expedition to the North Pole, because j’ai le vin mauvais and hate drinking, and there’s nothing left but wine. I have tried it.
 
 But, I say, I’ve been told Berg is going up in a great balloon next Sunday from the Yusupov Garden and will take up passengers at a fee. Is it true?’ ‘Why, would you go up?’ ‘I … No, oh, no,’ muttered Svidrigaïlov really seeming to be deep in thought. ‘What does he mean?
 
@@ -106,12 +110,12 @@ But do you know I managed the estate quite decently, they know me in the neighbo
 Perhaps. Really, perhaps I am. And, by the way, do you believe in ghosts?’ ‘What ghosts?’
 
 ‘Why, ordinary ghosts.’ ‘Do you believe in them?’ ‘Perhaps not, pour vous plaire…. I wouldn’t say no exactly.’ ‘Do you see them, then?’
+
 Svidrigaïlov looked at him rather oddly. ‘Marfa Petrovna is pleased to visit me,’ he said, twisting his mouth into a strange smile.
 
 ‘How do you mean ‘she is pleased to visit you’?’ ‘She has been three times. I saw her first on the very day of the funeral, an hour after she was buried. It was the day before I left to come here.
 
-The second time was the day before yesterday, at daybreak, on the journey at the station of
-Malaya Vishera, and the third time was two hours ago in the room where I am staying. I was alone.’ ‘Were you awake?’ ‘Quite awake. I was wide awake every time.
+The second time was the day before yesterday, at daybreak, on the journey at the station of Malaya Vishera, and the third time was two hours ago in the room where I am staying. I was alone.’ ‘Were you awake?’ ‘Quite awake. I was wide awake every time.
 
 She comes, speaks to me for a minute and goes out at the door—always at the door. I can almost hear her.’ ‘What made me think that something of the sort must be happening to you?’ Raskolnikov said suddenly. At the same moment he was surprised at having said it.
 
@@ -125,8 +129,7 @@ I really don’t know….’ Svidrigaïlov muttered ingenuously, as though he, t
 
 ‘That’s all nonsense!’ Raskolnikov shouted with vexation. ‘What does she say when she comes to you?’ ‘She! Would you believe it, she talks of the silliest trifles and—man is a strange creature—it makes me angry.
 
-The first time she came in (I was tired you know: the funeral service, the funeral ceremony, the lunch afterwards. At last
-I was left alone in my study. I lighted a cigar and began to think), she came in at the door.
+The first time she came in (I was tired you know: the funeral service, the funeral ceremony, the lunch afterwards. At last I was left alone in my study. I lighted a cigar and began to think), she came in at the door.
 
 ‘You’ve been so busy to-day, Arkady Ivanovitch, you have forgotten to wind the dining- room clock,’ she said. All those seven years I’ve wound that clock every week, and if I forgot it she would always remind me. The next day I set off on my way here.
 
@@ -144,8 +147,7 @@ How do you like my dress? Aniska can’t make like this.’ (Aniska was a dressm
 
 I sat still and thought ‘he is doing it out of revenge,’ because we had a violent quarrel just before his death. ‘How dare you come in with a hole in your elbow?’ I said. ‘Go away, you scamp!’ He turned and went out, and never came again.
 
-I didn’t tell Marfa Petrovna at the time. I wanted to have a service sung for him, but
-I was ashamed.’ ‘You should go to a doctor.’ ‘I know I am not well, without your telling me, though I don’t know what’s wrong; I believe I am five times as strong as you are. I didn’t ask you whether you believe that ghosts are seen, but whether you believe that they exist.’ ‘No, I won’t believe it!’ Raskolnikov cried, with positive anger.
+I didn’t tell Marfa Petrovna at the time. I wanted to have a service sung for him, but I was ashamed.’ ‘You should go to a doctor.’ ‘I know I am not well, without your telling me, though I don’t know what’s wrong; I believe I am five times as strong as you are. I didn’t ask you whether you believe that ghosts are seen, but whether you believe that they exist.’ ‘No, I won’t believe it!’ Raskolnikov cried, with positive anger.
 
 ‘What do people generally say?’ muttered Svidrigaïlov, as though speaking to himself, looking aside and bowing his head. ‘They say, ‘You are ill, so what appears to you is only unreal fantasy.’ But that’s not strictly logical. I agree that ghosts only appear to the sick, but that only proves that they are unable to appear except to the sick, not that they don’t exist.’ ‘Nothing of the sort,’ Raskolnikov insisted irritably.
 
@@ -165,19 +167,15 @@ And how can we tell, perhaps that is just, and do you know it’s what I would c
 
 ‘Kindly allow me,’ Raskolnikov went on irritably, ‘to ask you to explain why you have honoured me with your visit … and … and I am in a hurry, I have no time to waste. I want to go out.’ ‘By all means, by all means. Your sister, Avdotya Romanovna, is going to be married to Mr.
 
-Luzhin, Pyotr
-Petrovitch?’ ‘Can you refrain from any question about my sister and from mentioning her name? I can’t understand how you dare utter her name in my presence, if you really are Svidrigaïlov.’ ‘Why, but I’ve come here to speak about her; how can I avoid mentioning her?’ ‘Very good, speak, but make haste.’ ‘I am sure that you must have formed your own opinion of this Mr. Luzhin, who is a connection of mine through my wife, if you have only seen him for half an hour, or heard any facts about him.
+Luzhin, Pyotr Petrovitch?’ ‘Can you refrain from any question about my sister and from mentioning her name? I can’t understand how you dare utter her name in my presence, if you really are Svidrigaïlov.’ ‘Why, but I’ve come here to speak about her; how can I avoid mentioning her?’ ‘Very good, speak, but make haste.’ ‘I am sure that you must have formed your own opinion of this Mr. Luzhin, who is a connection of mine through my wife, if you have only seen him for half an hour, or heard any facts about him.
 
 He is no match for Avdotya Romanovna. I believe Avdotya Romanovna is sacrificing herself generously and imprudently for the sake of … for the sake of her family. I fancied from all I had heard of you that you would be very glad if the match could be broken off without the sacrifice of worldly advantages.
 
 Now I know you personally, I am convinced of it.’ ‘All this is very naïve … excuse me, I should have said impudent on your part,’ said Raskolnikov. ‘You mean to say that I am seeking my own ends. Don’t be uneasy, Rodion Romanovitch, if I were working for my own advantage, I would not have spoken out so directly.
 
-I am not quite a fool. I will confess something psychologically curious about that: just now, defending my love for Avdotya
-Romanovna, I said I was myself the victim. Well, let me tell you that I’ve no feeling of love now, not the slightest, so that
-I wonder myself indeed, for I really did feel something …’ ‘Through idleness and depravity,’ Raskolnikov put in.
+I am not quite a fool. I will confess something psychologically curious about that: just now, defending my love for Avdotya Romanovna, I said I was myself the victim. Well, let me tell you that I’ve no feeling of love now, not the slightest, so that I wonder myself indeed, for I really did feel something …’ ‘Through idleness and depravity,’ Raskolnikov put in.
 
-‘I certainly am idle and depraved, but your sister has such qualities that even I could not help being impressed by them. But that’s all nonsense, as I see myself now.’ ‘Have you seen that long?’ ‘I began to be aware of it before, but was only perfectly sure of it the day before yesterday, almost at the moment
-I arrived in Petersburg. I still fancied in Moscow, though, that I was coming to try to get Avdotya Romanovna’s hand and to cut out Mr.
+‘I certainly am idle and depraved, but your sister has such qualities that even I could not help being impressed by them. But that’s all nonsense, as I see myself now.’ ‘Have you seen that long?’ ‘I began to be aware of it before, but was only perfectly sure of it the day before yesterday, almost at the moment I arrived in Petersburg. I still fancied in Moscow, though, that I was coming to try to get Avdotya Romanovna’s hand and to cut out Mr.
 
 Luzhin.’ ‘Excuse me for interrupting you; kindly be brief, and come to the object of your visit. I am in a hurry, I want to go out …’ ‘With the greatest pleasure. On arriving here and determining on a certain … journey, I should like to make some necessary preliminary arrangements.
 
@@ -196,23 +194,20 @@ Secondly, my conscience is perfectly easy; I make the offer with no ulterior mot
 If there were a millionth fraction of self-interest in my offer, I should not have made it so openly; and I should not have offered her ten thousand only, when five weeks ago I offered her more, Besides, I may, perhaps, very soon marry a young lady, and that alone ought to prevent suspicion of any design on Avdotya Romanovna. In conclusion, let me say that in marrying Mr.
 
 Luzhin, she is taking money just the same, only from another man. Don’t be angry, Rodion Romanovitch, think it over coolly and quietly.’
+
 Svidrigaïlov himself was exceedingly cool and quiet as he was saying this. ‘I beg you to say no more,’ said Raskolnikov.
 
 ‘In any case this is unpardonable impertinence.’ ‘Not in the least. Then a man may do nothing but harm to his neighbour in this world, and is prevented from doing the tiniest bit of good by trivial conventional formalities. That’s absurd.
 
-If I died, for instance, and left that sum to your sister in my will, surely she wouldn’t refuse it?’ ‘Very likely she would.’ ‘Oh, no, indeed. However, if you refuse it, so be it, though ten thousand roubles is a capital thing to have on occasion. In any case I beg you to repeat what I have said to Avdotya
-Romanovna.’ ‘No, I won’t.’ ‘In that case, Rodion Romanovitch, I shall be obliged to try and see her myself and worry her by doing so.’ ‘And if I do tell her, will you not try to see her?’ ‘I don’t know really what to say.
+If I died, for instance, and left that sum to your sister in my will, surely she wouldn’t refuse it?’ ‘Very likely she would.’ ‘Oh, no, indeed. However, if you refuse it, so be it, though ten thousand roubles is a capital thing to have on occasion. In any case I beg you to repeat what I have said to Avdotya Romanovna.’ ‘No, I won’t.’ ‘In that case, Rodion Romanovitch, I shall be obliged to try and see her myself and worry her by doing so.’ ‘And if I do tell her, will you not try to see her?’ ‘I don’t know really what to say.
 
 I should like very much to see her once more.’ ‘Don’t hope for it.’ ‘I’m sorry. But you don’t know me. Perhaps we may become better friends.’ ‘You think we may become friends?’ ‘And why not?’ Svidrigaïlov said, smiling.
 
 He stood up and took his hat. ‘I didn’t quite intend to disturb you and I came here without reckoning on it … though I was very much struck by your face this morning.’ ‘Where did you see me this morning?’ Raskolnikov asked uneasily. ‘I saw you by chance….
 
-I kept fancying there is something about you like me…. But don’t be uneasy. I am not intrusive; I used to get on all right with card-sharpers, and
-I never bored Prince Svirbey, a great personage who is a distant relation of mine, and I could write about Raphael’s Madonna in Madam Prilukov’s album, and I never left
-Marfa Petrovna’s side for seven years, and I used to stay the night at Viazemsky’s house in the Hay Market in the old days, and I may go up in a balloon with Berg, perhaps.’ ‘Oh, all right.
+I kept fancying there is something about you like me…. But don’t be uneasy. I am not intrusive; I used to get on all right with card-sharpers, and I never bored Prince Svirbey, a great personage who is a distant relation of mine, and I could write about Raphael’s Madonna in Madam Prilukov’s album, and I never left Marfa Petrovna’s side for seven years, and I used to stay the night at Viazemsky’s house in the Hay Market in the old days, and I may go up in a balloon with Berg, perhaps.’ ‘Oh, all right.
 
-Are you starting soon on your travels, may
-I ask?’ ‘What travels?’ ‘Why, on that ‘journey’; you spoke of it yourself.’ ‘A journey? Oh, yes. I did speak of a journey.
+Are you starting soon on your travels, may I ask?’ ‘What travels?’ ‘Why, on that ‘journey’; you spoke of it yourself.’ ‘A journey? Oh, yes. I did speak of a journey.
 
 Well, that’s a wide subject…. if only you knew what you are asking,’ he added, and gave a sudden, loud, short laugh. ‘Perhaps I’ll get married instead of the journey.
 
@@ -223,4 +218,5 @@ Oh, yes. I have forgotten something. Tell your sister, Rodion Romanovitch, that 
 That’s absolutely certain. Marfa Petrovna arranged it a week before her death, and it was done in my presence. Avdotya Romanovna will be able to receive the money in two or three weeks.’ ‘Are you telling the truth?’ ‘Yes, tell her.
 
 Well, your servant. I am staying very near you.’
+
 As he went out, Svidrigaïlov ran up against Razumihin in the doorway.

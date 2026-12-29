@@ -4,17 +4,17 @@ date = 2026-07-04
 [extra]
 chapter = 33
 +++
+
 ‘ Ah these cigarettes!’ Porfiry Petrovitch ejaculated at last, having lighted one. ‘They are pernicious, positively pernicious, and yet I can’t give them up! I cough, I begin to have tickling in my throat and a difficulty in breathing.
 
-You know
-I am a coward, I went lately to Dr. B——n; he always gives at least half an hour to each patient. He positively laughed looking at me; he sounded me: ‘Tobacco’s bad for you,’ he said, ‘your lungs are affected.’ But how am I to give it up?
+You know I am a coward, I went lately to Dr. B——n; he always gives at least half an hour to each patient. He positively laughed looking at me; he sounded me: ‘Tobacco’s bad for you,’ he said, ‘your lungs are affected.’ But how am I to give it up?
 
-What is there to take its place? I don’t drink, that’s the mischief, he-he-he, that I don’t. Everything is relative, Rodion
-Romanovitch, everything is relative!’ ‘Why, he’s playing his professional tricks again,’ Raskolnikov thought with disgust.
+What is there to take its place? I don’t drink, that’s the mischief, he-he-he, that I don’t. Everything is relative, Rodion Romanovitch, everything is relative!’ ‘Why, he’s playing his professional tricks again,’ Raskolnikov thought with disgust.
 
 All the circumstances of their last interview suddenly came back to him, and he felt a rush of the feeling that had come upon him then. ‘I came to see you the day before yesterday, in the evening; you didn’t know?’ Porfiry Petrovitch went on, looking round the room. ‘I came into this very room.
 
 I was passing by, just as I did to-day, and I thought I’d return your call. I walked in as your door was wide open, I looked round, waited and went out without leaving my name with your servant. Don’t you lock your door?’
+
 Raskolnikov’s face grew more and more gloomy.
 
 Porfiry seemed to guess his state of mind.
@@ -27,8 +27,7 @@ This is the point: I have perhaps acted unfairly to you; I feel it. Do you remem
 
 And, you know, our behaviour was unseemly, even ungentlemanly. And yet we are gentlemen, above all, in any case, gentlemen; that must be understood. Do you remember what we came to?
 
-… and it was quite indecorous.’ ‘What is he up to, what does he take me for?’ Raskolnikov asked himself in amazement, raising his head and looking with open eyes on Porfiry. ‘I’ve decided openness is better between us,’ Porfiry
-Petrovitch went on, turning his head away and dropping his eyes, as though unwilling to disconcert his former victim and as though disdaining his former wiles. ‘Yes, such suspicions and such scenes cannot continue for long.
+… and it was quite indecorous.’ ‘What is he up to, what does he take me for?’ Raskolnikov asked himself in amazement, raising his head and looking with open eyes on Porfiry. ‘I’ve decided openness is better between us,’ Porfiry Petrovitch went on, turning his head away and dropping his eyes, as though unwilling to disconcert his former victim and as though disdaining his former wiles. ‘Yes, such suspicions and such scenes cannot continue for long.
 
 Nikolay put a stop to it, or I don’t know what we might not have come to. That damned workman was sitting at the time in the next room—can you realise that? You know that, of course; and I am aware that he came to you afterwards.
 
@@ -36,9 +35,7 @@ But what you supposed then was not true: I had not sent for anyone, I had made n
 
 it had all come upon me so suddenly. I had scarcely sent for the porters (you noticed them as you went out, I dare say). An idea flashed upon me; I was firmly convinced at the time, you see, Rodion Romanovitch.
 
-Come, I thought—even if I let one thing slip for a time, I shall get hold of something else—I shan’t lose what
-I want, anyway. You are nervously irritable, Rodion Romanovitch, by temperament; it’s out of proportion with other qualities of your heart and character, which I flatter myself
-I have to some extent divined. Of course I did reflect even then that it does not always happen that a man gets up and blurts out his whole story.
+Come, I thought—even if I let one thing slip for a time, I shall get hold of something else—I shan’t lose what I want, anyway. You are nervously irritable, Rodion Romanovitch, by temperament; it’s out of proportion with other qualities of your heart and character, which I flatter myself I have to some extent divined. Of course I did reflect even then that it does not always happen that a man gets up and blurts out his whole story.
 
 It does happen sometimes, if you make a man lose all patience, though even then it’s rare. I was capable of realising that. If I only had a fact, I thought, the least little fact to go upon, something I could lay hold of, something tangible, not merely psychological.
 
@@ -53,10 +50,10 @@ I wanted to tell you this first, frankly and quite sincerely, for above all I do
 You have a right to. I know you disliked me from the first and indeed you’ve no reason to like me. You may think what you like, but I desire now to do all I can to efface that impression and to show that I am a man of heart and conscience.
 
 I speak sincerely.’
+
 Porfiry Petrovitch made a dignified pause. Raskolnikov felt a rush of renewed alarm. The thought that Porfiry believed him to be innocent began to make him uneasy.
 
-‘It’s scarcely necessary to go over everything in detail,’
-Porfiry Petrovitch went on. ‘Indeed, I could scarcely attempt it. To begin with there were rumours.
+‘It’s scarcely necessary to go over everything in detail,’ Porfiry Petrovitch went on. ‘Indeed, I could scarcely attempt it. To begin with there were rumours.
 
 Through whom, how, and when those rumours came to me … and how they affected you, I need not go into. My suspicions were aroused by a complete accident, which might just as easily not have happened. What was it?
 
@@ -108,14 +105,14 @@ So when I heard of the bell-ringing, I held my breath and was all in a tremor. �
 
 And then what about your trembling, what about your bell-ringing in your illness, in semi-delirium? ‘And so, Rodion Romanovitch, can you wonder that I played such pranks on you? And what made you come at that very minute?
 
-Someone seemed to have sent you, by Jove! And if Nikolay had not parted us … and do you remember
-Nikolay at the time? Do you remember him clearly?
+Someone seemed to have sent you, by Jove! And if Nikolay had not parted us … and do you remember Nikolay at the time? Do you remember him clearly?
 
 It was a thunderbolt, a regular thunderbolt! And how I met him! I didn’t believe in the thunderbolt, not for a minute.
 
 You could see it for yourself; and how could I? Even afterwards, when you had gone and he began making very, very plausible answers on certain points, so that I was surprised at him myself, even then I didn’t believe his story! You see what it is to be as firm as a rock!
 
 No, thought I, Morgenfrüh. What has Nikolay got to do with it!’ ‘Razumihin told me just now that you think Nikolay guilty and had yourself assured him of it….’
+
 His voice failed him, and he broke off. He had been listening in indescribable agitation, as this man who had seen through and through him, went back upon himself.
 
 He was afraid of believing it and did not believe it. In those still ambiguous words he kept eagerly looking for something more definite and conclusive. ‘Mr.
@@ -131,14 +128,14 @@ To begin with, he is still a child and not exactly a coward, but something by wa
 He has a heart, and is a fantastic fellow. He sings and dances, he tells stories, they say, so that people come from other villages to hear him. He attends school too, and laughs till he cries if you hold up a finger to him; he will drink himself senseless—not as a regular vice, but at times, when people treat him, like a child.
 
 And he stole, too, then, without knowing it himself, for ‘How can it be stealing, if one picks it up?’
+
 And do you know he is an Old Believer, or rather a dissenter? There have been Wanderers[*] in his family, and he was for two years in his village under the spiritual guidance of a certain elder. I learnt all this from Nikolay and from his fellow villagers.
 
 And what’s more, he wanted to run into the wilderness! He was full of fervour, prayed at night, read the old books, ‘the true’ ones, and read himself crazy. [*] A religious sect.—TRANSLATOR’S NOTE.
 
 ‘Petersburg had a great effect upon him, especially the women and the wine. He responds to everything and he forgot the elder and all that. I learnt that an artist here took a fancy to him, and used to go and see him, and now this business came upon him.
 
-‘Well, he was frightened, he tried to hang himself! He ran away! How can one get over the idea the people have of
-Russian legal proceedings?
+‘Well, he was frightened, he tried to hang himself! He ran away! How can one get over the idea the people have of Russian legal proceedings?
 
 The very word ‘trial’ frightens some of them. Whose fault is it? We shall see what the new juries will do.
 
@@ -163,6 +160,7 @@ Here we have bookish dreams, a heart unhinged by theories. Here we see resolutio
 He committed the murder and couldn’t take the money, and what he did manage to snatch up he hid under a stone. It wasn’t enough for him to suffer agony behind the door while they battered at the door and rung the bell, no, he had to go to the empty lodging, half delirious, to recall the bellringing, he wanted to feel the cold shiver over again…. Well, that we grant, was through illness, but consider this: he is a murderer, but looks upon himself as an honest man, despises others, poses as injured innocence.
 
 No, that’s not the work of a Nikolay, my dear Rodion Romanovitch!’
+
 All that had been said before had sounded so like a recantation that these words were too great a shock. Raskolnikov shuddered as though he had been stabbed. ‘Then … who then … is the murderer?’ he asked in a breathless voice, unable to restrain himself.
 
 Porfiry Petrovitch sank back in his chair, as though he were amazed at the question. ‘Who is the murderer?’ he repeated, as though unable to believe his ears. ‘Why, you Rodion Romanovitch!
@@ -192,25 +190,27 @@ And I have myself admitted candidly several times already that that psychology c
 ‘Because, as I told you just now, I consider I owe you an explanation. I don’t want you to look upon me as a monster, as I have a genuine liking for you, you may believe me or not. And in the third place I’ve come to you with a direct and open proposition—that you should surrender and confess.
 
 It will be infinitely more to your advantage and to my advantage too, for my task will be done. Well, is this open on my part or not?’
+
 Raskolnikov thought a minute. ‘Listen, Porfiry Petrovitch.
 
 You said just now you have nothing but psychology to go on, yet now you’ve gone on mathematics. Well, what if you are mistaken yourself, now?’ ‘No, Rodion Romanovitch, I am not mistaken. I have a little fact even then, Providence sent it me.’ ‘What little fact?’ ‘I won’t tell you what, Rodion Romanovitch.
 
 And in any case, I haven’t the right to put it off any longer, I must arrest you. So think it over: it makes no difference to me now and so I speak only for your sake. Believe me, it will be better, Rodion Romanovitch.’
+
 Raskolnikov smiled malignantly.
 
-‘That’s not simply ridiculous, it’s positively shameless. Why, even if I were guilty, which I don’t admit, what reason should I have to confess, when you tell me yourself that I shall be in greater safety in prison?’ ‘Ah, Rodion Romanovitch, don’t put too much faith in words, perhaps prison will not be altogether a restful place. That’s only theory and my theory, and what authority am
-I for you?
+‘That’s not simply ridiculous, it’s positively shameless. Why, even if I were guilty, which I don’t admit, what reason should I have to confess, when you tell me yourself that I shall be in greater safety in prison?’ ‘Ah, Rodion Romanovitch, don’t put too much faith in words, perhaps prison will not be altogether a restful place. That’s only theory and my theory, and what authority am I for you?
 
 Perhaps, too, even now I am hiding something from you? I can’t lay bare everything, he-he! And how can you ask what advantage?
 
 Don’t you know how it would lessen your sentence? You would be confessing at a moment when another man has taken the crime on himself and so has muddled the whole case. Consider that!
 
-I swear before
-God that I will so arrange that your confession shall come as a complete surprise. We will make a clean sweep of all these psychological points, of a suspicion against you, so that your crime will appear to have been something like an aberration, for in truth it was an aberration. I am an honest man, Rodion Romanovitch, and will keep my word.’
+I swear before God that I will so arrange that your confession shall come as a complete surprise. We will make a clean sweep of all these psychological points, of a suspicion against you, so that your crime will appear to have been something like an aberration, for in truth it was an aberration. I am an honest man, Rodion Romanovitch, and will keep my word.’
+
 Raskolnikov maintained a mournful silence and let his head sink dejectedly.
 
 He pondered a long while and at last smiled again, but his smile was sad and gentle. ‘No!’ he said, apparently abandoning all attempt to keep up appearances with Porfiry, ‘it’s not worth it, I don’t care about lessening the sentence!’ ‘That’s just what I was afraid of!’ Porfiry cried warmly and, as it seemed, involuntarily. ‘That’s just what I feared, that you wouldn’t care about the mitigation of sentence.’
+
 Raskolnikov looked sadly and expressively at him.
 
 ‘Ah, don’t disdain life!’ Porfiry went on. ‘You have a great deal of it still before you. How can you say you don’t want a mitigation of sentence?
@@ -223,8 +223,7 @@ This may be God’s means for bringing you to Him. And it’s not for ever, the 
 
 But anyway you shouldn’t be afraid of giving yourself up and confessing.’ ‘Ach, hang it!’ Raskolnikov whispered with loathing and contempt, as though he did not want to speak aloud. He got up again as though he meant to go away, but sat down again in evident despair. ‘Hang it, if you like!
 
-You’ve lost faith and you think that
-I am grossly flattering you; but how long has your life been? How much do you understand? You made up a theory and then were ashamed that it broke down and turned out to be not at all original!
+You’ve lost faith and you think that I am grossly flattering you; but how long has your life been? How much do you understand? You made up a theory and then were ashamed that it broke down and turned out to be not at all original!
 
 It turned out something base, that’s true, but you are not hopelessly base. By no means so base! At least you didn’t deceive yourself for long, you went straight to the furthest point at one bound.
 
@@ -247,6 +246,7 @@ No, it would be shameful to be afraid of it. Since you have taken such a step, y
 You must fulfil the demands of justice. I know that you don’t believe it, but indeed, life will bring you through. You will live it down in time.
 
 What you need now is fresh air, fresh air, fresh air!’
+
 Raskolnikov positively started. ‘But who are you? what prophet are you?
 
 From the height of what majestic calm do you proclaim these words of wisdom?’ ‘Who am I? I am a man with nothing to hope for, that’s all. A man perhaps of feeling and sympathy, maybe of some knowledge too, but my day is over.
@@ -272,19 +272,21 @@ You can’t get on without us. And if I put you in prison—say you’ve been th
 I am convinced that you will decide, ‘to take your suffering.’ You don’t believe my words now, but you’ll come to it of yourself. For suffering, Rodion Romanovitch, is a great thing. Never mind my having grown fat, I know all the same.
 
 Don’t laugh at it, there’s an idea in suffering, Nokolay is right. No, you won’t run away, Rodion Romanovitch.’
+
 Raskolnikov got up and took his cap. Porfiry Petrovitch also rose.
 
 ‘Are you going for a walk? The evening will be fine, if only we don’t have a storm. Though it would be a good thing to freshen the air.’
+
 He, too, took his cap.
 
-‘Porfiry Petrovitch, please don’t take up the notion that
-I have confessed to you to-day,’ Raskolnikov pronounced with sullen insistence. ‘You’re a strange man and I have listened to you from simple curiosity. But I have admitted nothing, remember that!’ ‘Oh, I know that, I’ll remember.
+‘Porfiry Petrovitch, please don’t take up the notion that I have confessed to you to-day,’ Raskolnikov pronounced with sullen insistence. ‘You’re a strange man and I have listened to you from simple curiosity. But I have admitted nothing, remember that!’ ‘Oh, I know that, I’ll remember.
 
 Look at him, he’s trembling! Don’t be uneasy, my dear fellow, have it your own way. Walk about a bit, you won’t be able to walk too far.
 
 If anything happens, I have one request to make of you,’ he added, dropping his voice. ‘It’s an awkward one, but important. If anything were to happen (though indeed I don’t believe in it and think you quite incapable of it), yet in case you were taken during these forty or fifty hours with the notion of putting an end to the business in some other way, in some fantastic fashion—laying hands on yourself—(it’s an absurd proposition, but you must forgive me for it) do leave a brief but precise note, only two lines, and mention the stone.
 
 It will be more generous. Come, till we meet! Good thoughts and sound decisions to you!’
+
 Porfiry went out, stooping and avoiding looking at Raskolnikov.
 
 The latter went to the window and waited with irritable impatience till he calculated that Porfiry had reached the street and moved away. Then he too went hurriedly out of the room.

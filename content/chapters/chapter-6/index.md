@@ -4,29 +4,28 @@ date = 2026-07-04
 [extra]
 chapter = 6
 +++
+
 Later on Raskolnikov happened to find out why the huckster and his wife had invited Lizaveta. It was a very ordinary matter and there was nothing exceptional about it. A family who had come to the town and been reduced to poverty were selling their household goods and clothes, all women’s things.
 
 As the things would have fetched little in the market, they were looking for a dealer. This was Lizaveta’s business. She undertook such jobs and was frequently employed, as she was very honest and always fixed a fair price and stuck to it.
 
 She spoke as a rule little and, as we have said already, she was very submissive and timid. But Raskolnikov had become superstitious of late. The traces of superstition remained in him long after, and were almost ineradicable.
 
-And in all this he was always afterwards disposed to see something strange and mysterious, as it were, the presence of some peculiar influences and coincidences. In the previous winter a student he knew called
-Pokorev, who had left for Harkov, had chanced in conversation to give him the address of Alyona Ivanovna, the old pawnbroker, in case he might want to pawn anything. For a long while he did not go to her, for he had lessons and managed to get along somehow.
+And in all this he was always afterwards disposed to see something strange and mysterious, as it were, the presence of some peculiar influences and coincidences. In the previous winter a student he knew called Pokorev, who had left for Harkov, had chanced in conversation to give him the address of Alyona Ivanovna, the old pawnbroker, in case he might want to pawn anything. For a long while he did not go to her, for he had lessons and managed to get along somehow.
 
 Six weeks ago he had remembered the address; he had two articles that could be pawned: his father’s old silver watch and a little gold ring with three red stones, a present from his sister at parting. He decided to take the ring. When he found the old woman he had felt an insurmountable repulsion for her at the first glance, though he knew nothing special about her.
 
 He got two roubles from her and went into a miserable little tavern on his way home. He asked for tea, sat down and sank into deep thought. A strange idea was pecking at his brain like a chicken in the egg, and very, very much absorbed him.
 
-Almost beside him at the next table there was sitting a student, whom he did not know and had never seen, and with him a young officer. They had played a game of billiards and began drinking tea. All at once he heard the student mention to the officer the pawnbroker Alyona
-Ivanovna and give him her address.
+Almost beside him at the next table there was sitting a student, whom he did not know and had never seen, and with him a young officer. They had played a game of billiards and began drinking tea. All at once he heard the student mention to the officer the pawnbroker Alyona Ivanovna and give him her address.
 
 This of itself seemed strange to Raskolnikov; he had just come from her and here at once he heard her name. Of course it was a chance, but he could not shake off a very extraordinary impression, and here someone seemed to be speaking expressly for him; the student began telling his friend various details about Alyona Ivanovna. ‘She is first-rate,’ he said.
 
 ‘You can always get money from her. She is as rich as a Jew, she can give you five thousand roubles at a time and she is not above taking a pledge for a rouble. Lots of our fellows have had dealings with her.
 
 But she is an awful old harpy….’
-And he began describing how spiteful and uncertain she was, how if you were only a day late with your interest the pledge was lost; how she gave a quarter of the value of an article and took five and even seven percent a month on it and so on. The student chattered on, saying that she had a sister
-Lizaveta, whom the wretched little creature was continually beating, and kept in complete bondage like a small child, though Lizaveta was at least six feet high. ‘There’s a phenomenon for you,’ cried the student and he laughed.
+
+And he began describing how spiteful and uncertain she was, how if you were only a day late with your interest the pledge was lost; how she gave a quarter of the value of an article and took five and even seven percent a month on it and so on. The student chattered on, saying that she had a sister Lizaveta, whom the wretched little creature was continually beating, and kept in complete bondage like a small child, though Lizaveta was at least six feet high. ‘There’s a phenomenon for you,’ cried the student and he laughed.
 
 They began talking about Lizaveta. The student spoke about her with a peculiar relish and was continually laughing and the officer listened with great interest and asked him to send Lizaveta to do some mending for him. Raskolnikov did not miss a word and learned everything about her.
 
@@ -61,21 +60,23 @@ Listen!’ ‘No, you stay, I’ll ask you a question. Listen!’ ‘Well?’ �
 It’s nothing to do with me….’
 
 ‘But I think, if you would not do it yourself, there’s no justice about it…. Let us have another game.’
+
 Raskolnikov was violently agitated. Of course, it was all ordinary youthful talk and thought, such as he had often heard before in different forms and on different themes.
 
 But why had he happened to hear such a discussion and such ideas at the very moment when his own brain was just conceiving … the very same ideas? And why, just at the moment when he had brought away the embryo of his idea from the old woman had he dropped at once upon a conversation about her? This coincidence always seemed strange to him.
 
-This trivial talk in a tavern had an immense influence on him in his later action; as though there had really been in it something preordained, some guiding hint…. *****
-On returning from the Hay Market he flung himself on the sofa and sat for a whole hour without stirring. Meanwhile it got dark; he had no candle and, indeed, it did not occur to him to light up.
+This trivial talk in a tavern had an immense influence on him in his later action; as though there had really been in it something preordained, some guiding hint…. ***** On returning from the Hay Market he flung himself on the sofa and sat for a whole hour without stirring. Meanwhile it got dark; he had no candle and, indeed, it did not occur to him to light up.
 
 He could never recollect whether he had been thinking about anything at that time. At last he was conscious of his former fever and shivering, and he realised with relief that he could lie down on the sofa. Soon heavy, leaden sleep came over him, as it were crushing him.
 
 He slept an extraordinarily long time and without dreaming. Nastasya, coming into his room at ten o’clock the next morning, had difficulty in rousing him. She brought him in tea and bread.
 
 The tea was again the second brew and again in her own tea-pot. ‘My goodness, how he sleeps!’ she cried indignantly. ‘And he is always asleep.’
+
 He got up with an effort.
 
 His head ached, he stood up, took a turn in his garret and sank back on the sofa again. ‘Going to sleep again,’ cried Nastasya. ‘Are you ill, eh?’
+
 He made no reply.
 
 ‘Do you want some tea?’ ‘Afterwards,’ he said with an effort, closing his eyes again and turning to the wall. Nastasya stood over him. ‘Perhaps he really is ill,’ she said, turned and went out.
@@ -87,6 +88,7 @@ Nastasya felt positively offended and began wrathfully rousing him. ‘Why are y
 ‘Are you ill or not?’ asked Nastasya and again received no answer. ‘You’d better go out and get a breath of air,’ she said after a pause. ‘Will you eat it or not?’ ‘Afterwards,’ he said weakly.
 
 ‘You can go.’
+
 And he motioned her out. She remained a little longer, looked at him with compassion and went out. A few minutes afterwards, he raised his eyes and looked for a long while at the tea and the soup.
 
 Then he took the bread, took up a spoon and began to eat. He ate a little, three or four spoonfuls, without appetite, as it were mechanically. His head ached less.
@@ -116,6 +118,7 @@ Afterwards he had added to the wood a thin smooth piece of iron, which he had al
 The iron strip was added to give weight, so that the woman might not guess the first minute that the ‘thing’ was made of wood. All this had been stored by him beforehand under the sofa. He had only just got the pledge out when he heard someone suddenly about in the yard.
 
 ‘It struck six long ago.’ ‘Long ago! My God!’
+
 He rushed to the door, listened, caught up his hat and began to descend his thirteen steps cautiously, noiselessly, like a cat. He had still the most important thing to do—to steal the axe from the kitchen.
 
 That the deed must be done with an axe he had decided long ago. He had also a pocket pruning-knife, but he could not rely on the knife and still less on his own strength, and so resolved finally on the axe. We may note in passing, one peculiarity in regard to all the final resolutions taken by him in the matter; they had one strange characteristic: the more final they were, the more hideous and the more absurd they at once became in his eyes.
@@ -134,9 +137,13 @@ He could not imagine, for instance, that he would sometime leave off thinking, g
 
 Meanwhile it would seem, as regards the moral question, that his analysis was complete; his casuistry had become keen as a razor, and he could not find rational objections in himself. But in the last resort he simply ceased to believe in himself, and doggedly, slavishly sought arguments in all directions, fumbling for them, as though someone were forcing and drawing him to it. At first—long before indeed—he had been much occupied with one question; why almost all crimes are so badly concealed and so easily detected, and why almost all criminals leave such obvious traces?
 
-He had come gradually to many different and curious conclusions, and in his opinion the chief reason lay not so much in the material impossibility of concealing the crime, as in the criminal himself. Almost every criminal is subject to a failure of will and reasoning power by a childish and phenomenal heedlessness, at the very instant when prudence and caution are most essential. It was his conviction that this eclipse of reason and failure of will power attacked a man like a disease, developed gradually and reached its highest point just before the perpetration of the crime, continued with equal violence at the moment of the crime and for longer or shorter time after, according to the individual case, and then passed off like any other disease.
+He had come gradually to many different and curious conclusions, and in his opinion the chief reason lay not so much in the material impossibility of concealing the crime, as in the criminal himself. Almost every criminal is subject to a failure of will and reasoning power by a childish and phenomenal heedlessness, at the very instant when prudence and caution are most essential.
 
-The question whether the disease gives rise to the crime, or whether the crime from its own peculiar nature is always accompanied by something of the nature of disease, he did not yet feel able to decide. When he reached these conclusions, he decided that in his own case there could not be such a morbid reaction, that his reason and will would remain unimpaired at the time of carrying out his design, for the simple reason that his design was ‘not a crime….’ We will omit all the process by means of which he arrived at this last conclusion; we have run too far ahead already…. We may add only that the practical, purely material difficulties of the affair occupied a secondary position in his mind.
+It was his conviction that this eclipse of reason and failure of will power attacked a man like a disease, developed gradually and reached its highest point just before the perpetration of the crime, continued with equal violence at the moment of the crime and for longer or shorter time after, according to the individual case, and then passed off like any other disease.
+
+The question whether the disease gives rise to the crime, or whether the crime from its own peculiar nature is always accompanied by something of the nature of disease, he did not yet feel able to decide. When he reached these conclusions, he decided that in his own case there could not be such a morbid reaction, that his reason and will would remain unimpaired at the time of carrying out his design, for the simple reason that his design was ‘not a crime….’
+
+We will omit all the process by means of which he arrived at this last conclusion; we have run too far ahead already…. We may add only that the practical, purely material difficulties of the affair occupied a secondary position in his mind.
 
 ‘One has but to keep all one’s will-power and reason to deal with them, and they will all be overcome at the time when once one has familiarised oneself with the minutest details of the business….’ But this preparation had never been begun. His final decisions were what he came to trust least, and when the hour struck, it all came to pass quite differently, as it were accidentally and unexpectedly. One trifling circumstance upset his calculations, before he had even left the staircase.
 
@@ -145,6 +152,7 @@ When he reached the landlady’s kitchen, the door of which was open as usual, h
 He turned away his eyes, and walked past as though he noticed nothing. But it was the end of everything; he had not the axe! He was overwhelmed.
 
 ‘What made me think,’ he reflected, as he went under the gateway, ‘what made me think that she would be sure not to be at home at that moment! Why, why, why did I assume this so certainly?’
+
 He was crushed and even humiliated. He could have laughed at himself in his anger….
 
 A dull animal rage boiled within him. He stood hesitating in the gateway. To go into the street, to go a walk for appearance’ sake was revolting; to go back to his room, even more revolting.
@@ -168,6 +176,7 @@ Then he was interested by the question why in all great towns men are not simply
 ‘So probably men led to execution clutch mentally at every object that meets them on the way,’ flashed through his mind, but simply flashed, like lightning; he made haste to dismiss this thought…. And by now he was near; here was the house, here was the gate. Suddenly a clock somewhere struck once.
 
 ‘What! can it be half-past seven? Impossible, it must be fast!’
+
 Luckily for him, everything went well again at the gates.
 
 At that very moment, as though expressly for his benefit, a huge waggon of hay had just driven in at the gate, completely screening him as he passed under the gateway, and the waggon had scarcely had time to drive through into the yard, before he had slipped in a flash to the right. On the other side of the waggon he could hear shouting and quarrelling; but no one noticed him and no one met him. Many windows looking into that huge quadrangular yard were open at that moment, but he did not raise his head—he had not the strength to.
@@ -183,6 +192,7 @@ And there was the fourth storey, here was the door, here was the flat opposite, 
 For one instant the thought floated through his mind ‘Shall I go back?’ But he made no answer and began listening at the old woman’s door, a dead silence. Then he listened again on the staircase, listened long and intently … then looked about him for the last time, pulled himself together, drew himself up, and once more tried the axe in the noose. ‘Am I very pale?’ he wondered.
 
 ‘Am I not evidently agitated? She is mistrustful…. Had I better wait a little longer … till my heart leaves off thumping?’
+
 But his heart did not leave off.
 
 On the contrary, as though to spite him, it throbbed more and more violently. He could stand it no longer, he slowly put out his hand to the bell and rang. Half a minute later he rang again, more loudly.

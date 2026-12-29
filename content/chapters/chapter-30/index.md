@@ -4,37 +4,45 @@ date = 2026-07-04
 [extra]
 chapter = 30
 +++
+
 Raskolnikov had been a vigorous and active champion of Sonia against Luzhin, although he had such a load of horror and anguish in his own heart. But having gone through so much in the morning, he found a sort of relief in a change of sensations, apart from the strong personal feeling which impelled him to defend Sonia. He was agitated too, especially at some moments, by the thought of his approaching interview with Sonia: he had to tell her who had killed Lizaveta.
 
 He knew the terrible suffering it would be to him and, as it were, brushed away the thought of it. So when he cried as he left Katerina Ivanovna’s, ‘Well, Sofya Semyonovna, we shall see what you’ll say now!’ he was still superficially excited, still vigorous and defiant from his triumph over Luzhin. But, strange to say, by the time he reached Sonia’s lodging, he felt a sudden impotence and fear.
 
 He stood still in hesitation at the door, asking himself the strange question: ‘Must he tell her who killed Lizaveta?’
+
 It was a strange question because he felt at the very time not only that he could not help telling her, but also that he could not put off the telling. He did not yet know why it must be so, he only felt it, and the agonising sense of his impotence before the inevitable almost crushed him. To cut short his hesitation and suffering, he quickly opened the door and looked at Sonia from the doorway.
 
-She was sitting with her elbows on the table and her face in her hands, but seeing
-Raskolnikov she got up at once and came to meet him as though she were expecting him. ‘What would have become of me but for you?’ she said quickly, meeting him in the middle of the room. Evidently she was in haste to say this to him.
+She was sitting with her elbows on the table and her face in her hands, but seeing Raskolnikov she got up at once and came to meet him as though she were expecting him. ‘What would have become of me but for you?’ she said quickly, meeting him in the middle of the room. Evidently she was in haste to say this to him.
 
 It was what she had been waiting for. Raskolnikov went to the table and sat down on the chair from which she had only just risen. She stood facing him, two steps away, just as she had done the day before.
 
 ‘Well, Sonia?’ he said, and felt that his voice was trembling, ‘it was all due to ‘your social position and the habits associated with it.’ Did you understand that just now?’
+
 Her face showed her distress. ‘Only don’t talk to me as you did yesterday,’ she interrupted him. ‘Please don’t begin it.
 
 There is misery enough without that.’
+
 She made haste to smile, afraid that he might not like the reproach. ‘I was silly to come away from there. What is happening there now?
 
 I wanted to go back directly, but I kept thinking that … you would come.’
+
 He told her that Amalia Ivanovna was turning them out of their lodging and that Katerina Ivanovna had run off somewhere ‘to seek justice.’ ‘My God!’ cried Sonia, ‘let’s go at once….’
+
 And she snatched up her cape. ‘It’s everlastingly the same thing!’ said Raskolnikov, irritably. ‘You’ve no thought except for them!
 
 Stay a little with me.’ ‘But … Katerina Ivanovna?’ ‘You won’t lose Katerina Ivanovna, you may be sure, she’ll come to you herself since she has run out,’ he added peevishly. ‘If she doesn’t find you here, you’ll be blamed for it….’
+
 Sonia sat down in painful suspense. Raskolnikov was silent, gazing at the floor and deliberating.
 
 ‘This time Luzhin did not want to prosecute you,’ he began, not looking at Sonia, ‘but if he had wanted to, if it had suited his plans, he would have sent you to prison if it had not been for Lebeziatnikov and me. Ah?’ ‘Yes,’ she assented in a faint voice. ‘Yes,’ she repeated, preoccupied and distressed.
 
 ‘But I might easily not have been there. And it was quite an accident Lebeziatnikov’s turning up.’
+
 Sonia was silent. ‘And if you’d gone to prison, what then?
 
 Do you remember what I said yesterday?’
+
 Again she did not answer. He waited. ‘I thought you would cry out again ‘don’t speak of it, leave off.’’ Raskolnikov gave a laugh, but rather a forced one.
 
 ‘What, silence again?’ he asked a minute later. ‘We must talk about something, you know. It would be interesting for me to know how you would decide a certain ‘problem’ as Lebeziatnikov would say.’ (He was beginning to lose the thread.) ‘No, really, I am serious.
@@ -42,6 +50,7 @@ Again she did not answer. He waited. ‘I thought you would cry out again ‘don
 Imagine, Sonia, that you had known all Luzhin’s intentions beforehand. Known, that is, for a fact, that they would be the ruin of Katerina Ivanovna and the children and yourself thrown in—since you don’t count yourself for anything—Polenka too … for she’ll go the same way. Well, if suddenly it all depended on your decision whether he or they should go on living, that is whether Luzhin should go on living and doing wicked things, or Katerina Ivanovna should die?
 
 How would you decide which of them was to die? I ask you?’
+
 Sonia looked uneasily at him. There was something peculiar in this hesitating question, which seemed approaching something in a roundabout way.
 
 ‘I felt that you were going to ask some question like that,’ she said, looking inquisitively at him. ‘I dare say you did. But how is it to be answered?’ ‘Why do you ask about what could not happen?’ said Sonia reluctantly.
@@ -51,6 +60,7 @@ Sonia looked uneasily at him. There was something peculiar in this hesitating qu
 What’s the use of such foolish questions? How could it happen that it should depend on my decision—who has made me a judge to decide who is to live and who is not to live?’ ‘Oh, if the Divine Providence is to be mixed up in it, there is no doing anything,’ Raskolnikov grumbled morosely. ‘You’d better say straight out what you want!’ Sonia cried in distress.
 
 ‘You are leading up to something again…. Can you have come simply to torture me?’
+
 She could not control herself and began crying bitterly. He looked at her in gloomy misery.
 
 Five minutes passed.
@@ -60,12 +70,12 @@ Five minutes passed.
 Even his voice was suddenly weak. ‘I told you yesterday that I was not coming to ask forgiveness and almost the first thing I’ve said is to ask forgiveness…. I said that about Luzhin and Providence for my own sake.
 
 I was asking forgiveness, Sonia….’
+
 He tried to smile, but there was something helpless and incomplete in his pale smile. He bowed his head and hid his face in his hands. And suddenly a strange, surprising sensation of a sort of bitter hatred for Sonia passed through his heart.
 
 As it were wondering and frightened of this sensation, he raised his head and looked intently at her; but he met her uneasy and painfully anxious eyes fixed on him; there was love in them; his hatred vanished like a phantom. It was not the real feeling; he had taken the one feeling for the other. It only meant that that minute had come.
 
-He hid his face in his hands again and bowed his head. Suddenly he turned pale, got up from his chair, looked at
-Sonia, and without uttering a word sat down mechanically on her bed. His sensations that moment were terribly like the moment when he had stood over the old woman with the axe in his hand and felt that ‘he must not lose another minute.’ ‘What’s the matter?’ asked Sonia, dreadfully frightened.
+He hid his face in his hands again and bowed his head. Suddenly he turned pale, got up from his chair, looked at Sonia, and without uttering a word sat down mechanically on her bed. His sensations that moment were terribly like the moment when he had stood over the old woman with the axe in his hand and felt that ‘he must not lose another minute.’ ‘What’s the matter?’ asked Sonia, dreadfully frightened.
 
 He could not utter a word. This was not at all, not at all the way he had intended to ‘tell’ and he did not understand what was happening to him now. She went up to him, softly, sat down on the bed beside him and waited, not taking her eyes off him.
 
@@ -76,15 +86,19 @@ A pang of terror passed through Sonia’s heart. ‘What’s the matter?’ she 
 It’s nonsense. It really is nonsense, if you think of it,’ he muttered, like a man in delirium. ‘Why have I come to torture you?’ he added suddenly, looking at her.
 
 ‘Why, really? I keep asking myself that question, Sonia….’
+
 He had perhaps been asking himself that question a quarter of an hour before, but now he spoke helplessly, hardly knowing what he said and feeling a continual tremor all over. ‘Oh, how you are suffering!’ she muttered in distress, looking intently at him.
 
 ‘It’s all nonsense…. Listen, Sonia.’ He suddenly smiled, a pale helpless smile for two seconds. ‘You remember what I meant to tell you yesterday?’
+
 Sonia waited uneasily.
 
 ‘I said as I went away that perhaps I was saying good-bye for ever, but that if I came to-day I would tell you who … who killed Lizaveta.’
+
 She began trembling all over. ‘Well, here I’ve come to tell you.’ ‘Then you really meant it yesterday?’ she whispered with difficulty. ‘How do you know?’ she asked quickly, as though suddenly regaining her reason.
 
 Sonia’s face grew paler and paler, and she breathed painfully. ‘I know.’
+
 She paused a minute. ‘Have they found him?’ she asked timidly.
 
 ‘No.’ ‘Then how do you know about it?’ she asked again, hardly audibly and again after a minute’s pause. He turned to her and looked very intently at her. ‘Guess,’ he said, with the same distorted helpless smile.
@@ -92,12 +106,16 @@ She paused a minute. ‘Have they found him?’ she asked timidly.
 A shudder passed over her. ‘But you … why do you frighten me like this?’ she said, smiling like a child. ‘I must be a great friend of his … since I know,’ Raskolnikov went on, still gazing into her face, as though he could not turn his eyes away.
 
 ‘He … did not mean to kill that Lizaveta … he … killed her accidentally…. He meant to kill the old woman when she was alone and he went there … and then Lizaveta came in … he killed her too.’
+
 Another awful moment passed. Both still gazed at one another.
 
 ‘You can’t guess, then?’ he asked suddenly, feeling as though he were flinging himself down from a steeple. ‘N-no …’ whispered Sonia. ‘Take a good look.’
+
 As soon as he had said this again, the same familiar sensation froze his heart.
 
-He looked at her and all at once bered clearly the expression in Lizaveta’s face, when he approached her with the axe and she stepped back to the wall, putting out her hand, with childish terror in her face, looking as little children do when they begin to be frightened of something, looking intently and uneasily at what frightens them, shrinking back and holding out their little hands on the point of crying. Almost the same thing happened now to Sonia. With the same helplessness and the same terror, she looked at him for a while and, suddenly putting out her left hand, pressed her fingers faintly against his breast and slowly began to get up from the bed, moving further from him and keeping her eyes fixed even more immovably on him.
+He looked at her and all at once bered clearly the expression in Lizaveta’s face, when he approached her with the axe and she stepped back to the wall, putting out her hand, with childish terror in her face, looking as little children do when they begin to be frightened of something, looking intently and uneasily at what frightens them, shrinking back and holding out their little hands on the point of crying.
+
+Almost the same thing happened now to Sonia. With the same helplessness and the same terror, she looked at him for a while and, suddenly putting out her left hand, pressed her fingers faintly against his breast and slowly began to get up from the bed, moving further from him and keeping her eyes fixed even more immovably on him.
 
 Her terror infected him. The same fear showed itself on his face. In the same way he stared at her and almost with the same childish smile.
 
@@ -120,6 +138,7 @@ Two tears started into his eyes and hung on his eyelashes. ‘Then you won’t l
 … Why, why didn’t I know you before! Why didn’t you come before? Oh, dear!’ ‘Here I have come.’ ‘Yes, now!
 
 What’s to be done now? … Together, together!’ she repeated as it were unconsciously, and she hugged him again. ‘I’ll follow you to Siberia!’
+
 He recoiled at this, and the same hostile, almost haughty smile came to his lips.
 
 ‘Perhaps I don’t want to go to Siberia yet, Sonia,’ he said. Sonia looked at him quickly. Again after her first passionate, agonising sympathy for the unhappy man the terrible idea of the murder overwhelmed her.
@@ -135,6 +154,7 @@ Where am I?’ she said in complete bewilderment, as though still unable to reco
 It was … to help your mother? Yes?’ ‘No, Sonia, no,’ he muttered, turning away and hanging his head. ‘I was not so hungry….
 
 I certainly did want to help my mother, but … that’s not the real thing either…. Don’t torture me, Sonia.’
+
 Sonia clasped her hands. ‘Could it, could it all be true?
 
 Good God, what a truth! Who could believe it? And how could you give away your last farthing and yet rob and murder!
@@ -142,28 +162,31 @@ Good God, what a truth! Who could believe it? And how could you give away your l
 Ah,’ she cried suddenly, ‘that money you gave Katerina Ivanovna … that money…. Can that money …’ ‘No, Sonia,’ he broke in hurriedly, ‘that money was not it. Don’t worry yourself!
 
 That money my mother sent me and it came when I was ill, the day I gave it to you…. Razumihin saw it … he received it for me…. That money was mine—my own.’
+
 Sonia listened to him in bewilderment and did her utmost to comprehend.
 
 ‘And that money…. I don’t even know really whether there was any money,’ he added softly, as though reflecting. ‘I took a purse off her neck, made of chamois leather … a purse stuffed full of something … but I didn’t look in it; I suppose I hadn’t time….
 
 And the things—chains and trinkets—I buried under a stone with the purse next morning in a yard off the V—— Prospect. They are all there now…. .’
+
 Sonia strained every nerve to listen.
 
 ‘Then why … why, you said you did it to rob, but you took nothing?’ she asked quickly, catching at a straw. ‘I don’t know…. I haven’t yet decided whether to take that money or not,’ he said, musing again; and, seeming to wake up with a start, he gave a brief ironical smile.
 
 ‘Ach, what silly stuff I am talking, eh?’
+
 The thought flashed through Sonia’s mind, wasn’t he mad? But she dismissed it at once. ‘No, it was something else.’ She could make nothing of it, nothing.
 
 ‘Do you know, Sonia,’ he said suddenly with conviction, ‘let me tell you: if I’d simply killed because I was hungry,’ laying stress on every word and looking enigmatically but sincerely at her, ‘I should be happy now. You must believe that! What would it matter to you,’ he cried a moment later with a sort of despair, ‘what would it matter to you if I were to confess that I did wrong?
 
 What do you gain by such a stupid triumph over me? Ah, Sonia, was it for that I’ve come to you to-day?’
-Again Sonia tried to say something, but did not speak. ‘I asked you to go with me yesterday because you are all
-I have left.’ ‘Go where?’ asked Sonia timidly.
 
-‘Not to steal and not to murder, don’t be anxious,’ he smiled bitterly. ‘We are so different…. And you know, Sonia, it’s only now, only this moment that I understand where
-I asked you to go with me yesterday!
+Again Sonia tried to say something, but did not speak. ‘I asked you to go with me yesterday because you are all I have left.’ ‘Go where?’ asked Sonia timidly.
+
+‘Not to steal and not to murder, don’t be anxious,’ he smiled bitterly. ‘We are so different…. And you know, Sonia, it’s only now, only this moment that I understand where I asked you to go with me yesterday!
 
 Yesterday when I said it I did not know where. I asked you for one thing, I came to you for one thing—not to leave me. You won’t leave me, Sonia?’
+
 She squeezed his hand.
 
 ‘And why, why did I tell her? Why did I let her know?’ he cried a minute later in despair, looking with infinite anguish at her. ‘Here you expect an explanation from me, Sonia; you are sitting and waiting for it, I see that.
@@ -177,23 +200,25 @@ Again a wave of the same feeling surged into his heart, and again for an instant
 I have come because I am bad. There are men who wouldn’t have come. But I am a coward and … a mean wretch.
 
 But … never mind! That’s not the point. I must speak now, but I don’t know how to begin.’
+
 He paused and sank into thought.
 
 ‘Ach, we are so different,’ he cried again, ‘we are not alike. And why, why did I come? I shall never forgive myself that.’ ‘No, no, it was a good thing you came,’ cried Sonia.
 
 ‘It’s better I should know, far better!’
+
 He looked at her with anguish. ‘What if it were really that?’ he said, as though reaching a conclusion. ‘Yes, that’s what it was!
 
 I wanted to become a Napoleon, that is why I killed her…. Do you understand now?’ ‘N-no,’ Sonia whispered naïvely and timidly. ‘Only speak, speak, I shall understand, I shall understand in myself!’ she kept begging him.
 
 ‘You’ll understand? Very well, we shall see!’ He paused and was for some time lost in meditation.
 
-‘It was like this: I asked myself one day this question— what if Napoleon, for instance, had happened to be in my place, and if he had not had Toulon nor Egypt nor the passage of Mont Blanc to begin his career with, but instead of all those picturesque and monumental things, there had simply been some ridiculous old hag, a pawnbroker, who had to be murdered too to get money from her trunk (for his career, you understand). Well, would he have brought himself to that if there had been no other means? Wouldn’t he have felt a pang at its being so far from monumental and
-… and sinful, too?
+‘It was like this: I asked myself one day this question— what if Napoleon, for instance, had happened to be in my place, and if he had not had Toulon nor Egypt nor the passage of Mont Blanc to begin his career with, but instead of all those picturesque and monumental things, there had simply been some ridiculous old hag, a pawnbroker, who had to be murdered too to get money from her trunk (for his career, you understand). Well, would he have brought himself to that if there had been no other means? Wouldn’t he have felt a pang at its being so far from monumental and … and sinful, too?
 
 Well, I must tell you that I worried myself fearfully over that ‘question’ so that I was awfully ashamed when I guessed at last (all of a sudden, somehow) that it would not have given him the least pang, that it would not even have struck him that it was not monumental … that he would not have seen that there was anything in it to pause over, and that, if he had had no other way, he would have strangled her in a minute without thinking about it! Well, I too … left off thinking about it … murdered her, following his example. And that’s exactly how it was!
 
 Do you think it funny? Yes, Sonia, the funniest thing of all is that perhaps that’s just how it was.’
+
 Sonia did not think it at all funny. ‘You had better tell me straight out … without examples,’ she begged, still more timidly and scarcely audibly.
 
 He turned to her, looked sadly at her and took her hands. ‘You are right again, Sonia. Of course that’s all nonsense, it’s almost all talk!
@@ -205,6 +230,7 @@ Even if I had lingered on like that, in ten or twelve years I might (with luck) 
 When one has buried them to burden oneself with others—wife and children—and to leave them again without a farthing? So I resolved to gain possession of the old woman’s money and to use it for my first years without worrying my mother, to keep myself at the university and for a little while after leaving it—and to do this all on a broad, thorough scale, so as to build up a completely new career and enter upon a new life of independence…. Well … that’s all….
 
 Well, of course in killing the old woman I did wrong…. Well, that’s enough.’
+
 He struggled to the end of his speech in exhaustion and let his head sink. ‘Oh, that’s not it, that’s not it,’ Sonia cried in distress.
 
 ‘How could one … no, that’s not right, not right.’ ‘You see yourself that it’s not right. But I’ve spoken truly, it’s the truth.’ ‘As though that could be the truth! Good God!’ ‘I’ve only killed a louse, Sonia, a useless, loathsome, harmful creature.’ ‘A human being—a louse!’ ‘I too know it wasn’t a louse,’ he answered, looking strangely at her.
@@ -212,6 +238,7 @@ He struggled to the end of his speech in exhaustion and let his head sink. ‘Oh
 ‘But I am talking nonsense, Sonia,’ he added. ‘I’ve been talking nonsense a long time…. That’s not it, you are right there.
 
 There were quite, quite other causes for it! I haven’t talked to anyone for so long, Sonia…. My head aches dreadfully now.’
+
 His eyes shone with feverish brilliance.
 
 He was almost delirious; an uneasy smile strayed on his lips. His terrible exhaustion could be seen through his excitement. Sonia saw how he was suffering.
@@ -228,23 +255,20 @@ Lessons had turned up at half a rouble. Razumihin works! But I turned sulky and 
 
 Ah, how I hated that garret! And yet I wouldn’t go out of it! I wouldn’t on purpose!
 
-I didn’t go out for days together, and
-I wouldn’t work, I wouldn’t even eat, I just lay there doing nothing. If Nastasya brought me anything, I ate it, if she didn’t, I went all day without; I wouldn’t ask, on purpose, from sulkiness! At night I had no light, I lay in the dark and
-I wouldn’t earn money for candles.
+I didn’t go out for days together, and I wouldn’t work, I wouldn’t even eat, I just lay there doing nothing. If Nastasya brought me anything, I ate it, if she didn’t, I went all day without; I wouldn’t ask, on purpose, from sulkiness! At night I had no light, I lay in the dark and I wouldn’t earn money for candles.
 
 I ought to have studied, but I sold my books; and the dust lies an inch thick on the notebooks on my table. I preferred lying still and thinking. And I kept thinking….
 
-And I had dreams all the time, strange dreams of all sorts, no need to describe! Only then
-I began to fancy that … No, that’s not it! Again I am telling you wrong!
+And I had dreams all the time, strange dreams of all sorts, no need to describe! Only then I began to fancy that … No, that’s not it! Again I am telling you wrong!
 
-You see I kept asking myself then: why am
-I so stupid that if others are stupid—and I know they are— yet I won’t be wiser? Then I saw, Sonia, that if one waits for everyone to get wiser it will take too long…. Afterwards I understood that that would never come to pass, that men won’t change and that nobody can alter it and that it’s not worth wasting effort over it.
+You see I kept asking myself then: why am I so stupid that if others are stupid—and I know they are— yet I won’t be wiser? Then I saw, Sonia, that if one waits for everyone to get wiser it will take too long…. Afterwards I understood that that would never come to pass, that men won’t change and that nobody can alter it and that it’s not worth wasting effort over it.
 
 Yes, that’s so. That’s the law of their nature, Sonia, … that’s so! … And I know now, Sonia, that whoever is strong in mind and spirit will have power over them.
 
 Anyone who is greatly daring is right in their eyes. He who despises most things will be a lawgiver among them and he who dares most of all will be most in the right!
 
 So it has been till now and so it will always be. A man must be blind not to see it!’
+
 Though Raskolnikov looked at Sonia as he said this, he no longer cared whether she understood or not. The fever had complete hold of him; he was in a sort of gloomy ecstasy (he certainly had been too long without talking to anyone).
 
 Sonia felt that his gloomy creed had become his faith and code. ‘I divined then, Sonia,’ he went on eagerly, ‘that power is only vouchsafed to the man who dares to stoop and pick it up. There is only one thing, one thing needful: one has only to dare!
@@ -261,7 +285,9 @@ I am not laughing. I know myself that it was the devil leading me. Hush, Sonia, 
 
 I have kept wanting to forget it and make a new beginning, Sonia, and leave off thinking. And you don’t suppose that I went into it headlong like a fool? I went into it like a wise man, and that was just my destruction.
 
-And you mustn’t suppose that I didn’t know, for instance, that if I began to question myself whether I had the right to gain power—I certainly hadn’t the right— or that if I asked myself whether a human being is a louse it proved that it wasn’t so for me, though it might be for a man who would go straight to his goal without asking questions…. If I worried myself all those days, wondering whether Napoleon would have done it or not, I felt clearly of course that I wasn’t Napoleon. I had to endure all the agony of that battle of ideas, Sonia, and I longed to throw it off: I wanted to murder without casuistry, to murder for my own sake, for myself alone!
+And you mustn’t suppose that I didn’t know, for instance, that if I began to question myself whether I had the right to gain power—I certainly hadn’t the right— or that if I asked myself whether a human being is a louse it proved that it wasn’t so for me, though it might be for a man who would go straight to his goal without asking questions….
+
+If I worried myself all those days, wondering whether Napoleon would have done it or not, I felt clearly of course that I wasn’t Napoleon. I had to endure all the agony of that battle of ideas, Sonia, and I longed to throw it off: I wanted to murder without casuistry, to murder for my own sake, for myself alone!
 
 I didn’t want to lie about it even to myself. It wasn’t to help my mother I did the murder—that’s nonsense —I didn’t do the murder to gain wealth and power and to become a benefactor of mankind. Nonsense!
 
@@ -281,8 +307,8 @@ Is that how men do murders? Do men go to commit a murder as I went then? I will 
 
 Did I murder the old woman? I murdered myself, not her! I crushed myself once for all, for ever….
 
-But it was the devil that killed that old woman, not
-I. Enough, enough, Sonia, enough! Let me be!’ he cried in a sudden spasm of agony, ‘let me be!’
+But it was the devil that killed that old woman, not I. Enough, enough, Sonia, enough! Let me be!’ he cried in a sudden spasm of agony, ‘let me be!’
+
 He leaned his elbows on his knees and squeezed his head in his hands as in a vise.
 
 ‘What suffering!’ A wail of anguish broke from Sonia. ‘Well, what am I to do now?’ he asked, suddenly raising his head and looking at her with a face hideously distorted by despair. ‘What are you to do?’ she cried, jumping up, and her eyes that had been full of tears suddenly began to shine.
@@ -297,8 +323,7 @@ I am not going to them, Sonia!’ ‘But how will you go on living? What will yo
 
 Oh, God!’ she cried, ‘why, he knows it all himself. How, how can he live by himself! What will become of you now?’ ‘Don’t be a child, Sonia,’ he said softly.
 
-‘What wrong have I done them? Why should I go to them? What should
-I say to them?
+‘What wrong have I done them? Why should I go to them? What should I say to them?
 
 That’s only a phantom…. They destroy men by millions themselves and look on it as a virtue. They are knaves and scoundrels, Sonia!
 
@@ -309,6 +334,7 @@ A coward and a fool! They wouldn’t understand and they don’t deserve to unde
 I won’t. Don’t be a child, Sonia….’ ‘It will be too much for you to bear, too much!’ she repeated, holding out her hands in despairing supplication. ‘Perhaps I’ve been unfair to myself,’ he observed gloomily, pondering, ‘perhaps after all I am a man and not a louse and I’ve been in too great a hurry to condemn myself.
 
 I’ll make another fight for it.’
+
 A haughty smile appeared on his lips. ‘What a burden to bear! And your whole life, your whole life!’ ‘I shall get used to it,’ he said grimly and thoughtfully.
 
 ‘Listen,’ he began a minute later, ‘stop crying, it’s time to talk of the facts: I’ve come to tell you that the police are after me, on my track….’ ‘Ach!’ Sonia cried in terror. ‘Well, why do you cry out? You want me to go to Siberia and now you are frightened?
@@ -324,10 +350,11 @@ And they can’t convict a man on what they have against me. Enough…. I only t
 I will try to manage somehow to put it to my mother and sister so that they won’t be frightened…. My sister’s future is secure, however, now, I believe … and my mother’s must be too…. Well, that’s all.
 
 Be careful, though. Will you come and see me in prison when I am there?’ ‘Oh, I will, I will.’
+
 They sat side by side, both mournful and dejected, as though they had been cast up by the tempest alone on some deserted shore. He looked at Sonia and felt how great was her love for him, and strange to say he felt it suddenly burdensome and painful to be so loved.
 
-Yes, it was a strange and awful sensation! On his way to see Sonia he had felt that all his hopes rested on her; he expected to be rid of at least part of his suffering, and now, when all her heart turned towards him, he suddenly felt that he was immeasurably unhappier than before. ‘Sonia,’ he said, ‘you’d better not come and see me when
-I am in prison.’
+Yes, it was a strange and awful sensation! On his way to see Sonia he had felt that all his hopes rested on her; he expected to be rid of at least part of his suffering, and now, when all her heart turned towards him, he suddenly felt that he was immeasurably unhappier than before. ‘Sonia,’ he said, ‘you’d better not come and see me when I am in prison.’
+
 Sonia did not answer, she was crying.
 
 Several minutes passed. ‘Have you a cross on you?’ she asked, as though suddenly thinking of it.
@@ -341,9 +368,9 @@ Take it … it’s mine! It’s mine, you know,’ she begged him. ‘We will go
 He did not want to hurt her feelings. But immediately he drew back the hand he held out for the cross. ‘Not now, Sonia.
 
 Better later,’ he added to comfort her. ‘Yes, yes, better,’ she repeated with conviction, ‘when you go to meet your suffering, then put it on. You will come to me, I’ll put it on you, we will pray and go together.’
+
 At that moment someone knocked three times at the door.
 
-‘Sofya Semyonovna, may I come in?’ they heard in a very familiar and polite voice. Sonia rushed to the door in a fright. The flaxen head of
-Mr.
+‘Sofya Semyonovna, may I come in?’ they heard in a very familiar and polite voice. Sonia rushed to the door in a fright. The flaxen head of Mr.
 
 Lebeziatnikov appeared at the door.

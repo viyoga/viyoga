@@ -4,28 +4,28 @@ date = 2026-07-04
 [extra]
 chapter = 5
 +++
+
 ‘O f course, I’ve been meaning lately to go to Razumihin’s to ask for work, to ask him to get me lessons or something …’ Raskolnikov thought, ‘but what help can he be to me now? Suppose he gets me lessons, suppose he shares his last farthing with me, if he has any farthings, so that I could get some boots and make myself tidy enough to give lessons … hm … Well and what then? What shall I do with the few coppers I earn?
 
 That’s not what I want now. It’s really absurd for me to go to Razumihin….’
+
 The question why he was now going to Razumihin agitated him even more than he was himself aware; he kept uneasily seeking for some sinister significance in this apparently ordinary action. ‘Could I have expected to set it all straight and to find a way out by means of Razumihin alone?’ he asked himself in perplexity.
 
-He pondered and rubbed his forehead, and, strange to say, after long musing, suddenly, as if it were spontaneously and by chance, a fantastic thought came into his head. ‘Hm … to Razumihin’s,’ he said all at once, calmly, as though he had reached a final determination. ‘I shall go to
-Razumihin’s of course, but … not now.
+He pondered and rubbed his forehead, and, strange to say, after long musing, suddenly, as if it were spontaneously and by chance, a fantastic thought came into his head. ‘Hm … to Razumihin’s,’ he said all at once, calmly, as though he had reached a final determination. ‘I shall go to Razumihin’s of course, but … not now.
 
 I shall go to him … on the next day after It, when It will be over and everything will begin afresh….’
 
 And suddenly he realised what he was thinking. ‘After It,’ he shouted, jumping up from the seat, ‘but is It really going to happen? Is it possible it really will happen?’
+
 He left the seat, and went off almost at a run; he meant to turn back, homewards, but the thought of going home suddenly filled him with intense loathing; in that hole, in that awful little cupboard of his, all this had for a month past been growing up in him; and he walked on at random.
 
 His nervous shudder had passed into a fever that made him feel shivering; in spite of the heat he felt cold. With a kind of effort he began almost unconsciously, from some inner craving, to stare at all the objects before him, as though looking for something to distract his attention; but he did not succeed, and kept dropping every moment into brooding. When with a start he lifted his head again and looked round, he forgot at once what he had just been thinking about and even where he was going.
 
-In this way he walked right across Vassilyevsky Ostrov, came out on to the Lesser
-Neva, crossed the bridge and turned towards the islands. The greenness and freshness were at first restful to his weary eyes after the dust of the town and the huge houses that hemmed him in and weighed upon him. Here there were no taverns, no stifling closeness, no stench.
+In this way he walked right across Vassilyevsky Ostrov, came out on to the Lesser Neva, crossed the bridge and turned towards the islands. The greenness and freshness were at first restful to his weary eyes after the dust of the town and the huge houses that hemmed him in and weighed upon him. Here there were no taverns, no stifling closeness, no stench.
 
 But soon these new pleasant sensations passed into morbid irritability. Sometimes he stood still before a brightly painted summer villa standing among green foliage, he gazed through the fence, he saw in the distance smartly dressed women on the verandahs and balconies, and children running in the gardens. The flowers especially caught his attention; he gazed at them longer than at anything.
 
-He was met, too, by luxurious carriages and by men and women on horseback; he watched them with curious eyes and forgot about them before they had vanished from his sight. Once he stood still and counted his money; he found he had thirty copecks. ‘Twenty to the policeman, three to Nastasya for the letter, so
-I must have given forty-seven or fifty to the Marmeladovs yesterday,’ he thought, reckoning it up for some unknown reason, but he soon forgot with what object he had taken the money out of his pocket.
+He was met, too, by luxurious carriages and by men and women on horseback; he watched them with curious eyes and forgot about them before they had vanished from his sight. Once he stood still and counted his money; he found he had thirty copecks. ‘Twenty to the policeman, three to Nastasya for the letter, so I must have given forty-seven or fifty to the Marmeladovs yesterday,’ he thought, reckoning it up for some unknown reason, but he soon forgot with what object he had taken the money out of his pocket.
 
 He recalled it on passing an eatinghouse or tavern, and felt that he was hungry…. Going into the tavern he drank a glass of vodka and ate a pie of some sort. He finished eating it as he walked away.
 
@@ -47,9 +47,12 @@ He did not remember him at all, but he had been told about his little brother, a
 
 Near the entrance of the tavern stood a cart, but a strange cart. It was one of those big carts usually drawn by heavy cart-horses and laden with casks of wine or other heavy goods. He always liked looking at those great cart- horses, with their long manes, thick legs, and slow even pace, drawing along a perfect mountain with no appearance of effort, as though it were easier going with a load than without it.
 
-But now, strange to say, in the shafts of such a cart he saw a thin little sorrel beast, one of those peasants’ nags which he had often seen straining their utmost under a heavy load of wood or hay, especially when the wheels were stuck in the mud or in a rut. And the peasants would beat them so cruelly, sometimes even about the nose and eyes, and he felt so sorry, so sorry for them that he almost cried, and his mother always used to take him away from the window. All of a sudden there was a great uproar of shouting, singing and the balalaïka, and from the tavern a number of big and very drunken peasants came out, wearing red and blue shirts and coats thrown over their shoulders.
+But now, strange to say, in the shafts of such a cart he saw a thin little sorrel beast, one of those peasants’ nags which he had often seen straining their utmost under a heavy load of wood or hay, especially when the wheels were stuck in the mud or in a rut.
+
+And the peasants would beat them so cruelly, sometimes even about the nose and eyes, and he felt so sorry, so sorry for them that he almost cried, and his mother always used to take him away from the window. All of a sudden there was a great uproar of shouting, singing and the balalaïka, and from the tavern a number of big and very drunken peasants came out, wearing red and blue shirts and coats thrown over their shoulders.
 
 ‘Get in, get in!’ shouted one of them, a young thicknecked peasant with a fleshy face red as a carrot. ‘I’ll take you all, get in!’
+
 But at once there was an outbreak of laughter and exclamations in the crowd. ‘Take us all with a beast like that!’ ‘Why, Mikolka, are you crazy to put a nag like that in such a cart?’ ‘And this mare is twenty if she is a day, mates!’ ‘Get in, I’ll take you all,’ Mikolka shouted again, leaping first into the cart, seizing the reins and standing straight up in front.
 
 ‘The bay has gone with Matvey,’ he shouted from the cart—‘and this brute, mates, is just breaking my heart, I feel as if I could kill her. She’s just eating her head off. Get in, I tell you!
@@ -59,6 +62,7 @@ I’ll make her gallop! She’ll gallop!’ and he picked up the whip, preparing
 Come along!’ The crowd laughed. ‘D’you hear, she’ll gallop!’ ‘Gallop indeed! She has not had a gallop in her for the last ten years!’ ‘She’ll jog along!’ ‘Don’t you mind her, mates, bring a whip each of you, get ready!’ ‘All right!
 
 Give it to her!’
+
 They all clambered into Mikolka’s cart, laughing and making jokes. Six men got in and there was still room for more. They hauled in a fat, rosy-cheeked woman.
 
 She was dressed in red cotton, in a pointed, beaded headdress and thick leather shoes; she was cracking nuts and laughing. The crowd round them was laughing too and indeed, how could they help laughing? That wretched nag was to drag all the cartload of them at a gallop!
@@ -78,6 +82,7 @@ I’ll do for her!’ ‘What are you about, are you a Christian, you devil?’ 
 Get in, more of you! Get in, all of you! I will have her go at a gallop!
 
 …’
+
 All at once laughter broke into a roar and covered everything: the mare, roused by the shower of blows, began feebly kicking. Even the old man could not help smiling. To think of a wretched little beast like that trying to kick!
 
 Two lads in the crowd snatched up whips and ran to the mare to beat her about the ribs. One ran each side. ‘Hit her in the face, in the eyes, in the eyes,’ cried Mikolka.
@@ -115,9 +120,11 @@ Let us go home,’ he said to him. ‘Father! Why did they … kill … the poor
 He tried to draw a breath, to cry out—and woke up. He waked up, gasping for breath, his hair soaked with perspiration, and stood up in terror. ‘Thank God, that was only a dream,’ he said, sitting down under a tree and drawing deep breaths.
 
 ‘But what is it? Is it some fever coming on? Such a hideous dream!’
+
 He felt utterly broken: darkness and confusion were in his soul.
 
 He rested his elbows on his knees and leaned his head on his hands. ‘Good God!’ he cried, ‘can it be, can it be, that I shall really take an axe, that I shall strike her on the head, split her skull open … that I shall tread in the sticky warm blood, break the lock, steal and tremble; hide, all spattered in the blood … with the axe…. Good God, can it be?’
+
 He was shaking like a leaf as he said this.
 
 ‘But why am I going on like this?’ he continued, sitting up again, as it were in profound amazement. ‘I knew that I could never bring myself to it, so what have I been torturing myself for till now? Yesterday, yesterday, when I went to make that … experiment yesterday I realised completely that I could never bear to do it….
@@ -127,11 +134,12 @@ Why am I going over it again, then? Why am I hesitating? As I came down the stai
 ‘No, I couldn’t do it, I couldn’t do it! Granted, granted that there is no flaw in all that reasoning, that all that I have concluded this last month is clear as day, true as arithmetic…. My God!
 
 Anyway I couldn’t bring myself to it! I couldn’t do it, I couldn’t do it! Why, why then am I still … ?’
+
 He rose to his feet, looked round in wonder as though surprised at finding himself in this place, and went towards the bridge.
 
 He was pale, his eyes glowed, he was exhausted in every limb, but he seemed suddenly to breathe more easily. He felt he had cast off that fearful burden that had so long been weighing upon him, and all at once there was a sense of relief and peace in his soul. ‘Lord,’ he prayed, ‘show me my path—I renounce that accursed … dream of mine.’
-Crossing the bridge, he gazed quietly and calmly at the
-Neva, at the glowing red sun setting in the glowing sky.
+
+Crossing the bridge, he gazed quietly and calmly at the Neva, at the glowing red sun setting in the glowing sky.
 
 In spite of his weakness he was not conscious of fatigue. It was as though an abscess that had been forming for a month past in his heart had suddenly broken. Freedom, freedom!
 
@@ -143,15 +151,13 @@ As though it had been lying in wait for him on purpose! It was about nine o’cl
 
 Rag pickers and costermongers of all kinds were crowding round the taverns in the dirty and stinking courtyards of the Hay Market. Raskolnikov particularly liked this place and the neighbouring alleys, when he wandered aimlessly in the streets. Here his rags did not attract contemptuous attention, and one could walk about in any attire without scandalising people.
 
-At the corner of an alley a huckster and his wife had two tables set out with tapes, thread, cotton handkerchiefs, etc. They, too, had got up to go home, but were lingering in conversation with a friend, who had just come up to them. This friend was Lizaveta Ivanovna, or, as everyone called her, Lizaveta, the younger sister of the old pawnbroker, Alyona
-Ivanovna, whom Raskolnikov had visited the previous day to pawn his watch and make his experiment….
+At the corner of an alley a huckster and his wife had two tables set out with tapes, thread, cotton handkerchiefs, etc. They, too, had got up to go home, but were lingering in conversation with a friend, who had just come up to them. This friend was Lizaveta Ivanovna, or, as everyone called her, Lizaveta, the younger sister of the old pawnbroker, Alyona Ivanovna, whom Raskolnikov had visited the previous day to pawn his watch and make his experiment….
 
 He already knew all about Lizaveta and she knew him a little too. She was a single woman of about thirty-five, tall, clumsy, timid, submissive and almost idiotic. She was a complete slave and went in fear and trembling of her sister, who made her work day and night, and even beat her.
 
 She was standing with a bundle before the huckster and his wife, listening earnestly and doubtfully. They were talking of something with special warmth. The moment Raskolnikov caught sight of her, he was overcome by a strange sensation as it were of intense astonishment, though there was nothing astonishing about this meeting.
 
-‘You could make up your mind for yourself, Lizaveta
-Ivanovna,’ the huckster was saying aloud. ‘Come round tomorrow about seven. They will be here too.’ ‘To-morrow?’ said Lizaveta slowly and thoughtfully, as though unable to make up her mind.
+‘You could make up your mind for yourself, Lizaveta Ivanovna,’ the huckster was saying aloud. ‘Come round tomorrow about seven. They will be here too.’ ‘To-morrow?’ said Lizaveta slowly and thoughtfully, as though unable to make up her mind.
 
 ‘Upon my word, what a fright you are in of Alyona Ivanovna,’ gabbled the huckster’s wife, a lively little woman. ‘I look at you, you are like some little babe. And she is not your own sister either-nothing but a step-sister and what a hand she keeps over you!’ ‘But this time don’t say a word to Alyona Ivanovna,’ her husband interrupted; ‘that’s my advice, but come round to us without asking.
 

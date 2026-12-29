@@ -11,7 +11,11 @@ chapter = 3
 
 "Be quiet and listen. First of all you must agree not to interrupt me, or else, perhaps I shall get in a muddle! Come, listen quietly.
 
-"I have an old grandmother. I came into her hands when I was quite a little girl, for my father and mother are dead. It must be supposed that grandmother was once richer, for now she recalls better days. She taught me French, and then got a teacher for me. When I was fifteen (and now I am seventeen) we gave up having lessons. It was at that time that I got into mischief; what I did I won't tell you; it's enough to say that it wasn't very important. But grandmother called me to her one morning and said that as she was blind she could not look after me; she took a pin and pinned my dress to hers, and said that we should sit like that for the rest of our lives if, of course, I did not become a better girl. In fact, at first it was impossible to get away from her: I had to work, to read and to study all beside grandmother. I tried to deceive her once, and persuaded Fekla to sit in my place. Fekla is our charwoman, she is deaf. Fekla sat there instead of me; grandmother was asleep in her armchair at the time, and I went off to see a friend close by. Well, it ended in trouble. Grandmother woke up while I was out, and asked some questions; she thought I was still sitting quietly in my place. Fekla saw that grandmother was asking her something, but could not tell what it was; she wondered what to do, undid the pin and ran away...."
+"I have an old grandmother. I came into her hands when I was quite a little girl, for my father and mother are dead. It must be supposed that grandmother was once richer, for now she recalls better days. She taught me French, and then got a teacher for me. When I was fifteen (and now I am seventeen) we gave up having lessons. It was at that time that I got into mischief; what I did I won't tell you; it's enough to say that it wasn't very important."
+
+"But grandmother called me to her one morning and said that as she was blind she could not look after me; she took a pin and pinned my dress to hers, and said that we should sit like that for the rest of our lives if, of course, I did not become a better girl. In fact, at first it was impossible to get away from her: I had to work, to read and to study all beside grandmother. I tried to deceive her once, and persuaded Fekla to sit in my place."
+
+"Fekla is our charwoman, she is deaf. Fekla sat there instead of me; grandmother was asleep in her armchair at the time, and I went off to see a friend close by. Well, it ended in trouble. Grandmother woke up while I was out, and asked some questions; she thought I was still sitting quietly in my place. Fekla saw that grandmother was asking her something, but could not tell what it was; she wondered what to do, undid the pin and ran away...."
 
 At this point Nastenka stopped and began laughing. I laughed with her. She left off at once.
 
@@ -21,7 +25,9 @@ At this point Nastenka stopped and began laughing. I laughed with her. She left 
 
 "Then you had an old lodger," I observed casually.
 
-"Yes, of course," answered Nastenka, "and one who knew how to hold his tongue better than you do. In fact, he hardly ever used his tongue at all. He was a dumb, blind, lame, dried-up little old man, so that at last he could not go on living, he died; so then we had to find a new lodger, for we could not live without a lodger—the rent, together with grandmother's pension, is almost all we have. But the new lodger, as luck would have it, was a young man, a stranger not of these parts. As he did not haggle over the rent, grandmother accepted him, and only afterwards she asked me: 'Tell me, Nastenka, what is our lodger like—is he young or old?' I did not want to lie, so I told grandmother that he wasn't exactly young and that he wasn't old.
+"Yes, of course," answered Nastenka, "and one who knew how to hold his tongue better than you do. In fact, he hardly ever used his tongue at all. He was a dumb, blind, lame, dried-up little old man, so that at last he could not go on living, he died; so then we had to find a new lodger, for we could not live without a lodger—the rent, together with grandmother's pension, is almost all we have."
+
+"But the new lodger, as luck would have it, was a young man, a stranger not of these parts. As he did not haggle over the rent, grandmother accepted him, and only afterwards she asked me: 'Tell me, Nastenka, what is our lodger like—is he young or old?' I did not want to lie, so I told grandmother that he wasn't exactly young and that he wasn't old."
 
 "'And is he pleasant looking?' asked grandmother.
 
@@ -29,7 +35,9 @@ At this point Nastenka stopped and began laughing. I laughed with her. She left 
 
 "Grandmother was always regretting the old days—she was younger in old days, and the sun was warmer in old days, and cream did not turn so sour in old days—it was always the old days! I would sit still and hold my tongue and think to myself: why did grandmother suggest it to me? Why did she ask whether the lodger was young and good-looking? But that was all, I just thought it, began counting my stitches again, went on knitting my stocking, and forgot all about it.
 
-"Well, one morning the lodger came in to see us; he asked about a promise to paper his rooms. One thing led to another. Grandmother was talkative, and she said: 'Go, Nastenka, into my bedroom and bring me my reckoner.' I jumped up at once; I blushed all over, I don't know why, and forgot I was sitting pinned to grandmother; instead of quietly undoing the pin, so that the lodger should not see—I jumped so that grandmother's chair moved. When I saw that the lodger knew all about me now, I blushed, stood still as though I had been shot, and suddenly began to cry—I felt so ashamed and miserable at that minute, that I didn't know where to look! Grandmother called out, 'What are you waiting for?' and I went on worse than ever. When the lodger saw, saw that I was ashamed on his account, he bowed and went away at once!
+"Well, one morning the lodger came in to see us; he asked about a promise to paper his rooms. One thing led to another. Grandmother was talkative, and she said: 'Go, Nastenka, into my bedroom and bring me my reckoner.' I jumped up at once; I blushed all over, I don't know why, and forgot I was sitting pinned to grandmother; instead of quietly undoing the pin, so that the lodger should not see—I jumped so that grandmother's chair moved."
+
+"When I saw that the lodger knew all about me now, I blushed, stood still as though I had been shot, and suddenly began to cry—I felt so ashamed and miserable at that minute, that I didn't know where to look! Grandmother called out, 'What are you waiting for?' and I went on worse than ever. When the lodger saw, saw that I was ashamed on his account, he bowed and went away at once!"
 
 "After that I felt ready to die at the least sound in the passage. 'It's the lodger,' I kept thinking; I stealthily undid the pin in case. But it always turned out not to be, he never came. A fortnight passed; the lodger sent word through Fyokla that he had a great number of French books, and that they were all good books that I might read, so would not grandmother like me to read them that I might not be dull? Grandmother agreed with gratitude, but kept asking if they were moral books, for if the books were immoral it would be out of the question, one would learn evil from them."
 
@@ -87,11 +95,17 @@ At this point Nastenka stopped and began laughing. I laughed with her. She left 
 
 "What my impressions of _The Barber of Seville_ were I won't tell you; but all that evening our lodger looked at me so nicely, talked so nicely, that I saw at once that he had meant to test me in the morning when he proposed that I should go with him alone. Well, it was joy! I went to bed so proud, so gay, my heart beat so that I was a little feverish, and all night I was raving about _The Barber of Seville_.
 
-"I expected that he would come and see us more and more often after that, but it wasn't so at all. He almost entirely gave up coming. He would just come in about once a month, and then only to invite us to the theatre. We went twice again. Only I wasn't at all pleased with that; I saw that he was simply sorry for me because I was so hardly treated by grandmother, and that was all. As time went on, I grew more and more restless, I couldn't sit still, I couldn't read, I couldn't work; sometimes I laughed and did something to annoy grandmother, at another time I would cry. At last I grew thin and was very nearly ill. The opera season was over, and our lodger had quite given up coming to see us; whenever we met—always on the same staircase, of course—he would bow so silently, so gravely, as though he did not want to speak, and go down to the front door, while I went on standing in the middle of the stairs, as red as a cherry, for all the blood rushed to my head at the sight of him.
+"I expected that he would come and see us more and more often after that, but it wasn't so at all. He almost entirely gave up coming. He would just come in about once a month, and then only to invite us to the theatre. We went twice again."
+
+"Only I wasn't at all pleased with that; I saw that he was simply sorry for me because I was so hardly treated by grandmother, and that was all. As time went on, I grew more and more restless, I couldn't sit still, I couldn't read, I couldn't work; sometimes I laughed and did something to annoy grandmother, at another time I would cry. At last I grew thin and was very nearly ill."
+
+"The opera season was over, and our lodger had quite given up coming to see us; whenever we met—always on the same staircase, of course—he would bow so silently, so gravely, as though he did not want to speak, and go down to the front door, while I went on standing in the middle of the stairs, as red as a cherry, for all the blood rushed to my head at the sight of him."
 
 "Now the end is near. Just a year ago, in May, the lodger came to us and said to grandmother that he had finished his business here, and that he must go back to Moscow for a year. When I heard that, I sank into a chair half dead; grandmother did not notice anything; and having informed us that he should be leaving us, he bowed and went away.
 
-"What was I to do? I thought and thought and fretted and fretted, and at last I made up my mind. Next day he was to go away, and I made up my mind to end it all that evening when grandmother went to bed. And so it happened. I made up all my clothes in a parcel—all the linen I needed—and with the parcel in my hand, more dead than alive, went upstairs to our lodger. I believe I must have stayed an hour on the staircase. When I opened his door he cried out as he looked at me. He thought I was a ghost, and rushed to give me some water, for I could hardly stand up. My heart beat so violently that my head ached, and I did not know what I was doing. When I recovered I began by laying my parcel on his bed, sat down beside it, hid my face in my hands and went into floods of tears. I think he understood it all at once, and looked at me so sadly that my heart was torn.
+"What was I to do? I thought and thought and fretted and fretted, and at last I made up my mind. Next day he was to go away, and I made up my mind to end it all that evening when grandmother went to bed. And so it happened. I made up all my clothes in a parcel—all the linen I needed—and with the parcel in my hand, more dead than alive, went upstairs to our lodger. I believe I must have stayed an hour on the staircase."
+
+"When I opened his door he cried out as he looked at me. He thought I was a ghost, and rushed to give me some water, for I could hardly stand up. My heart beat so violently that my head ached, and I did not know what I was doing. When I recovered I began by laying my parcel on his bed, sat down beside it, hid my face in my hands and went into floods of tears. I think he understood it all at once, and looked at me so sadly that my heart was torn."
 
 "'Listen,' he began, 'listen, Nastenka, I can't do anything; I am a poor man, for I have nothing, not even a decent berth. How could we live, if I were to marry you?'
 
@@ -99,7 +113,9 @@ At this point Nastenka stopped and began laughing. I laughed with her. She left 
 
 "He sat for some minutes in silence, then got up, came up to me and took me by the hand.
 
-"'Listen, my dear good Nastenka, listen; I swear to you that if I am ever in a position to marry, you shall make my happiness. I assure you that now you are the only one who could make me happy. Listen, I am going to Moscow and shall be there just a year; I hope to establish my position. When I come back, if you still love me, I swear that we will be happy. Now it is impossible, I am not able, I have not the right to promise anything. Well, I repeat, if it is not within a year it will certainly be some time; that is, of course, if you do not prefer any one else, for I cannot and dare not bind you by any sort of promise.'
+"'Listen, my dear good Nastenka, listen; I swear to you that if I am ever in a position to marry, you shall make my happiness. I assure you that now you are the only one who could make me happy. Listen, I am going to Moscow and shall be there just a year; I hope to establish my position."
+
+"When I come back, if you still love me, I swear that we will be happy. Now it is impossible, I am not able, I have not the right to promise anything. Well, I repeat, if it is not within a year it will certainly be some time; that is, of course, if you do not prefer any one else, for I cannot and dare not bind you by any sort of promise.'"
 
 "That was what he said to me, and next day he went away. We agreed together not to say a word to grandmother: that was his wish. Well, my history is nearly finished now. Just a year has past. He has arrived; he has been here three days, and, and——"
 
@@ -127,7 +143,9 @@ And again she burst into tears.
 
 "I can't. I can't! It would seem as though I were forcing myself on him...."
 
-"Ah, my good little Nastenka," I said, hardly able to conceal a smile; "no, no, you have a right to, in fact, because he made you a promise. Besides, I can see from everything that he is a man of delicate feeling; that he behaved very well," I went on, more and more carried away by the logic of my own arguments and convictions. "How did he behave? He bound himself by a promise: he said that if he married at all he would marry no one but you; he gave you full liberty to refuse him at once.... Under such circumstances you may take the first step; you have the right; you are in the privileged position—if, for instance, you wanted to free him from his promise...."
+"Ah, my good little Nastenka," I said, hardly able to conceal a smile; "no, no, you have a right to, in fact, because he made you a promise. Besides, I can see from everything that he is a man of delicate feeling; that he behaved very well," I went on, more and more carried away by the logic of my own arguments and convictions.
+
+"How did he behave? He bound himself by a promise: he said that if he married at all he would marry no one but you; he gave you full liberty to refuse him at once.... Under such circumstances you may take the first step; you have the right; you are in the privileged position—if, for instance, you wanted to free him from his promise...."
 
 "Listen; how would you write?"
 
@@ -155,7 +173,9 @@ And again she burst into tears.
 
 "Ah, Nastenka! Why, one thanks some people for being alive at the same time with one; I thank you for having met me, for my being able to remember you all my life!"
 
-"Well, enough, enough! But now I tell you what, listen: we made an agreement then that as soon as he arrived he would let me know, by leaving a letter with some good simple people of my acquaintance who know nothing about it; or, if it were impossible to write a letter to me, for a letter does not always tell everything, he would be here at ten o'clock on the day he arrived, where we had arranged to meet. I know he has arrived already; but now it's the third day, and there's no sign of him and no letter. It's impossible for me to get away from grandmother in the morning. Give my letter to-morrow to those kind people I spoke to you about: they will send it on to him, and if there is an answer you bring it to-morrow at ten o'clock."
+"Well, enough, enough! But now I tell you what, listen: we made an agreement then that as soon as he arrived he would let me know, by leaving a letter with some good simple people of my acquaintance who know nothing about it; or, if it were impossible to write a letter to me, for a letter does not always tell everything, he would be here at ten o'clock on the day he arrived, where we had arranged to meet."
+
+"I know he has arrived already; but now it's the third day, and there's no sign of him and no letter. It's impossible for me to get away from grandmother in the morning. Give my letter to-morrow to those kind people I spoke to you about: they will send it on to him, and if there is an answer you bring it to-morrow at ten o'clock."
 
 "But the letter, the letter! You see, you must write the letter first! So perhaps it must all be the day after to-morrow."
 

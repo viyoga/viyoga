@@ -4,11 +4,13 @@ date = 2026-07-04
 [extra]
 chapter = 7
 +++
+
 The door was as before opened a tiny crack, and again two sharp and suspicious eyes stared at him out of the darkness. Then Raskolnikov lost his head and nearly made a great mistake. Fearing the old woman would be frightened by their being alone, and not hoping that the sight of him would disarm her suspicions, he took hold of the door and drew it towards him to prevent the old woman from attempting to shut it again.
 
 Seeing this she did not pull the door back, but she did not let go the handle so that he almost dragged her out with it on to the stairs. Seeing that she was standing in the doorway not allowing him to pass, he advanced straight upon her. She stepped back in alarm, tried to say something, but seemed unable to speak and stared with open eyes at him.
 
 ‘Good evening, Alyona Ivanovna,’ he began, trying to speak easily, but his voice would not obey him, it broke and shook. ‘I have come … I have brought something … but we’d better come in … to the light….’
+
 And leaving her, he passed straight into the room uninvited. The old woman ran after him; her tongue was unloosed.
 
 ‘Good heavens! What it is? Who is it?
@@ -16,23 +18,25 @@ And leaving her, he passed straight into the room uninvited. The old woman ran a
 What do you want?’
 
 ‘Why, Alyona Ivanovna, you know me … Raskolnikov … here, I brought you the pledge I promised the other day …’
+
 And he held out the pledge. The old woman glanced for a moment at the pledge, but at once stared in the eyes of her uninvited visitor. She looked intently, maliciously and mistrustfully.
 
 A minute passed; he even fancied something like a sneer in her eyes, as though she had already guessed everything. He felt that he was losing his head, that he was almost frightened, so frightened that if she were to look like that and not say a word for another half minute, he thought he would have run away from her. ‘Why do you look at me as though you did not know me?’ he said suddenly, also with malice.
 
-‘Take it if you like, if not
-I’ll go elsewhere, I am in a hurry.’
+‘Take it if you like, if not I’ll go elsewhere, I am in a hurry.’
+
 He had not even thought of saying this, but it was suddenly said of itself. The old woman recovered herself, and her visitor’s resolute tone evidently restored her confidence. ‘But why, my good sir, all of a minute….
 
 What is it?’ she asked, looking at the pledge. ‘The silver cigarette case; I spoke of it last time, you know.’
+
 She held out her hand. ‘But how pale you are, to be sure … and your hands are trembling too?
 
-Have you been bathing, or what?’ ‘Fever,’ he answered abruptly. ‘You can’t help getting pale
-… if you’ve nothing to eat,’ he added, with difficulty articulating the words. His strength was failing him again.
+Have you been bathing, or what?’ ‘Fever,’ he answered abruptly. ‘You can’t help getting pale … if you’ve nothing to eat,’ he added, with difficulty articulating the words. His strength was failing him again.
 
 But his answer sounded like the truth; the old woman took the pledge. ‘What is it?’ she asked once more, scanning Raskolnikov intently, and weighing the pledge in her hand. ‘A thing … cigarette case….
 
 Silver…. Look at it.’ ‘It does not seem somehow like silver…. How he has wrapped it up!’
+
 Trying to untie the string and turning to the window, to the light (all her windows were shut, in spite of the stifling heat), she left him altogether for some seconds and stood with her back to him.
 
 He unbuttoned his coat and freed the axe from the noose, but did not yet take it out altogether, simply holding it in his right hand under the coat. His hands were fearfully weak, he felt them every moment growing more numb and more wooden. He was afraid he would let the axe slip and fall….
@@ -106,6 +110,7 @@ Why, he had seen Lizaveta afterwards! And how could he, how could he have failed
 He dashed to the door and fastened the latch.
 
 ‘But no, the wrong thing again! I must get away, get away….’
+
 He unfastened the latch, opened the door and began listening on the staircase. He listened a long time.
 
 Somewhere far away, it might be in the gateway, two voices were loudly and shrilly shouting, quarrelling and scolding. ‘What are they about?’ He waited patiently. At last all was still, as though suddenly cut off; they had separated.
@@ -146,8 +151,7 @@ someone else was approaching. Raskolnikov had not heard them at first. ‘You do
 
 That’s queer. It’s awfully stupid though. Where could the old woman have gone?
 
-I’ve come on business.’ ‘Yes; and I have business with her, too.’ ‘Well, what can we do? Go back, I suppose, Aie—aie! And
-I was hoping to get some money!’ cried the young man.
+I’ve come on business.’ ‘Yes; and I have business with her, too.’ ‘Well, what can we do? Go back, I suppose, Aie—aie! And I was hoping to get some money!’ cried the young man.
 
 ‘We must give it up, of course, but what did she fix this time for? The old witch fixed the time for me to come herself. It’s out of my way.
 
@@ -156,6 +160,7 @@ And where the devil she can have got to, I can’t make out. She sits here from 
 ‘What?’ ‘Where she’s gone and when she’ll be back.’ ‘Hm…. Damn it all! … We might ask….
 
 But you know she never does go anywhere.’
+
 And he once more tugged at the door-handle. ‘Damn it all. There’s nothing to be done, we must go!’ ‘Stay!’ cried the young man suddenly.
 
 ‘Do you see how the door shakes if you pull it?’ ‘Well?’ ‘That shows it’s not locked, but fastened with the hook! Do you hear how the hook clanks?’ ‘Well?’ ‘Why, don’t you see? That proves that one of them is at home.
@@ -169,6 +174,7 @@ So there they are sitting inside and don’t open the door!’ ‘Well! And so t
 Here, you’ve been ringing and pulling at the door and still they don’t open! So either they’ve both fainted or …’ ‘What?’ ‘I tell you what. Let’s go fetch the porter, let him wake them up.’
 
 ‘All right.’
+
 Both were going down. ‘Stay. You stop here while I run down for the porter.’ ‘What for?’ ‘Well, you’d better.’ ‘All right.’ ‘I’m studying the law you see!
 
 It’s evident, e-vi-dent there’s something wrong here!’ the young man cried hotly, and he ran downstairs. Koch remained. Once more he softly touched the bell which gave one tinkle, then gently, as though reflecting and looking about him, began touching the door-handle pulling it and letting it go to make sure once more that it was only fastened by the hook.
@@ -182,19 +188,23 @@ He was even making ready to fight when they should come in. While they were knoc
 Koch began to be restless. ‘What the devil?’ he cried suddenly and in impatience deserting his sentry duty, he, too, went down, hurrying and thumping with his heavy boots on the stairs. The steps died away.
 
 ‘Good heavens! What am I to do?’
+
 Raskolnikov unfastened the hook, opened the door— there was no sound. Abruptly, without any thought at all, he went out, closing the door as thoroughly as he could, and went downstairs.
 
 He had gone down three flights when he suddenly heard a loud voice below—where could he go! There was nowhere to hide. He was just going back to the flat.
 
 ‘Hey there! Catch the brute!’
+
 Somebody dashed out of a flat below, shouting, and rather fell than ran down the stairs, bawling at the top of his voice. ‘Mitka!
 
 Mitka! Mitka! Mitka!
 
 Mitka! Blast him!’
+
 The shout ended in a shriek; the last sounds came from the yard; all was still. But at the same instant several men talking loud and fast began noisily mounting the stairs.
 
 There were three or four of them. He distinguished the ringing voice of the young man. ‘They!’
+
 Filled with despair he went straight to meet them, feeling ‘come what must!’ If they stopped him—all was lost; if they let him pass—all was lost too; they would remember him.
 
 They were approaching; they were only a flight from him—and suddenly deliverance! A few steps from him on the right, there was an empty flat with the door wide open, the flat on the second floor where the painters had been at work, and which, as though for his benefit, they had just left. It was they, no doubt, who had just run down, shouting.
@@ -208,6 +218,7 @@ He knew, he knew perfectly well that at that moment they were at the flat, that 
 ‘Should he slip through some gateway and wait somewhere in an unknown street? No, hopeless! Should he fling away the axe?
 
 Should he take a cab? Hopeless, hopeless!’
+
 At last he reached the turning. He turned down it more dead than alive.
 
 Here he was half way to safety, and he understood it; it was less risky because there was a great crowd of people, and he was lost in it like a grain of sand. But all he had suffered had so weakened him that he could scarcely move. Perspiration ran down him in drops, his neck was all wet.

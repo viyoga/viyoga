@@ -4,7 +4,9 @@ date = 2026-07-04
 [extra]
 chapter = 37
 +++
+
 He spent that evening till ten o’clock going from one low haunt to another. Katia too turned up and sang another gutter song, how a certain ‘villain and tyrant began kissing Katia.’
+
 Svidrigaïlov treated Katia and the organ-grinder and some singers and the waiters and two little clerks. He was particularly drawn to these clerks by the fact that they both had crooked noses, one bent to the left and the other to the right.
 
 They took him finally to a pleasure garden, where he paid for their entrance. There was one lanky three- year-old pine-tree and three bushes in the garden, besides a ‘Vauxhall,’ which was in reality a drinking-bar where tea too was served, and there were a few green tables and chairs standing round it. A chorus of wretched singers and a drunken but exceedingly depressed German clown from Munich with a red nose entertained the public.
@@ -25,8 +27,7 @@ She was not alone: the four Kapernaumov children were with her. She was giving t
 
 The children all ran away at once in indescribable terror. Svidrigaïlov sat down at the table and asked Sonia to sit beside him. She timidly prepared to listen.
 
-‘I may be going to America, Sofya Semyonovna,’ said
-Svidrigaïlov, ‘and as I am probably seeing you for the last time, I have come to make some arrangements. Well, did you see the lady to-day? I know what she said to you, you need not tell me.’ (Sonia made a movement and blushed.) ‘Those people have their own way of doing things.
+‘I may be going to America, Sofya Semyonovna,’ said Svidrigaïlov, ‘and as I am probably seeing you for the last time, I have come to make some arrangements. Well, did you see the lady to-day? I know what she said to you, you need not tell me.’ (Sonia made a movement and blushed.) ‘Those people have their own way of doing things.
 
 As to your sisters and your brother, they are really provided for and the money assigned to them I’ve put into safe keeping and have received acknowledgments. You had better take charge of the receipts, in case anything happens. Here, take them!
 
@@ -42,8 +43,7 @@ Well, if it turns out to be Siberia, he will go and you will follow him. That’
 
 You’ll need it for him, do you understand? Giving it to you is the same as my giving it to him. Besides, you promised Amalia Ivanovna to pay what’s owing.
 
-I heard you. How can you undertake such obligations so heedlessly, Sofya Semyonovna? It was Katerina Ivanovna’s debt and not yours, so you ought not to have taken any notice of the
-German woman.
+I heard you. How can you undertake such obligations so heedlessly, Sofya Semyonovna? It was Katerina Ivanovna’s debt and not yours, so you ought not to have taken any notice of the German woman.
 
 You can’t get through the world like that. If you are ever questioned about me—to-morrow or the day after you will be asked—don’t say anything about my coming to see you now and don’t show the money to anyone or say a word about it. Well, now good- bye.’ (He got up.) ‘My greetings to Rodion Romanovitch.
 
@@ -52,14 +52,14 @@ By the way, you’d better put the money for the present in Mr. Razumihin’s ke
 Razumihin? Of course you do. He’s not a bad fellow.
 
 Take it to him to-morrow or … when the time comes. And till then, hide it carefully.’
+
 Sonia too jumped up from her chair and looked in dismay at Svidrigaïlov. She longed to speak, to ask a question, but for the first moments she did not dare and did not know how to begin.
 
 ‘How can you … how can you be going now, in such rain?’ ‘Why, be starting for America, and be stopped by rain! Ha, ha! Good- bye, Sofya Semyonovna, my dear!
 
 Live and live long, you will be of use to others. By the way … tell Mr. Razumihin I send my greetings to him.
 
-Tell him Arkady
-Ivanovitch Svidrigaïlov sends his greetings. Be sure to.’
+Tell him Arkady Ivanovitch Svidrigaïlov sends his greetings. Be sure to.’
 
 He went out, leaving Sonia in a state of wondering anxiety and vague apprehension. It appeared afterwards that on the same evening, at twenty past eleven, he made another very eccentric and unexpected visit. The rain still persisted.
 
@@ -69,12 +69,13 @@ She never asked a direct question, but began by smiling and rubbing her hands an
 
 Svidrigaïlov informed her at once that he was obliged by very important affairs to leave Petersburg for a time, and therefore brought her fifteen thousand roubles and begged her accept them as a present from him, as he had long been intending to make her this trifling present before their wedding. The logical connection of the present with his immediate departure and the absolute necessity of visiting them for that purpose in pouring rain at midnight was not made clear. But it all went off very well; even the inevitable ejaculations of wonder and regret, the inevitable questions were extraordinarily few and restrained.
 
-On the other hand, the gratitude expressed was most glowing and was reinforced by tears from the most sensible of mothers. Svidrigaïlov got up, laughed, kissed his betrothed, patted her cheek, declared he would soon come back, and noticing in her eyes, together with childish curiosity, a sort of earnest dumb inquiry, reflected and kissed her again, though he felt sincere anger inwardly at the thought that his present would be immediately locked up in the keeping of the most sensible of mothers. He went away, leaving them all in a state of extraordinary excitement, but the tender mamma, speaking quietly in a half whisper, settled some of the most important of their doubts, concluding that Svidrigaïlov was a great man, a man of great affairs and connections and of great wealth—there was no knowing what he had in his mind.
+On the other hand, the gratitude expressed was most glowing and was reinforced by tears from the most sensible of mothers. Svidrigaïlov got up, laughed, kissed his betrothed, patted her cheek, declared he would soon come back, and noticing in her eyes, together with childish curiosity, a sort of earnest dumb inquiry, reflected and kissed her again, though he felt sincere anger inwardly at the thought that his present would be immediately locked up in the keeping of the most sensible of mothers.
+
+He went away, leaving them all in a state of extraordinary excitement, but the tender mamma, speaking quietly in a half whisper, settled some of the most important of their doubts, concluding that Svidrigaïlov was a great man, a man of great affairs and connections and of great wealth—there was no knowing what he had in his mind.
 
 He would start off on a journey and give away money just as the fancy took him, so that there was nothing surprising about it. Of course it was strange that he was wet through, but Englishmen, for instance, are even more eccentric, and all these people of high society didn’t think of what was said of them and didn’t stand on ceremony. Pos702 sibly, indeed, he came like that on purpose to show that he was not afraid of anyone.
 
-Above all, not a word should be said about it, for God knows what might come of it, and the money must be locked up, and it was most fortunate that
-Fedosya, the cook, had not left the kitchen. And above all not a word must be said to that old cat, Madame Resslich, and so on and so on. They sat up whispering till two o’clock, but the girl went to bed much earlier, amazed and rather sorrowful.
+Above all, not a word should be said about it, for God knows what might come of it, and the money must be locked up, and it was most fortunate that Fedosya, the cook, had not left the kitchen. And above all not a word must be said to that old cat, Madame Resslich, and so on and so on. They sat up whispering till two o’clock, but the girl went to bed much earlier, amazed and rather sorrowful.
 
 Svidrigaïlov meanwhile, exactly at midnight, crossed the bridge on the way back to the mainland. The rain had ceased and there was a roaring wind. He began shivering, and for one moment he gazed at the black waters of the Little Neva with a look of special interest, even inquiry.
 
@@ -87,9 +88,11 @@ He went in and asked a ragged fellow who met him in the corridor for a room. The
 The ragged fellow looked inquiringly. ‘Is there tea?’ asked Svidrigaïlov. ‘Yes, sir.’ ‘What else is there?’ ‘Veal, vodka, savouries.’ ‘Bring me tea and veal.’ ‘And you want nothing else?’ he asked with apparent surprise.
 
 ‘Nothing, nothing.’
+
 The ragged man went away, completely disillusioned. ‘It must be a nice place,’ thought Svidrigaïlov. ‘How was it I didn’t know it?
 
 I expect I look as if I came from a café chantant and have had some adventure on the way. It would be interesting to know who stay here?’
+
 He lighted the candle and looked at the room more carefully. It was a room so low-pitched that Svidrigaïlov could only just stand up in it; it had one window; the bed, which was very dirty, and the plain- stained chair and table almost filled it up.
 
 The walls looked as though they were made of planks, covered with shabby paper, so torn and dusty that the pattern was indistinguishable, though the general colour—yellow—could still be made out. One of the walls was cut short by the sloping ceiling, though the room was not an attic but just under the stairs. Svidrigaïlov set down the candle, sat down on the bed and sank into thought.
@@ -117,11 +120,13 @@ I ought to have gone into the Petrovsky Park! I suppose it seemed dark, cold, ha
 … By the way, why haven’t I put out the candle?’ he blew it out. ‘They’ve gone to bed next door,’ he thought, not seeing the light at the crack. ‘Well, now, Marfa Petrovna, now is the time for you to turn up; it’s dark, and the very time and place for you.
 
 But now you won’t come!’
+
 He suddenly recalled how, an hour before carrying out his design on Dounia, he had recommended Raskolnikov to trust her to Razumihin’s keeping. ‘I suppose I really did say it, as Raskolnikov guessed, to tease myself. But what a rogue that Raskolnikov is!
 
 He’s gone through a good deal. He may be a successful rogue in time when he’s got over his nonsense. But now he’s too eager for life.
 
 These young men are contemptible on that point. But, hang the fellow! Let him please himself, it’s nothing to do with me.’
+
 He could not get to sleep.
 
 By degrees Dounia’s image rose before him, and a shudder ran over him. ‘No, I must give up all that now,’ he thought, rousing himself. ‘I must think of something else.
@@ -129,15 +134,17 @@ By degrees Dounia’s image rose before him, and a shudder ran over him. ‘No, 
 It’s queer and funny. I never had a great hatred for anyone, I never particularly desired to avenge myself even, and that’s a bad sign, a bad sign, a bad sign. I never liked quarrelling either, and never lost my temper— that’s a bad sign too.
 
 And the promises I made her just now, too— Damnation! But—who knows?—perhaps she would have made a new man of me somehow….’
-He ground his teeth and sank into silence again. Again
-Dounia’s image rose before him, just as she was when, after shooting the first time, she had lowered the revolver in terror and gazed blankly at him, so that he might have seized her twice over and she would not have lifted a hand to defend herself if he had not reminded her.
+
+He ground his teeth and sank into silence again. Again Dounia’s image rose before him, just as she was when, after shooting the first time, she had lowered the revolver in terror and gazed blankly at him, so that he might have seized her twice over and she would not have lifted a hand to defend herself if he had not reminded her.
 
 He recalled how at that instant he felt almost sorry for her, how he had felt a pang at his heart … ‘Aïe! Damnation, these thoughts again! I must put it away!’
+
 He was dozing off; the feverish shiver had ceased, when suddenly something seemed to run over his arm and leg under the bedclothes.
 
 He started. ‘Ugh! hang it!
 
 I believe it’s a mouse,’ he thought, ‘that’s the veal I left on the table.’
+
 He felt fearfully disinclined to pull off the blanket, get up, get cold, but all at once something unpleasant ran over his leg again. He pulled off the blanket and lighted the candle. Shaking with feverish chill he bent down to examine the bed: there was nothing.
 
 He shook the blanket and suddenly a mouse jumped out on the sheet. He tried to catch it, but the mouse ran to and fro in zigzags without leaving the bed, slipped between his fingers, ran over his hand and suddenly darted under the pillow. He threw down the pillow, but in one instant felt something leap on his chest and dart over his body and down his back under his shirt.
@@ -171,14 +178,18 @@ The cellar rats will swim out, and men will curse in the rain and wind as they d
 It will be light in an hour! Why wait? I’ll go out at once straight to the park.
 
 I’ll choose a great bush there drenched with rain, so that as soon as one’s shoulder touches it, millions of drops drip on one’s head.’
+
 He moved away from the window, shut it, lighted the candle, put on his waistcoat, his overcoat and his hat and went out, carrying the candle, into the passage to look for the ragged attendant who would be asleep somewhere in the midst of candle-ends and all sorts of rubbish, to pay him for the room and leave the hotel. ‘It’s the best minute; I couldn’t choose a better.’
+
 He walked for some time through a long narrow corridor without finding anyone and was just going to call out, when suddenly in a dark corner between an old cupboard and the door he caught sight of a strange object which seemed to be alive. He bent down with the candle and saw a little girl, not more than five years old, shivering and crying, with her clothes as wet as a soaking house-flannel.
 
 She did not seem afraid of Svidrigaïlov, but looked at him with blank amazement out of her big black eyes. Now and then she sobbed as children do when they have been crying a long time, but are beginning to be comforted. The child’s face was pale and tired, she was numb with cold.
 
 ‘How can she have come here? She must have hidden here and not slept all night.’ He began questioning her. The child suddenly becoming animated, chattered away in her baby language, something about ‘mammy’ and that ‘mammy would beat her,’ and about some cup that she had ‘bwoken.’ The child chattered on without stopping.
 
-He could only guess from what she said that she was a neglected child, whose mother, probably a drunken cook, in the service of the hotel, whipped and frightened her; that the child had broken a cup of her mother’s and was so frightened that she had run away the evening before, had hidden for a long while somewhere outside in the rain, at last had made her way in here, hidden behind the cupboard and spent the night there, crying and trembling from the damp, the darkness and the fear that she would be badly beaten for it. He took her in his arms, went back to his room, sat her on the bed, and began undressing her. The torn shoes which she had on her stockingless feet were as wet as if they had been standing in a puddle all night.
+He could only guess from what she said that she was a neglected child, whose mother, probably a drunken cook, in the service of the hotel, whipped and frightened her; that the child had broken a cup of her mother’s and was so frightened that she had run away the evening before, had hidden for a long while somewhere outside in the rain, at last had made her way in here, hidden behind the cupboard and spent the night there, crying and trembling from the damp, the darkness and the fear that she would be badly beaten for it.
+
+He took her in his arms, went back to his room, sat her on the bed, and began undressing her. The torn shoes which she had on her stockingless feet were as wet as if they had been standing in a puddle all night.
 
 When he had undressed her, he put her on the bed, covered her up and wrapped her in the blanket from her head downwards. She fell asleep at once. Then he sank into dreary musing again.
 
@@ -206,8 +217,7 @@ He stared at them and at last with his free right hand began trying to catch one
 
 A minute later he was in the street. A thick milky mist hung over the town. Svidrigaïlov walked along the slippery dirty wooden pavement towards the Little Neva.
 
-He was picturing the waters of the
-Little Neva swollen in the night, Petrovsky Island, the wet paths, the wet grass, the wet trees and bushes and at last the bush…. He began ill-humouredly staring at the houses, trying to think of something else. There was not a cabman or a passer-by in the street.
+He was picturing the waters of the Little Neva swollen in the night, Petrovsky Island, the wet paths, the wet grass, the wet trees and bushes and at last the bush…. He began ill-humouredly staring at the houses, trying to think of something else. There was not a cabman or a passer-by in the street.
 
 The bright yellow, wooden, little houses looked dirty and dejected with their closed shutters. The cold and damp penetrated his whole body and he began to shiver. From time to time he came across shop signs and read each carefully.
 
@@ -216,6 +226,7 @@ At last he reached the end of the wooden pavement and came to a big stone house.
 He looked at him and went on. A high tower stood up on the left. ‘Bah!’ he shouted, ‘here is a place.
 
 Why should it be Petrovsky? It will be in the presence of an official witness anyway….’
+
 He almost smiled at this new thought and turned into the street where there was the big house with the tower. At the great closed gates of the house, a little man stood with his shoulder leaning against them, wrapped in a grey soldier’s coat, with a copper Achilles helmet on his head.
 
 He cast a drowsy and indifferent glance at Svidrigaïlov. His face wore that perpetual look of peevish dejection, which is so sourly printed on all faces of Jewish race without exception. They both, Svidrigaïlov and Achilles, stared at each other for a few minutes without speaking.
@@ -223,9 +234,11 @@ He cast a drowsy and indifferent glance at Svidrigaïlov. His face wore that per
 At last it struck Achilles as irregular for a man not drunk to be standing three steps from him, staring and not saying a word. ‘What do you want here?’ he said, without moving or changing his position. ‘Nothing, brother, good morning,’ answered Svidrigaïlov.
 
 ‘This isn’t the place.’ ‘I am going to foreign parts, brother.’ ‘To foreign parts?’ ‘To America.’ ‘America.’
+
 Svidrigaïlov took out the revolver and cocked it. Achilles raised his eyebrows. ‘I say, this is not the place for such jokes!’ ‘Why shouldn’t it be the place?’ ‘Because it isn’t.’ ‘Well, brother, I don’t mind that.
 
 It’s a good place. When you are asked, you just say he was going, he said, to America.’
+
 He put the revolver to his right temple. ‘You can’t do it here, it’s not the place,’ cried Achilles, rousing himself, his eyes growing bigger and bigger.
 
 Svidrigaïlov pulled the trigger.

@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 17
 +++
+
 ‘H e is well, quite well!’ Zossimov cried cheerfully as they entered. He had come in ten minutes earlier and was sitting in the same place as before, on the sofa. Raskolnikov was sitting in the opposite corner, fully dressed and carefully washed and combed, as he had not been for some time past.
 
 The room was immediately crowded, yet Nastasya managed to follow the visitors in and stayed to listen. Raskolnikov really was almost well, as compared with his condition the day before, but he was still pale, listless, and sombre. He looked like a wounded man or one who has undergone some terrible physical suffering.
@@ -14,8 +15,7 @@ The pale, sombre face lighted up for a moment when his mother and sister entered
 
 But at the same time he marvelled at the power of controlling himself and hiding his feelings in a patient who the previous day had, like a monomaniac, fallen into a frenzy at the slightest word. ‘Yes, I see myself now that I am almost well,’ said Raskolnikov, giving his mother and sister a kiss of welcome which made Pulcheria Alexandrovna radiant at once. ‘And I don’t say this as I did yesterday ’ he said, addressing Razumihin, with a friendly pressure of his hand.
 
-‘Yes, indeed, I am quite surprised at him to-day,’ began
-Zossimov, much delighted at the ladies’ entrance, for he had not succeeded in keeping up a conversation with his patient for ten minutes. ‘In another three or four days, if he goes on like this, he will be just as before, that is, as he was a month ago, or two … or perhaps even three. This has been coming on for a long while….
+‘Yes, indeed, I am quite surprised at him to-day,’ began Zossimov, much delighted at the ladies’ entrance, for he had not succeeded in keeping up a conversation with his patient for ten minutes. ‘In another three or four days, if he goes on like this, he will be just as before, that is, as he was a month ago, or two … or perhaps even three. This has been coming on for a long while….
 
 eh? Confess, now, that it has been perhaps your own fault?’ he added, with a tentative smile, as though still afraid of irritating him. ‘It is very possible,’ answered Raskolnikov coldly.
 
@@ -24,6 +24,7 @@ eh? Confess, now, that it has been perhaps your own fault?’ he added, with a t
 You are an intelligent man, and must have observed yourself, of course. I fancy the first stage of your derangement coincides with your leaving the university. You must not be left without occupation, and so, work and a definite aim set before you might, I fancy, be very beneficial.’ ‘Yes, yes; you are perfectly right….
 
 I will make haste and return to the university: and then everything will go smoothly….’
+
 Zossimov, who had begun his sage advice partly to make an effect before the ladies, was certainly somewhat mystified, when, glancing at his patient, he observed unmistakable mockery on his face. This lasted an instant, however. Pulcheria Alexandrovna began at once thanking Zossimov, especially for his visit to their lodging the previous night.
 
 ‘What! he saw you last night?’ Raskolnikov asked, as though startled. ‘Then you have not slept either after your journey.’ ‘Ach, Rodya, that was only till two o’clock.
@@ -35,6 +36,7 @@ I tell you so candidly.’ ‘Don’t be irritated.’ Zossimov forced himself t
 Why, you are in a sentimental mood to-day, are you?’ shouted Razumihin. If he had had more penetration he would have seen that there was no trace of sentimentality in him, but something indeed quite the opposite. But Avdotya Romanovna noticed it.
 
 She was intently and uneasily watching her brother. ‘As for you, mother, I don’t dare to speak,’ he went on, as though repeating a lesson learned by heart. ‘It is only today that I have been able to realise a little how distressed you must have been here yesterday, waiting for me to come back.’
+
 When he had said this, he suddenly held out his hand to his sister, smiling without a word.
 
 But in this smile there was a flash of real unfeigned feeling. Dounia caught it at once, and warmly pressed his hand, overjoyed and thankful. It was the first time he had addressed her since their dispute the previous day.
@@ -43,8 +45,7 @@ The mother’s face lighted up with ecstatic happiness at the sight of this conc
 
 ‘What generous impulses he has, and how simply, how delicately he put an end to all the misunderstanding with his sister—simply by holding out his hand at the right minute and looking at her like that…. And what fine eyes he has, and how fine his whole face is! … He is even better looking than Dounia….
 
-But, good heavens, what a suit
-—how terribly he’s dressed! … Vasya, the messenger boy in Afanasy Ivanitch’s shop, is better dressed! I could rush at him and hug him … weep over him—but I am afraid….
+But, good heavens, what a suit —how terribly he’s dressed! … Vasya, the messenger boy in Afanasy Ivanitch’s shop, is better dressed! I could rush at him and hug him … weep over him—but I am afraid….
 
 Oh, dear, he’s so strange! He’s talking kindly, but I’m afraid! Why, what am I afraid of?
 
@@ -52,8 +53,7 @@ Oh, dear, he’s so strange! He’s talking kindly, but I’m afraid! Why, what 
 
 Good morning, Nastasya! … She told us at once that you were lying in a high fever and had just run away from the doctor in delirium, and they were looking for you in the streets. You can’t imagine how we felt!
 
-I couldn’t help thinking of the tragic end of Lieutenant
-Potanchikov, a friend of your father’s— you can’t remember him, Rodya—who ran out in the same way in a high fever and fell into the well in the court-yard and they couldn’t pull him out till next day. Of course, we exaggerated things. We were on the point of rushing to find Pyotr Petrovitch to ask him to help….
+I couldn’t help thinking of the tragic end of Lieutenant Potanchikov, a friend of your father’s— you can’t remember him, Rodya—who ran out in the same way in a high fever and fell into the well in the court-yard and they couldn’t pull him out till next day. Of course, we exaggerated things. We were on the point of rushing to find Pyotr Petrovitch to ask him to help….
 
 Because we were alone, utterly alone,’ she said plaintively and stopped short, suddenly, recollecting it was still somewhat dangerous to speak of Pyotr Petrovitch, although ‘we are quite happy again.’
 
@@ -62,6 +62,7 @@ Because we were alone, utterly alone,’ she said plaintively and stopped short,
 ‘Oh, yes; mother, and you too, Dounia, please don’t think that I didn’t mean to come and see you to-day and was waiting for you to come first.’ ‘What are you saying, Rodya?’ cried Pulcheria Alexandrovna. She, too, was surprised. ‘Is he answering us as a duty?’ Dounia wondered.
 
 ‘Is he being reconciled and asking forgiveness as though he were performing a rite or repeating a lesson?’ ‘I’ve only just waked up, and wanted to go to you, but was delayed owing to my clothes; I forgot yesterday to ask her …
+
 Nastasya … to wash out the blood … I’ve only just dressed.’ ‘Blood! What blood?’ Pulcheria Alexandrovna asked in alarm. ‘Oh, nothing—don’t be uneasy.
 
 It was when I was wandering about yesterday, rather delirious, I chanced upon a man who had been run over … a clerk …’ ‘Delirious? But you remember everything!’ Razumihin interrupted. ‘That’s true,’ Raskolnikov answered with special carefulness.
@@ -69,6 +70,7 @@ It was when I was wandering about yesterday, rather delirious, I chanced upon a 
 ‘I remember everything even to the slightest detail, and yet—why I did that and went there and said that, I can’t clearly explain now.’ ‘A familiar phenomenon,’ interposed Zossimov, ‘actions are sometimes performed in a masterly and most cunning pendent on various morbid impressions— it’s like a dream.’ ‘Perhaps it’s a good thing really that he should think me almost a madman,’ thought Raskolnikov. ‘Why, people in perfect health act in the same way too,’ observed Dounia, looking uneasily at Zossimov. ‘There is some truth in your observation,’ the latter replied.
 
 ‘In that sense we are certainly all not infrequently like madmen, but with the slight difference that the deranged are somewhat madder, for we must draw a line. A normal man, it is true, hardly exists. Among dozens—perhaps hundreds of thousands—hardly one is to be met with.’
+
 At the word ‘madman,’ carelessly dropped by Zossimov in his chatter on his favourite subject, everyone frowned.
 
 Raskolnikov sat seeming not to pay attention, plunged in thought with a strange smile on his pale lips. He was still meditating on something. ‘Well, what about the man who was run over?
@@ -77,8 +79,7 @@ I interrupted you!’ Razumihin cried hastily. ‘What?’ Raskolnikov seemed to
 
 By the way, mamma, I did an unpardonable thing yesterday. I was literally out of my mind. I gave away all the money you sent me … to his wife for the funeral.
 
-She’s a widow now, in consumption, a poor creature … three little children, starving … nothing in the house … there’s a daughter, too
-… perhaps you’d have given it yourself if you’d seen them. But I had no right to do it I admit, especially as I knew how you needed the money yourself. To help others one must have the right to do it, or else Crevez, chiens, si vous n’êtes pas contents.
+She’s a widow now, in consumption, a poor creature … three little children, starving … nothing in the house … there’s a daughter, too … perhaps you’d have given it yourself if you’d seen them. But I had no right to do it I admit, especially as I knew how you needed the money yourself. To help others one must have the right to do it, or else Crevez, chiens, si vous n’êtes pas contents.
 
 ’ He laughed, ‘That’s right, isn’t it, Dounia?’ ‘No, it’s not,’ answered Dounia firmly. ‘Bah! you, too, have ideals,’ he muttered, looking at her almost with hatred, and smiling sarcastically.
 
@@ -88,8 +89,7 @@ She’s a widow now, in consumption, a poor creature … three little children, 
 
 A silence followed. There was a certain constraint in all this conversation, and in the silence, and in the reconciliation, and in the forgiveness, and all were feeling it. ‘It is as though they were afraid of me,’ Raskolnikov was thinking to himself, looking askance at his mother and sister.
 
-Pulcheria Alexandrovna was indeed growing more timid the longer she kept silent. ‘Yet in their absence I seemed to love them so much,’ flashed through his mind. ‘Do you know, Rodya, Marfa Petrovna is dead,’ Pulcheria
-Alexandrovna suddenly blurted out.
+Pulcheria Alexandrovna was indeed growing more timid the longer she kept silent. ‘Yet in their absence I seemed to love them so much,’ flashed through his mind. ‘Do you know, Rodya, Marfa Petrovna is dead,’ Pulcheria Alexandrovna suddenly blurted out.
 
 ‘What Marfa Petrovna?’ ‘Oh, mercy on us—Marfa Petrovna Svidrigaïlov. I wrote you so much about her.’
 
@@ -112,6 +112,7 @@ She ate a very good dinner, I am told….’ ‘After the beating?’ ‘That wa
 ‘Ah, my dear, I don’t know what to talk about,’ broke from Pulcheria Alexandrovna. ‘Why, are you all afraid of me?’ he asked, with a constrained smile. ‘That’s certainly true,’ said Dounia, looking directly and sternly at her brother.
 
 ‘Mother was crossing herself with terror as she came up the stairs.’
+
 His face worked, as though in convulsion. ‘Ach, what are you saying, Dounia! Don’t be angry, please, Rodya….
 
 Why did you say that, Dounia?’ Pulcheria Alexandrovna began, overwhelmed—‘You see, coming here, I was dreaming all the way, in the train, how we should meet, how we should talk over everything together…. And I was so happy, I did not notice the journey! But what am I saying?
@@ -153,6 +154,7 @@ But why are you all silent again? I do all the talking.’ ‘It was a present f
 ‘So it is not a present from her fiancé ’ thought Razumihin, and was unreasonably delighted. nikov. ‘No, he has not made Dounia any presents yet.’ ‘A-ah!
 
 And do you remember, mother, I was in love and wanted to get married?’ he said suddenly, looking at his mother, who was disconcerted by the sudden change of subject and the way he spoke of it. ‘Oh, yes, my dear.’
+
 Pulcheria Alexandrovna exchanged glances with Dounia and Razumihin. ‘H’m, yes.
 
 What shall I tell you? I don’t remember much indeed. She was such a sickly girl,’ he went on, growing dreamy and looking down again.
@@ -193,13 +195,11 @@ Oh, base characters! They even love as though they hate…. Oh, how I … hate t
 
 I intend to do honestly all he expects of me, so I am not deceiving him…. Why did you smile just now?’ She, too, flushed, and there was a gleam of anger in her eyes. ‘All?’ he asked, with a malignant grin.
 
-‘Within certain limits. Both the manner and form of
-Pyotr Petrovitch’s courtship showed me at once what he wanted. He may, of course, think too well of himself, but I hope he esteems me, too….
+‘Within certain limits. Both the manner and form of Pyotr Petrovitch’s courtship showed me at once what he wanted. He may, of course, think too well of himself, but I hope he esteems me, too….
 
 Why are you laughing again?’ ‘And why are you blushing again? You are lying, sister.
 
-You are intentionally lying, simply from feminine obstinacy, simply to hold your own against me…. You cannot respect
-Luzhin. I have seen him and talked with him.
+You are intentionally lying, simply from feminine obstinacy, simply to hold your own against me…. You cannot respect Luzhin. I have seen him and talked with him.
 
 So you are selling yourself for money, and so in any case you are acting basely, and I am glad at least that you can blush for it.’ ‘It is not true. I am not lying,’ cried Dounia, losing her composure. ‘I would not marry him if I were not convinced that he esteems me and thinks highly of me.
 
@@ -213,22 +213,21 @@ Rodya, darling, what’s the matter?’ ‘Good heavens! You have made him faint
 
 It’s nothing. A little giddiness—not fainting. You have fainting on the brain.
 
-H’m, yes, what was
-I saying? Oh, yes. In what way will you get convincing proof to-day that you can respect him, and that he … esteems you, as you said.
+H’m, yes, what was I saying? Oh, yes. In what way will you get convincing proof to-day that you can respect him, and that he … esteems you, as you said.
 
-I think you said to-day?’ ‘Mother, show Rodya Pyotr Petrovitch’s letter,’ said Dounia. With trembling hands, Pulcheria Alexandrovna gave him the letter. He took it with great interest, but, before opening it, he suddenly looked with a sort of wonder at
-Dounia.
+I think you said to-day?’ ‘Mother, show Rodya Pyotr Petrovitch’s letter,’ said Dounia. With trembling hands, Pulcheria Alexandrovna gave him the letter. He took it with great interest, but, before opening it, he suddenly looked with a sort of wonder at Dounia.
 
 ‘It is strange,’ he said, slowly, as though struck by a new idea. ‘What am I making such a fuss for? What is it all about?
 
 Marry whom you like!’
+
 He said this as though to himself, but said it aloud, and looked for some time at his sister, as though puzzled. He opened the letter at last, still with the same look of strange wonder on his face. Then, slowly and attentively, he began reading, and read it through twice.
 
 Pulcheria Alexandrovna showed marked anxiety, and all indeed expected something particular. ‘What surprises me,’ he began, after a short pause, handing the letter to his mother, but not addressing anyone in particular, ‘is that he is a business man, a lawyer, and his conversation is pretentious indeed, and yet he writes such an uneducated letter.’
+
 They all started. They had expected something quite different.
 
-‘But they all write like that, you know,’ Razumihin observed, abruptly. ‘Have you read it?’ ‘Yes.’ ‘We showed him, Rodya. We … consulted him just now,’
-Pulcheria Alexandrovna began, embarrassed.
+‘But they all write like that, you know,’ Razumihin observed, abruptly. ‘Have you read it?’ ‘Yes.’ ‘We showed him, Rodya. We … consulted him just now,’ Pulcheria Alexandrovna began, embarrassed.
 
 ‘That’s just the jargon of the courts,’ Razumihin put in. ‘Legal documents are written like that to this day.’ ‘Legal? Yes, it’s just legal—business language—not so very uneducated, and not quite educated—business language!’
 
@@ -236,23 +235,21 @@ Pulcheria Alexandrovna began, embarrassed.
 
 It is quite the contrary, an observation apropos of the style occurred to me that is by no means irrelevant as things stand. There is one expression, ‘blame yourselves’ put in very significantly and plainly, and there is besides a threat that he will go away at once if I am present. That threat to go away is equivalent to a threat to abandon you both if you are disobedient, and to abandon you now after summoning you to Petersburg.
 
-Well, what do you think? Can one resent such an expression from
-Luzhin, as we should if he (he pointed to Razumihin) had written it, or Zossimov, or one of us?’ ‘N-no,’ answered Dounia, with more animation. ‘I saw clearly that it was too naïvely expressed, and that perhaps he simply has no skill in writing … that is a true criticism, brother.
+Well, what do you think? Can one resent such an expression from Luzhin, as we should if he (he pointed to Razumihin) had written it, or Zossimov, or one of us?’ ‘N-no,’ answered Dounia, with more animation. ‘I saw clearly that it was too naïvely expressed, and that perhaps he simply has no skill in writing … that is a true criticism, brother.
 
 I did not expect, indeed …’ ‘It is expressed in legal style, and sounds coarser than perhaps he intended. But I must disillusion you a little. There is one expression in the letter, one slander about me, and rather a contemptible one.
 
 I gave the money last night to the widow, a woman in consumption, crushed with trouble, and not ‘on the pretext of the funeral,’ but simply to pay for the funeral, and not to the daughter—a young woman, as he writes, of notorious behaviour (whom I saw last night for the first time in my life)—but to the widow. In all this I see a too hasty desire to slander me and to raise dissension between us. It is expressed again in legal jargon, that is to say, with a too obvious display of the aim, and with a very naïve eagerness.
 
 He is a man of intelligence, but to act sensibly, intelligence is not enough. It all shows the man and … I don’t think he has a great esteem for you. I tell you this simply to warn you, because I sincerely wish for your good …’
+
 Dounia did not reply.
 
 Her resolution had been taken. She was only awaiting the evening. ‘Then what is your decision, Rodya?’ asked Pulcheria Alexandrovna, who was more uneasy than ever at the sudden, new businesslike tone of his talk.
 
-‘What decision?’ ‘You see Pyotr Petrovitch writes that you are not to be with us this evening, and that he will go away if you come. So will you … come?’ ‘That, of course, is not for me to decide, but for you first, if you are not offended by such a request; and secondly, by
-Dounia, if she, too, is not offended. I will do what you think best,’ he added, drily.
+‘What decision?’ ‘You see Pyotr Petrovitch writes that you are not to be with us this evening, and that he will go away if you come. So will you … come?’ ‘That, of course, is not for me to decide, but for you first, if you are not offended by such a request; and secondly, by Dounia, if she, too, is not offended. I will do what you think best,’ he added, drily.
 
-‘Dounia has already decided, and I fully agree with her,’
-Pulcheria Alexandrovna hastened to declare. ‘I decided to ask you, Rodya, to urge you not to fail to be with us at this interview,’ said Dounia. ‘Will you come?’ ‘Yes.’ ‘I will ask you, too, to be with us at eight o’clock,’ she said, addressing Razumihin.
+‘Dounia has already decided, and I fully agree with her,’ Pulcheria Alexandrovna hastened to declare. ‘I decided to ask you, Rodya, to urge you not to fail to be with us at this interview,’ said Dounia. ‘Will you come?’ ‘Yes.’ ‘I will ask you, too, to be with us at eight o’clock,’ she said, addressing Razumihin.
 
 ‘Mother, I am inviting him, too.’
 

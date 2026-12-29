@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 40
 +++
+
 I Siberia. On the banks of a broad solitary river stands a town, one of the administrative centres of Russia; in the town there is a fortress, in the fortress there is a prison. In the prison the second-class convict Rodion Raskolnikov has been confined for nine months.
 
 Almost a year and a half has passed since his crime. There had been little difficulty about his trial. The criminal adhered exactly, firmly, and clearly to his statement.
@@ -16,18 +17,15 @@ The fact that he had never opened the purse and did not even know how much was i
 
 They were a long while trying to discover why the accused man should tell a lie about this, when about everything else he had made a truthful and straightforward confession. Finally some of the lawyers more versed in psychology admitted that it was possible he had really not looked into the purse, and so didn’t know what was in it when he hid it under the stone. But they immediately drew the deduction that the crime could only have been committed through temporary mental derangement, through homicidal mania, without object or the pursuit of gain.
 
-This fell in with the most recent fashionable theory of temporary insanity, so often applied in our days in criminal cases. Moreover Raskolnikov’s hypochondriacal condition was proved by many witnesses, by
-Dr. Zossimov, his former fellow students, his landlady and her servant.
+This fell in with the most recent fashionable theory of temporary insanity, so often applied in our days in criminal cases. Moreover Raskolnikov’s hypochondriacal condition was proved by many witnesses, by Dr. Zossimov, his former fellow students, his landlady and her servant.
 
-All this pointed strongly to the conclusion that
-Raskolnikov was not quite like an ordinary murderer and robber, but that there was another element in the case. To the intense annoyance of those who maintained this opinion, the criminal scarcely attempted to defend himself. To the decisive question as to what motive impelled him to the murder and the robbery, he answered very clearly with the coarsest frankness that the cause was his miserable position, his poverty and helplessness, and his desire to provide for his first steps in life by the help of the three thousand roubles he had reckoned on finding.
+All this pointed strongly to the conclusion that Raskolnikov was not quite like an ordinary murderer and robber, but that there was another element in the case. To the intense annoyance of those who maintained this opinion, the criminal scarcely attempted to defend himself. To the decisive question as to what motive impelled him to the murder and the robbery, he answered very clearly with the coarsest frankness that the cause was his miserable position, his poverty and helplessness, and his desire to provide for his first steps in life by the help of the three thousand roubles he had reckoned on finding.
 
 He had been led to the murder through his shallow and cowardly nature, exasperated moreover by privation and failure. To the question what led him to confess, he answered that it was his heartfelt repentance. All this was almost coarse….
 
 The sentence however was more merciful than could have been expected, perhaps partly because the criminal had not tried to justify himself, but had rather shown a desire to exaggerate his guilt. All the strange and peculiar circumstances of the crime were taken into consideration. There could be no doubt of the abnormal and poverty-stricken condition of the criminal at the time.
 
-The fact that he had made no use of what he had stolen was put down partly to the effect of remorse, partly to his abnormal mental condition at the time of the crime. Incidentally the murder of
-Lizaveta served indeed to confirm the last hypothesis: a man commits two murders and forgets that the door is open! Finally, the confession, at the very moment when the case was hopelessly muddled by the false evidence given by Nikolay through melancholy and fanaticism, and when, moreover, there were no proofs against the real criminal, no suspicions even (Porfiry Petrovitch fully kept his word) —all this did much to soften the sentence.
+The fact that he had made no use of what he had stolen was put down partly to the effect of remorse, partly to his abnormal mental condition at the time of the crime. Incidentally the murder of Lizaveta served indeed to confirm the last hypothesis: a man commits two murders and forgets that the door is open! Finally, the confession, at the very moment when the case was hopelessly muddled by the false evidence given by Nikolay through melancholy and fanaticism, and when, moreover, there were no proofs against the real criminal, no suspicions even (Porfiry Petrovitch fully kept his word) —all this did much to soften the sentence.
 
 Other circumstances, too, in the prisoner’s favour came out quite unexpectedly. Razumihin somehow discovered and proved that while Raskolnikov was at the university he had helped a poor consumptive fellow student and had spent his last penny on supporting him for six months, and when this student died, leaving a decrepit old father whom he had maintained almost from his thirteenth year, Raskolnikov had got the old man into a hospital and paid for his funeral when he died. Raskolnikov’s landlady bore witness, too, that when they had lived in another house at Five Corners, Raskolnikov had rescued two little children from a house on fire and was burnt in doing so.
 
@@ -35,12 +33,9 @@ This was investigated and fairly well confirmed by many witnesses. These facts m
 
 At the very beginning of the trial Raskolnikov’s mother fell ill. Dounia and Razumihin found it possible to get her out of Petersburg during the trial. Razumihin chose a town on the railway not far from Petersburg, so as to be able to follow every step of the trial and at the same time to see Avdotya Romanovna as often as possible.
 
-Pulcheria
-Alexandrovna’s illness was a strange nervous one and was accompanied by a partial derangement of her intellect. When Dounia returned from her last interview with her brother, she had found her mother already ill, in feverish delirium. That evening Razumihin and she agreed what answers they must make to her mother’s questions about
-Raskolnikov and made up a complete story for her mother’s benefit of his having to go away to a distant part of Russia on a business commission, which would bring him in the end money and reputation.
+Pulcheria Alexandrovna’s illness was a strange nervous one and was accompanied by a partial derangement of her intellect. When Dounia returned from her last interview with her brother, she had found her mother already ill, in feverish delirium. That evening Razumihin and she agreed what answers they must make to her mother’s questions about Raskolnikov and made up a complete story for her mother’s benefit of his having to go away to a distant part of Russia on a business commission, which would bring him in the end money and reputation.
 
-But they were struck by the fact that Pulcheria Alexandrovna never asked them anything on the subject, neither then nor thereafter. On the contrary, she had her own version of her son’s sudden departure; she told them with tears how he had come to say good-bye to her, hinting that she alone knew many mysterious and important facts, and that
-Rodya had many very powerful enemies, so that it was necessary for him to be in hiding. As for his future career, she had no doubt that it would be brilliant when certain sinister influences could be removed.
+But they were struck by the fact that Pulcheria Alexandrovna never asked them anything on the subject, neither then nor thereafter. On the contrary, she had her own version of her son’s sudden departure; she told them with tears how he had come to say good-bye to her, hinting that she alone knew many mysterious and important facts, and that Rodya had many very powerful enemies, so that it was necessary for him to be in hiding. As for his future career, she had no doubt that it would be brilliant when certain sinister influences could be removed.
 
 She assured Razumihin that her son would be one day a great statesman, that his article and brilliant literary talent proved it. This article she was continually reading, she even read it aloud, almost took it to bed with her, but scarcely asked where Rodya was, though the subject was obviously avoided by the others, which might have been enough to awaken her suspicions. They began to be frightened at last at Pulcheria Alexandrovna’s strange silence on certain subjects.
 
@@ -58,14 +53,11 @@ They all wept at parting. Raskolnikov had been very dreamy for a few days before
 
 He worried so much about her that it alarmed Dounia. When he heard about his mother’s illness he became very gloomy. With Sonia he was particularly reserved all the time.
 
-With the help of the money left to her by
-Svidrigaïlov, Sonia had long ago made her preparations to follow the party of convicts in which he was despatched to
-Siberia. Not a word passed between Raskolnikov and her on the subject, but both knew it would be so. At the final leavetaking he smiled strangely at his sister’s and Razumihin’s fervent anticipations of their happy future together when he should come out of prison.
+With the help of the money left to her by Svidrigaïlov, Sonia had long ago made her preparations to follow the party of convicts in which he was despatched to Siberia. Not a word passed between Raskolnikov and her on the subject, but both knew it would be so. At the final leavetaking he smiled strangely at his sister’s and Razumihin’s fervent anticipations of their happy future together when he should come out of prison.
 
 He predicted that their mother’s illness would soon have a fatal ending. Sonia and he at last set off. Two months later Dounia was married to Razumihin.
 
-It was a quiet and sorrowful wedding; Porfiry Petrovitch and
-Zossimov were invited however. During all this period Razumihin wore an air of resolute determination. Dounia put implicit faith in his carrying out his plans and indeed she could not but believe in him.
+It was a quiet and sorrowful wedding; Porfiry Petrovitch and Zossimov were invited however. During all this period Razumihin wore an air of resolute determination. Dounia put implicit faith in his carrying out his plans and indeed she could not but believe in him.
 
 He displayed a rare strength of will. Among other things he began attending university lectures again in order to take his degree. They were continually making plans for the future; both counted on settling in Siberia within five years at least.
 
@@ -87,7 +79,11 @@ Sonia’s letters were full of the most matter-of-fact detail, the simplest and 
 
 All these facts she gave with extraordinary minuteness. The picture of their unhappy brother stood out at last with great clearness and precision. There could be no mistake, because nothing was given but facts.
 
-But Dounia and her husband could get little comfort out stantly sullen and not ready to talk, that he scarcely seemed interested in the news she gave him from their letters, that he sometimes asked after his mother and that when, seeing that he had guessed the truth, she told him at last of her death, she was surprised to find that he did not seem greatly affected by it, not externally at any rate. She told them that, although he seemed so wrapped up in himself and, as it were, shut himself off from everyone—he took a very direct and simple view of his new life; that he understood his position, expected nothing better for the time, had no ill-founded hopes (as is so common in his position) and scarcely seemed surprised at anything in his surroundings, so unlike anything he had known before. She wrote that his health was satisfactory; he did his work without shirking or seeking to do more; he was almost indifferent about food, but except on Sundays and holidays the food was so bad that at last he had been glad to accept some money from her, Sonia, to have his own tea every day.
+But Dounia and her husband could get little comfort out stantly sullen and not ready to talk, that he scarcely seemed interested in the news she gave him from their letters, that he sometimes asked after his mother and that when, seeing that he had guessed the truth, she told him at last of her death, she was surprised to find that he did not seem greatly affected by it, not externally at any rate.
+
+She told them that, although he seemed so wrapped up in himself and, as it were, shut himself off from everyone—he took a very direct and simple view of his new life; that he understood his position, expected nothing better for the time, had no ill-founded hopes (as is so common in his position) and scarcely seemed surprised at anything in his surroundings, so unlike anything he had known before.
+
+She wrote that his health was satisfactory; he did his work without shirking or seeking to do more; he was almost indifferent about food, but except on Sundays and holidays the food was so bad that at last he had been glad to accept some money from her, Sonia, to have his own tea every day.
 
 He begged her not to trouble about anything else, declaring that all this fuss about him only annoyed him. Sonia wrote further that in prison he shared the same room with the rest, that she had not seen the inside of their barracks, but concluded that they were crowded, miserable and unhealthy; that he slept on a plank bed with a rug under him and was unwilling to make any other arrangement. But that he lived so poorly and roughly, not from any plan or design, but simply from inattention and indifference.
 
@@ -126,6 +122,7 @@ One has only to look at the thing quite independently, broadly, and uninfluenced
 What is meant by crime? My conscience is at rest. Of course, it was a legal crime, of course, the letter of the law was broken and blood was shed.
 
 Well, punish me for the letter of the law … and that’s enough. Of course, in that case many of the benefactors of mankind who snatched power for themselves instead of inheriting it ought to have been punished at their first steps. But those men succeeded and so they were right and I didn’t, and so I had no right to have taken that step.’
+
 It was only in that that he recognised his criminality, only in the fact that he had been unsuccessful and had confessed it.
 
 He suffered too from the question: why had he not killed himself? Why had he stood looking at the river and preferred to confess? Was the desire to live so strong and was it so hard to overcome it?
@@ -145,11 +142,13 @@ There were some Polish exiles, political prisoners, among them. They simply look
 There were some Russians who were just as contemptuous, a former officer and two seminarists. Raskolnikov saw their mistake as clearly. He was disliked and avoided by everyone; they even began to hate him at last—why, he could not tell.
 
 Men who had been far more guilty despised and laughed at his crime. ‘You’re a gentleman,’ they used to say. ‘You shouldn’t hack about with an axe; that’s not a gentleman’s work.’
+
 The second week in Lent, his turn came to take the sacrament with his gang.
 
 He went to church and prayed with the others. A quarrel broke out one day, he did not know how. All fell on him at once in a fury.
 
 ‘You’re an infidel! You don’t believe in God,’ they shouted. ‘You ought to be killed.’
+
 He had never talked to them about God nor his belief, but they wanted to kill him as an infidel.
 
 He said nothing. One of the prisoners rushed at him in a perfect frenzy. Raskolnikov awaited him calmly and silently; his eyebrows did not quiver, his face did not flinch.
@@ -227,6 +226,7 @@ The book belonged to Sonia; it was the one from which she had read the raising o
 He had asked her for it himself not long before his illness and she brought him the book without a word. Till now he had not opened it. He did not open it now, but one thought passed through his mind: ‘Can her convictions not be mine now?
 
 Her feelings, her aspirations at least….’
+
 She too had been greatly agitated that day, and at night she was taken ill again. But she was so happy—and so unexpectedly happy—that she was almost frightened of her happiness. Seven years, only seven years!
 
 At the beginning of their happiness at some moments they were both ready to look on those seven years as though they were seven days. He did not know that the new life would not be given him for nothing, that he would have to pay dearly for it, that it would cost him great striving, great suffering. But that is the beginning of a new story—the story of the gradual renewal of a man, the story of his gradual regeneration, of his passing from one world into another, of his initiation into a new unknown life.

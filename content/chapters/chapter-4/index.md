@@ -4,16 +4,14 @@ date = 2026-07-04
 [extra]
 chapter = 4
 +++
+
 His mother’s letter had been a torture to him, but as regards the chief fact in it, he had felt not one moment’s hesitation, even whilst he was reading the letter. The essential question was settled, and irrevocably settled, in his mind: ‘Never such a marriage while I am alive and Mr. Luzhin be damned!’ ‘The thing is perfectly clear,’ he muttered to himself, with a malignant smile anticipating the triumph of his decision.
 
 ‘No, mother, no, Dounia, you won’t deceive me! and then they apologise for not asking my advice and for taking the decision without me! I dare say!
 
-They imagine it is arranged now and can’t be broken off; but we will see whether it can or not! A magnificent excuse: ‘Pyotr Petrovitch is such a busy man that even his wedding has to be in post-haste, almost by express.’ No, Dounia, I see it all and
-I know what you want to say to me; and I know too what you were thinking about, when you walked up and down all night, and what your prayers were like before the Holy
-Mother of Kazan who stands in mother’s bedroom. Bitter is the ascent to Golgotha….
+They imagine it is arranged now and can’t be broken off; but we will see whether it can or not! A magnificent excuse: ‘Pyotr Petrovitch is such a busy man that even his wedding has to be in post-haste, almost by express.’ No, Dounia, I see it all and I know what you want to say to me; and I know too what you were thinking about, when you walked up and down all night, and what your prayers were like before the Holy Mother of Kazan who stands in mother’s bedroom. Bitter is the ascent to Golgotha….
 
-Hm … so it is finally settled; you have determined to marry a sensible business man, Avdotya
-Romanovna, one who has a fortune (has already made his fortune, that is so much more solid and impressive) a man who holds two government posts and who shares the ideas of our most rising generation, as mother writes, and who seems to be kind, as Dounia herself observes. That seems beats everything! And that very Dounia for that very ‘seems’ is marrying him!
+Hm … so it is finally settled; you have determined to marry a sensible business man, Avdotya Romanovna, one who has a fortune (has already made his fortune, that is so much more solid and impressive) a man who holds two government posts and who shares the ideas of our most rising generation, as mother writes, and who seems to be kind, as Dounia herself observes. That seems beats everything! And that very Dounia for that very ‘seems’ is marrying him!
 
 Splendid! splendid! ‘… But I should like to know why mother has written to me about ‘our most rising generation’?
 
@@ -21,10 +19,10 @@ Simply as a descriptive touch, or with the idea of prepossessing me in favour of
 
 I should like to know one thing more: how far they were open with one another that day and night and all this time since? Was it all put into words or did both understand that they had the same thing at heart and in their minds, so that there was no need to speak of it aloud, and better not to speak of it. Most likely it was partly like that, from mother’s letter it’s evident: he struck her as rude a little and mother in her simplicity took her observations to Dounia.
 
-And she was sure to be vexed and ‘answered her angrily.’ I should think so! Who would not be angered when it was quite clear without any naïve questions and when it was understood that it was useless to discuss it. And why does she write to me, ‘love
-Dounia, Rodya, and she loves you more than herself’?
+And she was sure to be vexed and ‘answered her angrily.’ I should think so! Who would not be angered when it was quite clear without any naïve questions and when it was understood that it was useless to discuss it. And why does she write to me, ‘love Dounia, Rodya, and she loves you more than herself’?
 
 Has she a secret conscience-prick at sacrificing her daughter to her son? ‘You are our one comfort, you are everything to us.’ Oh, mother!’
+
 His bitterness grew more and more intense, and if he had happened to meet Mr. Luzhin at the moment, he might have murdered him.
 
 ‘Hm … yes, that’s true,’ he continued, pursuing the whirling ideas that chased each other in his brain, ‘it is true that ‘it needs time and care to get to know a man,’ but there is no mistake about Mr. Luzhin. The chief thing is he is ‘a man of business and seems kind,’ that was something, wasn’t it, to send the bags and big box for them!
@@ -43,22 +41,21 @@ But what really matters is not the stinginess, is not the meanness, but the tone
 
 What will she have by the time she gets to Petersburg? Three silver roubles or two ‘paper ones’ as she says…. that old woman … hm.
 
-What does she expect to live upon in Petersburg afterwards? She has her reasons already for guessing that she could not live with
-Dounia after the marriage, even for the first few months. ject also, though mother would deny it: ‘I shall refuse,’ says she.
+What does she expect to live upon in Petersburg afterwards? She has her reasons already for guessing that she could not live with Dounia after the marriage, even for the first few months. ject also, though mother would deny it: ‘I shall refuse,’ says she.
 
 On whom is she reckoning then? Is she counting on what is left of her hundred and twenty roubles of pension when Afanasy Ivanovitch’s debt is paid? She knits woollen shawls and embroiders cuffs, ruining her old eyes.
 
 And all her shawls don’t add more than twenty roubles a year to her hundred and twenty, I know that. So she is building all her hopes all the time on Mr. Luzhin’s generosity; ‘he will offer it of himself, he will press it on me.’ You may wait a long time for that!
 
-That’s how it always is with these Schilleresque noble hearts; till the last moment every goose is a swan with them, till the last moment, they hope for the best and will see nothing wrong, and although they have an inkling of the other side of the picture, yet they won’t face the truth till they are forced to; the very thought of it makes them shiver; they thrust the truth away with both hands, until the man they deck out in false colours puts a fool’s cap on them with his own hands. I should like to know whether
-Mr. Luzhin has any orders of merit; I bet he has the Anna in his buttonhole and that he puts it on when he goes to dine with contractors or merchants.
+That’s how it always is with these Schilleresque noble hearts; till the last moment every goose is a swan with them, till the last moment, they hope for the best and will see nothing wrong, and although they have an inkling of the other side of the picture, yet they won’t face the truth till they are forced to; the very thought of it makes them shiver; they thrust the truth away with both hands, until the man they deck out in false colours puts a fool’s cap on them with his own hands.
+
+I should like to know whether Mr. Luzhin has any orders of merit; I bet he has the Anna in his buttonhole and that he puts it on when he goes to dine with contractors or merchants.
 
 He will be sure to have it for his wedding, too! Enough of him, confound him! ‘Well, … mother I don’t wonder at, it’s like her, God bless her, but how could Dounia?
 
 Dounia darling, as though I did not know you! You were nearly twenty when I saw you last: I understood you then. Mother writes that ‘Dounia can put up with a great deal.’ I know that very well.
 
-I knew that two years and a half ago, and for the last two and a half years I have been thinking about it, thinking of just that, that ‘Dounia can put up with a great deal.’ If she could put up with Mr. Svidrigaïlov and all the rest of it, she certainly can put up with a great deal. And now mother and she have taken it into their heads that she can put up with
-Mr.
+I knew that two years and a half ago, and for the last two and a half years I have been thinking about it, thinking of just that, that ‘Dounia can put up with a great deal.’ If she could put up with Mr. Svidrigaïlov and all the rest of it, she certainly can put up with a great deal. And now mother and she have taken it into their heads that she can put up with Mr.
 
 Luzhin, who propounds the theory of the superiority of wives raised from destitution and owing everything to their husband’s bounty—who propounds it, too, almost at the first interview. Granted that he ‘let it slip,’ though he is a sensible man, (yet maybe it was not a slip at all, but he meant to make himself clear as soon as possible) but Dounia, Dounia? She understands the man, of course, but she will have to live with the man.
 
@@ -78,8 +75,7 @@ That’s just like us, it’s as clear as daylight. It’s clear that Rodion Rom
 
 But my mother? It’s all Rodya, precious Rodya, her first born! For such a son who would not sacrifice such a daughter!
 
-Oh, loving, over-partial hearts! Why, for his sake we would not shrink even from Sonia’s fate. Sonia, Sonia
-Marmeladov, the eternal victim so long as the world lasts.
+Oh, loving, over-partial hearts! Why, for his sake we would not shrink even from Sonia’s fate. Sonia, Sonia Marmeladov, the eternal victim so long as the world lasts.
 
 Have you taken the measure of your sacrifice, both of you? Is it right? Can you bear it?
 
@@ -96,6 +92,7 @@ The bitterness, the misery, the curses, the tears hidden from all the world, for
 And I? Yes, indeed, what have you taken me for? I won’t have your sacrifice, Dounia, I won’t have it, mother!
 
 It shall not be, so long as I am alive, it shall not, it shall not! I won’t accept it!’
+
 He suddenly paused in his reflection and stood still. ‘It shall not be?
 
 But what are you going to do to prevent it? You’ll forbid it? And what right have you?
@@ -109,11 +106,13 @@ They borrow on their hundred roubles pension. They borrow from the Svidrigaïlov
 In another ten years? In another ten years, mother will be blind with knitting shawls, maybe with weeping too. She will be worn to a shadow with fasting; and my sister?
 
 Imagine for a moment what may have become of your sister in ten years? What may happen to her during those ten years? Can you fancy?’
+
 So he tortured himself, fretting himself with such questions, and finding a kind of enjoyment in it.
 
 And yet all these questions were not new ones suddenly confronting him, they were old familiar aches. It was long since they had first begun to grip and rend his heart. Long, long ago his present anguish had its first beginnings; it had waxed and gathered strength, it had matured and concentrated, until it had taken the form of a fearful, frenzied and fantastic question, which tortured his heart and mind, clamouring insistently for an answer.
 
 Now his mother’s letter had burst on him like a thunderclap. It was clear that he must not now suffer passively, worrying himself over unsolved questions, but that he must do something, do it at once, and do it quickly. Anyway he must decide on something, or else … ‘Or throw up life altogether!’ he cried suddenly, in a frenzy—‘accept one’s lot humbly as it is, once for all and stifle everything in oneself, giving up all claim to activity, life and love!’ ‘Do you understand, sir, do you understand what it means when you have absolutely nowhere to turn?’ Marmeladov’s question came suddenly into his mind, ‘for every man must have somewhere to turn….’
+
 He gave a sudden start; another thought, that he had had yesterday, slipped back into his mind.
 
 But he did not start at the thought recurring to him, for he knew, he had felt beforehand that it must come back, he was expecting it; besides it was not only yesterday’s thought. The difference was that a month ago, yesterday even, the thought was a mere dream: but now … now it appeared not a dream at all, it had taken a new menacing and quite unfamiliar shape, and he suddenly became aware of this himself…. He felt a hammering in his head, and there was a darkness before his eyes.
@@ -141,6 +140,7 @@ Raskolnikov felt furious; he had a sudden longing to insult this fat dandy in so
 You Svidrigaïlov! What do you want here?’ he shouted, clenching his fists and laughing, spluttering with rage. ‘What do you mean?’ the gentleman asked sternly, scowling in haughty astonishment.
 
 ‘Get away, that’s what I mean.’ ‘How dare you, you low fellow!’
+
 He raised his cane. Raskolnikov rushed at him with his fists, without reflecting that the stout gentleman was a match for two men like himself. But at that instant someone seized him from behind, and a police constable stood between them.
 
 ‘That’s enough, gentlemen, no fighting, please, in a public place. What do you want? Who are you?’ he asked Raskolnikov sternly, noticing his rags.
@@ -148,13 +148,17 @@ He raised his cane. Raskolnikov rushed at him with his fists, without reflecting
 Raskolnikov looked at him intently. He had a straightforward, sensible, soldierly face, with grey moustaches and whiskers. ‘You are just the man I want,’ Raskolnikov cried, catching at his arm.
 
 ‘I am a student, Raskolnikov…. You may as well know that too,’ he added, addressing the gentleman, ‘come along, I have something to show you.’
+
 And taking the policeman by the hand he drew him towards the seat. ‘Look here, hopelessly drunk, and she has just come down the boulevard.
 
 There is no telling who and what she is, she does not look like a professional. It’s more likely she has been given drink and deceived somewhere … for the first time … you understand? and they’ve put her out into the street like that.
 
-Look at the way her dress is torn, and the way it has been put on: she has been dressed by somebody, she has not dressed herself, and dressed by unpractised hands, by a man’s hands; that’s evident. And now look there: I don’t know that dandy with whom I was going to fight, I see him for the first time, but he, too, has seen her on the road, just now, drunk, not knowing what she is doing, and now he is very eager to get hold of her, to get her away somewhere while she is in this state … that’s certain, believe me, I am not wrong. I saw him myself watching her and following her, but I prevented him, and he is just waiting for me to go away.
+Look at the way her dress is torn, and the way it has been put on: she has been dressed by somebody, she has not dressed herself, and dressed by unpractised hands, by a man’s hands; that’s evident.
+
+And now look there: I don’t know that dandy with whom I was going to fight, I see him for the first time, but he, too, has seen her on the road, just now, drunk, not knowing what she is doing, and now he is very eager to get hold of her, to get her away somewhere while she is in this state … that’s certain, believe me, I am not wrong. I saw him myself watching her and following her, but I prevented him, and he is just waiting for me to go away.
 
 Now he has walked away a little, and is standing still, pretending to make a cigarette…. Think how can we keep her out of his hands, and how are we to get her home?’
+
 The policeman saw it all in a flash. The stout gentleman was easy to understand, he turned to consider the girl.
 
 The policeman bent over to examine her more closely, and his face worked with genuine compassion. ‘Ah, what a pity!’ he said, shaking his head—‘why, she is quite a child! She has been deceived, you can see that at once.
@@ -176,6 +180,7 @@ And as likely as not she belongs to gentlefolk too, poor ones maybe…. There ar
 Perhaps he had daughters growing up like that, ‘looking like ladies and refined’ with pretensions to gentility and smartness…. ‘The chief thing is,’ Raskolnikov persisted, ‘to keep her out of this scoundrel’s hands! Why should he outrage her!
 
 It’s as clear as day what he is after; ah, the brute, he is not moving off!’
+
 Raskolnikov spoke aloud and pointed to him. The gentleman heard him, and seemed about to fly into a rage again, but thought better of it, and confined himself to a contemptuous look. He then walked slowly another ten paces away and again halted.
 
 ‘Keep her out of his hands we can,’ said the constable thoughtfully, ‘if only she’d tell us where to take her, but as it is…. Missy, hey, missy!’ he bent over her once more. She opened her eyes fully all of a sudden, looked at him intently, as though realising something, got up from the seat and walked away in the direction from which she had come.
@@ -187,6 +192,7 @@ Raskolnikov spoke aloud and pointed to him. The gentleman heard him, and seemed 
 ‘Hey, here!’ he shouted after the policeman. The latter turned round. ‘Let them be!
 
 What is it to do with you? Let her go! Let him amuse himself.’ He pointed at the dandy, ‘What is it to do with you?’
+
 The policeman was bewildered, and stared at him openeyed.
 
 Raskolnikov laughed. ‘Well!’ ejaculated the policeman, with a gesture of contempt, and he walked after the dandy and the girl, probably taking Raskolnikov for a madman or something even worse. ‘He has carried off my twenty copecks,’ Raskolnikov murmured angrily when he was left alone.
@@ -196,6 +202,7 @@ Raskolnikov laughed. ‘Well!’ ejaculated the policeman, with a gesture of con
 Have I any right to help? Let them devour each other alive—what is to me? How did I dare to give him twenty copecks?
 
 Were they mine?’
+
 In spite of those strange words he felt very wretched. He sat down on the deserted seat. His thoughts strayed aimlessly….
 
 He found it hard to fix his mind on anything at that moment. He longed to forget himself altogether, to forget everything, and then to wake up and begin life anew…. ‘Poor girl!’ he said, looking at the empty corner where she had sat— ‘She will come to herself and weep, and then her mother will find out….
@@ -206,17 +213,16 @@ Have not I seen cases like that? And how have they been brought to it? Why, they
 
 Ugh! But what does it matter? That’s as it should be, they tell us.
 
-A certain percentage, they tell us, must every year go
-… that way … to the devil, I suppose, so that the rest may remain chaste, and not be interfered with. A percentage! What splendid words they have; they are so scientific, so consolatory….
+A certain percentage, they tell us, must every year go … that way … to the devil, I suppose, so that the rest may remain chaste, and not be interfered with. A percentage! What splendid words they have; they are so scientific, so consolatory….
 
 Once you’ve said ‘percentage’ there’s nothing more to worry about. If we had any other word … maybe we might feel more uneasy…. But what if Dounia were one of the percentage!
 
 Of another one if not that one? ‘But where am I going?’ he thought suddenly. ‘Strange, I came out for something.
 
-As soon as I had read the letter
-I came out…. I was going to Vassilyevsky Ostrov, to Razumihin. That’s what it was … now I remember.
+As soon as I had read the letter I came out…. I was going to Vassilyevsky Ostrov, to Razumihin. That’s what it was … now I remember.
 
 What for, though? And what put the idea of going to Razumihin into my head just now? That’s curious.’
+
 He wondered at himself.
 
 Razumihin was one of his old comrades at the university. It was remarkable that Raskolnikov had hardly any friends at the university; he kept aloof from everyone, went to see no one, and did not welcome anyone who came to see him, and indeed everyone soon gave him up. He took no part in the students’ gatherings, amusements or conversations.

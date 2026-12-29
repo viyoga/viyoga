@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 2
 +++
+
 Raskolnikov was not used to crowds, and, as we said before, he avoided society of every sort, more especially of late. But now all at once he felt a desire to be with other people. Something new seemed to be taking place within him, and with it he felt a sort of thirst for company.
 
 He was so weary after a whole month of concentrated wretchedness and gloomy excitement that he longed to rest, if only for a moment, in some other world, whatever it might be; and, in spite of the filthiness of the surroundings, he was glad now to stay in the tavern. The master of the establishment was in another room, but he frequently came down some steps into the main room, his jaunty, tarred boots with red turn-over tops coming into view each time before the rest of his person. He wore a full coat and a horribly greasy black satin waistcoat, with no cravat, and his whole face seemed smeared with oil like an iron lock.
@@ -38,15 +39,13 @@ Lebeziatnikov gave my wife a beating, and my wife is a very different matter fro
 
 His hands, particularly, were filthy. They were fat and red, with black nails. His conversation seemed to excite a general though languid interest.
 
-The boys at the counter fell to sniggering. The innkeeper came down from the upper room, apparently on purpose to listen to the ‘funny fellow’ and sat down at a little distance, yawning lazily, but with dignity. Evidently
-Marmeladov was a familiar figure here, and he had most likely acquired his weakness for high-flown speeches from the habit of frequently entering into conversation with strangers of all sorts in the tavern.
+The boys at the counter fell to sniggering. The innkeeper came down from the upper room, apparently on purpose to listen to the ‘funny fellow’ and sat down at a little distance, yawning lazily, but with dignity. Evidently Marmeladov was a familiar figure here, and he had most likely acquired his weakness for high-flown speeches from the habit of frequently entering into conversation with strangers of all sorts in the tavern.
 
 This habit develops into a necessity in some drunkards, and especially in those who are looked after sharply and kept in order at home. Hence in the company of other drinkers they try to justify themselves and even if possible obtain consideration. ‘Funny fellow!’ pronounced the innkeeper.
 
 ‘And why don’t you work, why aren’t you at your duty, if you are in the service?’ ‘Why am I not at my duty, honoured sir,’ Marmeladov went on, addressing himself exclusively to Raskolnikov, as though it had been he who put that question to him. ‘Why am I not at my duty? Does not my heart ache to think what a useless worm I am?
 
-A month ago when Mr. Lebeziatnikov beat my wife with his own hands, and I lay drunk, didn’t I suffer? Excuse me, young man, has it ever happened to you
-… hm … well, to petition hopelessly for a loan?’ ‘Yes, it has.
+A month ago when Mr. Lebeziatnikov beat my wife with his own hands, and I lay drunk, didn’t I suffer? Excuse me, young man, has it ever happened to you … hm … well, to petition hopelessly for a loan?’ ‘Yes, it has.
 
 But what do you mean by hopelessly?’ ‘Hopelessly in the fullest sense, when you know beforehand that you will get nothing by it. You know, for instance, beforehand with positive certainty that this man, this most reputable and exemplary citizen, will on no consideration give you money; and indeed I ask you why should he? For he knows of course that I shan’t pay it back.
 
@@ -59,21 +58,20 @@ For every man must have somewhere to go. Since there are times when one absolute
 ‘No matter, sir, no matter!’ he went on hurriedly and with apparent composure when both the boys at the counter guffawed and even the innkeeper smiled—‘No matter, I am not confounded by the wagging of their heads; for everyone knows everything about it already, and all that is secret is made open. And I accept it all, not with contempt, but with humility. So be it!
 
 So be it! ‘Behold the man!’ Excuse me, young man, can you…. No, to put it more strongly and more distinctly; not can you but dare you, looking upon me, assert that I am not a pig?’
+
 The young man did not answer a word.
 
 ‘Well,’ the orator began again stolidly and with even increased dignity, after waiting for the laughter in the room to subside. ‘Well, so be it, I am a pig, but she is a lady! I have the semblance of a beast, but Katerina Ivanovna, my spouse, is a person of education and an officer’s daughter.
 
 Granted, granted, I am a scoundrel, but she is a woman of a noble heart, full of sentiments, refined by education. And yet … oh, if only she felt for me! Honoured sir, honoured sir, you know every man ought to have at least one place where people feel for him!
 
-But Katerina Ivanovna, though she is magnanimous, she is unjust…. And yet, although I realise that when she pulls my hair she only does it out of pity—for
-I repeat without being ashamed, she pulls my hair, young man,’ he declared with redoubled dignity, hearing the sniggering again—‘but, my God, if she would but once…. But no, no!
+But Katerina Ivanovna, though she is magnanimous, she is unjust…. And yet, although I realise that when she pulls my hair she only does it out of pity—for I repeat without being ashamed, she pulls my hair, young man,’ he declared with redoubled dignity, hearing the sniggering again—‘but, my God, if she would but once…. But no, no!
 
 It’s all in vain and it’s no use talking! No use talking! For more than once, my wish did come true and more than once she has felt for me but … such is my fate and I am a beast by nature!’ ‘Rather!’ assented the innkeeper yawning.
 
 Marmeladov struck his fist resolutely on the table. ‘Such is my fate! Do you know, sir, do you know, I have sold her very stockings for drink?
 
-Not her shoes—that would be more or less in the order of things, but her stockings, her stockings I have sold for drink! Her mohair shawl
-I sold for drink, a present to her long ago, her own property, not mine; and we live in a cold room and she caught cold this winter and has begun coughing and spitting blood too. We have three little children and Katerina Ivanovna is at work from morning till night; she is scrubbing and cleaning and washing the children, for she’s been used to cleanliness from a child.
+Not her shoes—that would be more or less in the order of things, but her stockings, her stockings I have sold for drink! Her mohair shawl I sold for drink, a present to her long ago, her own property, not mine; and we live in a cold room and she caught cold this winter and has begun coughing and spitting blood too. We have three little children and Katerina Ivanovna is at work from morning till night; she is scrubbing and cleaning and washing the children, for she’s been used to cleanliness from a child.
 
 But her chest is weak and she has a tendency to consumption and I feel it! Do you suppose I don’t feel it? And the more I drink the more I feel it.
 
@@ -85,8 +83,7 @@ Know then that my wife was educated in a high-class school for the daughters of 
 
 I don’t condemn her for it, I don’t blame her, for the one thing left her is recollection of the past, and all the rest is dust and ashes. Yes, yes, she is a lady of spirit, proud and determined. She scrubs the floors herself and has nothing but black bread to eat, but won’t allow herself to be treated with disrespect.
 
-That’s why she would not overlook
-Mr. Lebeziatnikov’s rudeness to her, and so when he gave her a beating for it, she took to her bed more from the hurt to her feelings than from the blows. She was a widow when I married her, with three children, one smaller than the other.
+That’s why she would not overlook Mr. Lebeziatnikov’s rudeness to her, and so when he gave her a beating for it, she took to her bed more from the hurt to her feelings than from the blows. She was a widow when I married her, with three children, one smaller than the other.
 
 She married her first husband, an infantry officer, for love, and ran away with him from her father’s house. She was exceedingly fond of her husband; but he gave way to cards, got into trouble and with that he died. He used to beat her at the end: and although she paid him back, of which I have authentic documentary evidence, to this day she speaks of him with tears and she throws him up to me; and I am glad, I am glad that, though only in imagination, she should think of herself as having once been happy….
 
@@ -102,8 +99,7 @@ No, that you don’t understand yet…. And for a whole year, I performed my dut
 
 This time it was through my own fault I lost it: for my weakness had come out…. We have now part of a room at Amalia Fyodorovna Lippevechsel’s; and what we live upon and what we pay our rent with, I could not say. There are a lot of people living there besides ourselves.
 
-Dirt and disorder, a perfect Bedlam … hm … yes … And meanwhile my daughter by my first wife has grown up; and what my daughter has had to put up with from her step-mother whilst she was growing up, I won’t speak of. For, though
-Katerina Ivanovna is full of generous feelings, she is a spirited lady, irritable and short—tempered…. Yes.
+Dirt and disorder, a perfect Bedlam … hm … yes … And meanwhile my daughter by my first wife has grown up; and what my daughter has had to put up with from her step-mother whilst she was growing up, I won’t speak of. For, though Katerina Ivanovna is full of generous feelings, she is a spirited lady, irritable and short—tempered…. Yes.
 
 But it’s no use going over that! Sonia, as you may well fancy, has had no education. I did make an effort four years ago to give her a course of geography and universal history, but as I was not very well up in those subjects myself and we had no suitable books, and what books we had … hm, anyway we have not even those now, so all our instruction came to an end.
 
@@ -111,8 +107,7 @@ We stopped at Cyrus of Persia. Since she has attained years of maturity, she has
 
 And now may I venture to address you, honoured sir, on my own account with a private question. Do you suppose that a respectable poor girl can earn much by honest work? Not fifteen farthings a day can she earn, if she is respectable and has no special talent and that without putting her work down for an instant!
 
-And what’s more, Ivan Ivanitch Klopstock the civil counsellor—have you heard of him?—has not to this day paid her for the half-dozen linen shirts she made him and drove her roughly away, stamping and reviling her, on the pretext that the shirt collars were not made like the pattern and were put in askew. And there are the little ones hungry…. And
-Katerina Ivanovna walking up and down and wringing her hands, her cheeks flushed red, as they always are in that disease: ‘Here you live with us,’ says she, ‘you eat and drink and are kept warm and you do nothing to help.’ And much she gets to eat and drink when there is not a crust for the little ones for three days!
+And what’s more, Ivan Ivanitch Klopstock the civil counsellor—have you heard of him?—has not to this day paid her for the half-dozen linen shirts she made him and drove her roughly away, stamping and reviling her, on the pretext that the shirt collars were not made like the pattern and were put in askew. And there are the little ones hungry…. And Katerina Ivanovna walking up and down and wringing her hands, her cheeks flushed red, as they always are in that disease: ‘Here you live with us,’ says she, ‘you eat and drink and are kept warm and you do nothing to help.’ And much she gets to eat and drink when there is not a crust for the little ones for three days!
 
 I was lying at the time … well, what of it! I was lying drunk and I heard my Sonia speaking (she is a gentle creature with a soft little voice … fair hair and such a pale, thin little face). She said: ‘Katerina Ivanovna, am I really to do a thing like that?’ And Darya Frantsovna, a woman of evil character and very well known to the police, had two or three times tried to get at her through the landlady.
 
@@ -120,12 +115,11 @@ I was lying at the time … well, what of it! I was lying drunk and I heard my S
 
 At six o’clock I saw Sonia get up, put on her kerchief and her cape, and go out of the room and about nine o’clock she came back. She walked straight up to Katerina Ivanovna and she laid thirty roubles on the table before her in silence. She did not utter a word, she did not even look at her, she simply picked up our big green drap de dames shawl (we have a shawl, made of drap de dames), put it over her head and face and lay down on the bed with her face to the wall; only her little shoulders and her body kept shuddering….
 
-And I went on lying there, just as before…. And then
-I saw, young man, I saw Katerina Ivanovna, in the same silence go up to Sonia’s little bed; she was on her knees all the evening kissing Sonia’s feet, and would not get up, and then they both fell asleep in each other’s arms … together, together … yes … and I … lay drunk.’
+And I went on lying there, just as before…. And then I saw, young man, I saw Katerina Ivanovna, in the same silence go up to Sonia’s little bed; she was on her knees all the evening kissing Sonia’s feet, and would not get up, and then they both fell asleep in each other’s arms … together, together … yes … and I … lay drunk.’
+
 Marmeladov stopped short, as though his voice had failed him. Then he hurriedly filled his glass, drank, and cleared his throat.
 
-‘Since then, sir,’ he went on after a brief pause—‘Since then, owing to an unfortunate occurrence and through information given by evil- intentioned persons—in all which
-Darya Frantsovna took a leading part on the pretext that she had been treated with want of respect—since then my daughter Sofya Semyonovna has been forced to take a yellow ticket, and owing to that she is unable to go on living with us. For our landlady, Amalia Fyodorovna would not hear of it (though she had backed up Darya Frantsovna before) and Mr. Lebeziatnikov too … hm….
+‘Since then, sir,’ he went on after a brief pause—‘Since then, owing to an unfortunate occurrence and through information given by evil- intentioned persons—in all which Darya Frantsovna took a leading part on the pretext that she had been treated with want of respect—since then my daughter Sofya Semyonovna has been forced to take a yellow ticket, and owing to that she is unable to go on living with us. For our landlady, Amalia Fyodorovna would not hear of it (though she had backed up Darya Frantsovna before) and Mr. Lebeziatnikov too … hm….
 
 All the trouble between him and Katerina Ivanovna was on Sonia’s account. At first he was for making up to Sonia himself and then all of a sudden he stood on his dignity: ‘how,’ said he, ‘can a highly educated man like me live in the same rooms with a girl like that?’ And Katerina Ivanovna would not let it pass, she stood up for her … and so that’s how it happened. And Sonia comes to us now, mostly after dark; she comforts Katerina Ivanovna and gives her all she can….
 
@@ -135,12 +129,11 @@ Hm … yes … very poor people and all with cleft palates … yes. Then I got u
 
 No? Well, then, it’s a man of God you don’t know. He is wax … wax before the face of the Lord; even as wax melteth!
 
-… His eyes were dim when he heard my story. ‘Marmeladov, once already you have deceived my expectations … I’ll take you once more on my own responsibility’—that’s what he said, ‘remember,’ he said, ‘and now you can go.’ I kissed the dust at his feet—in thought only, for in reality he would not have allowed me to do it, being a statesman and a man of modern political and enlightened ideas. I returned home, and when
-I announced that I’d been taken back into the service and should receive a salary, heavens, what a to-do there was …!’
+… His eyes were dim when he heard my story. ‘Marmeladov, once already you have deceived my expectations … I’ll take you once more on my own responsibility’—that’s what he said, ‘remember,’ he said, ‘and now you can go.’ I kissed the dust at his feet—in thought only, for in reality he would not have allowed me to do it, being a statesman and a man of modern political and enlightened ideas. I returned home, and when I announced that I’d been taken back into the service and should receive a salary, heavens, what a to-do there was …!’
+
 Marmeladov stopped again in violent excitement.
 
-At that moment a whole party of revellers already drunk came in from the street, and the sounds of a hired concertina and the cracked piping voice of a child of seven singing ‘The
-Hamlet’ were heard in the entry. The room was filled with noise. The tavern-keeper and the boys were busy with the new-comers.
+At that moment a whole party of revellers already drunk came in from the street, and the sounds of a hired concertina and the cracked piping voice of a child of seven singing ‘The Hamlet’ were heard in the entry. The room was filled with noise. The tavern-keeper and the boys were busy with the new-comers.
 
 Marmeladov paying no attention to the new arrivals continued his story. He appeared by now to be extremely weak, but as he became more and more drunk, he became more and more talkative. The recollection of his recent success in getting the situation seemed to revive him, and was positively reflected in a sort of radiance on his face.
 
@@ -150,13 +143,19 @@ As soon as Katerina Ivanovna and Sonia heard of it, mercy on us, it was as thoug
 
 ‘Semyon Zaharovitch is tired with his work at the office, he is resting, shh!’ They made me coffee before I went to work and boiled cream for me! They began to get real cream for me, do you hear that? And how they managed to get together the money for a decent outfit— eleven roubles, fifty copecks, I can’t guess.
 
-Boots, cotton shirt- fronts—most magnificent, a uniform, they got up all in splendid style, for eleven roubles and a half. The first morning I came back from the office I found
-Katerina Ivanovna had cooked two courses for dinner— soup and salt meat with horse radish—which we had never dreamed of till then. She had not any dresses … none at all, but she got herself up as though she were going on a visit; and not that she’d anything to do it with, she smartened herself up with nothing at all, she’d done her hair nicely, put on a clean collar of some sort, cuffs, and there she was, quite a different person, she was younger and better looking.
+Boots, cotton shirt- fronts—most magnificent, a uniform, they got up all in splendid style, for eleven roubles and a half. The first morning I came back from the office I found Katerina Ivanovna had cooked two courses for dinner— soup and salt meat with horse radish—which we had never dreamed of till then. She had not any dresses … none at all, but she got herself up as though she were going on a visit; and not that she’d anything to do it with, she smartened herself up with nothing at all, she’d done her hair nicely, put on a clean collar of some sort, cuffs, and there she was, quite a different person, she was younger and better looking.
 
 Sonia, my little darling, had only helped with money ‘for the time,’ she said, ‘it won’t do for me to come and see you too often. After dark maybe when no one can see.’ Do you hear, do you hear? I lay down for a nap after dinner and what do you think: though Katerina Ivanovna had quarrelled to the last degree with our landlady Amalia Fyodorovna only a week before, she could not resist then asking her in to coffee.
 
-For two hours they were sitting, whispering together. ‘Semyon
-Zaharovitch is in the service again, now, and receiving a salary,’ says she, ‘and he went himself to his excellency and his excellency himself came out to him, made all the others wait and led Semyon Zaharovitch by the hand before everybody into his study.’ Do you hear, do you hear? ‘To be sure,’ says he, ‘Semyon Zaharovitch, remembering your past services,’ says he, ‘and in spite of your propensity to that foolish weakness, since you promise now and since moreover we’ve got on badly without you,’ (do you hear, do you hear;) ‘and so,’ says he, ‘I rely now on your word as a gentleman.’ And all that, let me tell you, she has simply made up for herself, and not simply out of wantonness, for the sake of bragging; no, she believes it all herself, she amuses herself with her own fancies, upon my word she does!
+For two hours they were sitting, whispering together.
+
+‘Semyon Zaharovitch is in the service again, now, and receiving a salary,’ says she, ‘and he went himself to his excellency and his excellency himself came out to him, made all the others wait and led Semyon Zaharovitch by the hand before everybody into his study.’
+
+Do you hear, do you hear?
+
+‘To be sure,’ says he, ‘Semyon Zaharovitch, remembering your past services,’ says he, ‘and in spite of your propensity to that foolish weakness, since you promise now and since moreover we’ve got on badly without you,’ (do you hear, do you hear;) ‘and so,’ says he, ‘I rely now on your word as a gentleman.’
+
+And all that, let me tell you, she has simply made up for herself, and not simply out of wantonness, for the sake of bragging; no, she believes it all herself, she amuses herself with her own fancies, upon my word she does!
 
 And I don’t blame her for it, no, I don’t blame her! … Six days ago when I brought her my first earnings in full—twenty-three roubles forty copecks altogether—she called me her poppet: ‘poppet,’ said she, ‘my little poppet.’ And when we were by ourselves, you understand? You would not think me a beauty, you would not think much of me as a husband, would you?
 
@@ -171,6 +170,7 @@ For I can feel it all…. And the whole of that heavenly day of my life and the 
 Quite excusable, sir. Well, then, sir’ (Marmeladov suddenly gave a sort of start, raised his head and gazed intently at his listener) ‘well, on the very next day after all those dreams, that is to say, exactly five days ago, in the evening, by a cunning trick, like a thief in the night, I stole from Katerina Ivanovna the key of her box, took out what was left of my earnings, how much it was I have forgotten, and now look at me, all of you! It’s the fifth day since I left home, and they are looking for me there and it’s the end of my employment, and my uniform is lying in a tavern on the Egyptian bridge.
 
 I exchanged it for the garments I have on … and it’s the end of everything!’
+
 Marmeladov struck his forehead with his fist, clenched his teeth, closed his eyes and leaned heavily with his elbow on the table. But a minute later his face suddenly changed and with a certain assumed slyness and affectation of bravado, he glanced at Raskolnikov, laughed and said: ‘This morning I went to see Sonia, I went to ask her for a pick-me-up! He-he-he!’ ‘You don’t say she gave it to you?’ cried one of the newcomers; he shouted the words and went off into a guffaw.
 
 ‘This very quart was bought with her money,’ Marmeladov declared, addressing himself exclusively to Raskolnikov. ‘Thirty copecks she gave me with her own hands, her last, all she had, as I saw…. She said nothing, she only looked at me without a word….
@@ -181,12 +181,12 @@ And maybe she needs them now, eh? What do you think, my dear sir? For now she’
 
 It costs money, that smartness, that special smartness, you know? Do you understand? And there’s pomatum, too, you see, she must have things; petticoats, starched ones, shoes, too, real jaunty ones to show off her foot when she has to step over a puddle.
 
-Do you understand, sir, do you understand what all that smartness means? And here I, her own father, here
-I took thirty copecks of that money for a drink! And I am drinking it!
+Do you understand, sir, do you understand what all that smartness means? And here I, her own father, here I took thirty copecks of that money for a drink! And I am drinking it!
 
 And I have already drunk it! Come, who will have pity on a man like me, eh? Are you sorry for me, sir, or not?
 
 Tell me, sir, are you sorry or not? He-he-he!’
+
 He would have filled his glass, but there was no drink left. The pot was empty.
 
 ‘What are you to be pitied for?’ shouted the tavern-keeper who was again near them. Shouts of laughter and even oaths followed. The laughter and the oaths came from those who were listening and also from those who had heard nothing but were simply looking at the figure of the discharged government clerk.
@@ -204,30 +204,31 @@ I have already forgiven thee once…. I have forgiven thee once…. Thy sins whi
 And He will judge and will forgive all, the good and the evil, the wise and the meek…. And when He has done with all of them, then He will summon us. ‘You too come forth,’ He will say, ‘Come forth ye drunkards, come forth, ye weak ones, come forth, ye children of shame!’ And we shall all come forth, without shame and shall stand before him.
 
 And He will say unto us, ‘Ye are swine, made in the Image of the Beast and with his mark; but come ye also!’ And the wise ones and those of understanding will say, ‘Oh Lord, why dost Thou receive these men?’ And He will say, ‘This is why I receive them, oh ye wise, this is why I receive them, oh ye of understanding, that not one of them believed himself to be worthy of this.’
+
 And He will hold out His hands to us and we shall fall down before him … and we shall weep … and we shall understand all things! Then we shall understand all! … and all will understand, Katerina Ivanovna even … she will understand….
 
 Lord, Thy kingdom come!’ And he sank down on the bench exhausted, and helpless, looking at no one, apparently oblivious of his surroundings and plunged in deep thought. His words had created a certain impression; there was a moment of silence; but soon laughter and oaths were heard again. ‘That’s his notion!’ ‘Talked himself silly!’ ‘A fine clerk he is!’
+
 And so on, and so on.
 
 ‘Let us go, sir,’ said Marmeladov all at once, raising his head and addressing Raskolnikov—‘come along with me …
-Kozel’s house, looking into the yard. I’m going to Katerina
-Ivanovna—time I did.’
+
+Kozel’s house, looking into the yard. I’m going to Katerina Ivanovna—time I did.’
+
 Raskolnikov had for some time been wanting to go and he had meant to help him. Marmeladov was much unsteadier on his legs than in his speech and leaned heavily on the young man.
 
 They had two or three hundred paces to go. The drunken man was more and more overcome by dismay and confusion as they drew nearer the house. ‘It’s not Katerina Ivanovna I am afraid of now,’ he muttered in agitation—‘and that she will begin pulling my hair.
 
-What does my hair matter! Bother my hair! That’s what
-I say!
+What does my hair matter! Bother my hair! That’s what I say!
 
-Indeed it will be better if she does begin pulling it, that’s not what I am afraid of … it’s her eyes I am afraid of
-… yes, her eyes … the red on her cheeks, too, frightens me
-… and her breathing too…. Have you noticed how people in that disease breathe … when they are excited? I am frightened of the children’s crying, too….
+Indeed it will be better if she does begin pulling it, that’s not what I am afraid of … it’s her eyes I am afraid of … yes, her eyes … the red on her cheeks, too, frightens me … and her breathing too…. Have you noticed how people in that disease breathe … when they are excited? I am frightened of the children’s crying, too….
 
 For if Sonia has not taken them food … I don’t know what’s happened! I don’t know! But blows I am not afraid of….
 
 Know, sir, that such blows are not a pain to me, but even an enjoyment. In fact I can’t get on without it…. It’s better so.
 
 Let her strike me, it relieves her heart … it’s better so … There is the house. The house of Kozel, the cabinet-maker … a German, well-to-do. Lead the way!’
+
 They went in from the yard and up to the fourth storey.
 
 The staircase got darker and darker as they went up. It was nearly eleven o’clock and although in summer in Peters38 burg there is no real night, yet it was quite dark at the top of the stairs. A grimy little door at the very top of the stairs stood ajar.
@@ -236,15 +237,13 @@ A very poor-looking room about ten paces long was lighted up by a candle-end; th
 
 Behind it probably was the bed. There was nothing in the room except two chairs and a sofa covered with American leather, full of holes, before which stood an old deal kitchen-table, unpainted and uncovered. At the edge of the table stood a smoldering tallow-candle in an iron candlestick.
 
-It appeared that the family had a room to themselves, not part of a room, but their room was practically a passage. The door leading to the other rooms, or rather cupboards, into which Amalia
-Lippevechsel’s flat was divided stood half open, and there was shouting, uproar and laughter within. People seemed to be playing cards and drinking tea there.
+It appeared that the family had a room to themselves, not part of a room, but their room was practically a passage. The door leading to the other rooms, or rather cupboards, into which Amalia Lippevechsel’s flat was divided stood half open, and there was shouting, uproar and laughter within. People seemed to be playing cards and drinking tea there.
 
 Words of the most unceremonious kind flew out from time to time. Raskolnikov recognised Katerina Ivanovna at once. She was a rather tall, slim and graceful woman, terribly emaciated, with magnificent dark brown hair and with a hectic flush in her cheeks.
 
 She was pacing up and down in her little room, pressing her hands against her chest; her lips were parched and her breathing came in nervous broken gasps. Her eyes glittered as in fever and looked about with a harsh immovable stare. And that consumptive and excited face with the last flickering light of the candle-end playing upon it made a sickening impression.
 
-She seemed to Raskolnikov about thirty years old and was certainly a strange wife for
-Marmeladov…. She had not heard them and did not notice them coming in. She seemed to be lost in thought, hearing and seeing nothing.
+She seemed to Raskolnikov about thirty years old and was certainly a strange wife for Marmeladov…. She had not heard them and did not notice them coming in. She seemed to be lost in thought, hearing and seeing nothing.
 
 The room was close, but she had not opened the window; a stench rose from the staircase, but the door on to the stairs was not closed. From the inner rooms clouds of tobacco smoke floated in, she kept coughing, but did not close the door. The youngest child, a girl of six, was asleep, sitting curled up on the floor with her head on the sofa.
 
@@ -259,6 +258,7 @@ The woman seeing a stranger stopped indifferently facing him, coming to herself 
 … And where is the money? What’s in your pocket, show me! And your clothes are all different!
 
 Where are your clothes? Where is the money! Speak!’
+
 And she fell to searching him.
 
 Marmeladov submissively and obediently held up both arms to facilitate the search. Not a farthing was there. ‘Where is the money?’ she cried—‘Mercy on us, can he have drunk it all?
@@ -272,6 +272,7 @@ The eldest girl was shaking like a leaf. ‘He’s drunk it! he’s drunk it all
 And they are hungry, hungry!’—and wringing her hands she pointed to the children. ‘Oh, accursed life! And you, are you not ashamed?’—she pounced all at once upon Raskolnikov— ‘from the tavern!
 
 Have you been drinking with him? You have been drinking with him, too! Go away!’
+
 The young man was hastening away without uttering a word.
 
 The inner door was thrown wide open and inquisitive faces were peering in at it. Coarse laughing faces with pipes and cigarettes and heads wearing caps thrust themselves in at the doorway. Further in could be seen figures in dressing gowns flung open, in costumes of unseemly scantiness, some of them with cards in their hands.
@@ -285,6 +286,7 @@ Hm! And maybe Sonia herself will be bankrupt to-day, for there is always a risk,
 What a mine they’ve dug there! And they’re making the most of it! Yes, they are making the most of it!
 
 They’ve wept over it and grown used to it. Man grows used to everything, the scoundrel!’
+
 He sank into thought. ‘And what if I am wrong,’ he cried suddenly after a moment’s thought.
 
 ‘What if man is not really a scoundrel, man in general, I mean, the whole race of mankind—then all the rest is prejudice, simply artificial terrors and there are no barriers and it’s all as it should be.’

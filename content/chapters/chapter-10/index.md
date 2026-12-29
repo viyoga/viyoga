@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 10
 +++
+
 He was not completely unconscious, however, all the time he was ill; he was in a feverish state, sometimes delirious, sometimes half conscious. He remembered a great deal afterwards. Sometimes it seemed as though there were a number of people round him; they wanted to take him away somewhere, there was a great deal of squabbling and discussing about him.
 
 Then he would be alone in the room; they had all gone away afraid of him, and only now and then opened the door a crack to look at him; they threatened him, plotted something together, laughed, and mocked at him. He remembered Nastasya often at his bedside; he distinguished another person, too, whom he seemed to know very well, though he could not remember who he was, and this fretted him, even made him cry. Sometimes he fancied he had been lying there a month; at other times it all seemed part of the same day.
@@ -24,8 +25,7 @@ She was a woman of forty, not at all bad-looking, fat and buxom, with black eyes
 
 So you are conscious, brother? I’ve just heard the news from Pashenka.’ ‘He has just come to,’ said Nastasya. ‘Just come to,’ echoed the man again, with a smile.
 
-‘And who are you?’ Razumihin asked, suddenly addressing him. ‘My name is Vrazumihin, at your service; not Razumihin, as I am always called, but Vrazumihin, a student and gentleman; and he is my friend. And who are you?’ ‘I am the messenger from our office, from the merchant
-Shelopaev, and I’ve come on business.’ ‘Please sit down.’ Razumihin seated himself on the other side of the table.
+‘And who are you?’ Razumihin asked, suddenly addressing him. ‘My name is Vrazumihin, at your service; not Razumihin, as I am always called, but Vrazumihin, a student and gentleman; and he is my friend. And who are you?’ ‘I am the messenger from our office, from the merchant Shelopaev, and I’ve come on business.’ ‘Please sit down.’ Razumihin seated himself on the other side of the table.
 
 ‘It’s a good thing you’ve come to, brother,’ he went on to Raskolnikov. ‘For the last four days you have scarcely eaten or drunk anything. We had to give you tea in spoonfuls.
 
@@ -35,14 +35,11 @@ Some nervous nonsense, the result of bad feeding, he says you have not had enoug
 
 Come, I won’t keep you,’ he said, addressing the man again. ‘Will you explain what you want? You must know, Rodya, this is the second time they have sent from the office; but it was another man last time, and I talked to him.
 
-Who was it came before?’ ‘That was the day before yesterday, I venture to say, if you please, sir. That was Alexey Semyonovitch; he is in our office, too.’ ‘He was more intelligent than you, don’t you think so?’ ‘Yes, indeed, sir, he is of more weight than I am.’ ‘Quite so; go on.’ ‘At your mamma’s request, through Afanasy Ivanovitch
-Vahrushin, of whom I presume you have heard more than once, a remittance is sent to you from our office,’ the man began, addressing Raskolnikov. ‘If you are in an intelligible condition, I’ve thirty-five roubles to remit to you, as
-Semyon Semyonovitch has received from Afanasy Ivanovitch at your mamma’s request instructions to that effect, as on previous occasions.
+Who was it came before?’ ‘That was the day before yesterday, I venture to say, if you please, sir. That was Alexey Semyonovitch; he is in our office, too.’ ‘He was more intelligent than you, don’t you think so?’ ‘Yes, indeed, sir, he is of more weight than I am.’ ‘Quite so; go on.’ ‘At your mamma’s request, through Afanasy Ivanovitch Vahrushin, of whom I presume you have heard more than once, a remittance is sent to you from our office,’ the man began, addressing Raskolnikov. ‘If you are in an intelligible condition, I’ve thirty-five roubles to remit to you, as Semyon Semyonovitch has received from Afanasy Ivanovitch at your mamma’s request instructions to that effect, as on previous occasions.
 
 Do you know him, sir?’ ‘Yes, I remember … Vahrushin,’ Raskolnikov said dreamily. ‘You hear, he knows Vahrushin,’ cried Razumihin. ‘He is in ‘an intelligible condition’!
 
-And I see you are an intelligent man too. Well, it’s always pleasant to hear words of wisdom.’ ‘That’s the gentleman, Vahrushin, Afanasy Ivanovitch. And at the request of your mamma, who has sent you a remittance once before in the same manner through him, he did not refuse this time also, and sent instructions to
-Semyon Semyonovitch some days since to hand you thirtyfive roubles in the hope of better to come.’ ‘That ‘hoping for better to come’ is the best thing you’ve said, though ‘your mamma’ is not bad either.
+And I see you are an intelligent man too. Well, it’s always pleasant to hear words of wisdom.’ ‘That’s the gentleman, Vahrushin, Afanasy Ivanovitch. And at the request of your mamma, who has sent you a remittance once before in the same manner through him, he did not refuse this time also, and sent instructions to Semyon Semyonovitch some days since to hand you thirtyfive roubles in the hope of better to come.’ ‘That ‘hoping for better to come’ is the best thing you’ve said, though ‘your mamma’ is not bad either.
 
 Come then, what do you say? Is he fully conscious, eh?’ ‘That’s all right. If only he can sign this little paper.’ ‘He can scrawl his name.
 
@@ -61,6 +58,7 @@ Why should we trouble you? You are a man of judgment…. Now, Rodya, don’t kee
 And now, brother, are you hungry?’ ‘Yes,’ answered Raskolnikov. ‘Is there any soup?’ ‘Some of yesterday’s,’ answered Nastasya, who was still standing there. ‘With potatoes and rice in it?’ ‘Yes.’ ‘I know it by heart.
 
 Bring soup and give us some tea.’ ‘Very well.’
+
 Raskolnikov looked at all this with profound astonishment and a dull, unreasoning terror. He made up his mind to keep quiet and see what would happen. ‘I believe I am not wandering.
 
 I believe it’s reality,’ he thought.
@@ -73,15 +71,17 @@ Raskolnikov still gazed wildly with strained attention. Meanwhile Razumihin sat 
 
 Raskolnikov swallowed one spoonful greedily, then a second, then a third. But after giving him a few more spoonfuls of soup, Razumihin suddenly stopped, and said that he must ask Zossimov whether he ought to have more. Nastasya came in with two bottles of beer.
 
-‘And will you have tea?’ ‘Yes.’ ‘Cut along, Nastasya, and bring some tea, for tea we may venture on without the faculty. But here is the beer!’ He moved back to his chair, pulled the soup and meat in front of him, and began eating as though he had not touched food for three days. ‘I must tell you, Rodya, I dine like this here every day now,’ he mumbled with his mouth full of beef, ‘and it’s all
-Pashenka, your dear little landlady, who sees to that; she loves to do anything for me.
+‘And will you have tea?’ ‘Yes.’ ‘Cut along, Nastasya, and bring some tea, for tea we may venture on without the faculty. But here is the beer!’ He moved back to his chair, pulled the soup and meat in front of him, and began eating as though he had not touched food for three days. ‘I must tell you, Rodya, I dine like this here every day now,’ he mumbled with his mouth full of beef, ‘and it’s all Pashenka, your dear little landlady, who sees to that; she loves to do anything for me.
 
 I don’t ask for it, but, of course, I don’t object. And here’s Nastasya with the tea. She is a quick girl.
 
 Nastasya, my dear, won’t you have some beer?’ ‘Get along with your nonsense!’ ‘A cup of tea, then?’ ‘A cup of tea, maybe.’ ‘Pour it out. Stay, I’ll pour it out myself. Sit down.’
+
 He poured out two cups, left his dinner, and sat on the sofa again.
 
-As before, he put his left arm round the sick man’s head, raised him up and gave him tea in spoonfuls, again blowing each spoonful steadily and earnestly, as though this process was the principal and most effective means towards his friend’s recovery. Raskolnikov said nothing and made no resistance, though he felt quite strong enough to sit up on the sofa without support and could not merely have held a cup or a spoon, but even perhaps could have walked about. But from some queer, almost animal, cunning he conceived the idea of hiding his strength and lying low for a time, pretending if necessary not to be yet in full possession of his faculties, and meanwhile listening to find out what was going on.
+As before, he put his left arm round the sick man’s head, raised him up and gave him tea in spoonfuls, again blowing each spoonful steadily and earnestly, as though this process was the principal and most effective means towards his friend’s recovery. Raskolnikov said nothing and made no resistance, though he felt quite strong enough to sit up on the sofa without support and could not merely have held a cup or a spoon, but even perhaps could have walked about.
+
+But from some queer, almost animal, cunning he conceived the idea of hiding his strength and lying low for a time, pretending if necessary not to be yet in full possession of his faculties, and meanwhile listening to find out what was going on.
 
 Yet he could not overcome his sense of repugnance. After sipping a dozen spoonfuls of tea, he suddenly released his head, pushed the spoon away capriciously, and sank back on the pillow. There were actually real pillows under his head now, down pillows in clean cases, he observed that, too, and took note of it.
 
@@ -91,8 +91,7 @@ You see, Rodya, all sorts of things have been happening while you have been laid
 
 How I ran about making inquiries for you! This lodging of yours I had forgotten, though I never remembered it, indeed, because I did not know it; and as for your old lodgings, I could only remember it was at the Five Corners, Harlamov’s house. I kept trying to find that Harlamov’s house, and afterwards it turned out that it was not Harlamov’s, but Buch’s.
 
-How one muddles up sound sometimes! So I lost my temper, and
-I went on the chance to the address bureau next day, and only fancy, in two minutes they looked you up! Your name is down there.’ ‘My name!’ ‘I should think so; and yet a General Kobelev they could not find while I was there.
+How one muddles up sound sometimes! So I lost my temper, and I went on the chance to the address bureau next day, and only fancy, in two minutes they looked you up! Your name is down there.’ ‘My name!’ ‘I should think so; and yet a General Kobelev they could not find while I was there.
 
 Well, it’s a long story. But as soon as I did land on this place, I soon got to know all your affairs—all, all, brother, I know everything; Nastasya here will tell you. I made the acquaintance of Nikodim Fomitch and Ilya Petrovitch, and the house- porter and Mr.
 
@@ -101,8 +100,8 @@ Zametov, Alexandr Grigorievitch, the head clerk in the police office, and, last,
 ‘I’ll make a note of it. Well, brother, to make a long story short, I was going in for a regular explosion here to uproot all malignant influences in the locality, but Pashenka won the day. I had not expected, brother, to find her so … prepossessing.
 
 Eh, what do you think?’
-Raskolnikov did not speak, but he still kept his eyes fixed upon him, full of alarm. ‘And all that could be wished, indeed, in every respect,’
-Razumihin went on, not at all embarrassed by his silence. ‘Ah, the sly dog!’ Nastasya shrieked again.
+
+Raskolnikov did not speak, but he still kept his eyes fixed upon him, full of alarm. ‘And all that could be wished, indeed, in every respect,’ Razumihin went on, not at all embarrassed by his silence. ‘Ah, the sly dog!’ Nastasya shrieked again.
 
 This conversation afforded her unspeakable delight. ‘It’s a pity, brother, that you did not set to work in the right way at first. You ought to have approached her differently.
 
@@ -122,19 +121,18 @@ And she’s been cherishing that design a long time, but was sorry to lose the I
 
 But the worst of it is that at that point Mr. Tchebarov turns up, a business man. Pashenka would never have thought of doing anything on her own account, she is too retiring; but the business man is by no means retiring, and first thing he puts the question, ‘Is there any hope of realising the I O U?’ Answer: there is, because he has a mother who would save her Rodya with her hundred and twenty-five roubles pension, if she has to starve herself; and a sister, too, who would go into bondage for his sake.
 
-That’s what he was building upon…. Why do you start? I know all the ins and outs of your affairs now, my dear boy—it’s not for nothing that you were so open with
-Pashenka when you were her prospective son-in-law, and
-I say all this as a friend….
+That’s what he was building upon…. Why do you start? I know all the ins and outs of your affairs now, my dear boy—it’s not for nothing that you were so open with Pashenka when you were her prospective son-in-law, and I say all this as a friend….
 
 But I tell you what it is; an honest and sensitive man is open; and a business man ‘listens and goes on eating’ you up. Well, then she gave the I O U by way of payment to this Tchebarov, and without hesitation he made a formal demand for payment. When I heard of all this I wanted to blow him up, too, to clear my conscience, but by that time harmony reigned between me and Pashenka, and I insisted on stopping the whole affair, engaging that you would pay.
 
 I went security for you, brother. Do you understand? We called Tchebarov, flung him ten roubles and got the I O U back from him, and here I have the honour of presenting it to you.
 
 She trusts your word now. Here, take it, you see I have torn it.’
+
 Razumihin put the note on the table. Raskolnikov looked at him and turned to the wall without uttering a word.
 
-Even
-Razumihin felt a twinge. ‘I see, brother,’ he said a moment later, ‘that I have been playing the fool again. I thought I should amuse you with my chatter, and I believe I have only made you cross.’ ‘Was it you I did not recognise when I was delirious?’
+Even Razumihin felt a twinge. ‘I see, brother,’ he said a moment later, ‘that I have been playing the fool again. I thought I should amuse you with my chatter, and I believe I have only made you cross.’ ‘Was it you I did not recognise when I was delirious?’
+
 Raskolnikov asked, after a moment’s pause without turning his head.
 
 ‘Yes, and you flew into a rage about it, especially when I brought Zametov one day.’ ‘Zametov? The head clerk? What for?’ Raskolnikov turned round quickly and fixed his eyes on Razumihin.
@@ -143,8 +141,7 @@ Raskolnikov asked, after a moment’s pause without turning his head.
 
 How could I have found out so much except from him? He is a capital fellow, brother, first-rate … in his own way, of course. Now we are friends— see each other almost every day.
 
-I have moved into this part, you know. I have only just moved. I’ve been with him to
-Luise Ivanovna once or twice….
+I have moved into this part, you know. I have only just moved. I’ve been with him to Luise Ivanovna once or twice….
 
 Do you remember Luise, Luise Ivanovna? ‘Did I say anything in delirium?’ ‘I should think so! You were beside yourself.’ ‘What did I rave about?’ ‘What next?
 
@@ -160,14 +157,14 @@ And then you asked so piteously for fringe for your trousers. We tried to find o
 
 Here are thirty-five roubles; I take ten of them, and shall give you an account of them in an hour or two. I will let Zossimov know at the same time, though he ought to have been here long ago, for it is nearly twelve. And you, Nastasya, look in pretty often while I am away, to see whether he wants a drink or anything else.
 
-And I will tell
-Pashenka what is wanted myself. Good-bye!’ ‘He calls her Pashenka! Ah, he’s a deep one!’ said Nastasya as he went out; then she opened the door and stood listening, but could not resist running downstairs after him.
+And I will tell Pashenka what is wanted myself. Good-bye!’ ‘He calls her Pashenka! Ah, he’s a deep one!’ said Nastasya as he went out; then she opened the door and stood listening, but could not resist running downstairs after him.
 
 She was very eager to hear what he would say to the landlady. She was evidently quite fascinated by Razumihin. No sooner had she left the room than the sick man flung off the bedclothes and leapt out of bed like a madman.
 
 With burning, twitching impatience he had waited for them to be gone so that he might set to work. But to what work? Now, as though to spite him, it eluded him.
 
 ‘Good God, only tell me one thing: do they know of it yet or not? What if they know it and are only pretending, mocking me while I am laid up, and then they will come in and tell me that it’s been discovered long ago and that they have only … What am I to do now? That’s what I’ve forgotten, as though on purpose; forgotten it all at once, I remembered a minute ago.’
+
 He stood in the middle of the room and gazed in miserable bewilderment about him; he walked to the door, opened it, listened; but that was not what he wanted.
 
 Suddenly, as though recalling something, he rushed to the corner where there was a hole under the paper, began examining it, put his hand into the hole, fumbled—but that was not it. He went to the stove, opened it and began rummaging in the ashes; the frayed edges of his trousers and the rags cut off his pocket were lying there just as he had thrown them. No one had looked, then!
@@ -189,6 +186,7 @@ And where are my clothes? I’ve no boots. They’ve taken them away!
 They’ve hidden them! I understand! Ah, here is my coat—they passed that over!
 
 And here is money on the table, thank God! And here’s the I O U …
+
 I’ll take the money and go and take another lodging. They won’t find me!
 
 … Yes, but the address bureau? They’ll find me, Razumihin will find me. Better escape altogether … far away … to America, and let them do their worst!
@@ -198,6 +196,7 @@ And take the I O U … it would be of use there…. What else shall I take? They
 They don’t know that I can walk, ha-ha-ha! I could see by their eyes that they know all about it! If only I could get downstairs!
 
 And what if they have set a watch there—policemen! What’s this tea? Ah, and here is beer left, half a bottle, cold!’
+
 He snatched up the bottle, which still contained a glassful of beer, and gulped it down with relish, as though quenching a flame in his breast.
 
 But in another minute the beer had gone to his head, and a faint and even pleasant shiver ran down his spine. He lay down and pulled the quilt over him. His sick and incoherent thoughts grew more and more disconnected, and soon a light, pleasant drowsiness came upon him.
@@ -221,6 +220,7 @@ I have an uncle living with me now. But that’s no matter, to business. Give me
 We will open it directly. And how do you feel now, brother?’ ‘I am quite well, I am not ill. Razumihin, have you been here long?’ ‘I tell you I’ve been waiting for the last three hours.’ ‘No, before.’ ‘How do you mean?’ ‘How long have you been coming here?’ ‘Why I told you all about it this morning.
 
 Don’t you remember?’
+
 Raskolnikov pondered. The morning seemed like a dream to him. He could not remember alone, and looked inquiringly at Razumihin.
 
 ‘Hm!’ said the latter, ‘he has forgotten. I fancied then that you were not quite yourself. Now you are better for your sleep….
@@ -241,8 +241,7 @@ Guess the price, Rodya, what do you suppose I paid for it, Nastasya!’ he said,
 
 ‘Why, nowadays you would cost more than that—eighty copecks! And that only because it has been worn. And it’s bought on condition that when’s it’s worn out, they will give you another next year.
 
-Yes, on my word! Well, now let us pass to the
-United States of America, as they called them at school. I assure you I am proud of these breeches,’ and he exhibited to Raskolnikov a pair of light, summer trousers of grey woollen material.
+Yes, on my word! Well, now let us pass to the United States of America, as they called them at school. I assure you I am proud of these breeches,’ and he exhibited to Raskolnikov a pair of light, summer trousers of grey woollen material.
 
 ‘No holes, no spots, and quite respectable, although a little worn; and a waistcoat to match, quite in the fashion. And its being worn really is an improvement, it’s softer, smoother…. You see, Rodya, to my thinking, the great thing for getting on in the world is always to keep to the seasons; if you don’t insist on having asparagus in January, you keep your money in your purse; and it’s the same with this purchase.
 

@@ -4,13 +4,17 @@ date = 2026-07-04
 [extra]
 chapter = 12
 +++
+
 This was a gentleman no longer young, of a stiff and portly appearance, and a cautious and sour countenance. He began by stopping short in the doorway, staring about him with offensive and undisguised astonishment, as though asking himself what sort of place he had come to. Mistrustfully and with an affectation of being alarmed and almost affronted, he scanned Raskolnikov’s low and narrow ‘cabin.’
+
 With the same amazement he stared at Raskolnikov, who lay undressed, dishevelled, unwashed, on his miserable dirty sofa, looking fixedly at him.
 
 Then with the same deliberation he scrutinised the uncouth, unkempt figure and unshaven face of Razumihin, who looked him boldly and inquiringly in the face without rising from his seat. A constrained silence lasted for a couple of minutes, and then, as might be expected, some scene-shifting took place. Reflecting, probably from certain fairly unmistakable signs, that he would get nothing in this ‘cabin’ by attempting to overawe them, the gentleman softened somewhat, and civilly, though with some severity, emphasising every syllable of his question, addressed Zossimov: ‘Rodion Romanovitch Raskolnikov, a student, or formerly a student?’
+
 Zossimov made a slight movement, and would have answered, had not Razumihin anticipated him.
 
 ‘Here he is lying on the sofa! What do you want?’
+
 This familiar ‘what do you want’ seemed to cut the ground from the feet of the pompous gentleman. He was turning to Razumihin, but checked himself in time and turned to Zossimov again.
 
 ‘This is Raskolnikov,’ mumbled Zossimov, nodding towards him. Then he gave a prolonged yawn, opening his mouth as wide as possible. Then he lazily put his hand into his waistcoat-pocket, pulled out a huge gold watch in a round hunter’s case, opened it, looked at it and as slowly and lazily proceeded to put it back.
@@ -18,7 +22,9 @@ This familiar ‘what do you want’ seemed to cut the ground from the feet of t
 Raskolnikov himself lay without speaking, on his back, gazing persistently, though without understanding, at the stranger. Now that his face was turned away from the strange flower on the paper, it was extremely pale and wore a look of anguish, as though he had just undergone an agonising operation or just been taken from the rack. But the new-comer gradually began to arouse his attention, then his wonder, then suspicion and even alarm.
 
 When Zossimov said ‘This is Raskolnikov’ he jumped up quickly, sat on the sofa and with an almost defiant, but weak and breaking, voice articulated: ‘Yes, I am Raskolnikov! What do you want?’
+
 The visitor scrutinised him and pronounced impressively: ‘Pyotr Petrovitch Luzhin. I believe I have reason to hope that my name is not wholly unknown to you?’
+
 But Raskolnikov, who had expected something quite different, gazed blankly and dreamily at him, making no reply, as though he heard the name of Pyotr Petrovitch for the first time.
 
 ‘Is it possible that you can up to the present have received no information?’ asked Pyotr Petrovitch, somewhat disconcerted. In reply Raskolnikov sank languidly back on the pillow, put his hands behind his head and gazed at the ceiling. A look of dismay came into Luzhin’s face.
@@ -26,29 +32,30 @@ But Raskolnikov, who had expected something quite different, gazed blankly and d
 Zossimov and Razumihin stared at him more inquisitively than ever, and at last he showed unmistakable signs of embarrassment. ‘I had presumed and calculated,’ he faltered, ‘that a letter posted more than ten days, if not a fortnight ago …’ ‘I say, why are you standing in the doorway?’ Razumihin interrupted suddenly. ‘If you’ve something to say, sit down.
 
 Nastasya and you are so crowded. Nastasya, make room. Here’s a chair, thread your way in!’
+
 He moved his chair back from the table, made a little space between the table and his knees, and waited in a rather cramped position for the visitor to ‘thread his way in.’
+
 The minute was so chosen that it was impossible to refuse, and the visitor squeezed his way through, hurrying and stumbling.
 
 Reaching the chair, he sat down, looking suspiciously at Razumihin. ‘No need to be nervous,’ the latter blurted out. ‘Rodya has been ill for the last five days and delirious for three, but now he is recovering and has got an appetite.
 
-This is his doctor, who has just had a look at him. I am a comrade of
-Rodya’s, like him, formerly a student, and now I am nursing him; so don’t you take any notice of us, but go on with your business.’ ‘Thank you. But shall I not disturb the invalid by my presence and conversation?’ Pyotr Petrovitch asked of Zossimov.
+This is his doctor, who has just had a look at him. I am a comrade of Rodya’s, like him, formerly a student, and now I am nursing him; so don’t you take any notice of us, but go on with your business.’ ‘Thank you. But shall I not disturb the invalid by my presence and conversation?’ Pyotr Petrovitch asked of Zossimov.
 
 ‘N-no,’ mumbled Zossimov; ‘you may amuse him.’ He yawned again. ‘He has been conscious a long time, since the morning,’ went on Razumihin, whose familiarity seemed so much like unaffected good- nature that Pyotr Petrovitch began to be more cheerful, partly, perhaps, because this shabby and impudent person had introduced himself as a student. ‘Your mamma,’ began Luzhin.
 
 ‘Hm!’ Razumihin cleared his throat loudly. Luzhin looked at him inquiringly. ‘That’s all right, go on.’
+
 Luzhin shrugged his shoulders.
 
-‘Your mamma had commenced a letter to you while I was sojourning in her neighbourhood. On my arrival here
-I purposely allowed a few days to elapse before coming to see you, in order that I might be fully assured that you were in full possession of the tidings; but now, to my astonishment …’ ‘I know, I know!’ Raskolnikov cried suddenly with impatient vexation. ‘So you are the fiancé?
+‘Your mamma had commenced a letter to you while I was sojourning in her neighbourhood. On my arrival here I purposely allowed a few days to elapse before coming to see you, in order that I might be fully assured that you were in full possession of the tidings; but now, to my astonishment …’ ‘I know, I know!’ Raskolnikov cried suddenly with impatient vexation. ‘So you are the fiancé?
 
 I know, and that’s enough!’
+
 There was no doubt about Pyotr Petrovitch’s being offended this time, but he said nothing. He made a violent effort to understand what it all meant. There was a moment’s silence.
 
 Meanwhile Raskolnikov, who had turned a little towards him when he answered, began suddenly staring at him again with marked curiosity, as though he had not had a good look at him yet, or as though something new had struck him; he rose from his pillow on purpose to stare at him. There certainly was something peculiar in Pyotr Petrovitch’s whole appearance, something which seemed to justify the title of ‘fiancé’ so unceremoniously applied to him. In the first place, it was evident, far too much so indeed, that Pyotr Petrovitch had made eager use of his few days in the capital to get himself up and rig himself out in expectation of his betrothed—a perfectly innocent and permissible proceeding, indeed.
 
-Even his own, perhaps too complacent, consciousness of the agreeable improvement in his appearance might have been forgiven in such circumstances, seeing that Pyotr
-Petrovitch had taken up the rôle of fiancé. All his clothes were fresh from the tailor’s and were all right, except for being too new and too distinctly appropriate. Even the stylish new round hat had the same significance.
+Even his own, perhaps too complacent, consciousness of the agreeable improvement in his appearance might have been forgiven in such circumstances, seeing that Pyotr Petrovitch had taken up the rôle of fiancé. All his clothes were fresh from the tailor’s and were all right, except for being too new and too distinctly appropriate. Even the stylish new round hat had the same significance.
 
 Pyotr Petrovitch treated it too respectfully and held it too carefully in his hands. The exquisite pair of lavender gloves, real Louvain, told the same tale, if only from the fact of his not wearing them, but carrying them in his hand for show. Light and youthful colours predominated in Pyotr Petrovitch’s attire.
 
@@ -61,16 +68,14 @@ Luzhin unceremoniously, Raskolnikov smiled malignantly, sank back on the pillow 
 ‘I feel the greatest regret at finding you in this situation,’ he began, again breaking the silence with an effort. ‘If I had been aware of your illness I should have come earlier. But you know what business is.
 
 I have, too, a very important legal affair in the Senate, not to mention other preoccupations which you may well conjecture. I am expecting your mamma and sister any minute.’
+
 Raskolnikov made a movement and seemed about to speak; his face showed some excitement. Pyotr Petrovitch paused, waited, but as nothing followed, he went on: ‘… Any minute.
 
 I have found a lodging for them on their arrival.’ ‘Where?’ asked Raskolnikov weakly. ‘Very near here, in Bakaleyev’s house.’ ‘That’s in Voskresensky,’ put in Razumihin. ‘There are two storeys of rooms, let by a merchant called Yushin; I’ve been there.’ ‘Yes, rooms …’ ‘A disgusting place—filthy, stinking and, what’s more, of doubtful character.
 
 Things have happened there, and there are all sorts of queer people living there. And I went there about a scandalous business. It’s cheap, though …’ ‘I could not, of course, find out so much about it, for I am a stranger in Petersburg myself,’ Pyotr Petrovitch replied huffily.
 
-‘However, the two rooms are exceedingly clean, and as it is for so short a time … I have already taken a permanent, that is, our future flat,’ he said, addressing Raskolnikov, ‘and I am having it done up. And meanwhile I am myself cramped for room in a lodging with my friend
-Andrey Semyonovitch Lebeziatnikov, in the flat of Madame
-Lippevechsel; it was he who told me of Bakaleyev’s house, too …’ ‘Lebeziatnikov?’ said Raskolnikov slowly, as if recalling something. ‘Yes, Andrey Semyonovitch Lebeziatnikov, a clerk in the
-Ministry.
+‘However, the two rooms are exceedingly clean, and as it is for so short a time … I have already taken a permanent, that is, our future flat,’ he said, addressing Raskolnikov, ‘and I am having it done up. And meanwhile I am myself cramped for room in a lodging with my friend Andrey Semyonovitch Lebeziatnikov, in the flat of Madame Lippevechsel; it was he who told me of Bakaleyev’s house, too …’ ‘Lebeziatnikov?’ said Raskolnikov slowly, as if recalling something. ‘Yes, Andrey Semyonovitch Lebeziatnikov, a clerk in the Ministry.
 
 Do you know him?’ ‘Yes … no,’ Raskolnikov answered. ‘Excuse me, I fancied so from your inquiry. I was once his guardian….
 
@@ -90,8 +95,7 @@ It’s my personal view, if you care to know, that something has been accomplish
 
 In a word, we have cut ourselves off irrevocably from the past, and that, to my thinking, is a great thing …’ ‘He’s learnt it by heart to show off!’ Raskolnikov pronounced suddenly. ‘What?’ asked Pyotr Petrovitch, not catching his words; but he received no reply. ‘That’s all true,’ Zossimov hastened to interpose.
 
-‘Isn’t it so?’ Pyotr Petrovitch went on, glancing affably at
-Zossimov. ‘You must admit,’ he went on, addressing Razumihin with a shade of triumph and superciliousness—he almost added ‘young man’—‘that there is an advance, or, as they say now, progress in the name of science and economic truth …’ ‘A commonplace.’ ‘No, not a commonplace! Hitherto, for instance, if I were told, ‘love thy neighbour,’ what came of it?’ Pyotr Petrovitch went on, perhaps with excessive haste.
+‘Isn’t it so?’ Pyotr Petrovitch went on, glancing affably at Zossimov. ‘You must admit,’ he went on, addressing Razumihin with a shade of triumph and superciliousness—he almost added ‘young man’—‘that there is an advance, or, as they say now, progress in the name of science and economic truth …’ ‘A commonplace.’ ‘No, not a commonplace! Hitherto, for instance, if I were told, ‘love thy neighbour,’ what came of it?’ Pyotr Petrovitch went on, perhaps with excessive haste.
 
 ‘It came to my tearing my coat in half to share with my neighbour and we both were left half naked. As a Russian proverb has it, ‘Catch several hares and you won’t catch one.’ Science now tells us, love yourself before all men, for everything in the world rests on self-interest. You love yourself and manage your own affairs properly and your coat remains whole.
 
@@ -101,10 +105,10 @@ And yet it would seem to want very little wit to perceive it …’ ‘Excuse me
 
 I only wanted to find out what sort of man you are, for so many unscrupulous people have got hold of the progressive cause of late and have so distorted in their own interests everything they touched, that the whole cause has been dragged in the mire. That’s enough!’ ‘Excuse me, sir,’ said Luzhin, affronted, and speaking with excessive dignity. ‘Do you mean to suggest so unceremoniously that I too …’ ‘Oh, my dear sir … how could I?
 
-… Come, that’s enough,’
-Razumihin concluded, and he turned abruptly to Zossimov to continue their previous conversation. Pyotr Petrovitch had the good sense to accept the disavowal. He made up his mind to take leave in another minute or two.
+… Come, that’s enough,’ Razumihin concluded, and he turned abruptly to Zossimov to continue their previous conversation. Pyotr Petrovitch had the good sense to accept the disavowal. He made up his mind to take leave in another minute or two.
 
 ‘I trust our acquaintance,’ he said, addressing Raskolnikov, ‘may, upon your recovery and in view of the circumstances of which you are aware, become closer … Above all, I hope for your return to health …’
+
 Raskolnikov did not even turn his head. Pyotr Petrovitch began getting up from his chair. ‘One of her customers must have killed her,’ Zossimov declared positively.
 
 ‘Not a doubt of it,’ replied Razumihin. ‘Porfiry doesn’t give his opinion, but is examining all who have left pledges with her there.’ ‘Examining them?’ Raskolnikov asked aloud. ‘Yes.
@@ -121,7 +125,11 @@ It was his first crime, I assure you, his first crime; he lost his head. And he 
 
 He was evidently anxious to make a favourable impression and his vanity overcame his prudence. ‘Yes. You’ve heard of it?’ ‘Oh, yes, being in the neighbourhood.’ ‘Do you know the details?’ ‘I can’t say that; but another circumstance interests me in the case— the whole question, so to say.
 
-Not to speak of the fact that crime has been greatly on the increase among the lower classes during the last five years, not to speak of the cases of robbery and arson everywhere, what strikes me as the strangest thing is that in the higher classes, too, crime is increasing proportionately. In one place one hears of a student’s robbing the mail on the high road; in another place people of good social position forge false banknotes; in Moscow of late a whole gang has been captured who used to forge lottery tickets, and one of the ringleaders was a lecturer in universal history; then our secretary abroad was murdered from some obscure motive of gain…. And if this old woman, the pawnbroker, has been murdered by someone of a higher class in society—for peasants don’t pawn gold trinkets— how are we to explain this demoralisation of the civilised part of our society?’ ‘There are many economic changes,’ put in Zossimov.
+Not to speak of the fact that crime has been greatly on the increase among the lower classes during the last five years, not to speak of the cases of robbery and arson everywhere, what strikes me as the strangest thing is that in the higher classes, too, crime is increasing proportionately.
+
+In one place one hears of a student’s robbing the mail on the high road; in another place people of good social position forge false banknotes; in Moscow of late a whole gang has been captured who used to forge lottery tickets, and one of the ringleaders was a lecturer in universal history; then our secretary abroad was murdered from some obscure motive of gain…. And if this old woman, the pawnbroker, has been murdered by someone of a higher class in society—for peasants don’t pawn gold trinkets— how are we to explain this demoralisation of the civilised part of our society?’
+
+‘There are many economic changes,’ put in Zossimov.
 
 ‘How are we to explain it?’ Razumihin caught him up. ‘It might be explained by our inveterate impracticality.’ ‘How do you mean?’ ‘What answer had your lecturer in Moscow to make to the question why he was forging notes? ‘Everybody is getting rich one way or another, so I want to make haste to get rich too.’ I don’t remember the exact words, but the upshot was that he wants money for nothing, without waiting or working!
 
@@ -131,14 +139,16 @@ And so to speak, principles …’ ‘But why do you worry about it?’ Raskolni
 
 Raskolnikov lay with a white face and twitching upper lip, breathing painfully. ‘There’s a measure in all things,’ Luzhin went on superciliously. ‘Economic ideas are not an incitement to murder, and one has but to suppose …’
 
-‘And is it true,’ Raskolnikov interposed once more suddenly, again in a voice quivering with fury and delight in insulting him, ‘is it true that you told your fiancée … within an hour of her acceptance, that what pleased you most … was that she was a beggar … because it was better to raise a wife from poverty, so that you may have complete control over her, and reproach her with your being her benefactor?’ ‘Upon my word,’ Luzhin cried wrathfully and irritably, crimson with confusion, ‘to distort my words in this way! Excuse me, allow me to assure you that the report which has reached you, or rather, let me say, has been conveyed to you, has no foundation in truth, and I … suspect who … in a word … this arrow … in a word, your mamma … She seemed to me in other things, with all her excellent qualities, of a somewhat high-flown and romantic way of thinking…. But I was a thousand miles from supposing that she would misunderstand and misrepresent things in so fanciful a way….
+‘And is it true,’ Raskolnikov interposed once more suddenly, again in a voice quivering with fury and delight in insulting him, ‘is it true that you told your fiancée … within an hour of her acceptance, that what pleased you most … was that she was a beggar … because it was better to raise a wife from poverty, so that you may have complete control over her, and reproach her with your being her benefactor?’
 
-And indeed … indeed …’ ‘I tell you what,’ cried Raskolnikov, raising himself on his pillow and fixing his piercing, glittering eyes upon him, ‘I tell you what.’ ‘What?’ Luzhin stood still, waiting with a defiant and offended face. Silence lasted for some seconds. ‘Why, if ever again … you dare to mention a single word
-… about my mother … I shall send you flying downstairs!’ ‘What’s the matter with you?’ cried Razumihin.
+‘Upon my word,’ Luzhin cried wrathfully and irritably, crimson with confusion, ‘to distort my words in this way! Excuse me, allow me to assure you that the report which has reached you, or rather, let me say, has been conveyed to you, has no foundation in truth, and I … suspect who … in a word … this arrow … in a word, your mamma … She seemed to me in other things, with all her excellent qualities, of a somewhat high-flown and romantic way of thinking…. But I was a thousand miles from supposing that she would misunderstand and misrepresent things in so fanciful a way….’
+
+And indeed … indeed …’ ‘I tell you what,’ cried Raskolnikov, raising himself on his pillow and fixing his piercing, glittering eyes upon him, ‘I tell you what.’ ‘What?’ Luzhin stood still, waiting with a defiant and offended face. Silence lasted for some seconds. ‘Why, if ever again … you dare to mention a single word … about my mother … I shall send you flying downstairs!’ ‘What’s the matter with you?’ cried Razumihin.
 
 ‘So that’s how it is?’ Luzhin turned pale and bit his lip. ‘Let me tell you, sir,’ he began deliberately, doing his utmost to restrain himself but breathing hard, ‘at the first moment I saw you you were ill-disposed to me, but I remained here on purpose to find out more. I could forgive a great deal in a sick man and a connection, but you … never after this …’ ‘I am not ill,’ cried Raskolnikov.
 
 ‘So much the worse …’ ‘Go to hell!’
+
 But Luzhin was already leaving without finishing his speech, squeezing between the table and the chair; Razumihin got up this time to let him pass. Without glancing at anyone, and not even nodding to Zossimov, who had for some time been making signs to him to let the sick man alone, he went out, lifting his hat to the level of his shoulders to avoid crushing it as he stooped to go out of the door. And even the curve of his spine was expressive of the horrible insult he had received.
 
 ‘How could you—how could you!’ Razumihin said, shaking his head in perplexity. ‘Let me alone—let me alone all of you!’ Raskolnikov cried in a frenzy. ‘Will you ever leave off tormenting me?
@@ -156,9 +166,11 @@ From his conversation I gather he is going to marry his sister, and that he had 
 He is interested, frightened. It gave him a shock on the day he was ill in the police office; he fainted.’ ‘Tell me more about that this evening and I’ll tell you something afterwards. He interests me very much!
 
 In half an hour I’ll go and see him again…. There’ll be no inflammation though.’ ‘Thanks! And I’ll wait with Pashenka meantime and will keep watch on him through Nastasya….’
+
 Raskolnikov, left alone, looked with impatience and misery at Nastasya, but she still lingered.
 
 ‘Won’t you have some tea now?’ she asked. ‘Later! I am sleepy!
 
 Leave me.’
+
 He turned abruptly to the wall; Nastasya went out.

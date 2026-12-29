@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 23
 +++
+
 The fact was that up to the last moment he had never expected such an ending; he had been overbearing to the last degree, never dreaming that two destitute and defenceless women could escape from his control. This conviction was strengthened by his vanity and conceit, a conceit to the point of fatuity. Pyotr Petrovitch, who had made his way up from insignificance, was morbidly given to self-admiration, had the highest opinion of his intelligence and capacities, and sometimes even gloated in solitude over his image in the glass.
 
 But what he loved and valued above all was the money he had amassed by his labour, and by all sorts of devices: that money made him the equal of all who had been his superiors. When he had bitterly reminded Dounia that he had decided to take her in spite of evil report, Pyotr Petrovitch had spoken with perfect sincerity and had, indeed, felt genuinely indignant at such ‘black ingratitude.’ And yet, when he made Dounia his offer, he was fully aware of the groundlessness of all the gossip. The story had been everywhere contradicted by Marfa Petrovna, and was by then disbelieved by all the townspeople, who were warm in Dounia’a defence.
@@ -18,8 +19,7 @@ And, behold, the dream of so many years was all but realised; the beauty and edu
 
 With this change his cherished dreams of rising into a higher class of society seemed likely to be realised…. He was, in fact, determined to try his fortune in Petersburg. He knew that women could do a very great deal.
 
-The fascination of a charming, virtuous, highly educated woman might make his way easier, might do wonders in attracting people to him, throwing an aureole round him, and now everything was in ruins! This sudden horrible rupture affected him like a clap of thunder; it was like a hideous joke, an absurdity. He had only been a tiny bit masterful, had not even time to speak out, had simply made a joke, been carried away
-—and it had ended so seriously.
+The fascination of a charming, virtuous, highly educated woman might make his way easier, might do wonders in attracting people to him, throwing an aureole round him, and now everything was in ruins! This sudden horrible rupture affected him like a clap of thunder; it was like a hideous joke, an absurdity. He had only been a tiny bit masterful, had not even time to speak out, had simply made a joke, been carried away —and it had ended so seriously.
 
 And, of course, too, he did love Dounia in his own way; he already possessed her in his dreams—and all at once! No! The next day, the very next day, it must all be set right, smoothed over, settled.
 
@@ -33,14 +33,14 @@ They were all relieved, and in five minutes they were laughing. Only now and the
 
 Razumihin was delighted. He did not yet dare to express his joy fully, but he was in a fever of excitement as though a ton-weight had fallen off his heart. Now he had the right to devote his life to them, to serve them….
 
-Anything might happen now! But he felt afraid to think of further possibilities and dared not let his imagination range. But
-Raskolnikov sat still in the same place, almost sullen and indifferent.
+Anything might happen now! But he felt afraid to think of further possibilities and dared not let his imagination range. But Raskolnikov sat still in the same place, almost sullen and indifferent.
 
 Though he had been the most insistent on getting rid of Luzhin, he seemed now the least concerned at what had happened. Dounia could not help thinking that he was still angry with her, and Pulcheria Alexandrovna watched him timidly. ‘What did Svidrigaïlov say to you?’ said Dounia, approaching him.
 
 ‘Yes, yes!’ cried Pulcheria Alexandrovna. Raskolnikov raised his head. ‘He wants to make you a present of ten thousand roubles and he desires to see you once in my presence.’ ‘See her!
 
 On no account!’ cried Pulcheria Alexandrovna. ‘And how dare he offer her money!’
+
 Then Raskolnikov repeated (rather dryly) his conversation with Svidrigaïlov, omitting his account of the ghostly visitations of Marfa Petrovna, wishing to avoid all unnecessary talk. ‘What answer did you give him?’ asked Dounia.
 
 ‘At first I said I would not take any message to you. Then he said that he would do his utmost to obtain an interview with you without my help. He assured me that his passion for you was a passing infatuation, now he has no feeling for you.
@@ -56,6 +56,7 @@ Altogether, I thought him very strange…. One might almost think he was mad. Bu
 The death of Marfa Petrovna seems to have made a great impression on him.’ ‘God rest her soul,’ exclaimed Pulcheria Alexandrovna. ‘I shall always, always pray for her! Where should we be now, Dounia, without this three thousand!
 
 It’s as though it had fallen from heaven! Why, Rodya, this morning we had only three roubles in our pocket and Dounia and I were just planning to pawn her watch, so as to avoid borrowing from that man until he offered help.’
+
 Dounia seemed strangely impressed by Svidrigaïlov’s offer. She still stood meditating.
 
 ‘He has got some terrible plan,’ she said in a half whisper to herself, almost shuddering. Raskolnikov noticed this disproportionate terror. ‘I fancy I shall have to see him more than once again,’ he said to Dounia.
@@ -63,6 +64,7 @@ Dounia seemed strangely impressed by Svidrigaïlov’s offer. She still stood me
 ‘We will watch him! I will track him out!’ cried Razumihin, vigorously. ‘I won’t lose sight of him.
 
 Rodya has given me leave. He said to me himself just now. ‘Take care of my sister.’ Will you give me leave, too, Avdotya Romanovna?’
+
 Dounia smiled and held out her hand, but the look of anxiety did not leave her face.
 
 Pulcheria Alexandrovna gazed at her timidly, but the three thousand roubles had obviously a soothing effect on her. A quarter of an hour later, they were all engaged in a lively conversation. Even Raskolnikov listened attentively for some time, though he did not talk.
@@ -76,22 +78,21 @@ Listen! I’ll explain it all in detail to you, the whole project! It all flashe
 This uncle has got a capital of a thousand roubles, and he lives on his pension and has no need of that money. For the last two years he has been bothering me to borrow it from him and pay him six per cent. interest.
 
 I know what that means; he simply wants to help me. Last year I had no need of it, but this year I resolved to borrow it as soon as he arrived. Then you lend me another thousand of your three and we have enough for a start, so we’ll go into partnership, and what are we going to do?’
+
 Then Razumihin began to unfold his project, and he explained at length that almost all our publishers and booksellers know nothing at all of what they are selling, and for that reason they are usually bad publishers, and that any decent publications pay as a rule and give a profit, sometimes a considerable one.
 
-Razumihin had, indeed, been dreaming of setting up as a publisher. For the last two years he had been working in publishers’ offices, and knew three
-European languages well, though he had told Raskolnikov six days before that he was ‘schwach’ in German with an object of persuading him to take half his translation and half the payment for it. He had told a lie then, and Raskolnikov knew he was lying.
+Razumihin had, indeed, been dreaming of setting up as a publisher. For the last two years he had been working in publishers’ offices, and knew three European languages well, though he had told Raskolnikov six days before that he was ‘schwach’ in German with an object of persuading him to take half his translation and half the payment for it. He had told a lie then, and Raskolnikov knew he was lying.
 
-‘Why, why should we let our chance slip when we have one of the chief means of success—money of our own!’ cried
-Razumihin warmly. ‘Of course there will be a lot of work, but we will work, you, Avdotya Romanovna, I, Rodion…. You get a splendid profit on some books nowadays!
+‘Why, why should we let our chance slip when we have one of the chief means of success—money of our own!’ cried Razumihin warmly. ‘Of course there will be a lot of work, but we will work, you, Avdotya Romanovna, I, Rodion…. You get a splendid profit on some books nowadays!
 
 And the great point of the business is that we shall know just what wants translating, and we shall be translating, publishing, learning all at once. I can be of use because I have experience. For nearly two years I’ve been scuttling about among the publishers, and now I know every detail of their business.
 
-You need not be a saint to make pots, believe me! And why, why should we let our chance slip! Why, I know—and
-I kept the secret—two or three books which one might get a hundred roubles simply for thinking of translating and publishing.
+You need not be a saint to make pots, believe me! And why, why should we let our chance slip! Why, I know—and I kept the secret—two or three books which one might get a hundred roubles simply for thinking of translating and publishing.
 
 Indeed, and I would not take five hundred for the very idea of one of them. And what do you think? If I were to tell a publisher, I dare say he’d hesitate—they are such blockheads!
 
 And as for the business side, printing, paper, selling, you trust to me, I know my way about. We’ll begin in a small way and go on to a large. In any case it will get us our living and we shall get back our capital.’
+
 Dounia’s eyes shone.
 
 ‘I like what you are saying, Dmitri Prokofitch!’ she said. ‘I know nothing about it, of course,’ put in Pulcheria Alexandrovna, ‘it may be a good idea, but again God knows. It’s new and untried.
@@ -137,6 +138,7 @@ You’re heartless after that!’ Razumihin whispered in her ear, squeezing her 
 ‘I knew you would run after me,’ he said. ‘Go back to them—be with them … be with them to-morrow and always…. I … perhaps I shall come … if I can.
 
 Good-bye.’
+
 And without holding out his hand he walked away. ‘But where are you going? What are you doing?
 
 What’s the matter with you? How can you go on like this?’ Razumihin muttered, at his wits’ end. Raskolnikov stopped once more.
@@ -144,6 +146,7 @@ What’s the matter with you? How can you go on like this?’ Razumihin muttered
 ‘Once for all, never ask me about anything. I have nothing to tell you. Don’t come to see me.
 
 Maybe I’ll come here…. Leave me, but don’t leave them. Do you understand me?’
+
 It was dark in the corridor, they were standing near the lamp.
 
 For a minute they were looking at one another in silence. Razumihin remembered that minute all his life. Raskolnikov’s burning and intent eyes grew more penetrating every moment, piercing into his soul, into his consciousness.
@@ -152,6 +155,4 @@ Suddenly Razumihin started. Something strange, as it were, passed between them�
 
 Razumihin turned pale. ‘Do you understand now?’ said Raskolnikov, his face twitching nervously. ‘Go back, go to them,’ he said suddenly, and turning quickly, he went out of the house.
 
-I will not attempt to describe how Razumihin went back to the ladies, how he soothed them, how he protested that
-Rodya needed rest in his illness, protested that Rodya was sure to come, that he would come every day, that he was very, very much upset, that he must not be irritated, that he, Razumihin, would watch over him, would get him a doctor, the best doctor, a consultation…. In fact from that evening
-Razumihin took his place with them as a son and a brother.
+I will not attempt to describe how Razumihin went back to the ladies, how he soothed them, how he protested that Rodya needed rest in his illness, protested that Rodya was sure to come, that he would come every day, that he was very, very much upset, that he must not be irritated, that he, Razumihin, would watch over him, would get him a doctor, the best doctor, a consultation…. In fact from that evening Razumihin took his place with them as a son and a brother.

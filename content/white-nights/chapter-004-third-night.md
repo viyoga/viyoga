@@ -17,7 +17,9 @@ Yesterday was our third interview, our third white night....
 
 But how fine joy and happiness makes any one! How brimming over with love the heart is! One seems longing to pour out one's whole heart; one wants everything to be gay, everything to be laughing. And how infectious that joy is! There was such a softness in her words, such a kindly feeling in her heart towards me yesterday.... How solicitous and friendly she was; how tenderly she tried to give me courage! Oh, the coquetry of happiness! While I ... I took it all for the genuine thing, I thought that she....
 
-But, my God, how could I have thought it? How could I have been so blind, when everything had been taken by another already, when nothing was mine; when, in fact, her very tenderness to me, her anxiety, her love ... yes, love for me, was nothing else but joy at the thought of seeing another man so soon, desire to include me, too, in her happiness?... When he did not come, when we waited in vain, she frowned, she grew timid and discouraged. Her movements, her words, were no longer so light, so playful, so gay; and, strange to say, she redoubled her attentiveness to me, as though instinctively desiring to lavish on me what she desired for herself so anxiously, if her wishes were not accomplished. My Nastenka was so downcast, so dismayed, that I think she realized at last that I loved her, and was sorry for my poor love. So when we are unhappy we feel the unhappiness of others more; feeling is not destroyed but concentrated....
+But, my God, how could I have thought it? How could I have been so blind, when everything had been taken by another already, when nothing was mine; when, in fact, her very tenderness to me, her anxiety, her love ... yes, love for me, was nothing else but joy at the thought of seeing another man so soon, desire to include me, too, in her happiness?... When he did not come, when we waited in vain, she frowned, she grew timid and discouraged.
+
+Her movements, her words, were no longer so light, so playful, so gay; and, strange to say, she redoubled her attentiveness to me, as though instinctively desiring to lavish on me what she desired for herself so anxiously, if her wishes were not accomplished. My Nastenka was so downcast, so dismayed, that I think she realized at last that I loved her, and was sorry for my poor love. So when we are unhappy we feel the unhappiness of others more; feeling is not destroyed but concentrated....
 
 I went to meet her with a full heart, and was all impatience. I had no presentiment that I should feel as I do now, that it would not all end happily. She was beaming with pleasure; she was expecting an answer. The answer was himself. He was to come, to run at her call. She arrived a whole hour before I did. At first she giggled at everything, laughed at every word I said. I began talking, but relapsed into silence.
 
@@ -53,7 +55,11 @@ At last my heart was too full.
 
 "Is that all?" she interrupted, laughing.
 
-"Yes, almost all," I answered restraining myself, for foolish tears were already starting into my eyes. "I woke an hour before our appointment, and yet, as it were, I had not been asleep. I don't know what happened to me. I came to tell you all about it, feeling as though time were standing still, feeling as though one sensation, one feeling must remain with me from that time for ever; feeling as though one minute must go on for all eternity, and as though all life had come to a standstill for me.... When I woke up it seemed as though some musical motive long familiar, heard somewhere in the past, forgotten and voluptuously sweet, had come back to me now. It seemed to me that it had been clamouring at my heart all my life, and only now...."
+"Yes, almost all," I answered restraining myself, for foolish tears were already starting into my eyes.
+
+"I woke an hour before our appointment, and yet, as it were, I had not been asleep. I don't know what happened to me. I came to tell you all about it, feeling as though time were standing still, feeling as though one sensation, one feeling must remain with me from that time for ever; feeling as though one minute must go on for all eternity, and as though all life had come to a standstill for me...."
+
+"When I woke up it seemed as though some musical motive long familiar, heard somewhere in the past, forgotten and voluptuously sweet, had come back to me now. It seemed to me that it had been clamouring at my heart all my life, and only now...."
 
 "Oh my goodness, my goodness," Nastenka interrupted, "what does all that mean? I don't understand a word."
 
@@ -97,7 +103,13 @@ I made no answer. She seemed to expect me to say something.
 
 "Oh, Nastenka, what you say is true; but there are many reasons for that," I broke in suppressing my own feelings at that moment more than ever.
 
-"No, no!" she answered with deep feeling. "Here you, for instance, are not like other people! I really don't know how to tell you what I feel; but it seems to me that you, for instance ... at the present moment ... it seems to me that you are sacrificing something for me," she added timidly, with a fleeting glance at me. "Forgive me for saying so, I am a simple girl you know. I have seen very little of life, and I really sometimes don't know how to say things," she added in a voice that quivered with some hidden feeling, while she tried to smile; "but I only wanted to tell you that I am grateful, that I feel it all too.... Oh, may God give you happiness for it! What you told me about your dreamer is quite untrue now—that is, I mean, it's not true of you. You are recovering, you are quite a different man from what you described. If you ever fall in love with some one, God give you happiness with her! I won't wish anything for her, for she will be happy with you. I know, I am a woman myself, so you must believe me when I tell you so."
+"No, no!" she answered with deep feeling.
+
+"Here you, for instance, are not like other people! I really don't know how to tell you what I feel; but it seems to me that you, for instance ... at the present moment ... it seems to me that you are sacrificing something for me," she added timidly, with a fleeting glance at me.
+
+"Forgive me for saying so, I am a simple girl you know. I have seen very little of life, and I really sometimes don't know how to say things," she added in a voice that quivered with some hidden feeling, while she tried to smile; "but I only wanted to tell you that I am grateful, that I feel it all too.... Oh, may God give you happiness for it!"
+
+"What you told me about your dreamer is quite untrue now—that is, I mean, it's not true of you. You are recovering, you are quite a different man from what you described. If you ever fall in love with some one, God give you happiness with her! I won't wish anything for her, for she will be happy with you. I know, I am a woman myself, so you must believe me when I tell you so."
 
 She ceased speaking, and pressed my hand warmly. I too could not speak without emotion. Some minutes passed.
 

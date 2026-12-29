@@ -4,10 +4,10 @@ date = 2026-07-04
 [extra]
 chapter = 34
 +++
+
 He hurried to Svidrigaïlov’s. What he had to hope from that man he did not know. But that man had some hidden power over him.
 
-Having once recognised this, he could not rest, and now the time had come. On the way, one question particularly worried him: had
-Svidrigaïlov been to Porfiry’s? As far as he could judge, he would swear to it, that he had not.
+Having once recognised this, he could not rest, and now the time had come. On the way, one question particularly worried him: had Svidrigaïlov been to Porfiry’s? As far as he could judge, he would swear to it, that he had not.
 
 He pondered again and again, went over Porfiry’s visit; no, he hadn’t been, of course he hadn’t. But if he had not been yet, would he go? Meanwhile, for the present he fancied he couldn’t.
 
@@ -25,8 +25,7 @@ But what should he go to Sonia for now? To beg her tears again? He was afraid of
 
 Sonia stood before him as an irrevocable sentence. He must go his own way or hers. At that moment especially he did not feel equal to seeing her.
 
-No, would it not be better to try
-Svidrigaïlov? And he could not help inwardly owning that he had long felt that he must see him for some reason. But what could they have in common?
+No, would it not be better to try Svidrigaïlov? And he could not help inwardly owning that he had long felt that he must see him for some reason. But what could they have in common?
 
 Their very evildoing could not be of the same kind. The man, moreover, was very unpleasant, evidently depraved, undoubtedly cunning and deceitful, possibly malignant. Such stories were told about him.
 
@@ -36,9 +35,7 @@ It was so painful that he made distinct efforts to get rid of it. He sometimes t
 
 What if he had them still? Wasn’t it practically certain that he had? And what if, having learnt his secret and so having gained power over him, he were to use it as a weapon against Dounia?
 
-This idea sometimes even tormented his dreams, but it had never presented itself so vividly to him as on his way to
-Svidrigaïlov. The very thought moved him to gloomy rage. To begin with, this would transform everything, even his own position; he would have at once to confess his secret to
-Dounia.
+This idea sometimes even tormented his dreams, but it had never presented itself so vividly to him as on his way to Svidrigaïlov. The very thought moved him to gloomy rage. To begin with, this would transform everything, even his own position; he would have at once to confess his secret to Dounia.
 
 Would he have to give himself up perhaps to prevent Dounia from taking some rash step? The letter? This morning Dounia had received a letter.
 
@@ -47,14 +44,14 @@ From whom could she get letters in Petersburg? Luzhin, perhaps? It’s true Razu
 Perhaps it was his duty to tell Razumihin? He thought of it with repugnance. In any case he must see Svidrigaïlov as soon as possible, he decided finally.
 
 Thank God, the details of the interview were of little consequence, if only he could get at the root of the matter; but if Svidrigaïlov were capable … if he were intriguing against Dounia— then …
+
 Raskolnikov was so exhausted by what he had passed through that month that he could only decide such questions in one way; ‘then I shall kill him,’ he thought in cold despair. A sudden anguish oppressed his heart, he stood still in the middle of the street and began looking about to see where he was and which way he was going. He found himself in X.
 
 Prospect, thirty or forty paces from the Hay Market, through which he had come. The whole second storey of the house on the left was used as a tavern. All the windows were wide open; judging from the figures moving at the windows, the rooms were full to overflowing.
 
 There were sounds of singing, of clarionet and violin, and the boom of a Turkish drum. He could hear women shrieking. He was about to turn back wondering why he had come to the X.
 
-Prospect, when suddenly at one of the end windows he saw
-Svidrigaïlov, sitting at a tea-table right in the open window with a pipe in his mouth. Raskolnikov was dreadfully taken aback, almost terrified. Svidrigaïlov was silently watching and scrutinising him and, what struck Raskolnikov at once, seemed to be meaning to get up and slip away unobserved.
+Prospect, when suddenly at one of the end windows he saw Svidrigaïlov, sitting at a tea-table right in the open window with a pipe in his mouth. Raskolnikov was dreadfully taken aback, almost terrified. Svidrigaïlov was silently watching and scrutinising him and, what struck Raskolnikov at once, seemed to be meaning to get up and slip away unobserved.
 
 Raskolnikov at once pretended not to have seen him, but to be looking absent-mindedly away, while he watched him out of the corner of his eye. His heart was beating violently. Yet, it was evident that Svidrigaïlov did not want to be seen.
 
@@ -70,8 +67,7 @@ On the table before Svidrigaïlov stood an open bottle and a glass half full of 
 
 ‘Hey, Philip, a glass!’ shouted Svidrigaïlov. ‘I won’t drink anything,’ said Raskolnikov. ‘As you like, I didn’t mean it for you.
 
-Drink, Katia! I don’t want anything more to-day, you can go.’ He poured her out a full glass, and laid down a yellow note. Katia drank off her glass of wine, as women do, without putting it down, in twenty gulps, took the note and kissed
-Svidrigaïlov’s hand, which he allowed quite seriously.
+Drink, Katia! I don’t want anything more to-day, you can go.’ He poured her out a full glass, and laid down a yellow note. Katia drank off her glass of wine, as women do, without putting it down, in twenty gulps, took the note and kissed Svidrigaïlov’s hand, which he allowed quite seriously.
 
 She went out of the room and the boy trailed after her with the organ. Both had been brought in from the street. Svidrigaïlov had not been a week in Petersburg, but everything about him was already, so to speak, on a patriarchal footing; the waiter, Philip, was by now an old friend and very obsequious.
 
@@ -95,27 +91,25 @@ The address has been stamped mechanically on your memory. You turned this way me
 
 You give yourself away too much, Rodion Romanovitch. And another thing, I’m convinced there are lots of people in Petersburg who talk to themselves as they walk. This is a town of crazy people.
 
-If only we had scientific men, doctors, lawyers and philosophers might make most valuable investigations in
-Petersburg each in his own line. There are few places where there are so many gloomy, strong and queer influences on the soul of man as in Petersburg. The mere influences of climate mean so much.
+If only we had scientific men, doctors, lawyers and philosophers might make most valuable investigations in Petersburg each in his own line. There are few places where there are so many gloomy, strong and queer influences on the soul of man as in Petersburg. The mere influences of climate mean so much.
 
 And it’s the administrative centre of all Russia and its character must be reflected on the whole country. But that is neither here nor there now. The point is that I have several times watched you.
 
 You walk out of your house—holding your head high—twenty paces from home you let it sink, and fold your hands behind your back. You look and evidently see nothing before nor beside you. At last you begin moving your lips and talking to yourself, and sometimes you wave one hand and declaim, and at last stand still in the middle of the road.
 
-That’s not at all the thing. Someone may be watching you besides me, and it won’t do you any good. It’s nothing really to do with me and
-I can’t cure you, but, of course, you understand me.’ ‘Do you know that I am being followed?’ asked Raskolnikov, looking inquisitively at him.
+That’s not at all the thing. Someone may be watching you besides me, and it won’t do you any good. It’s nothing really to do with me and I can’t cure you, but, of course, you understand me.’ ‘Do you know that I am being followed?’ asked Raskolnikov, looking inquisitively at him.
 
 ‘No, I know nothing about it,’ said Svidrigaïlov, seeming surprised. ‘Well, then, let us leave me alone,’ Raskolnikov muttered, frowning. ‘Very good, let us leave you alone.’ ‘You had better tell me, if you come here to drink, and directed me twice to come here to you, why did you hide, and try to get away just now when I looked at the window from the street?
 
 I saw it.’ ‘He-he! And why was it you lay on your sofa with closed eyes and pretended to be asleep, though you were wide awake while I stood in your doorway? I saw it.’ ‘I may have had … reasons.
 
 You know that yourself.’ ‘And I may have had my reasons, though you don’t know them.’
+
 Raskolnikov dropped his right elbow on the table, leaned his chin in the fingers of his right hand, and stared intently at Svidrigaïlov. For a full minute he scrutinised his face, which had impressed him before. It was a strange face, like a mask; white and red, with bright red lips, with a flaxen beard, and still thick flaxen hair.
 
 His eyes were somehow too blue and their expression somehow too heavy and fixed. There was something awfully unpleasant in that handsome face, which looked so wonderfully young for his age. Svid654 rigaïlov was smartly dressed in light summer clothes and was particularly dainty in his linen.
 
-He wore a huge ring with a precious stone in it. ‘Have I got to bother myself about you, too, now?’ said
-Raskolnikov suddenly, coming with nervous impatience straight to the point. ‘Even though perhaps you are the most dangerous man if you care to injure me, I don’t want to put myself out any more.
+He wore a huge ring with a precious stone in it. ‘Have I got to bother myself about you, too, now?’ said Raskolnikov suddenly, coming with nervous impatience straight to the point. ‘Even though perhaps you are the most dangerous man if you care to injure me, I don’t want to put myself out any more.
 
 I will show you at once that I don’t prize myself as you probably think I do. I’ve come to tell you at once that if you keep to your former intentions with regard to my sister and if you think to derive any benefit in that direction from what has been discovered of late, I will kill you before you get me locked up. You can reckon on my word.
 
@@ -132,14 +126,14 @@ Still I must admit that your question is rather complex, and is difficult for me
 Isn’t that so?’ persisted Svidrigaïlov with a sly smile. ‘Well, can’t you fancy then that I, too, on my way here in the train was reckoning on you, on your telling me something new, and on my making some profit out of you! You see what rich men we are!’ ‘What profit could you make?’ ‘How can I tell you?
 
 How do I know? You see in what a tavern I spend all my time and it’s my enjoyment, that’s to say it’s no great enjoyment, but one must sit somewhere; that poor Katia now—you saw her? … If only I had been a glutton now, a club gourmand, but you see I can eat this.’
+
 He pointed to a little table in the corner where the remnants of a terrible-looking beef-steak and potatoes lay on a tin dish.
 
 ‘Have you dined, by the way? I’ve had something and want nothing more. I don’t drink, for instance, at all.
 
 Except for champagne I never touch anything, and not more than a glass of that all the evening, and even that is enough to make my head ache. I ordered it just now to wind myself up, for I am just going off somewhere and you see me in a peculiar state of mind. That was why I hid myself just now like a schoolboy, for I was afraid you would hinder me.
 
-But I believe,’ he pulled out his watch, ‘I can spend an hour with you. It’s half-past four now. If only I’d been something, a landowner, a father, a cavalry officer, a photographer, a journalist … I am nothing, no specialty, and sometimes
-I am positively bored.
+But I believe,’ he pulled out his watch, ‘I can spend an hour with you. It’s half-past four now. If only I’d been something, a landowner, a father, a cavalry officer, a photographer, a journalist … I am nothing, no specialty, and sometimes I am positively bored.
 
 I really thought you would tell me something new.’ ‘But what are you, and why have you come here?’ ‘What am I? You know, a gentleman, I served for two years in the cavalry, then I knocked about here in Petersburg, then I married Marfa Petrovna and lived in the country. There you have my biography!’ ‘You are a gambler, I believe?’ ‘No, a poor sort of gambler.
 

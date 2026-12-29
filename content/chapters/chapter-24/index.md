@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 24
 +++
+
 Raskolnikov went straight to the house on the canal bank where Sonia lived. It was an old green house of three storeys. He found the porter and obtained from him vague directions as to the whereabouts of Kapernaumov, the tailor.
 
 Having found in the corner of the courtyard the entrance to the dark and narrow staircase, he mounted to the second floor and came out into a gallery that ran round the whole second storey over the yard. While he was wandering in the darkness, uncertain where to turn for Kapernaumov’s door, a door opened three paces from him; he mechanically took hold of it. ‘Who is there?’ a woman’s voice asked uneasily.
@@ -29,6 +30,7 @@ Sonia looked in silence at her visitor, who was so attentively and unceremonious
 ‘Yes,’ muttered Sonia, ‘oh yes, it is,’ she added, hastily, as though in that lay her means of escape. ‘My landlady’s clock has just struck … I heard it myself….’ ‘I’ve come to you for the last time,’ Raskolnikov went on gloomily, although this was the first time. ‘I may perhaps not see you again …’ ‘Are you … going away?’ ‘I don’t know … to-morrow….’ ‘Then you are not coming to Katerina Ivanovna to-morrow?’ Sonia’s voice shook.
 
 ‘I don’t know. I shall know to-morrow morning…. Never mind that: I’ve come to say one word….’
+
 He raised his brooding eyes to her and suddenly noticed that he was sitting down while she was all the while standing before him.
 
 ‘Why are you standing? Sit down,’ he said in a changed voice, gentle and friendly. She sat down.
@@ -36,6 +38,7 @@ He raised his brooding eyes to her and suddenly noticed that he was sitting down
 He looked kindly and almost compassionately at her. ‘How thin you are! What a hand!
 
 Quite transparent, like a dead hand.’
+
 He took her hand. Sonia smiled faintly. ‘I have always been like that,’ she said.
 
 ‘Even when you lived at home?’ ‘Yes.’ ‘Of course, you were,’ he added abruptly and the expres448 sion of his face and the sound of his voice changed again suddenly. He looked round him once more. ‘You rent this room from the Kapernaumovs?’ ‘Yes….’ ‘They live there, through that door?’ ‘Yes….
@@ -49,6 +52,7 @@ She is a very kind woman. And he used to be a house serf. And there are seven ch
 But where did you hear about them?’ she added with some surprise. ‘Your father told me, then. He told me all about you….
 
 And how you went out at six o’clock and came back at nine and how Katerina Ivanovna knelt down by your bed.’
+
 Sonia was confused. ‘I fancied I saw him to-day,’ she whispered hesitatingly. ‘Whom?’
 
 ‘Father. I was walking in the street, out there at the corner, about ten o’clock and he seemed to be walking in front. It looked just like him.
@@ -60,6 +64,7 @@ I wanted to go to Katerina Ivanovna….’ ‘You were walking in the streets?�
 If you only knew! You see, she is quite like a child…. Her mind is quite unhinged, you see … from sorrow.
 
 And how clever she used to be … how generous … how kind! Ah, you don’t understand, you don’t understand!’
+
 Sonia said this as though in despair, wringing her hands in excitement and distress. Her pale cheeks flushed, there was a look of anguish in her eyes.
 
 It was clear that she was stirred to the very depths, that she was longing to speak, to champion, to express something. A sort of insatiable compassion, if one may so express it, was reflected in every feature of her face. ‘Beat me!
@@ -73,6 +78,7 @@ And ill…. She is seeking righteousness, she is pure. She has such faith that t
 And if you were to torture her, she wouldn’t do wrong. She doesn’t see that it’s impossible for people to be righteous and she is angry at it. Like a child, like a child.
 
 She is good!’ ‘And what will happen to you?’
+
 Sonia looked at him inquiringly. ‘They are left on your hands, you see. They were all on your hands before, though….
 
 And your father came to you to beg for drink. Well, how will it be now?’ ‘I don’t know,’ Sonia articulated mournfully. ‘Will they stay there?’ ‘I don’t know….
@@ -89,18 +95,17 @@ One can’t contradict her. And all the day long she has been washing, cleaning,
 
 We went this morning to the shops to buy shoes for Polenka and Lida for theirs are quite worn out. Only the money we’d reckoned wasn’t enough, not nearly enough. And she picked out such dear little boots, for she has taste, you don’t know.
 
-And there in the shop she burst out crying before the shopmen because she hadn’t enough…. Ah, it was sad to see her….’ ‘Well, after that I can understand your living like this,’
-Raskolnikov said with a bitter smile. ‘And aren’t you sorry for them?
+And there in the shop she burst out crying before the shopmen because she hadn’t enough…. Ah, it was sad to see her….’ ‘Well, after that I can understand your living like this,’ Raskolnikov said with a bitter smile. ‘And aren’t you sorry for them?
 
 Aren’t you sorry?’ Sonia flew at him again. ‘Why, I know, you gave your last penny yourself, though you’d seen nothing of it, and if you’d seen everything, oh dear! And how often, how often I’ve brought her to tears!
 
 Only last week! Yes, I! Only a week before his death.
 
 I was cruel! And how often I’ve done it! Ah, I’ve been wretched at the thought of it all day!’
+
 Sonia wrung her hands as she spoke at the pain of remembering it.
 
-‘You were cruel?’ ‘Yes, I—I. I went to see them,’ she went on, weeping, ‘and father said, ‘read me something, Sonia, my head aches, read to me, here’s a book.’ He had a book he had got from Andrey Semyonovitch Lebeziatnikov, he lives there, he always used to get hold of such funny books. And I said, ‘I can’t stay,’ as
-I didn’t want to read, and I’d gone in chiefly to show Katerina Ivanovna some collars.
+‘You were cruel?’ ‘Yes, I—I. I went to see them,’ she went on, weeping, ‘and father said, ‘read me something, Sonia, my head aches, read to me, here’s a book.’ He had a book he had got from Andrey Semyonovitch Lebeziatnikov, he lives there, he always used to get hold of such funny books. And I said, ‘I can’t stay,’ as I didn’t want to read, and I’d gone in chiefly to show Katerina Ivanovna some collars.
 
 Lizaveta, the pedlar, sold me some collars and cuffs cheap, pretty, new, embroidered ones. Katerina Ivanovna liked them very much; she put them on and looked at herself in the glass and was delighted with them. ‘Make me a present of them, Sonia,’ she said, ‘please do.’ ‘Please do ‘ she said, she wanted them so much.
 
@@ -121,6 +126,7 @@ And Sonia unconsciously clutched both his hands, as though imploring that she sh
 What can you do except take them to live with you?’ ‘Oh, I don’t know,’ cried Sonia, almost in despair, and she put her hands to her head. It was evident that that idea had very often occurred to her before and he had only roused it again. ‘And, what, if even now, while Katerina Ivanovna is alive, you get ill and are taken to the hospital, what will happen then?’ he persisted pitilessly.
 
 ‘How can you? That cannot be!’
+
 And Sonia’s face worked with awful terror. ‘Cannot be?’ Raskolnikov went on with a harsh smile.
 
 ‘You are not insured against it, are you? What will happen to them then? They will be in the street, all of them, she will cough and beg and knock her head against some wall, as she did to-day, and the children will cry….
@@ -134,9 +140,11 @@ Raskolnikov got up and began to walk about the room. A minute passed. Sonia was 
 ‘Of course not. Have you tried?’ he added almost ironically. ‘Yes.’ ‘And it didn’t come off!
 
 Of course not! No need to ask.’
+
 And again he paced the room. Another minute passed.
 
 ‘You don’t get money every day?’
+
 Sonia was more confused than ever and colour rushed into her face again. ‘No,’ she whispered with a painful effort. ‘It will be the same with Polenka, no doubt,’ he said suddenly.
 
 ‘No, no! It can’t be, no!’ Sonia cried aloud in desperation, as though she had been stabbed. ‘God would not allow anything so awful!’ ‘He lets others come to it.’ ‘No, no!
@@ -153,11 +161,9 @@ All at once he bent down quickly and dropping to the ground, kissed her foot. So
 
 ‘What are you doing to me?’ she muttered, turning pale, and a sudden anguish clutched at her heart. He stood up at once. ‘I did not bow down to you, I bowed down to all the suffering of humanity,’ he said wildly and walked away to the window.
 
-‘Listen,’ he added, turning to her a minute later. ‘I said just now to an insolent man that he was not worth your little finger … and that I did my sister honour making her sit beside you.’ ‘Ach, you said that to them! And in her presence?’ cried
-Sonia, frightened.
+‘Listen,’ he added, turning to her a minute later. ‘I said just now to an insolent man that he was not worth your little finger … and that I did my sister honour making her sit beside you.’ ‘Ach, you said that to them! And in her presence?’ cried Sonia, frightened.
 
-‘Sit down with me! An honour! Why, I’m
-… dishonourable….
+‘Sit down with me! An honour! Why, I’m … dishonourable….
 
 Ah, why did you say that?’ ‘It was not because of your dishonour and your sin I said that of you, but because of your great suffering. But you are a great sinner, that’s true,’ he added almost solemnly, ‘and your worst sin is that you have destroyed and betrayed yourself for nothing. Isn’t that fearful?
 
@@ -172,6 +178,7 @@ He was still confronted by the question, how could she have remained so long in 
 Of course he knew that Sonia’s position was an exceptional case, though unhappily not unique and not infrequent, indeed; but that very exceptionalness, her tinge of education, her previous life might, one would have thought, have killed her at the first step on that revolting path. What held her up—surely not depravity? All that infamy had obviously only touched her mechanically, not one drop of real depravity had penetrated to her heart; he saw that.
 
 He saw through her as she stood before him…. ‘There are three ways before her,’ he thought, ‘the canal, the madhouse, or … at last to sink into depravity which obscures the mind and turns the heart to stone.’
+
 The last idea was the most revolting, but he was a sceptic, he was young, abstract, and therefore cruel, and so he could not help believing that the last end was the most likely. ‘But can that be true?’ he cried to himself.
 
 ‘Can that creature who has still preserved the purity of her spirit be consciously drawn at last into that sink of filth and iniquity? Can the process already have begun? Can it be that she has only been able to bear it till now, because vice has begun to be less loathsome to her?
@@ -181,6 +188,7 @@ No, no, that cannot be!’ he cried, as Sonia had just before. ‘No, what has k
 Is she in her senses? Can one talk, can one reason as she does? How can she sit on the edge of the abyss of loathsomeness into which she is slipping and refuse to listen when she is told of danger?
 
 Does she expect a miracle? No doubt she does. Doesn’t that all mean mad458 ness?’
+
 He stayed obstinately at that thought.
 
 He liked that explanation indeed better than any other. He began looking more intently at her. ‘So you pray to God a great deal, Sonia?’ he asked her.
@@ -206,6 +214,7 @@ strange!’ he thought. Everything about Sonia seemed to him stranger and more w
 ‘Where is the story of Lazarus?’ he asked suddenly. Sonia looked obstinately at the ground and would not answer. She was standing sideways to the table.
 
 ‘Where is the raising of Lazarus? Find it for me, Sonia.’
+
 She stole a glance at him. ‘You are not looking in the right place….
 
 It’s in the fourth gospel,’ she whispered sternly, without looking at him. ‘Find it and read it to me,’ he said. He sat down with his elbow on the table, leaned his head on his hand and looked away sullenly, prepared to listen.
@@ -221,24 +230,24 @@ Read!’ ‘And haven’t you heard it in church?’ ‘I … haven’t been. Do
 ‘I understand…. And you won’t go to your father’s funeral to-morrow?’ ‘Yes, I shall. I was at church last week, too … I had a requiem service.’ ‘For whom?’ ‘For Lizaveta.
 
 She was killed with an axe.’
+
 His nerves were more and more strained. His head began to go round. ‘Were you friends with Lizaveta?’ ‘Yes….
 
 She was good … she used to come … not often … she couldn’t…. We used to read together and … talk. She will see God.’
+
 The last phrase sounded strange in his ears.
 
-And here was something new again: the mysterious meetings with
-Lizaveta and both of them— religious maniacs. ‘I shall be a religious maniac myself soon! It’s infectious!’ ‘Read!’ he cried irritably and insistently.
+And here was something new again: the mysterious meetings with Lizaveta and both of them— religious maniacs. ‘I shall be a religious maniac myself soon! It’s infectious!’ ‘Read!’ he cried irritably and insistently.
 
 Sonia still hesitated. Her heart was throbbing. She hardly dared to read to him.
 
 He looked almost with exasperation at the ‘unhappy lunatic.’ ‘What for? You don’t believe? …’ she whispered softly and as it were breathlessly.
 
-‘Read! I want you to,’ he persisted. ‘You used to read to
-Lizaveta.’
+‘Read! I want you to,’ he persisted. ‘You used to read to Lizaveta.’
+
 Sonia opened the book and found the place.
 
-Her hands were shaking, her voice failed her. Twice she tried to begin and could not bring out the first syllable. ‘Now a certain man was sick named Lazarus of Bethany
-…’ she forced herself at last to read, but at the third word her voice broke like an overstrained string.
+Her hands were shaking, her voice failed her. Twice she tried to begin and could not bring out the first syllable. ‘Now a certain man was sick named Lazarus of Bethany …’ she forced herself at last to read, but at the third word her voice broke like an overstrained string.
 
 There was a catch in her breath. Raskolnikov saw in part why Sonia could not bring herself to read to him and the more he saw this, the more roughly and irritably he insisted on her doing so. He understood only too well how painful it was for her to betray and unveil all that was her own.
 
@@ -246,22 +255,22 @@ He understood that these feelings really were her secret treasure which she had 
 
 She mastered herself, controlled the spasm in her throat and went on reading the eleventh chapter of St. John. She went on to the nineteenth verse: ‘And many of the Jews came to Martha and Mary to comfort them concerning their brother.
 
-‘Then Martha as soon as she heard that Jesus was coming went and met Him: but Mary sat still in the house. ‘Then said Martha unto Jesus, Lord, if Thou hadst been here, my brother had not died. ‘But I know that even now whatsoever Thou wilt ask of
-God, God will give it Thee….’
+‘Then Martha as soon as she heard that Jesus was coming went and met Him: but Mary sat still in the house. ‘Then said Martha unto Jesus, Lord, if Thou hadst been here, my brother had not died. ‘But I know that even now whatsoever Thou wilt ask of God, God will give it Thee….’
+
 Then she stopped again with a shamefaced feeling that her voice would quiver and break again.
 
 ‘Jesus said unto her, thy brother shall rise again. ‘Martha saith unto Him, I know that he shall rise again in the resurrection, at the last day. ‘Jesus said unto her, I am the resurrection and the life: he that believeth in Me though he were dead, yet shall he live.
 
-‘And whosoever liveth and believeth in Me shall never die. Believest thou this? ‘She saith unto Him,’ (And drawing a painful breath, Sonia read distinctly and forcibly as though she were making a public confession of faith.) ‘Yea, Lord: I believe that Thou art the Christ, the Son of
-God Which should come into the world.’
+‘And whosoever liveth and believeth in Me shall never die. Believest thou this? ‘She saith unto Him,’ (And drawing a painful breath, Sonia read distinctly and forcibly as though she were making a public confession of faith.) ‘Yea, Lord: I believe that Thou art the Christ, the Son of God Which should come into the world.’
+
 She stopped and looked up quickly at him, but controlling herself went on reading.
 
-Raskolnikov sat without moving, his elbows on the table and his eyes turned away. She read to the thirty-second verse. ‘Then when Mary was come where Jesus was and saw
-Him, she fell down at His feet, saying unto Him, Lord if Thou hadst been here, my brother had not died.
+Raskolnikov sat without moving, his elbows on the table and his eyes turned away. She read to the thirty-second verse. ‘Then when Mary was come where Jesus was and saw Him, she fell down at His feet, saying unto Him, Lord if Thou hadst been here, my brother had not died.
 
 ‘When Jesus therefore saw her weeping, and the Jews also weeping which came with her, He groaned in the spirit and was troubled, ‘And said, Where have ye laid him? They said unto Him, Lord, come and see. ‘Jesus wept.
 
 ‘Then said the Jews, behold how He loved him! ‘And some of them said, could not this Man which opened the eyes of the blind, have caused that even this man should not have died?’
+
 Raskolnikov turned and looked at her with emotion. Yes, he had known it!
 
 She was trembling in a real physical fever. He had expected it. She was getting near the story of the greatest miracle and a feeling of immense triumph came over her.
@@ -271,6 +280,7 @@ Her voice rang out like a bell; triumph and joy gave it power. The lines danced 
 ‘And he, he—too, is blinded and unbelieving, he, too, will hear, he, too, will believe, yes, yes! At once, now,’ was what she was dreaming, and she was quivering with happy anticipation. ‘Jesus therefore again groaning in Himself cometh to the grave.
 
 It was a cave, and a stone lay upon it. ‘Jesus said, Take ye away the stone. Martha, the sister of him that was dead, saith unto Him, Lord by this time he stinketh: for he hath been dead four days.’
+
 She laid emphasis on the word four.
 
 ‘Jesus saith unto her, Said I not unto thee that if thou wouldest believe, thou shouldest see the glory of God? ‘Then they took away the stone from the place where the dead was laid. And Jesus lifted up His eyes and said, Father, I thank Thee that Thou hast heard Me.
@@ -278,6 +288,7 @@ She laid emphasis on the word four.
 ‘And I knew that Thou hearest Me always; but because of the people which stand by I said it, that they may believe that Thou hast sent Me. ‘And when He thus had spoken, He cried with a loud voice, Lazarus, come forth. ‘And he that was dead came forth.’ (She read loudly, cold and trembling with ecstasy, as though she were seeing it before her eyes.) ‘Bound hand and foot with graveclothes; and his face was bound about with a napkin.
 
 Jesus saith unto them, Loose him and let him go. ‘Then many of the Jews which came to Mary and had seen the things which Jesus did believed on Him.’
+
 She could read no more, closed the book and got up from her chair quickly. ‘That is all about the raising of Lazarus,’ she whispered severely and abruptly, and turning away she stood motionless, not daring to raise her eyes to him.
 
 She still trembled feverishly. The candle-end was flickering out in the battered candlestick, dimly lighting up in the poverty-stricken room ing together the eternal book. Five minutes or more passed.
@@ -289,13 +300,14 @@ His face was particularly stern and there was a sort of savage determination in 
 I’ve broken with them completely.’ ‘What for?’ asked Sonia amazed. Her recent meeting with his mother and sister had left a great impression which she could not analyse. She heard his news almost with horror.
 
 ‘I have only you now,’ he added. ‘Let us go together…. I’ve come to you, we are both accursed, let us go our way together!’
+
 His eyes glittered ‘as though he were mad,’ Sonia thought, in her turn.
 
 ‘Go where?’ she asked in alarm and she involuntarily stepped back. ‘How do I know? I only know it’s the same road, I know that and nothing more.
 
 It’s the same goal!’
-She looked at him and understood nothing. She knew only that he was terribly, infinitely unhappy. ‘No one of them will understand, if you tell them, but
-I have understood.
+
+She looked at him and understood nothing. She knew only that he was terribly, infinitely unhappy. ‘No one of them will understand, if you tell them, but I have understood.
 
 I need you, that is why I have come to you.’ ‘I don’t understand,’ whispered Sonia. ‘You’ll understand later. Haven’t you done the same?
 
@@ -320,11 +332,13 @@ Over all trembling creation and all the ant-heap! … That’s the goal, remembe
 Perhaps it’s the last time I shall speak to you. If I don’t come to-morrow, you’ll hear of it all, and then remember these words. And some day later on, in years to come, you’ll understand perhaps what they meant.
 
 If I come to-morrow, I’ll tell you who killed Lizaveta…. Good-bye.’
+
 Sonia started with terror. ‘Why, do you know who killed her?’ she asked, chilled with horror, looking wildly at him.
 
 ‘I know and will tell … you, only you. I have chosen you out. I’m not coming to you to ask forgiveness, but simply to tell you.
 
 I chose you out long ago to hear this, when your father talked of you and when Lizaveta was alive, I thought of it. Good-bye, don’t shake hands. To-morrow!’
+
 He went out.
 
 Sonia gazed at him as at a madman. But she herself was like one insane and felt it. Her head was going round.
@@ -336,6 +350,7 @@ Sonia gazed at him as at a madman. But she herself was like one insane and felt 
 What has happened? And what had he in his mind? What did he say to her?
 
 He had kissed her foot and said … said (yes, he had said it clearly) that he could not live without her…. Oh, merciful heavens!’
+
 Sonia spent the whole night feverish and delirious. She jumped up from time to time, wept and wrung her hands, then sank again into feverish sleep and dreamt of Polenka, Katerina Ivanovna and Lizaveta, of reading the gospel and him … him with pale face, with burning eyes … kissing her feet, weeping.
 
 On the other side of the door on the right, which divided Sonia’s room from Madame Resslich’s flat, was a room which had long stood empty. A card was fixed on the gate and a notice stuck in the windows over the canal advertising it to let. Sonia had long been accustomed to the room’s being uninhabited.

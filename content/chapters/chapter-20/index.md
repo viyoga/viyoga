@@ -4,10 +4,10 @@ date = 2026-07-04
 [extra]
 chapter = 20
 +++
+
 ‘I don’t believe it, I can’t believe it!’ repeated Razumihin, trying in perplexity to refute Raskolnikov’s arguments. They were by now approaching Bakaleyev’s lodgings, where Pulcheria Alexandrovna and Dounia had been expecting them a long while. Razumihin kept stopping on the way in the heat of discussion, confused and excited by the very fact that they were for the first time speaking openly about it.
 
-‘Don’t believe it, then!’ answered Raskolnikov, with a cold, careless smile. ‘You were noticing nothing as usual, but I was weighing every word.’ ‘You are suspicious. That is why you weighed their words
-… h’m … certainly, I agree, Porfiry’s tone was rather strange, and still more that wretch Zametov!
+‘Don’t believe it, then!’ answered Raskolnikov, with a cold, careless smile. ‘You were noticing nothing as usual, but I was weighing every word.’ ‘You are suspicious. That is why you weighed their words … h’m … certainly, I agree, Porfiry’s tone was rather strange, and still more that wretch Zametov!
 
 … You are right, there was something about him—but why? Why?’ ‘He has changed his mind since last night.’ ‘Quite the contrary! If they had that brainless idea, they would do their utmost to hide it, and conceal their cards, so as to catch you afterwards….
 
@@ -21,8 +21,7 @@ Stop!’ ‘And it’s insulting, insulting! I understand you. But … since we 
 
 Of course the merest hint only—an insinuation—but why an insinuation even? How dare they? What foundation have they?
 
-If only you knew how furious I have been. Think only! Simply because a poor student, unhinged by poverty and hypochondria, on the eve of a severe delirious illness (note that), suspicious, vain, proud, who has not seen a soul to speak to for six months, in rags and in boots without soles, has to face some wretched policemen and put up with their insolence; and the unexpected debt thrust under his nose, the
-I.O.U.
+If only you knew how furious I have been. Think only! Simply because a poor student, unhinged by poverty and hypochondria, on the eve of a severe delirious illness (note that), suspicious, vain, proud, who has not seen a soul to speak to for six months, in rags and in boots without soles, has to face some wretched policemen and put up with their insolence; and the unexpected debt thrust under his nose, the I.O.U.
 
 presented by Tchebarov, the new paint, thirty degrees Reaumur and a stifling atmosphere, a crowd of people, the talk about the murder of a person where he had been just before, and all that on an empty stomach—he might well have a fainting fit! And that, that is what they found it all on! Damn them!
 
@@ -42,9 +41,18 @@ You say that the question about the workmen was a trap. But if you had done that
 
 Who would own it against himself?’ ‘If I had done that thing I should certainly have said that I had seen the workmen and the flat,’ Raskolnikov answered, with reluctance and obvious disgust. ‘But why speak against yourself?’ ‘Because only peasants, or the most inexperienced novices deny everything flatly at examinations. If a man is ever so little developed and experienced, he will certainly try to admit all the external facts that can’t be avoided, but will seek other explanations of them, will introduce some special, unexpected turn, that will give them another significance and put them in another light.
 
-Porfiry might well reckon that I should be sure to answer so, and say I had seen them to give an air of truth, and then make some explanation.’ ‘But he would have told you at once that the workmen could not have been there two days before, and that therefore you must have been there on the day of the murder at eight o’clock. And so he would have caught you over a detail.’ ‘Yes, that is what he was reckoning on, that I should not have time to reflect, and should be in a hurry to make the most likely answer, and so would forget that the workmen could not have been there two days before.’ ‘But how could you forget it?’ ‘Nothing easier. It is in just such stupid things clever people are most easily caught.
+Porfiry might well reckon that I should be sure to answer so, and say I had seen them to give an air of truth, and then make some explanation.’
+
+‘But he would have told you at once that the workmen could not have been there two days before, and that therefore you must have been there on the day of the murder at eight o’clock. And so he would have caught you over a detail.’
+
+‘Yes, that is what he was reckoning on, that I should not have time to reflect, and should be in a hurry to make the most likely answer, and so would forget that the workmen could not have been there two days before.’
+
+‘But how could you forget it?’
+
+‘Nothing easier. It is in just such stupid things clever people are most easily caught.’
 
 The more cunning a man is, the less he suspects that he will be caught in a simple thing. The more cunning a man is, the simpler the trap he must be caught in. Porfiry is not such a fool as you think….’ ‘He is a knave then, if that is so!’
+
 Raskolnikov could not help laughing.
 
 But at the very moment, he was struck by the strangeness of his own frankness, and the eagerness with which he had made this explanation, though he had kept up all the preceding conversation with gloomy repulsion, obviously with a motive, from necessity. ‘I am getting a relish for certain aspects!’ he thought to himself. But almost at the same instant he became suddenly uneasy, as though an unexpected and alarming idea had occurred to him.
@@ -53,8 +61,7 @@ His uneasiness kept on increasing. They had just reached the entrance to Bakaley
 
 ‘I will be back directly.’ ‘Where are you going? Why, we are just here.’ ‘I can’t help it…. I will come in half an hour.
 
-Tell them.’ ‘Say what you like, I will come with you.’ ‘You, too, want to torture me!’ he screamed, with such bitter irritation, such despair in his eyes that Razumihin’s hands dropped. He stood for some time on the steps, looking gloomily at Raskolnikov striding rapidly away in the direction of his lodging. At last, gritting his teeth and clenching his fist, he swore he would squeeze Porfiry like a lemon that very day, and went up the stairs to reassure
-Pulcheria Alexandrovna, who was by now alarmed at their long absence.
+Tell them.’ ‘Say what you like, I will come with you.’ ‘You, too, want to torture me!’ he screamed, with such bitter irritation, such despair in his eyes that Razumihin’s hands dropped. He stood for some time on the steps, looking gloomily at Raskolnikov striding rapidly away in the direction of his lodging. At last, gritting his teeth and clenching his fist, he swore he would squeeze Porfiry like a lemon that very day, and went up the stairs to reassure Pulcheria Alexandrovna, who was by now alarmed at their long absence.
 
 When Raskolnikov got home, his hair was soaked with sweat and he was breathing heavily. He went rapidly up the stairs, walked into his unlocked room and at once fastened the latch. Then in senseless terror he rushed to the corner, to that hole under the paper where he had put the things; put his hand in, and for some minutes felt carefully in the hole, in every crack and fold of the paper.
 
@@ -69,6 +76,7 @@ He stooped, and his head in a greasy cap hung forward. From his wrinkled flabby 
 The man stole a look at him from under his brows and he looked at him attentively, deliberately; then he turned slowly and went out of the gate into the street without saying a word. ‘What is it?’ cried Raskolnikov. ‘Why, he there was asking whether a student lived here, mentioned your name and whom you lodged with.
 
 I saw you coming and pointed you out and he went away. It’s funny.’
+
 The porter too seemed rather puzzled, but not much so, and after wondering for a moment he turned and went back to his room. Raskolnikov ran after the stranger, and at once caught sight of him walking along the other side of the street with the same even, deliberate step with his eyes fixed on the ground, as though in meditation.
 
 He soon overtook him, but for some time walked behind him. At last, moving on to a level with him, he looked at his face. The man noticed him at once, looked at him quickly, but dropped his eyes again; and so they walked for a minute side by side without uttering a word.
@@ -76,6 +84,7 @@ He soon overtook him, but for some time walked behind him. At last, moving on to
 ‘You were inquiring for me … of the porter?’ Raskolnikov said at last, but in a curiously quiet voice. The man made no answer; he didn’t even look at him. Again they were both silent.
 
 ‘Why do you … come and ask for me … and say nothing…. What’s the meaning of it?’
+
 Raskolnikov’s voice broke and he seemed unable to articulate the words clearly. The man raised his eyes this time and turned a gloomy sinister look at Raskolnikov.
 
 ‘Murderer!’ he said suddenly in a quiet but clear and distinct voice. Raskolnikov went on walking beside him. His legs felt suddenly weak, a cold shiver ran down his spine, and his heart seemed to stand still for a moment, then suddenly began throbbing as though it were set free.
@@ -90,7 +99,9 @@ Raskolnikov could not see clearly, but he fancied that he was again smiling the 
 
 Then he sank exhausted on the sofa and with a weak moan of pain he stretched himself on it. So he lay for half an hour. He thought of nothing.
 
-Some thoughts or fragments of thoughts, some images without order or coherence floated before his mind—faces of people he had seen in his childhood or met somewhere once, whom he would never have recalled, the belfry of the church at V., the billiard table in a restaurant and some officers playing billiards, the smell of cigars in some underground tobacco shop, a tavern room, a back staircase quite dark, all sloppy with dirty water and strewn with egg-shells, and the Sunday bells floating in from somewhere…. The images followed one another, whirling like a hurricane. Some of them he liked and tried to clutch at, but they faded and all the while there was an oppression within him, but it was not overwhelming, sometimes it was even pleasant….
+Some thoughts or fragments of thoughts, some images without order or coherence floated before his mind—faces of people he had seen in his childhood or met somewhere once, whom he would never have recalled, the belfry of the church at V., the billiard table in a restaurant and some officers playing billiards, the smell of cigars in some underground tobacco shop, a tavern room, a back staircase quite dark, all sloppy with dirty water and strewn with egg-shells, and the Sunday bells floating in from somewhere….
+
+The images followed one another, whirling like a hurricane. Some of them he liked and tried to clutch at, but they faded and all the while there was an oppression within him, but it was not overwhelming, sometimes it was even pleasant….
 
 The slight shivering still persisted, but that too was an almost pleasant sensation. He heard the hurried footsteps of Razumihin; he closed his eyes and pretended to be asleep. Razumihin opened the door and stood for some time in the doorway as though hesitating, then he stepped softly into the room and went cautiously to the sofa.
 
@@ -110,15 +121,16 @@ A fly flew by and saw it! Is it possible?’ He felt with sudden loathing how we
 
 ‘And how dared I, knowing myself, knowing how I should be, take up an axe and shed blood! I ought to have known beforehand…. Ah, but I did know!’ he whispered in despair.
 
-At times he came to a standstill at some thought. ‘No, those men are not made so. The real Master to whom all is permitted storms Toulon, makes a massacre in Paris, forgets an army in Egypt, wastes half a million men in the
-Moscow expedition and gets off with a jest at Vilna.
+At times he came to a standstill at some thought. ‘No, those men are not made so. The real Master to whom all is permitted storms Toulon, makes a massacre in Paris, forgets an army in Egypt, wastes half a million men in the Moscow expedition and gets off with a jest at Vilna.
 
 And al388 tars are set up to him after his death, and so all is permitted. No, such people, it seems, are not of flesh but of bronze!’
+
 One sudden irrelevant idea almost made him laugh. Napoleon, the pyramids, Waterloo, and a wretched skinny old woman, a pawnbroker with a red trunk under her bed—it’s a nice hash for Porfiry Petrovitch to digest!
 
 How can they digest it! It’s too inartistic. ‘A Napoleon creep under an old woman’s bed!
 
 Ugh, how loathsome!’
+
 At moments he felt he was raving. He sank into a state of feverish excitement. ‘The old woman is of no consequence,’ he thought, hotly and incoherently.
 
 ‘The old woman was a mistake perhaps, but she is not what matters! The old woman was only an illness…. I was in a hurry to overstep….
@@ -138,6 +150,7 @@ Of all the lice I picked out the most useless one and proposed to take from her 
 The vulgarity! The abjectness! I understand the ‘prophet’ with his sabre, on his steed: Allah commands and ‘trembling’ creation must obey!
 
 The ‘prophet’ is right, he is right when he sets a battery across the street and blows up the innocent and the guilty without deigning to explain! It’s for you to obey, trembling creation, and not to have desires for that’s not for you! … I shall never, never forgive the old woman!’
+
 His hair was soaked with sweat, his quivering lips were parched, his eyes were fixed on the ceiling.
 
 ‘Mother, sister—how I loved them! Why do I hate them now? Yes, I hate them, I feel a physical hatred for them, I can’t bear them near me….
@@ -153,6 +166,7 @@ Lizaveta! Sonia! Poor gentle things, with gentle eyes….
 Dear women! Why don’t they weep? Why don’t they moan?
 
 They give up everything … their eyes are soft and gentle…. Sonia, Sonia! Gentle Sonia!’
+
 He lost consciousness; it seemed strange to him that he didn’t remember how he got into the street.
 
 It was late evening. The twilight had fallen and the full moon was shining more and more brightly; but there was a peculiar breathlessness in the air. There were crowds of people in the street; workmen and business people were making their way home; other people had come out for a walk; there was a smell of mortar, dust and stagnant water.

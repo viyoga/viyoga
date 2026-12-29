@@ -4,8 +4,8 @@ date = 2026-07-04
 [extra]
 chapter = 1
 +++
-On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly, as though in hesitation, towards
-K. bridge.
+
+On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly, as though in hesitation, towards K. bridge.
 
 He had successfully avoided meeting his landlady on the staircase. His garret was under the roof of a high, five-storied house and was more like a cupboard than a room. The landlady who provided him with garret, dinners, and attendance, lived on the floor below, and every time he went out he was obliged to pass her kitchen, the door of which invariably stood open.
 
@@ -19,12 +19,12 @@ Nothing that any landlady could do had a real terror for him. But to be stopped 
 
 Taking a new step, uttering a new word is what they fear most…. But I am talking too much. It’s because I chatter that I do nothing.
 
-Or perhaps it is that
-I chatter because I do nothing. I’ve learned to chatter this last month, lying for days together in my den thinking … of Jack the Giant-killer. Why am I going there now?
+Or perhaps it is that I chatter because I do nothing. I’ve learned to chatter this last month, lying for days together in my den thinking … of Jack the Giant-killer. Why am I going there now?
 
 Am I capable of that? Is that serious? It is not serious at all.
 
 It’s simply a fantasy to amuse myself; a plaything! Yes, maybe it is a plaything.’
+
 The heat in the street was terrible: and the airlessness, the bustle and the plaster, scaffolding, bricks, and dust all about him, and that special Petersburg stench, so familiar to all who are unable to get out of town in summer—all worked painfully upon the young man’s already overwrought nerves. The insufferable stench from the pot- houses, which are particularly numerous in that part of the town, and the drunken men whom he met continually, although it was a working day, completed the revolting misery of the picture.
 
 An expression of the profoundest disgust gleamed for a moment in the young man’s refined face. He was, by the way, exceptionally handsome, above the average in height, slim, well-built, with beautiful dark eyes and dark brown hair. Soon he sank into deep thought, or more accurately speaking into a complete blankness of mind; he walked along not observing what was about him and not caring to observe it.
@@ -42,6 +42,7 @@ Why, a stupid thing like this, the most trivial detail might spoil the whole pla
 With my rags I ought to wear a cap, any sort of old pancake, but not this grotesque thing. Nobody wears such a hat, it would be noticed a mile off, it would be remembered…. What matters is that people would remember it, and that would give them a clue.
 
 For this business one should be as little conspicuous as possible…. Trifles, trifles are what matter! Why, it’s just such trifles that always ruin everything….’
+
 He had not far to go; he knew indeed how many steps it was from the gate of his lodging house: exactly seven hundred and thirty.
 
 He had counted them once when he had been lost in dreams. At the time he had put no faith in those dreams and was only tantalising himself by their hideous but daring recklessness. Now, a month later, he had begun to look upon them differently, and, in spite of the monologues in which he jeered at his own impotence and indecision, he had involuntarily come to regard this ‘hideous’ dream as an exploit to be attempted, although he still did not realise this himself.
@@ -65,6 +66,7 @@ Her colourless, somewhat grizzled hair was thickly smeared with oil, and she wor
 The young man must have looked at her with a rather peculiar expression, for a gleam of mistrust came into her eyes again. ‘Raskolnikov, a student, I came here a month ago,’ the young man made haste to mutter, with a half bow, remembering that he ought to be more polite. ‘I remember, my good sir, I remember quite well your coming here,’ the old woman said distinctly, still keeping her inquiring eyes on his face.
 
 ‘And here … I am again on the same errand,’ Raskolnikov continued, a little disconcerted and surprised at the old woman’s mistrust. ‘Perhaps she is always like that though, only I did not notice it the other time,’ he thought with an uneasy feeling. The old woman paused, as though hesitating; then stepped on one side, and pointing to the door of the room, she said, letting her visitor pass in front of her: ‘Step in, my good sir.’
+
 The little room into which the young man walked, with yellow paper on the walls, geraniums and muslin curtains in the windows, was brightly lighted up at that moment by the setting sun.
 
 ‘So the sun will shine like this then too!’ flashed as it were by chance through Raskolnikov’s mind, and with a rapid glance he scanned everything in the room, trying as far as possible to notice and remember its arrangement. But there was nothing special in the room. The furniture, all very old and of yellow wood, consisted of a sofa with a huge bent wooden back, an oval table in front of the sofa, a dressingtable with a looking-glass fixed on it between the windows, chairs along the walls and two or three half-penny prints in yellow frames, representing German damsels with birds in their hands—that was all.
@@ -75,7 +77,21 @@ There was not a speck of dust to be seen in the whole flat. ‘It’s in the hou
 
 ‘What do you want?’ the old woman said severely, coming into the room and, as before, standing in front of him so as to look him straight in the face. ‘I’ve brought something to pawn here,’ and he drew out of his pocket an old-fashioned flat silver watch, on the back of which was engraved a globe; the chain was of steel. ‘But the time is up for your last pledge.
 
-The month was up the day before yesterday.’ ‘I will bring you the interest for another month; wait a little.’ ‘But that’s for me to do as I please, my good sir, to wait or to sell your pledge at once.’ ‘How much will you give me for the watch, Alyona Ivanovna?’ ‘You come with such trifles, my good sir, it’s scarcely worth anything. I gave you two roubles last time for your ring and one could buy it quite new at a jeweler’s for a rouble and a half.’ ‘Give me four roubles for it, I shall redeem it, it was my father’s. I shall be getting some money soon.’ ‘A rouble and a half, and interest in advance, if you like!’ ‘A rouble and a half!’ cried the young man.
+The month was up the day before yesterday.’
+
+‘I will bring you the interest for another month; wait a little.’
+
+‘But that’s for me to do as I please, my good sir, to wait or to sell your pledge at once.’
+
+‘How much will you give me for the watch, Alyona Ivanovna?’
+
+‘You come with such trifles, my good sir, it’s scarcely worth anything. I gave you two roubles last time for your ring and one could buy it quite new at a jeweler’s for a rouble and a half.’
+
+‘Give me four roubles for it, I shall redeem it, it was my father’s. I shall be getting some money soon.’
+
+‘A rouble and a half, and interest in advance, if you like!’
+
+‘A rouble and a half!’ cried the young man.
 
 ‘Please yourself’—and the old woman handed him back the watch. The young man took it, and was so angry that he was on the point of going away; but checked himself at once, remembering that there was nowhere else he could go, and that he had had another object also in coming. ‘Hand it over,’ he said roughly.
 
@@ -84,18 +100,19 @@ The old woman fumbled in her pocket for her keys, and disappeared behind the cur
 ‘It must be the top drawer,’ he reflected. ‘So she carries the keys in a pocket on the right. All in one bunch on a steel ring….
 
 And there’s one key there, three times as big as all the others, with deep notches; that can’t be the key of the chest of drawers … then there must be some other chest or strong-box … that’s worth knowing. Strong-boxes always have keys like that … but how degrading it all is.’
-The old woman came back. ‘Here, sir: as we say ten copecks the rouble a month, so
-I must take fifteen copecks from a rouble and a half for the month in advance.
 
-But for the two roubles I lent you before, you owe me now twenty copecks on the same reckoning in advance. That makes thirty-five copecks altogether. So
-I must give you a rouble and fifteen copecks for the watch.
+The old woman came back. ‘Here, sir: as we say ten copecks the rouble a month, so I must take fifteen copecks from a rouble and a half for the month in advance.
+
+But for the two roubles I lent you before, you owe me now twenty copecks on the same reckoning in advance. That makes thirty-five copecks altogether. So I must give you a rouble and fifteen copecks for the watch.
 
 Here it is.’ ‘What! only a rouble and fifteen copecks now!’ ‘Just so.’
+
 The young man did not dispute it and took the money. He looked at the old woman, and was in no hurry to get away, as though there was still something he wanted to say or to do, but he did not himself quite know what.
 
 ‘I may be bringing you something else in a day or two, Alyona Ivanovna —a valuable thing—silver—a cigarettebox, as soon as I get it back from a friend …’ he broke off in confusion. ‘Well, we will talk about it then, sir.’ ‘Good-bye—are you always at home alone, your sister is not here with you?’ He asked her as casually as possible as he went out into the passage. ‘What business is she of yours, my good sir?’ ‘Oh, nothing particular, I simply asked.
 
 You are too quick…. Good-day, Alyona Ivanovna.’
+
 Raskolnikov went out in complete confusion. This confusion became more and more intense.
 
 As he went down the stairs, he even stopped short, two or three times, as though suddenly struck by some thought. When he was in the street he cried out, ‘Oh, God, how loathsome it all is! and can I, can I possibly….
@@ -111,12 +128,15 @@ Till that moment he had never been into a tavern, but now he felt giddy and was 
 At once he felt easier; and his thoughts became clear. ‘All that’s nonsense,’ he said hopefully, ‘and there is nothing in it all to worry about! It’s simply physical derangement.
 
 Just a glass of beer, a piece of dry bread—and in one moment the brain is stronger, the mind is clearer and the will is firm! Phew, how utterly petty it all is!’
+
 But in spite of this scornful reflection, he was by now looking cheerful as though he were suddenly set free from a terrible burden: and he gazed round in a friendly way at the people in the room. But even at that moment he had a dim foreboding that this happier frame of mind was also not normal.
 
 There were few people at the time in the tavern. Besides the two drunken men he had met on the steps, a group consisting of about five men and a girl with a concertina had gone out at the same time. Their departure left the room quiet and rather empty.
 
 The persons still in the tavern were a man who appeared to be an artisan, drunk, but not extremely so, sitting before a pot of beer, and his companion, a huge, stout man with a grey beard, in a short full-skirted coat. He was very drunk: and had dropped asleep on the bench; every now and then, he began as though in his sleep, cracking his fingers, with his arms wide apart and the upper part of his body bounding about on the bench, while he hummed some meaningless refrain, trying to recall some such lines as these: ‘His wife a year he fondly loved His wife a—a year he— fondly loved.’
+
 Or suddenly waking up again: ‘Walking along the crowded row He met the one he used to know.’
+
 But no one shared his enjoyment: his silent companion looked with positive hostility and mistrust at all these manifestations. There was another man in the room who looked somewhat like a retired government clerk.
 
 He was sitting apart, now and then sipping from his pot and looking round at the company. He, too, appeared to be in some agitation.

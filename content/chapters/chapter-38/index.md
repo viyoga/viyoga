@@ -4,9 +4,11 @@ date = 2026-07-04
 [extra]
 chapter = 38
 +++
+
 The same day, about seven o’clock in the evening, Raskolnikov was on his way to his mother’s and sister’s lodging—the lodging in Bakaleyev’s house which Razumihin had found for them. The stairs went up from the street. Raskolnikov walked with lagging steps, as though still hesitating whether to go or not.
 
 But nothing would have turned him back: his decision was taken. ‘Besides, it doesn’t matter, they still know nothing,’ he thought, ‘and they are used to thinking of me as eccentric.’
+
 He was appallingly dressed: his clothes torn and dirty, soaked with a night’s rain. His face was almost distorted from fatigue, exposure, the inward conflict that had lasted for twenty-four hours.
 
 He had spent all the previous night alone, God knows where. But anyway he had reached a decision. He knocked at the door which was opened by his mother.
@@ -17,14 +19,14 @@ Dounia was not at home. Even the servant happened to be out. At first Pulcheria 
 
 No, I am delighted, but I’ve got into such a stupid habit of shedding tears. I’ve been like that ever since your father’s death. I cry for anything.
 
-Sit down, dear boy, you must be tired; I see you are. Ah, how muddy you are.’ ‘I was in the rain yesterday, mother….’ Raskolnikov began. ‘No, no,’ Pulcheria Alexandrovna hurriedly interrupted, ‘you thought I was going to cross-question you in the womanish way I used to; don’t be anxious, I understand, I understand it all: now I’ve learned the ways here and truly
-I see for myself that they are better.
+Sit down, dear boy, you must be tired; I see you are. Ah, how muddy you are.’ ‘I was in the rain yesterday, mother….’ Raskolnikov began. ‘No, no,’ Pulcheria Alexandrovna hurriedly interrupted, ‘you thought I was going to cross-question you in the womanish way I used to; don’t be anxious, I understand, I understand it all: now I’ve learned the ways here and truly I see for myself that they are better.
 
 I’ve made up my mind once for all: how could I understand your plans and expect you to give an account of them? God knows what concerns and plans you may have, or what ideas you are hatching; so it’s not for me to keep nudging your elbow, asking you what you are thinking about? But, my goodness!
 
 why am I running to and fro as though I were crazy … ? I am reading your article in the magazine for the third time, Rodya. Dmitri Prokofitch brought it to me.
 
 Directly I saw it I cried out to myself: ‘There, foolish one,’ I thought, ‘that’s what he is busy about; that’s the solution of the mystery! Learned people are always like that. He may have some new ideas in his head just now; he is thinking them over and I worry him and upset him.’ I read it, my dear, and of course there was a great deal I did not understand; but that’s only natural—how should I?’ ‘Show me, mother.’
+
 Raskolnikov took the magazine and glanced at his article.
 
 Incongruous as it was with his mood and his circumstances, he felt that strange and bitter sweet sensation that every author experiences the first time he sees himself in print; besides, he was only twenty-three. It lasted only a moment. After reading a few lines he frowned and his heart throbbed with anguish.
@@ -39,12 +41,12 @@ But now I see again how foolish I was, for you can attain any position you like 
 
 Dmitri Prokofitch comes to see me, it’s so good of him, and he always talks about you. He loves you and respects you, my dear. I don’t say that Dounia is very wanting in consideration.
 
-I am not complaining. She has her ways and I have mine; she seems to have got some secrets of late and I never have any secrets from you two. Of course, I am sure that
-Dounia has far too much sense, and besides she loves you and me … but I don’t know what it will all lead to.
+I am not complaining. She has her ways and I have mine; she seems to have got some secrets of late and I never have any secrets from you two. Of course, I am sure that Dounia has far too much sense, and besides she loves you and me … but I don’t know what it will all lead to.
 
 You’ve made me so happy by coming now, Rodya, but she has missed you by going out; when she comes in I’ll tell her: ‘Your brother came in while you were out. Where have you been all this time?’ You mustn’t spoil me, Rodya, you know; come when you can, but if you can’t, it doesn’t matter, I can wait. I shall know, anyway, that you are fond of me, that will be enough for me.
 
 I shall read what you write, I shall hear about you from everyone, and sometimes you’ll come yourself to see me. What could be better? Here you’ve come now to comfort your mother, I see that.’
+
 Here Pulcheria Alexandrovna began to cry.
 
 ‘Here I am again! Don’t mind my foolishness. My goodness, why am I sitting here?’ she cried, jumping up.
@@ -52,14 +54,15 @@ Here Pulcheria Alexandrovna began to cry.
 ‘There is coffee and I don’t offer you any. Ah, that’s the selfishness of old age. I’ll get it at once!’ ‘Mother, don’t trouble, I am going at once.
 
 I haven’t come for that. Please listen to me.’
+
 Pulcheria Alexandrovna went up to him timidly. ‘Mother, whatever happens, whatever you hear about me, whatever you are told about me, will you always love me as you do now?’ he asked suddenly from the fullness of his heart, as though not thinking of his words and not weighing them.
 
 ‘Rodya, Rodya, what is the matter? How can you ask me such a question? Why, who will tell me anything about you?
 
-Besides, I shouldn’t believe anyone, I should refuse to listen.’ ‘I’ve come to assure you that I’ve always loved you and
-I am glad that we are alone, even glad Dounia is out,’ he went on with the same impulse. ‘I have come to tell you that though you will be unhappy, you must believe that your son loves you now more than himself, and that all you thought about me, that I was cruel and didn’t care about you, was all a mistake. I shall never cease to love you….
+Besides, I shouldn’t believe anyone, I should refuse to listen.’ ‘I’ve come to assure you that I’ve always loved you and I am glad that we are alone, even glad Dounia is out,’ he went on with the same impulse. ‘I have come to tell you that though you will be unhappy, you must believe that your son loves you now more than himself, and that all you thought about me, that I was cruel and didn’t care about you, was all a mistake. I shall never cease to love you….
 
 Well, that’s enough: I thought I must do this and begin with this….’
+
 Pulcheria Alexandrovna embraced him in silence, pressing him to her bosom and weeping gently. ‘I don’t know what is wrong with you, Rodya,’ she said at last. ‘I’ve been thinking all this time that we were simply boring you and now I see that there is a great sorrow in store for you, and that’s why you are miserable.
 
 I’ve foreseen it a long time, Rodya. Forgive me for speaking about it. I keep thinking about it and lie awake at nights.
@@ -73,6 +76,7 @@ And Dounia, too; she loves you, she loves you dearly—and Sofya Semyonovna may 
 ‘I can’t stay, I must go now….’ ‘And can’t I come with you?’ ‘No, but kneel down and pray to God for me. Your prayer perhaps will reach Him.’ ‘Let me bless you and sign you with the cross. That’s right, that’s right.
 
 Oh, God, what are we doing?’
+
 Yes, he was glad, he was very glad that there was no one there, that he was alone with his mother. For the first time after all those awful months his heart was softened. He fell down before her, he kissed her feet and both wept, embracing.
 
 And she was not surprised and did not question him this time. For some days she had realised that something awful was happening to her son and that now some terrible minute had come for him. ‘Rodya, my darling, my first born,’ she said sobbing, ‘now you are just as when you were little.
@@ -89,35 +93,34 @@ Some post or career for you?’ ‘What God sends … only pray for me.’ Rasko
 
 Raskolnikov went to his lodgings; he made haste. He wanted to finish all before sunset. He did not want to meet anyone till then.
 
-Going up the stairs he noticed that
-Nastasya rushed from the samovar to watch him intently. ‘Can anyone have come to see me?’ he wondered. He had a disgusted vision of Porfiry.
+Going up the stairs he noticed that Nastasya rushed from the samovar to watch him intently. ‘Can anyone have come to see me?’ he wondered. He had a disgusted vision of Porfiry.
 
-But opening his door he saw
-Dounia. She was sitting alone, plunged in deep thought, and looked as though she had been waiting a long time. He stopped short in the doorway.
+But opening his door he saw Dounia. She was sitting alone, plunged in deep thought, and looked as though she had been waiting a long time. He stopped short in the doorway.
 
 She rose from the sofa in dismay and stood up facing him. Her eyes, fixed upon him, betrayed horror and infinite grief. And from those eyes alone he saw at once that she knew.
 
 ‘Am I to come in or go away?’ he asked uncertainly. ‘I’ve been all day with Sofya Semyonovna. We were both waiting for you.
 
 We thought that you would be sure to come there.’
+
 Raskolnikov went into the room and sank exhausted on a chair. ‘I feel weak, Dounia, I am very tired; and I should have liked at this moment to be able to control myself.’
+
 He glanced at her mistrustfully. ‘Where were you all night?’ ‘I don’t remember clearly.
 
-You see, sister, I wanted to make up my mind once for all, and several times I walked by the Neva, I remember that I wanted to end it all there, but … I couldn’t make up my mind,’ he whispered, looking at her mistrustfully again. ‘Thank God! That was just what we were afraid of, Sofya
-Semyonovna and I.
+You see, sister, I wanted to make up my mind once for all, and several times I walked by the Neva, I remember that I wanted to end it all there, but … I couldn’t make up my mind,’ he whispered, looking at her mistrustfully again. ‘Thank God! That was just what we were afraid of, Sofya Semyonovna and I.
 
-Then you still have faith in life? Thank
-God, thank God!’
+Then you still have faith in life? Thank God, thank God!’
+
 Raskolnikov smiled bitterly. ‘I haven’t faith, but I have just been weeping in mother’s arms; I haven’t faith, but I have just asked her to pray for me.
 
-I don’t know how it is, Dounia, I don’t understand it.’ ‘Have you been at mother’s? Have you told her?’ cried
-Dounia, horror- stricken. ‘Surely you haven’t done that?’ ‘No, I didn’t tell her … in words; but she understood a great deal.
+I don’t know how it is, Dounia, I don’t understand it.’ ‘Have you been at mother’s? Have you told her?’ cried Dounia, horror- stricken. ‘Surely you haven’t done that?’ ‘No, I didn’t tell her … in words; but she understood a great deal.
 
 She heard you talking in your sleep. I am sure ing to see her. I don’t know why I did go.
 
 I am a contemptible person, Dounia.’ ‘A contemptible person, but ready to face suffering! You are, aren’t you?’ ‘Yes, I am going. At once.
 
 Yes, to escape the disgrace I thought of drowning myself, Dounia, but as I looked into the water, I thought that if I had considered myself strong till now I’d better not be afraid of disgrace,’ he said, hurrying on. ‘It’s pride, Dounia.’ ‘Pride, Rodya.’
+
 There was a gleam of fire in his lustreless eyes; he seemed to be glad to think that he was still proud. ‘You don’t think, sister, that I was simply afraid of the water?’ he asked, looking into her face with a sinister smile.
 
 ‘Oh, Rodya, hush!’ cried Dounia bitterly. Silence lasted for two minutes. He sat with his eyes fixed on the floor; Dounia stood at the other end of the table and looked at him with anguish.
@@ -125,7 +128,9 @@ There was a gleam of fire in his lustreless eyes; he seemed to be glad to think 
 Suddenly he got up. ‘It’s late, it’s time to go! I am going at once to give myself up.
 
 But I don’t know why I am going to give myself up.’
+
 Big tears fell down her cheeks. ‘You are crying, sister, but can you hold out your hand to me?’ ‘You doubted it?’
+
 She threw her arms round him. ‘Aren’t you half expiating your crime by facing the suffering?’ she cried, holding him close and kissing him.
 
 ‘Crime? What crime?’ he cried in sudden fury. ‘That I killed a vile noxious insect, an old pawnbroker woman, of use to no one!
@@ -145,6 +150,7 @@ Brother, what are you saying?’
 ‘Ah, it’s not picturesque, not æsthetically attractive! I fail to understand why bombarding people by regular siege is more honourable. The fear of appearances is the first symptom of impotence.
 
 I’ve never, never recognised this more clearly than now, and I am further than ever from seeing that what I did was a crime. I’ve never, never been stronger and more convinced than now.’
+
 The colour had rushed into his pale exhausted face, but as he uttered his last explanation, he happened to meet Dounia’s eyes and he saw such anguish in them that he could not help being checked. He felt that he had, anyway, made these two poor women miserable, that he was, anyway, the cause … ‘Dounia darling, if I am guilty forgive me (though I cannot be forgiven if I am guilty).
 
 Good-bye! We won’t dispute. It’s time, high time to go.
@@ -170,6 +176,7 @@ The great point is that everything now is going to be different, is going to be 
 They say it is necessary for me to suffer! What’s the object of these senseless sufferings? shall I know any better what they are for, when I am crushed by hardships and idiocy, and weak as an old man after twenty years’ penal servitude?
 
 And what shall I have to live for then? Why am I consenting to that life now? Oh, I knew I was contemptible when I stood looking at the Neva at daybreak to-day!’
+
 At last they both went out.
 
 It was hard for Dounia, but she loved him. She walked away, but after going fifty paces she turned round to look at him again. He was still in sight.
@@ -181,6 +188,7 @@ At the corner he too turned and for the last time their eyes met; but noticing t
 Nothing of all this would have happened. But I wonder shall I in those fifteen or twenty years grow so meek that I shall humble myself before people and whimper at every word that I am a criminal? Yes, that’s it, that’s it, that’s what they are sending me there for, that’s what they want.
 
 Look at them running to and fro about the streets, every one of them a scoundrel and a criminal at heart and, worse still, an idiot. But try to get me off and they’d be wild with righteous indignation. Oh, how I hate them all!’
+
 He fell to musing by what process it could come to pass, that he could be humbled before all of them, indiscriminately—humbled by conviction.
 
 And yet why not? It must be so. Would not twenty years of continual bondage crush him utterly?

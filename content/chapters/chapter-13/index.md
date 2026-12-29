@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 13
 +++
+
 But as soon as she went out, he got up, latched the door, undid the parcel which Razumihin had brought in that evening and had tied up again and began dressing. Strange to say, he seemed immediately to have become perfectly calm; not a trace of his recent delirium nor of the panic fear that had haunted him of late. It was the first moment of a strange sudden calm.
 
 His movements were precise and definite; a firm purpose was evident in them. ‘To-day, today,’ he muttered to himself. He understood that he was still weak, but his intense spiritual concentration gave him strength and self-confidence.
@@ -29,9 +30,11 @@ In a strong and rather agreeable voice, cracked and coarsened by street singing,
 Excuse me …’ muttered the stranger, frightened by the question and Raskolnikov’s strange manner, and he crossed over to the other side of the street. Raskolnikov walked straight on and came out at the corner of the Hay Market, where the huckster and his wife had talked with Lizaveta; but they were not there now. Recognising the place, he stopped, looked round and addressed a young fellow in a red shirt who stood gaping before a corn chandler’s shop.
 
 ‘Isn’t there a man who keeps a booth with his wife at this corner?’ ‘All sorts of people keep booths here,’ answered the young man, glancing superciliously at Raskolnikov. ‘What’s his name?’ ‘What he was christened.’ ‘Aren’t you a Zaraïsky man, too? Which province?’
+
 The young man looked at Raskolnikov again.
 
 ‘It’s not a province, your excellency, but a district. Graciously forgive me, your excellency!’ ‘Is that a tavern at the top there?’ ‘Yes, it’s an eating-house and there’s a billiard-room and you’ll find princesses there too…. La-la!’
+
 Raskolnikov crossed the square.
 
 In that corner there was a dense crowd of peasants. He pushed his way into the thickest part of it, looking at the faces. He felt an unaccountable inclination to enter into conversation with people.
@@ -55,19 +58,22 @@ From drink. Shall I get drunk?’ ‘Won’t you come in?’ one of the women as
 ‘Why, she’s pretty,’ he said, drawing himself up and looking at her. She smiled, much pleased at the compliment. ‘You’re very nice looking yourself,’ she said.
 
 ‘Isn’t he thin though!’ observed another woman in a deep bass. ‘Have you just come out of a hospital?’ ‘They’re all generals’ daughters, it seems, but they have all snub noses,’ interposed a tipsy peasant with a sly smile on his face, wearing a loose coat. ‘See how jolly they are.’ ‘Go along with you!’ ‘I’ll go, sweetie!’
+
 And he darted down into the saloon below.
 
 Raskolnikov moved on. ‘I say, sir,’ the girl shouted after him. ‘What is it?’
+
 She hesitated.
 
 ‘I’ll always be pleased to spend an hour with you, kind gentleman, but now I feel shy. Give me six copecks for a drink, there’s a nice young man!’
+
 Raskolnikov gave her what came first—fifteen copecks. ‘Ah, what a good-natured gentleman!’ ‘What’s your name?’ ‘Ask for Duclida.’ ‘Well, that’s too much,’ one of the women observed, shaking her head at Duclida.
 
 ‘I don’t know how you can ask like that. I believe I should drop with shame….’
+
 Raskolnikov looked curiously at the speaker. She was a pock-marked wench of thirty, covered with bruises, with her upper lip swollen.
 
-She made her criticism quietly and earnestly. ‘Where is it,’ thought Raskolnikov. ‘Where is it
-I’ve read that someone condemned to death says or thinks, an hour before his death, that if he had to live on some high rock, on such a narrow ledge that he’d only room to stand, and the ocean, everlasting darkness, everlasting solitude, everlasting tempest around him, if he had to remain standing on a square yard of space all his life, a thousand years, eternity, it were better to live so than to die at once!
+She made her criticism quietly and earnestly. ‘Where is it,’ thought Raskolnikov. ‘Where is it I’ve read that someone condemned to death says or thinks, an hour before his death, that if he had to live on some high rock, on such a narrow ledge that he’d only room to stand, and the ocean, everlasting darkness, everlasting solitude, everlasting tempest around him, if he had to remain standing on a square yard of space all his life, a thousand years, eternity, it were better to live so than to die at once!
 
 Only to live, to live and live! Life, whatever it may be! … How true it is!
 
@@ -82,9 +88,11 @@ Zossimov said he’d read it in the papers. Have you the papers?’ he asked, go
 Raskolnikov fancied that Zametov was one of them, but he could not be sure at that distance. ‘What if it is?’ he thought. ‘Will you have vodka?’ asked the waiter.
 
 ‘Give me some tea and bring me the papers, the old ones for the last five days, and I’ll give you something.’ ‘Yes, sir, here’s to-day’s. No vodka?’
+
 The old newspapers and the tea were brought. Raskolnikov sat down and began to look through them.
 
 ‘Oh, damn … these are the items of intelligence. An accident on a staircase, spontaneous combustion of a shopkeeper from alcohol, a fire in Peski … a fire in the Petersburg quarter … another fire in the Petersburg quarter … and another fire in the Petersburg quarter…. Ah, here it is!’
+
 He found at last what he was seeking and began to read it.
 
 The lines danced before his eyes, but he read it all and began eagerly seeking later additions in the following numbers. His hands shook with nervous impatience as he turned the sheets. Suddenly someone sat down beside him at his table.
@@ -94,6 +102,7 @@ He looked up, it was the head clerk Zametov, looking just the same, with the rin
 ‘What, you here?’ he began in surprise, speaking as though he’d known him all his life. ‘Why, Razumihin told me only yesterday you were unconscious. How strange!
 
 And do you know I’ve been to see you?’
+
 Raskolnikov knew he would come up to him. He laid aside the papers and turned to Zametov. There was a smile on his lips, and a new shade of irritable impatience was apparent in that smile.
 
 ‘I know you have,’ he answered. ‘I’ve heard it. You looked for my sock….
@@ -129,6 +138,7 @@ Well, do you understand now?’
 And in one flash he recalled with extraordinary vividness of sensation a moment in the recent past, that moment when he stood with the axe behind the door, while the latch trembled and the men outside swore and shook it, and he had a sudden desire to shout at them, to swear at them, to put out his tongue at them, to mock them, to laugh, and laugh, and laugh! ‘You are either mad, or …’ began Zametov, and he broke off, as though stunned by the idea that had suddenly flashed into his mind. ‘Or?
 
 Or what? What? Come, tell me!’ ‘Nothing,’ said Zametov, getting angry, ‘it’s all nonsense!’
+
 Both were silent.
 
 After his sudden fit of laughter Raskolnikov became suddenly thoughtful and melancholy. He put his elbow on the table and leaned his head on his hand. He seemed to have completely forgotten Zametov.
@@ -137,8 +147,7 @@ The silence lasted for some time. ‘Why don’t you drink your tea? It’s gett
 
 ‘What! Tea? Oh, yes….’ Raskolnikov sipped the glass, put a morsel of bread in his mouth and, suddenly looking at Zametov, seemed to remember everything and pulled himself together.
 
-At the same moment his face resumed its original mocking expression. He went on drinking tea. ‘There have been a great many of these crimes lately,’ said
-Zametov.
+At the same moment his face resumed its original mocking expression. He went on drinking tea. ‘There have been a great many of these crimes lately,’ said Zametov.
 
 ‘Only the other day I read in the Moscow News that a whole gang of false coiners had been caught in Moscow. It was a regular society. They used to forge tickets!’ ‘Oh, but it was a long time ago!
 
@@ -159,6 +168,7 @@ Sometimes one can’t stand things.’
 ‘Can’t stand that?’ ‘Why, could you stand it then? No, I couldn’t. For the sake of a hundred roubles to face such a terrible experience?
 
 To go with false notes into a bank where it’s their business to spot that sort of thing! No, I should not have the face to do it. Would you?’
+
 Raskolnikov had an intense desire again ‘to put his tongue out.’ Shivers kept running down his spine.
 
 ‘I should do it quite differently,’ Raskolnikov began. ‘This is how I would change the notes: I’d count the first thousand three or four times backwards and forwards, looking at every note and then I’d set to the second thousand; I’d count that half-way through and then hold some fifty-rouble note to the light, then turn it, then hold it to the light again—to see whether it was a good one. ‘I am afraid,’ I would say, ‘a relation of mine lost twenty-five roubles the other day through a false note,’ and then I’d tell them the whole story.
@@ -170,6 +180,7 @@ That’s how I’d do it.’ ‘Foo! what terrible things you say!’ said Zamet
 I dare say when it came to deeds you’d make a slip. I believe that even a practised, desperate man cannot always reckon on himself, much less you and I. To take an example near home—that old woman murdered in our district.
 
 The murderer seems to have been a desperate fellow, he risked everything in open daylight, was saved by a miracle—but his hands shook, too. He did not succeed in robbing the place, he couldn’t stand it. That was clear from the …’
+
 Raskolnikov seemed offended.
 
 ‘Clear? Why don’t you catch him then?’ he cried, maliciously gibing at Zametov. ‘Well, they will catch him.’ ‘Who?
@@ -179,6 +190,7 @@ You? Do you suppose you could catch him? You’ve a tough job!
 A great point for you is whether a man is spending money or not. If he had no money and suddenly begins spending, he must be the man. So that any child can mislead you.’ ‘The fact is they always do that, though,’ answered Zametov.
 
 ‘A man will commit a clever murder at the risk of his life and then at once he goes drinking in a tavern. They are caught spending money, they are not all as cunning as you are. You wouldn’t go to a tavern, of course?’
+
 Raskolnikov frowned and looked steadily at Zametov.
 
 ‘You seem to enjoy the subject and would like to know how I should behave in that case, too?’ he asked with displeasure. ‘I should like to,’ Zametov answered firmly and seriously. Somewhat too much earnestness began to appear in his words and looks.
@@ -191,8 +203,7 @@ Then I’d roll the stone back so that it would look as before, would press it d
 
 There’d be no trace.’ ‘You are a madman,’ said Zametov, and for some reason he too spoke in a whisper, and moved away from Raskolnikov, whose eyes were glittering. He had turned fearfully pale and his upper lip was twitching and quivering. He bent down as close as possible to Zametov, and his lips began to move without uttering a word.
 
-This lasted for half a minute; he knew what he was doing, but could not restrain himself. The terrible word trembled on his lips, like the latch on that door; in another moment it will break out, in another mo238 ment he will let it go, he will speak out. ‘And what if it was I who murdered the old woman and
-Lizaveta?’ he said suddenly and—realised what he had done.
+This lasted for half a minute; he knew what he was doing, but could not restrain himself. The terrible word trembled on his lips, like the latch on that door; in another moment it will break out, in another mo238 ment he will let it go, he will speak out. ‘And what if it was I who murdered the old woman and Lizaveta?’ he said suddenly and—realised what he had done.
 
 Zametov looked wildly at him and turned white as the tablecloth. His face wore a contorted smile. ‘But is it possible?’ he brought out faintly.
 
@@ -207,6 +218,7 @@ See what a lot of money!’ he held out his shaking hand to Zametov with notes i
 And where did my new clothes come from? You know I had not a copeck. You’ve cross-examined my landlady, I’ll be bound….
 
 Well, that’s enough! Assez causé! Till we meet again!’
+
 He went out, trembling all over from a sort of wild hysterical sensation, in which there was an element of insufferable rapture.
 
 Yet he was gloomy and terribly tired. His face was twisted as after a fit. His fatigue increased rapidly.
@@ -240,6 +252,7 @@ You saw Zossimov went away just now to avoid irritating me. You leave me alone t
 Don’t you see that I am in possession of all my faculties now? How, how can I persuade you not to persecute me with your kindness? I may be ungrateful, I may be mean, only let me be, for God’s sake, let me be!
 
 Let me be, let me be!’
+
 He began calmly, gloating beforehand over the venomous phrases he was about to utter, but finished, panting for breath, in a frenzy, as he had been with Luzhin. Razumihin stood a moment, thought and let his hand drop. ‘Well, go to hell then,’ he said gently and thoughtfully.
 
 ‘Stay,’ he roared, as Raskolnikov was about to move. ‘Listen to me. Let me tell you, that you are all a set of babbling, posing idiots!
@@ -265,6 +278,7 @@ Me? I’d twist his nose off at the mere idea! Potchinkov’s house, 47, Babushk
 ‘I bet you will,’ Razumihin shouted after him. ‘I refuse to know you if you don’t! Stay, hey, is Zametov in there?’ ‘Yes.’ ‘Did you see him?’ ‘Yes.’ ‘Talked to him?’ ‘Yes.’ ‘What about?
 
 Confound you, don’t tell me then. Potchinkov’s house, 47, Babushkin’s flat, remember!’
+
 Raskolnikov walked on and turned the corner into Sadovy Street. Razumihin looked after him thoughtfully.
 
 Then with a wave of his hand he went into the house but stopped short of the stairs. ‘Confound it,’ he went on almost aloud. ‘He talked sensibly but yet … I am a fool!
@@ -292,6 +306,7 @@ It was easy to reach her: she floated within a couple of yards from the steps, h
 She said nothing. ‘She’s drunk herself out of her senses,’ the same woman’s voice wailed at her side. ‘Out of her senses.
 
 The other day she tried to hang herself, we cut her down. I ran out to the shop just now, left my little girl to look after her—and here she’s in trouble again! A neighbour, gentleman, a neighbour, we live close by, the second house from the end, see yonder….’
+
 The crowd broke up.
 
 The police still remained round the woman, someone mentioned the police station…. Raskolnikov looked on with a strange sensation of indifference and apathy. He felt disgusted.
@@ -303,6 +318,7 @@ And why isn’t Zametov at the police office? The police office is open till ten
 ‘Very well then!’ he said resolutely; he moved from the bridge and walked in the direction of the police office. His heart felt hollow and empty. He did not want to think.
 
 Even his depression had passed, there was not a trace now of the energy with which he had set out ‘to make an end of it all.’
+
 Complete apathy had succeeded to it. ‘Well, it’s a way out of it,’ he thought, walking slowly and listlessly along the canal bank. ‘Anyway I’ll make an end, for I want to….
 
 But is it a way out? What does it matter! There’ll be the square yard of space—ha!
@@ -311,8 +327,8 @@ But what an end! Is it really the end? Shall I tell them or not?
 
 Ah … damn! How tired I am! If I could find somewhere to sit or lie down soon!
 
-What I am most ashamed of is its being so stupid. But
-I don’t care about that either! What idiotic ideas come into one’s head.’
+What I am most ashamed of is its being so stupid. But I don’t care about that either! What idiotic ideas come into one’s head.’
+
 To reach the police office he had to go straight forward and take the second turning to the left.
 
 It was only a few paces away. But at the first turning he stopped and, after a minute’s thought, turned into a side street and went two streets out of his way, possibly without any object, or possibly to delay a minute and gain time. He walked, looking at the ground; suddenly someone seemed to whisper in his ear; he lifted his head and saw that he was standing at the very gate of the house.
@@ -352,6 +368,7 @@ The hideous and agonisingly fearful sensation he had felt then began to come bac
 ‘Is there no blood?’ ‘What blood?’ ‘Why, the old woman and her sister were murdered here. There was a perfect pool there.’ ‘But who are you?’ the workman cried, uneasy. ‘Who am I?’ ‘Yes.’ ‘You want to know?
 
 Come to the police station, I’ll tell you.’
+
 The workmen looked at him in amazement. ‘It’s time for us to go, we are late. Come along, Alyoshka.
 
 We must lock up,’ said the elder workman. ‘Very well, come along,’ said Raskolnikov indifferently, and going out first, he went slowly downstairs. ‘Hey, porter,’ he cried in the gateway.
@@ -361,12 +378,13 @@ At the entrance several people were standing, staring at the passers- by; the tw
 ‘Have you been to the police office?’ ‘I’ve just been there. What do you want?’ ‘Is it open?’
 
 ‘Of course.’ ‘Is the assistant there?’ ‘He was there for a time. What do you want?’
+
 Raskolnikov made no reply, but stood beside them lost in thought. ‘He’s been to look at the flat,’ said the elder workman, coming forward.
 
-‘Which flat?’ ‘Where we are at work. ‘Why have you washed away the blood?’ says he. ‘There has been a murder here,’ says he, ‘and
-I’ve come to take it.’ And he began ringing at the bell, all but broke it.
+‘Which flat?’ ‘Where we are at work. ‘Why have you washed away the blood?’ says he. ‘There has been a murder here,’ says he, ‘and I’ve come to take it.’ And he began ringing at the bell, all but broke it.
 
 ‘Come to the police station,’ says he. ‘I’ll tell you everything there.’ He wouldn’t leave us.’
+
 The porter looked at Raskolnikov, frowning and perplexed. ‘Who are you?’ he shouted as impressively as he could.
 
 ‘I am Rodion Romanovitch Raskolnikov, formerly a student, I live in Shil’s house, not far from here, flat Number 14, ask the porter, he knows me.’ Raskolnikov said all this in a lazy, dreamy voice, not turning round, but looking intently into the darkening street. ‘Why have you been to the flat?’ ‘To look at it.’ ‘What is there to look at?’ ‘Take him straight to the police station,’ the man in the long coat jerked in abruptly. Raskolnikov looked intently at him over his shoulder and said in the same slow, lazy tones: ‘Come along.’
@@ -376,6 +394,7 @@ The porter looked at Raskolnikov, frowning and perplexed. ‘Who are you?’ he 
 ‘How funk it? Why are you hanging about?’ ‘He’s a rogue!’ shouted the peasant woman. ‘Why waste time talking to him?’ cried the other porter, a huge peasant in a full open coat and with keys on his belt.
 
 ‘Get along! He is a rogue and no mistake. Get along!’
+
 And seizing Raskolnikov by the shoulder he flung him into the street.
 
 He lurched forward, but recovered his footing, looked at the spectators in silence and walked away. ‘Strange man!’ observed the workman. ‘There are strange folks about nowadays,’ said the woman.

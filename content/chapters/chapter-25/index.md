@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 25
 +++
+
 When next morning at eleven o’clock punctually Raskolnikov went into the department of the investigation of criminal causes and sent his name in to Porfiry Petrovitch, he was surprised at being kept waiting so long: it was at least ten minutes before he was summoned. He had expected that they would pounce upon him. But he stood in the waiting- room, and people, who apparently had nothing to do with him, were continually passing to and fro before him.
 
 In the next room which looked like an office, several clerks were sitting writing and obviously they had no notion who or what Raskolnikov might be. He looked uneasily and suspiciously about him to see whether there was not some guard, some mysterious watch being kept on him to prevent his escape. But there was nothing of the sort: he saw only the faces of clerks absorbed in petty details, then other people, no one seemed to have any concern with him.
@@ -21,29 +22,26 @@ On Raskolnikov’s entrance Porfiry Petrovitch had at once closed the door by wh
 ‘Ah, my dear fellow! Here you are … in our domain’ … began Porfiry, holding out both hands to him. ‘Come, sit down, old man … or perhaps you don’t like to be called ‘my dear fellow’ and ‘old man!’—/tout court?
 
 Please don’t think it too familiar…. Here, on the sofa.’
+
 Raskolnikov sat down, keeping his eyes fixed on him. ‘In our domain,’ the apologies for familiarity, the French phrase tout court were all characteristic signs.
 
 ‘He held out both hands to me, but he did not give me one—he drew it back in time,’ struck him suspiciously. Both were watching each other, but when their eyes met, quick as lightning they looked away. ‘I brought you this paper … about the watch.
 
 Here it is. Is it all right or shall I copy it again?’ ‘What? A paper?
 
-Yes, yes, don’t be uneasy, it’s all right,’
-Porfiry Petrovitch said as though in haste, and after he had said it he took the paper and looked at it. ‘Yes, it’s all right. Nothing more is needed,’ he declared with the same rapidity and he laid the paper on the table.
+Yes, yes, don’t be uneasy, it’s all right,’ Porfiry Petrovitch said as though in haste, and after he had said it he took the paper and looked at it. ‘Yes, it’s all right. Nothing more is needed,’ he declared with the same rapidity and he laid the paper on the table.
 
 A minute later when he was talking of something else he took it from the table and put it on his bureau. ‘I believe you said yesterday you would like to question me … formally … about my acquaintance with the murdered woman?’ Raskolnikov was beginning again. ‘Why did I put in ‘I believe’’ passed through his mind in a flash.
 
 ‘Why am I so uneasy at having put in that ‘I believe’?’ came in a second flash. And he suddenly felt that his uneasiness at the mere contact with Porfiry, at the first words, at the first looks, had grown in an instant to monstrous proportions, and that this was fearfully dangerous. His nerves were quivering, his emotion was increasing.
 
-‘It’s bad, it’s bad! I shall say too much again.’ ‘Yes, yes, yes! There’s no hurry, there’s no hurry,’ muttered
-Porfiry Petrovitch, moving to and fro about the table without any apparent aim, as it were making dashes towards the window, the bureau and the table, at one moment avoiding
-Raskolnikov’s suspicious glance, then again standing still and looking him straight in the face.
+‘It’s bad, it’s bad! I shall say too much again.’ ‘Yes, yes, yes! There’s no hurry, there’s no hurry,’ muttered Porfiry Petrovitch, moving to and fro about the table without any apparent aim, as it were making dashes towards the window, the bureau and the table, at one moment avoiding Raskolnikov’s suspicious glance, then again standing still and looking him straight in the face.
 
 His fat round little figure looked very strange, like a ball rolling from one side to the other and rebounding back. ‘We’ve plenty of time. Do you smoke?
 
 have you your own? Here, a cigarette!’ he went on, offering his visitor a cigarette. ‘You know I am receiving you here, but my own quarters are through there, you know, my government quarters.
 
-But
-I am living outside for the time, I had to have some repairs done here. It’s almost finished now…. Government quarters, you know, are a capital thing.
+But I am living outside for the time, I had to have some repairs done here. It’s almost finished now…. Government quarters, you know, are a capital thing.
 
 Eh, what do you think?’ ‘Yes, a capital thing,’ answered Raskolnikov, looking at him almost ironically. ‘A capital thing, a capital thing,’ repeated Porfiry Petrovitch, as though he had just thought of something quite different. ‘Yes, a capital thing,’ he almost shouted at last, suddenly staring at Raskolnikov and stopping short two steps from him.
 
@@ -52,9 +50,11 @@ This stupid repetition was too incongruous in its ineptitude with the serious, b
 ‘I believe it’s a sort of legal rule, a sort of legal tradition—for all investigating lawyers—to begin their attack from afar, with a trivial, or at least an irrelevant subject, so as to encourage, or rather, to divert the man they are crossexamining, to disarm his caution and then all at once to give him an unexpected knock-down blow with some fatal question. Isn’t that so? It’s a sacred tradition, mentioned, I fancy, in all the manuals of the art?’ ‘Yes, yes….
 
 Why, do you imagine that was why I spoke about government quarters … eh?’
+
 And as he said this Porfiry Petrovitch screwed up his eyes and winked; a good-humoured, crafty look passed over his face. The wrinkles on his forehead were smoothed out, his eyes contracted, his features broadened and he suddenly went off into a nervous prolonged laugh, shaking all over and looking Raskolnikov straight in the face. The latter forced himself to laugh, too, but when Porfiry, seeing that he was laughing, broke into such a guffaw that he turned almost crimson, Raskolnikov’s repulsion overcame all precaution; he left off laughing, scowled and stared with hatred at Porfiry, keeping his eyes fixed on him while his intentionally prolonged laughter lasted.
 
 There was lack of precaution on both sides, however, for Porfiry Petrovitch seemed to be laughing in his visitor’s face and to be very little disturbed at the annoyance with which the visitor received it. The lat474 ter fact was very significant in Raskolnikov’s eyes: he saw that Porfiry Petrovitch had not been embarrassed just before either, but that he, Raskolnikov, had perhaps fallen into a trap; that there must be something, some motive here unknown to him; that, perhaps, everything was in readiness and in another moment would break upon him …
+
 He went straight to the point at once, rose from his seat and took his cap. ‘Porfiry Petrovitch,’ he began resolutely, though with considerable irritation, ‘yesterday you expressed a desire that I should come to you for some inquiries’ (he laid special stress on the word ‘inquiries’).
 
 ‘I have come and if you have anything to ask me, ask it, and if not, allow me to withdraw. I have no time to spare…. I have to be at the funeral of that man who was run over, of whom you … know also,’ he added, feeling angry at once at having made this addition and more irritated at his anger.
@@ -65,20 +65,20 @@ In short,’ he shouted, feeling that the phrase about his illness was still mor
 
 What do you mean? What shall I question you about?’ cackled Porfiry Petrovitch with a change of tone, instantly leaving off laughing. ‘Please don’t disturb yourself,’ he began fidgeting from place to place and fussily making Raskolnikov sit down.
 
-‘There’s no hurry, there’s no hurry, it’s all nonsense. Oh, no, I’m very glad you’ve come to see me at last … I look upon you simply as a visitor. And as for my confounded laughter, please excuse it, Rodion
-Romanovitch.
+‘There’s no hurry, there’s no hurry, it’s all nonsense. Oh, no, I’m very glad you’ve come to see me at last … I look upon you simply as a visitor. And as for my confounded laughter, please excuse it, Rodion Romanovitch.
 
 Rodion Romanovitch? That is your name? … It’s my nerves, you tickled me so with your witty observation; I assure you, sometimes I shake with laughter like an india-rubber ball for half an hour at a time….
 
 I’m often afraid of an attack of paralysis. Do sit down. Please do, or I shall think you are angry …’
+
 Raskolnikov did not speak; he listened, watching him, still frowning angrily.
 
-He did sit down, but still held his cap. ‘I must tell you one thing about myself, my dear Rodion
-Romanovitch,’ Porfiry Petrovitch continued, moving about the room and again avoiding his visitor’s eyes. ‘You see, I’m a bachelor, a man of no consequence and not used to society; besides, I have nothing before me, I’m set, I’m running to seed and … and have you noticed, Rodion Romanovitch, that in our Petersburg circles, if two clever men meet who are not intimate, but respect each other, like you and me, it takes them half an hour before they can find a subject for conversation—they are dumb, they sit opposite each other and feel awkward.
+He did sit down, but still held his cap. ‘I must tell you one thing about myself, my dear Rodion Romanovitch,’ Porfiry Petrovitch continued, moving about the room and again avoiding his visitor’s eyes. ‘You see, I’m a bachelor, a man of no consequence and not used to society; besides, I have nothing before me, I’m set, I’m running to seed and … and have you noticed, Rodion Romanovitch, that in our Petersburg circles, if two clever men meet who are not intimate, but respect each other, like you and me, it takes them half an hour before they can find a subject for conversation—they are dumb, they sit opposite each other and feel awkward.
 
 Everyone has subjects of conversation, ladies for instance … people in high society always have their subjects of conversation, c’est de rigueur but people of the middle sort like us, thinking people that is, are always tongue-tied and awkward. What is the reason of it? Whether it is the lack of public interest, or whether it is we are so honest we don’t want to deceive one another, I don’t know.
 
 What do you think? Do put down your cap, it looks as if you were just going, it makes me uncomfortable … I am so delighted …’
+
 Raskolnikov put down his cap and continued listening in silence with a serious frowning face to the vague and empty chatter of Porfiry Petrovitch. ‘Does he really want to distract my attention with his silly babble?’ ‘I can’t offer you coffee here; but why not spend five minutes with a friend?’ Porfiry pattered on, ‘and you know all these official duties … please don’t mind my running up and down, excuse it, my dear fellow, I am very much afraid of offending you, but exercise is absolutely indispensable for me.
 
 I’m always sitting and so glad to be moving about for five minutes … I suffer from my sedentary life … I always intend to join a gymnasium; they say that officials of all ranks, even Privy Councillors, may be seen skipping gaily there; there you have it, modern science … yes, yes…. But as for my duties here, inquiries and all such formalities … you mentioned inquiries yourself just now … I assure you these interrogations are sometimes more embarrassing for the interrogator than for the interrogated…. You made the observation yourself just now very aptly and wittily.’ (Raskolnikov had made no observation of the kind.) ‘One gets into a muddle!
@@ -96,6 +96,7 @@ But what’s the use of formality? In many cases it’s nonsense. Sometimes one 
 One can always fall back on formality, allow me to assure you. And after all, what does it amount to? An examining lawyer cannot be bounded by formality at every step.
 
 The work of investigation is, so to speak, a free art in its own way, he-he-he!’
+
 Porfiry Petrovitch took breath a moment. He had simply babbled on uttering empty phrases, letting slip a few enigmatic words and again reverting to incoherence. He was almost running about the room, moving his fat little legs quicker and quicker, looking at the ground, with his right hand behind his back, while with his left making gesticulations that were extraordinarily incongruous with his words.
 
 Raskolnikov suddenly noticed that as he ran about the room he seemed twice to stop for a moment near the door, as though he were listening. ‘Is he expecting anything?’ ‘You are certainly quite right about it,’ Porfiry began gaily, looking with extraordinary simplicity at Raskolnikov (which startled him and instantly put him on his guard); ‘certainly quite right in laughing so wittily at our legal forms, he-he! Some of these elaborate psychological methods are exceedingly ridiculous and perhaps useless, if one adheres too closely to the forms.
@@ -105,6 +106,7 @@ Yes … I am talking of forms again. Well, if I recognise, or more strictly spea
 In one case I may be bound, for instance, to arrest a man at once, but another may be in quite a different position, you know, so why shouldn’t I let him walk about the town a bit? he-he-he! But I see you don’t quite understand, so I’ll give you a clearer example.
 
 If I put him in prison too soon, I may very likely give him, so to speak, moral support, he-he! You’re laughing?’
+
 Raskolnikov had no idea of laughing. He was sitting with compressed lips, his feverish eyes fixed on Porfiry Petrovitch’s.
 
 ‘Yet that is the case, with some types especially, for men are so different. You say ‘evidence’. Well, there may be evidence.
@@ -119,7 +121,9 @@ They say that at Sevastopol, soon after Alma, the clever people were in a terrib
 
 Of course, you’re right, too. You’re right, you’re right. These are special cases, I admit.
 
-But you must observe this, my dear Rodion Romanovitch, the general case, the case for which all legal forms and rules are intended, for which they are calculated and laid down in books, does not exist at all, for the reason that every case, every crime, for instance, so soon as it actually occurs, at once becomes a thoroughly special case and sometimes a case unlike any that’s gone before. Very comic cases of that sort sometimes occur. If I leave one man quite alone, if I don’t touch him and don’t worry him, but let him know or at least suspect every moment that I know all about it and am watching him day and night, and if he is in continual suspicion and terror, he’ll be bound to lose his head.
+But you must observe this, my dear Rodion Romanovitch, the general case, the case for which all legal forms and rules are intended, for which they are calculated and laid down in books, does not exist at all, for the reason that every case, every crime, for instance, so soon as it actually occurs, at once becomes a thoroughly special case and sometimes a case unlike any that’s gone before.
+
+Very comic cases of that sort sometimes occur. If I leave one man quite alone, if I don’t touch him and don’t worry him, but let him know or at least suspect every moment that I know all about it and am watching him day and night, and if he is in continual suspicion and terror, he’ll be bound to lose his head.
 
 He’ll come of himself, or maybe do something which will make it as plain as twice two are four—it’s delightful. It may be so with a simple peasant, but with one of our sort, an intelligent man cultivated on a certain side, it’s a dead certainty.
 
@@ -140,6 +144,7 @@ Through a law of nature he can’t escape me if he had anywhere to go. Have you 
 Freedom will lose its attractions. He’ll begin to brood, he’ll weave a tangle round himself, he’ll worry himself to death! What’s more he will provide me with a mathematical proof—if I only give him long enough interval….
 
 And he’ll keep circling round me, getting nearer and nearer and then—flop! He’ll fly straight into my mouth and I’ll swallow him, and that will be very amusing, he-he-he! You don’t believe me?’
+
 Raskolnikov made no reply; he sat pale and motionless, still gazing with the same intensity into Porfiry’s face.
 
 ‘It’s a lesson,’ he thought, turning cold. ‘This is beyond the cat playing with a mouse, like yesterday. He can’t be showing off his power with no motive … prompting me; he is far too clever for that … he must have another object.
@@ -149,19 +154,20 @@ What is it? It’s all nonsense, my friend, you are pretending, to scare me! You
 You simply want to make me lose my head, to work me up beforehand and so to crush me. But you are wrong, you won’t do it! But why give me such a hint?
 
 Is he reckoning on my shattered nerves? No, my friend, you are wrong, you won’t do it even though you have some trap for me … let us see what you have in store for me.’
+
 And he braced himself to face a terrible and unknown ordeal. At times he longed to fall on Porfiry and strangle him.
 
 This anger was what he dreaded from the beginning. He felt that his parched lips were flecked with foam, his heart was throbbing. But he was still determined not to speak till the right moment.
 
 He realised that this was the best policy in his position, because instead of saying too much he would be irritating his enemy by his silence and provoking him into speaking too freely. Anyhow, this was what he hoped for. ‘No, I see you don’t believe me, you think I am playing a harmless joke on you,’ Porfiry began again, getting more and more lively, chuckling at every instant and again pacing round the room.
 
-‘And to be sure you’re right: God has given me a figure that can awaken none but comic ideas in other people; a buffoon; but let me tell you, and I repeat it, excuse an old man, my dear Rodion Romanovitch, you are a man still young, so to say, in your first youth and so you put intellect above everything, like all young people. Playful wit and abstract arguments fascinate you and that’s for all the world like the old Austrian Hof-kriegsrath as far as I can judge of military matters, that is: on paper they’d beaten
-Napoleon and taken him prisoner, and there in their study they worked it all out in the cleverest fashion, but look you, General Mack surrendered with all his army, he-he-he! I see, I see, Rodion Romanovitch, you are laughing at a civilian like me, taking examples out of military history!
+‘And to be sure you’re right: God has given me a figure that can awaken none but comic ideas in other people; a buffoon; but let me tell you, and I repeat it, excuse an old man, my dear Rodion Romanovitch, you are a man still young, so to say, in your first youth and so you put intellect above everything, like all young people.’
+
+‘Playful wit and abstract arguments fascinate you and that’s for all the world like the old Austrian Hof-kriegsrath as far as I can judge of military matters, that is: on paper they’d beaten Napoleon and taken him prisoner, and there in their study they worked it all out in the cleverest fashion, but look you, General Mack surrendered with all his army, he-he-he! I see, I see, Rodion Romanovitch, you are laughing at a civilian like me, taking examples out of military history!’
 
 But I can’t help it, it’s my weakness. I am fond of military science. And I’m ever so fond of reading all military histories.
 
-I’ve certainly missed my proper career. I ought to have been in the army, upon my word I ought. I shouldn’t have been a
-Napoleon, but I might have been a major, he-he!
+I’ve certainly missed my proper career. I ought to have been in the army, upon my word I ought. I shouldn’t have been a Napoleon, but I might have been a major, he-he!
 
 Well, I’ll tell you the whole truth, my dear fellow, about this special case I mean: actual fact and a man’s temperament, my dear sir, are weighty matters and it’s astonishing how they sometimes deceive the sharpest calculation! I—listen to an old man—am speaking seriously, Rodion Romanovitch’ (as he said this Porfiry Petrovitch, who was scarcely five-andthirty, actually seemed to have grown old; even his voice changed and he seemed to shrink together) ‘Moreover, I’m a candid man … am I a candid man or not? What do you say?
 
@@ -177,15 +183,16 @@ He puts himself forward where he is not wanted, speaks continually when he ought
 
 And that can happen, you know, with the cleverest man, the psychologist, the literary man. The temperament reflects everything like a mirror! Gaze into it and admire what you see!
 
-But why are you so pale, Rodion Romanovitch? Is the room stuffy? Shall
-I open the window?’
+But why are you so pale, Rodion Romanovitch? Is the room stuffy? Shall I open the window?’
 
 ‘Oh, don’t trouble, please,’ cried Raskolnikov and he suddenly broke into a laugh. ‘Please don’t trouble.’
+
 Porfiry stood facing him, paused a moment and suddenly he too laughed. Raskolnikov got up from the sofa, abruptly checking his hysterical laughter.
 
 ‘Porfiry Petrovitch,’ he began, speaking loudly and distinctly, though his legs trembled and he could scarcely stand. ‘I see clearly at last that you actually suspect me of murdering that old woman and her sister Lizaveta. Let me tell you for my part that I am sick of this.
 
 If you find that you have a right to prosecute me legally, to arrest me, then prosecute me, arrest me. But I will not let myself be jeered at to my face and worried …’
+
 His lips trembled, his eyes glowed with fury and he could not restrain his voice. ‘I won’t allow it!’ he shouted, bringing his fist down on the table.
 
 ‘Do you hear that, Porfiry Petrovitch? I won’t allow it.’ ‘Good heavens! What does it mean?’ cried Porfiry Petrovitch, apparently quite frightened.
@@ -197,9 +204,11 @@ Just think, what could we say to them?’ Porfiry Petrovitch whispered in horror
 ‘Some fresh air! And you must have some water, my dear fellow. You’re ill!’ and he was running to the door to call for some when he found a decanter of water in the corner.
 
 ‘Come, drink a little,’ he whispered, rushing up to him with the decanter. ‘It will be sure to do you good.’
+
 Porfiry Petrovitch’s alarm and sympathy were so natural that Raskolnikov was silent and began looking at him with wild curiosity. He did not take the water, however.
 
 ‘Rodion Romanovitch, my dear fellow, you’ll drive yourself out of your mind, I assure you, ach, ach! Have some water, do drink a little.’
+
 He forced him to take the glass. Raskolnikov raised it mechanically to his lips, but set it on the table again with disgust.
 
 ‘Yes, you’ve had a little attack! You’ll bring back your illness again, my dear fellow,’ Porfiry Petrovitch cackled with friendly sympathy, though he still looked rather disconcerted. ‘Good heavens, you must take more care of yourself!
@@ -215,20 +224,21 @@ You’ll lose your head! You’re full of generous indignation at the wrongs you
 I have guessed how you feel, haven’t I? Only in that way you’ll lose your head and Razumihin’s, too; he’s too good a man for such a position, you must know that. You are ill and he is good and your illness is infectious for him … I’ll tell you about it when you are more yourself….
 
 But do sit down, for goodness’ sake. Please rest, you look shocking, do sit down.’
+
 Raskolnikov sat down; he no longer shivered, he was hot all over. In amazement he listened with strained attention to Porfiry Petrovitch who still seemed frightened as he looked after him with friendly solicitude.
 
 But he did not believe a word he said, though he felt a strange inclination to believe. Porfiry’s unexpected words about the flat had utterly overwhelmed him. ‘How can it be, he knows about the flat then,’ he thought suddenly, ‘and he tells it me himself!’ ‘Yes, in our legal practice there was a case almost exactly similar, a case of morbid psychology,’ Porfiry went on quickly.
 
 ‘A man confessed to murder and how he kept it up! It was a regular hallucination; he brought forward facts, he imposed upon everyone and why? He had been partly, but only partly, unintentionally the cause of a murder and when he knew that he had given the murderers the opportunity, he sank into dejection, it got on his mind and turned his brain, he began imagining things and he persuaded himself that he was the murderer.
 
-But at last the High Court of
-Appeal went into it and the poor fellow was acquitted and put under proper care. Thanks to the Court of Appeal! Tuttut-tut!
+But at last the High Court of Appeal went into it and the poor fellow was acquitted and put under proper care. Thanks to the Court of Appeal! Tuttut-tut!
 
 Why, my dear fellow, you may drive yourself into delirium if you have the impulse to work upon your nerves, to go ringing bells at night and asking about blood! I’ve studied all this morbid psychology in my practice. A man is sometimes tempted to jump out of a window or from a belfry.
 
 Just the same with bell-ringing…. It’s all illness, Rodion Romanovitch! You have begun to neglect your illness.
 
 You should consult an experienced doctor, what’s the good of that fat fellow? You are lightheaded! You were delirious when you did all this!’
+
 For a moment Raskolnikov felt everything going round.
 
 ‘Is it possible, is it possible,’ flashed through his mind, ‘that he is still lying? He can’t be, he can’t be.’ He rejected that idea, feeling to what a degree of fury it might drive him, feeling that that fury might drive him mad. ‘I was not delirious.
@@ -240,17 +250,21 @@ A-ach! … Listen, Ro488 dion Romanovitch, my dear fellow. If you were actually 
 And so emphatically and persistently? Would it be possible? Quite impossible, to my thinking.
 
 If you had anything on your conscience, you certainly ought to insist that you were delirious. That’s so, isn’t it?’
+
 There was a note of slyness in this inquiry. Raskolnikov drew back on the sofa as Porfiry bent over him and stared in silent perplexity at him.
 
 ‘Another thing about Razumihin—you certainly ought to have said that he came of his own accord, to have concealed your part in it! But you don’t conceal it! You lay stress on his coming at your instigation.’
+
 Raskolnikov had not done so.
 
 A chill went down his back. ‘You keep telling lies,’ he said slowly and weakly, twisting his lips into a sickly smile, ‘you are trying again to show that you know all my game, that you know all I shall say beforehand,’ he said, conscious himself that he was not weighing his words as he ought. ‘You want to frighten me … or you are simply laughing at me …’
+
 He still stared at him as he said this and again there was a light of intense hatred in his eyes.
 
 ‘You keep lying,’ he said. ‘You know perfectly well that the best policy for the criminal is to tell the truth as nearly as possible … to conceal as little as possible. I don’t believe you!’
 
 ‘What a wily person you are!’ Porfiry tittered, ‘there’s no catching you; you’ve a perfect monomania. So you don’t believe me? But still you do believe me, you believe a quarter; I’ll soon make you believe the whole, because I have a sincere liking for you and genuinely wish you good.’
+
 Raskolnikov’s lips trembled.
 
 ‘Yes, I do,’ went on Porfiry, touching Raskolnikov’s arm genially, ‘you must take care of your illness. Besides, your mother and sister are here now; you must think of them. You must soothe and comfort them and you do nothing but frighten them …’ ‘What has that to do with you?
@@ -264,6 +278,7 @@ No, you interrupted me, but I must tell you that, for all your wit, your suspici
 Why, if I had the slightest suspicion of you, should I have acted like that? No, I should first have disarmed your suspicions and not let you see I knew of that fact, should have diverted your attention and suddenly have dealt you a knock-down blow (your expression) saying: ‘And what were you doing, sir, pray, at ten or nearly eleven at the murdered woman’s flat and why did you ring the bell and why did you ask about blood? And why did you invite the porters to go with you to the police station, to the lieutenant?’ That’s how I ought to have acted if I had a grain of suspicion of you.
 
 I ought to have taken your evidence in due form, searched your lodging and perhaps have arrested you, too … so I have no suspicion of you, since I have not done that! But you can’t look at it normally and you see nothing, I say again.’
+
 Raskolnikov started so that Porfiry Petrovitch could not fail to perceive it. ‘You are lying all the while,’ he cried, ‘I don’t know your object, but you are lying.
 
 You did not speak like that just now and I cannot be mistaken!’ ‘I am lying?’ Porfiry repeated, apparently incensed, but preserving a good-humoured and ironical face, as though he were not in the least concerned at Raskolnikov’s opinion of him. ‘I am lying … but how did I treat you just now, I, the examining lawyer? Prompting you and giving you every means for your defence; illness, I said, delirium, injury, melancholy and the police officers and all the rest of it?
@@ -271,6 +286,7 @@ You did not speak like that just now and I cannot be mistaken!’ ‘I am lying?
 Ah! He-he-he! Though, indeed, all those psychological means of defence are not very reliable and cut both ways: illness, delirium, I don’t remember—that’s all right, but why, my good sir, in your illness and in your delirium were you haunted by just those delusions and not by any others?
 
 There may have been others, eh? He-he-he!’
+
 Raskolnikov looked haughtily and contemptuously at him. ‘Briefly,’ he said loudly and imperiously, rising to his feet and in so doing pushing Porfiry back a little, ‘briefly, I want to know, do you acknowledge me perfectly free from suspicion or not?
 
 Tell me, Porfiry Petrovitch, tell me once for all and make haste!’ ‘What a business I’m having with you!’ cried Porfiry with a perfectly good-humoured, sly and composed face. ‘And why do you want to know, why do you want to know so much, since they haven’t begun to worry you? Why, you are like a child asking for matches!
@@ -287,19 +303,20 @@ I am not joking,’ Porfiry whispered, but this time there was not the look of o
 
 Raskolnikov, bewildered, suddenly fell into actual frenzy, but, strange to say, he again obeyed the command to speak quietly, though he was in a perfect paroxysm of fury. ‘I will not allow myself to be tortured,’ he whispered, instantly recognising with hatred that he could not help obeying the command and driven to even greater fury by the thought. ‘Arrest me, search me, but kindly act in due form and don’t play with me!
 
-Don’t dare!’ ‘Don’t worry about the form,’ Porfiry interrupted with the same sly smile, as it were, gloating with enjoyment over
-Raskolnikov. ‘I invited you to see me quite in a friendly way.’ ‘I don’t want your friendship and I spit on it! Do you hear?
+Don’t dare!’ ‘Don’t worry about the form,’ Porfiry interrupted with the same sly smile, as it were, gloating with enjoyment over Raskolnikov. ‘I invited you to see me quite in a friendly way.’ ‘I don’t want your friendship and I spit on it! Do you hear?
 
 And, here, I take my cap and go. What will you say now if you mean to arrest me?’
+
 He took up his cap and went to the door. ‘And won’t you see my little surprise?’ chuckled Porfiry, again taking him by the arm and stopping him at the door.
 
-He seemed to become more playful and good-humoured which maddened Raskolnikov. ‘What surprise?’ he asked, standing still and looking at
-Porfiry in alarm. ‘My little surprise, it’s sitting there behind the door, hehe-he!’ (He pointed to the locked door.) ‘I locked him in that he should not escape.’ ‘What is it?
+He seemed to become more playful and good-humoured which maddened Raskolnikov. ‘What surprise?’ he asked, standing still and looking at Porfiry in alarm. ‘My little surprise, it’s sitting there behind the door, hehe-he!’ (He pointed to the locked door.) ‘I locked him in that he should not escape.’ ‘What is it?
 
 Where? What? …’
+
 Raskolnikov walked to the door and would have opened it, but it was locked.
 
 ‘It’s locked, here is the key!’
+
 And he brought a key out of his pocket. ‘You are lying,’ roared Raskolnikov without restraint, ‘you lie, you damned punchinello!’ and he rushed at Porfiry who retreated to the other door, not at all alarmed. ‘I understand it all!
 
 You are lying and mocking so that I may betray myself to you …’ ‘Why, you could not betray yourself any further, my dear Rodion Romanovitch. You are in a passion. Don’t shout, I shall call the clerks.’ ‘You are lying!
@@ -317,5 +334,5 @@ And to do so would not be acting in form as you say, you don’t know the busine
 ‘You’ve sent for them! You expected them! Well, produce them all: your deputies, your witnesses, what you like!
 
 … I am ready!’
-But at this moment a strange incident occurred, something so unexpected that neither Raskolnikov nor Porfiry
-Petrovitch could have looked for such a conclusion to their interview.
+
+But at this moment a strange incident occurred, something so unexpected that neither Raskolnikov nor Porfiry Petrovitch could have looked for such a conclusion to their interview.

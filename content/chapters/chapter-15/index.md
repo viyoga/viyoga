@@ -4,6 +4,7 @@ date = 2026-07-04
 [extra]
 chapter = 15
 +++
+
 Raskolnikov got up, and sat down on the sofa. He waved his hand weakly to Razumihin to cut short the flow of warm and incoherent consolations he was addressing to his mother and sister, took them both by the hand and for a minute or two gazed from one to the other without speaking. His mother was alarmed by his expression.
 
 It revealed an emotion agonisingly poignant, and at the same time something immovable, almost insane. Pulcheria Alexandrovna began to cry. Avdotya Romanovna was pale; her hand trembled in her brother’s.
@@ -14,8 +15,7 @@ It revealed an emotion agonisingly poignant, and at the same time something immo
 
 My uncle is presiding there.’ ‘How, how can I thank you!’ Pulcheria Alexandrovna was beginning, once more pressing Razumihin’s hands, but Raskolnikov interrupted her again. ‘I can’t have it! I can’t have it!’ he repeated irritably, ‘don’t worry me!
 
-Enough, go away … I can’t stand it!’ ‘Come, mamma, come out of the room at least for a minute,’ Dounia whispered in dismay; ‘we are distressing him, that’s evident.’ ‘Mayn’t I look at him after three years?’ wept Pulcheria
-Alexandrovna. ‘Stay,’ he stopped them again, ‘you keep interrupting me, and my ideas get muddled…. Have you seen Luzhin?’ ‘No, Rodya, but he knows already of our arrival.
+Enough, go away … I can’t stand it!’ ‘Come, mamma, come out of the room at least for a minute,’ Dounia whispered in dismay; ‘we are distressing him, that’s evident.’ ‘Mayn’t I look at him after three years?’ wept Pulcheria Alexandrovna. ‘Stay,’ he stopped them again, ‘you keep interrupting me, and my ideas get muddled…. Have you seen Luzhin?’ ‘No, Rodya, but he knows already of our arrival.
 
 We have heard, Rodya, that Pyotr Petrovitch was so kind as to visit you today,’ Pulcheria Alexandrovna added somewhat timidly. ‘Yes … he was so kind … Dounia, I promised Luzhin I’d throw him downstairs and told him to go to hell….’ ‘Rodya, what are you saying! Surely, you don’t mean to tell us …’ Pulcheria Alexandrovna began in alarm, but she stopped, looking at Dounia.
 
@@ -31,11 +31,9 @@ And Luzhin got angry, too…. He made speeches here, wanted to show off his lear
 
 Let me act like a scoundrel, but you mustn’t … one is enough … and though I am a scoundrel, I wouldn’t own such a sister. It’s me or Luzhin! Go now….’ ‘But you’re out of your mind!
 
-Despot!’ roared Razumihin; but Raskolnikov did not and perhaps could not answer. He lay down on the sofa, and turned to the wall, utterly exhausted. Avdotya Romanovna looked with interest at
-Razumihin; her black eyes flashed; Razumihin positively started at her glance.
+Despot!’ roared Razumihin; but Raskolnikov did not and perhaps could not answer. He lay down on the sofa, and turned to the wall, utterly exhausted. Avdotya Romanovna looked with interest at Razumihin; her black eyes flashed; Razumihin positively started at her glance.
 
-Pulcheria Alexandrovna stood overwhelmed. ‘Nothing would induce me to go,’ she whispered in despair to Razumihin. ‘I will stay somewhere here … escort
-Dounia home.’ ‘You’ll spoil everything,’ Razumihin answered in the same whisper, losing patience—‘come out on to the stairs, anyway.
+Pulcheria Alexandrovna stood overwhelmed. ‘Nothing would induce me to go,’ she whispered in despair to Razumihin. ‘I will stay somewhere here … escort Dounia home.’ ‘You’ll spoil everything,’ Razumihin answered in the same whisper, losing patience—‘come out on to the stairs, anyway.
 
 Nastasya, show a light! I assure you,’ he went on in a half whisper on the stairs- ‘that he was almost beating the doctor and me this afternoon! Do you understand?
 
@@ -44,14 +42,14 @@ The doctor himself! Even he gave way and left him, so as not to irritate him. I 
 And he will slip off again if you irritate him, at this time of night, and will do himself some mischief….’ ‘What are you saying?’ ‘And Avdotya Romanovna can’t possibly be left in those lodgings without you. Just think where you are staying! That blackguard Pyotr Petrovitch couldn’t find you better lodgings … But you know I’ve had a little to drink, and that’s what makes me … swear; don’t mind it….’ ‘But I’ll go to the landlady here,’ Pulcheria Alexandrovna insisted, ‘Ill beseech her to find some corner for Dounia and me for the night.
 
 I can’t leave him like that, I cannot!’
+
 This conversation took place on the landing just before the landlady’s door. Nastasya lighted them from a step below. Razumihin was in extraordinary excitement.
 
 Half an hour earlier, while he was bringing Raskolnikov home, he had indeed talked too freely, but he was aware of it himself, and his head was clear in spite of the vast quantities he had imbibed. Now he was in a state bordering on ecstasy, and all that he had drunk seemed to fly to his head with redoubled effect. He stood with the two ladies, seizing both by their hands, persuading them, and giving them reasons with astonishing plainness of speech, and at almost every word he uttered, probably to emphasise his arguments, he squeezed their hands painfully as in a vise.
 
 He stared at Avdotya Romanovna without the least regard for good manners. They sometimes pulled their hands out of his huge bony paws, but far from noticing what was the matter, he drew them all the closer to him. If they’d told him to jump head foremost from the staircase, he would have done it without thought or hesitation in their service.
 
-Though Pulcheria Alexandrovna felt that the young man was really too eccentric and pinched her hand too much, in her anxiety over her Rodya she looked on his presence as providential, and was unwilling to notice all his peculiarities. But though Avdotya
-Romanovna shared her anxiety, and was not of timorous disposition, she could not see the glowing light in his eyes without wonder and almost alarm. It was only the unbounded confidence inspired by Nastasya’s account of her brother’s queer friend, which prevented her from trying to run away from him, and to persuade her mother to do the same.
+Though Pulcheria Alexandrovna felt that the young man was really too eccentric and pinched her hand too much, in her anxiety over her Rodya she looked on his presence as providential, and was unwilling to notice all his peculiarities. But though Avdotya Romanovna shared her anxiety, and was not of timorous disposition, she could not see the glowing light in his eyes without wonder and almost alarm. It was only the unbounded confidence inspired by Nastasya’s account of her brother’s queer friend, which prevented her from trying to run away from him, and to persuade her mother to do the same.
 
 She realised, too, that even running away was perhaps impossible now. Ten minutes later, however, she was considerably reassured; it was characteristic of Razumihin that he showed his true nature at once, whatever mood he might be in, so that people quickly saw the sort of man they had to deal with. ‘You can’t go to the landlady, that’s perfect nonsense!’ he cried.
 
@@ -62,6 +60,7 @@ Then I’ll run straight back here and a quarter of an hour later, on my word of
 I’ll drag him to Rodya, and then to you, so that you’ll get two reports in the hour—from the doctor, you understand, from the doctor himself, that’s a very different thing from my account of him! If there’s anything wrong, I swear I’ll bring you here myself, but, if it’s all right, you go to bed. And I’ll spend the night here, in the passage, he won’t hear me, and I’ll tell Zossimov to sleep at the landlady’s, to be at hand.
 
 Which is better for him: you or the doctor? So come home then! But the landlady is out of the question; it’s all right for me, but it’s out of the question for you: she wouldn’t take you, for she’s … for she’s a fool …
+
 She’d be jealous on my account of Avdotya Romanovna and of you, too, if you want to know … of Avdotya Romanovna certainly.
 
 She is an absolutely, absolutely unaccountable character! But I am a fool, too! … No matter!
@@ -69,6 +68,7 @@ She is an absolutely, absolutely unaccountable character! But I am a fool, too! 
 Come along! Do you trust me? Come, do you trust me or not?’ ‘Let us go, mother,’ said Avdotya Romanovna, ‘he will certainly do what he has promised.
 
 He has saved Rodya already, and if the doctor really will consent to spend the night here, what could be better?’ ‘You see, you … you … understand me, because you are an angel!’ Razumihin cried in ecstasy, ‘let us go! Nastasya! Fly upstairs and sit with him with a light; I’ll come in a quarter of an hour.’
+
 Though Pulcheria Alexandrovna was not perfectly convinced, she made no further resistance.
 
 Razumihin gave an arm to each and drew them down the stairs. He still made her uneasy, as though he was competent and good-natured, was he capable of carrying out his promise? He seemed in such a condition….
@@ -107,8 +107,7 @@ In science, development, thought, invention, ideals, aims, liberalism, judgment,
 
 ‘Oh, mercy, I do not know,’ cried poor Pulcheria Alexandrovna. ‘Yes, yes … though I don’t agree with you in everything,’ added Avdotya Romanovna earnestly and at once uttered a cry, for he squeezed her hand so painfully. ‘Yes, you say yes … well after that you … you …’ he cried in a transport, ‘you are a fount of goodness, purity, sense … and perfection.
 
-Give me your hand … you give me yours, too! I want to kiss your hands here at once, on my knees …’ and he fell on his knees on the pavement, fortunately at that time deserted. ‘Leave off, I entreat you, what are you doing?’ Pulcheria
-Alexandrovna cried, greatly distressed.
+Give me your hand … you give me yours, too! I want to kiss your hands here at once, on my knees …’ and he fell on his knees on the pavement, fortunately at that time deserted. ‘Leave off, I entreat you, what are you doing?’ Pulcheria Alexandrovna cried, greatly distressed.
 
 ‘Get up, get up!’ said Dounia laughing, though she, too, was upset. ‘Not for anything till you let me kiss your hands! That’s it!
 
@@ -130,9 +129,7 @@ Not because he had his hair curled at the barber’s, not because he was in such
 
 No, he is a fool, a fool. And is he a match for you? Good heavens!
 
-Do you see, ladies?’ he stopped suddenly on the way upstairs to their rooms, ‘though all my friends there are drunk, yet they are all honest, and though we do talk a lot of trash, and I do, too, yet we shall talk our way to the truth at last, for we are on the right path, while Pyotr Petrovitch
-… is not on the right path. Though I’ve been calling them all sorts of names just now, I do respect them all … though
-I don’t respect Zametov, I like him, for he is a puppy, and that bullock Zossimov, because he is an honest man and knows his work. But enough, it’s all said and forgiven.
+Do you see, ladies?’ he stopped suddenly on the way upstairs to their rooms, ‘though all my friends there are drunk, yet they are all honest, and though we do talk a lot of trash, and I do, too, yet we shall talk our way to the truth at last, for we are on the right path, while Pyotr Petrovitch … is not on the right path. Though I’ve been calling them all sorts of names just now, I do respect them all … though I don’t respect Zametov, I like him, for he is a puppy, and that bullock Zossimov, because he is an honest man and knows his work. But enough, it’s all said and forgiven.
 
 Is it forgiven? Well, then, let’s go on. I know this corridor, I’ve been here, there was a scandal here at Number 3….
 
@@ -140,12 +137,12 @@ Where are you here? Which number? eight?
 
 Well, lock yourselves in for the night, then. Don’t let anybody in. In a quarter of an hour I’ll come back with news, and half an hour later I’ll bring Zossimov, you’ll see!
 
-Good- bye, I’ll run.’ ‘Good heavens, Dounia, what is going to happen?’ said
-Pulcheria Alexandrovna, addressing her daughter with anxiety and dismay. ‘Don’t worry yourself, mother,’ said Dounia, taking off her hat and cape. ‘God has sent this gentleman to our aid, though he has come from a drinking party.
+Good- bye, I’ll run.’ ‘Good heavens, Dounia, what is going to happen?’ said Pulcheria Alexandrovna, addressing her daughter with anxiety and dismay. ‘Don’t worry yourself, mother,’ said Dounia, taking off her hat and cape. ‘God has sent this gentleman to our aid, though he has come from a drinking party.
 
 We can depend on him, I assure you. And all that he has done for Rodya….’ ‘Ah. Dounia, goodness knows whether he will come!
 
 How could I bring myself to leave Rodya? … And how different, how different I had fancied our meeting! How sullen he was, as though not pleased to see us….’
+
 Tears came into her eyes.
 
 ‘No, it’s not that, mother. You didn’t see, you were crying all the time. He is quite unhinged by serious illness—that’s the reason.’ ‘Ah, that illness!
@@ -154,11 +151,9 @@ What will happen, what will happen?
 
 And how he talked to you, Dounia!’ said the mother, looking timidly at her daughter, trying to read her thoughts and, already half consoled by Dounia’s standing up for her brother, which meant that she had already forgiven him. ‘I am sure he will think better of it to-morrow,’ she added, probing her further. ‘And I am sure that he will say the same to-morrow … about that,’ Avdotya Romanovna said finally.
 
-And, of course, there was no going beyond that, for this was a point which
-Pulcheria Alexandrovna was afraid to discuss. Dounia went up and kissed her mother. The latter warmly embraced her without speaking.
+And, of course, there was no going beyond that, for this was a point which Pulcheria Alexandrovna was afraid to discuss. Dounia went up and kissed her mother. The latter warmly embraced her without speaking.
 
-Then she sat down to wait anxiously for
-Razumihin’s return, timidly watching her daughter who walked up and down the room with her arms folded, lost in thought. This walking up and down when she was thinking was a habit of Avdotya Romanovna’s and the mother was always afraid to break in on her daughter’s mood at such moments. Razumihin, of course, was ridiculous in his sudden drunken infatuation for Avdotya Romanovna.
+Then she sat down to wait anxiously for Razumihin’s return, timidly watching her daughter who walked up and down the room with her arms folded, lost in thought. This walking up and down when she was thinking was a habit of Avdotya Romanovna’s and the mother was always afraid to break in on her daughter’s mood at such moments. Razumihin, of course, was ridiculous in his sudden drunken infatuation for Avdotya Romanovna.
 
 Yet apart from his eccentric condition, many people would have thought it justified if they had seen Avdotya Romanovna, especially at that moment when she was walking to and fro with folded arms, pensive and melancholy. Avdotya Romanovna was remarkably good looking; she was tall, strikingly well-proportioned, strong and self-reliant— the latter quality was apparent in every gesture, though it did not in the least detract from the grace and softness of her movements. In face she resembled her brother, but she might be described as really beautiful.
 
@@ -175,17 +170,20 @@ Pulcheria Alexandrovna was emotional, but not sentimental, timid and yielding, b
 ‘I won’t come in, I haven’t time,’ he hastened to say when the door was opened. ‘He sleeps like a top, soundly, quietly, and God grant he may sleep ten hours. Nastasya’s with him; I told her not to leave till I came.
 
 Now I am fetching Zossimov, he will report to you and then you’d better turn in; I can see you are too tired to do anything….’
+
 And he ran off down the corridor. ‘What a very competent and … devoted young man!’ cried Pulcheria Alexandrovna exceedingly delighted. ‘He seems a splendid person!’ Avdotya Romanovna replied with some warmth, resuming her walk up and down the room.
 
 It was nearly an hour later when they heard footsteps en waited this time completely relying on Razumihin’s promise; he actually had succeeded in bringing Zossimov. Zossimov had agreed at once to desert the drinking party to go to Raskolnikov’s, but he came reluctantly and with the greatest suspicion to see the ladies, mistrusting Razumihin in his exhilarated condition. But his vanity was at once reassured and flattered; he saw that they were really expecting him as an oracle.
 
 He stayed just ten minutes and succeeded in completely convincing and comforting Pulcheria Alexandrovna. He spoke with marked sympathy, but with the reserve and extreme seriousness of a young doctor at an important consultation. He did not utter a word on any other subject and did not display the slightest desire to enter into more personal relations with the two ladies.
 
-Remarking at his first entrance the dazzling beauty of Avdotya
-Romanovna, he endeavoured not to notice her at all during his visit and addressed himself solely to Pulcheria Alexandrovna. All this gave him extraordinary inward satisfaction. He declared that he thought the invalid at this moment going on very satisfactorily.
+Remarking at his first entrance the dazzling beauty of Avdotya Romanovna, he endeavoured not to notice her at all during his visit and addressed himself solely to Pulcheria Alexandrovna. All this gave him extraordinary inward satisfaction. He declared that he thought the invalid at this moment going on very satisfactorily.
 
-According to his observations the patient’s illness was due partly to his unfortunate material surroundings during the last few months, but it had partly also a moral origin, ‘was, so to speak, the product of several material and moral influences, anxieties, apprehensions, troubles, certain ideas … and so on.’ Noticing stealthily that
-Avdotya Romanovna was following his words with close attention, Zossimov allowed himself to enlarge on this theme. On Pulcheria Alexandrovna’s anxiously and timidly inquiring as to ‘some suspicion of insanity,’ he replied with a composed and candid smile that his words had been exaggerated; that certainly the patient had some fixed idea, something approaching a monomania—he, Zossimov, was now particularly studying this interesting branch of medicine—but that it must be recollected that until to-day the patient had been in delirium and … and that no doubt the presence of his family would have a favourable effect on his recovery and distract his mind, ‘if only all fresh shocks can be avoided,’ he added significantly. Then he got up, took leave with an impressive and affable bow, while blessings, warm gratitude, and entreaties were showered upon him, and Avdotya Romanovna spontaneously offered her hand to him.
+According to his observations the patient’s illness was due partly to his unfortunate material surroundings during the last few months, but it had partly also a moral origin, ‘was, so to speak, the product of several material and moral influences, anxieties, apprehensions, troubles, certain ideas … and so on.’ Noticing stealthily that Avdotya Romanovna was following his words with close attention, Zossimov allowed himself to enlarge on this theme.
+
+On Pulcheria Alexandrovna’s anxiously and timidly inquiring as to ‘some suspicion of insanity,’ he replied with a composed and candid smile that his words had been exaggerated; that certainly the patient had some fixed idea, something approaching a monomania—he, Zossimov, was now particularly studying this interesting branch of medicine—but that it must be recollected that until to-day the patient had been in delirium and … and that no doubt the presence of his family would have a favourable effect on his recovery and distract his mind, ‘if only all fresh shocks can be avoided,’ he added significantly.
+
+Then he got up, took leave with an impressive and affable bow, while blessings, warm gratitude, and entreaties were showered upon him, and Avdotya Romanovna spontaneously offered her hand to him.
 
 He went out exceedingly pleased with his visit and still more so with himself. ‘We’ll talk to-morrow; go to bed at once!’ Razumihin said in conclusion, following Zossimov out. ‘I’ll be with you to-morrow morning as early as possible with my report.’ ‘That’s a fetching little girl, Avdotya Romanovna,’ remarked Zossimov, almost licking his lips as they both came out into the street.
 
@@ -196,6 +194,7 @@ Do you understand? Do you understand?’ he shouted, shaking him by the collar a
 Razumihin stood facing him in gloomy and earnest reflection.
 
 ‘Of course, I am an ass,’ he observed, sombre as a storm cloud, ‘but still … you are another.’ ‘No, brother, not at all such another. I am not dreaming of any folly.’
+
 They walked along in silence and only when they were close to Raskolnikov’s lodgings, Razumihin broke the silence in considerable anxiety. ‘Listen,’ he said, ‘you’re a first-rate fellow, but among your other failings, you’re a loose fish, that I know, and a dirty one, too.
 
 You are a feeble, nervous wretch, and a mass of whims, you’re getting fat and lazy and can’t deny yourself anything—and I call that dirty because it leads one straight into the dirt. You’ve let yourself get so slack that I don’t know how it is you are still a good, even a devoted doctor. You—a doctor—sleep on a feather bed and get up at night to your patients!
@@ -205,6 +204,7 @@ In another three or four years you won’t get up for your patients … But hang
 So here’s a chance for you to get to know her better…. It’s not as you think! There’s not a trace of anything of the sort, brother …!’ ‘But I don’t think!’ ‘Here you have modesty, brother, silence, bashfulness, a savage virtue … and yet she’s sighing and melting like wax, simply melting!
 
 Save me from her, by all that’s unholy! She’s most prepossessing … I’ll repay you, I’ll do anything….’
+
 Zossimov laughed more violently than ever. ‘Well, you are smitten!
 
 But what am I to do with her?’

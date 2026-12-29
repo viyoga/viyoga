@@ -4,27 +4,26 @@ date = 2026-07-04
 [extra]
 chapter = 19
 +++
+
 Raskolnikov was already entering the room. He came in looking as though he had the utmost difficulty not to burst out laughing again. Behind him Razumihin strode in gawky and awkward, shamefaced and red as a peony, with an utterly crestfallen and ferocious expression.
 
 His face and whole figure really were ridiculous at that moment and amply justified Raskolnikov’s laughter. Raskolnikov, not waiting for an introduction, bowed to Porfiry Petrovitch, who stood in the middle of the room looking inquiringly at them. He held out his hand and shook hands, still apparently making desperate efforts to subdue his mirth and utter a few words to introduce himself.
 
-But he had no sooner succeeded in assuming a serious air and muttering something when he suddenly glanced again as though accidentally at
-Razumihin, and could no longer control himself: his stifled laughter broke out the more irresistibly the more he tried to restrain it. The extraordinary ferocity with which Razumihin received this ‘spontaneous’ mirth gave the whole scene the appearance of most genuine fun and naturalness. Razumihin strengthened this impression as though on purpose.
+But he had no sooner succeeded in assuming a serious air and muttering something when he suddenly glanced again as though accidentally at Razumihin, and could no longer control himself: his stifled laughter broke out the more irresistibly the more he tried to restrain it. The extraordinary ferocity with which Razumihin received this ‘spontaneous’ mirth gave the whole scene the appearance of most genuine fun and naturalness. Razumihin strengthened this impression as though on purpose.
 
 ‘Fool! You fiend,’ he roared, waving his arm which at once struck a little round table with an empty tea-glass on it. Everything was sent flying and crashing.
 
-‘But why break chairs, gentlemen? You know it’s a loss to the Crown,’ Porfiry Petrovitch quoted gaily. Raskolnikov was still laughing, with his hand in Porfiry
-Petrovitch’s, but anxious not to overdo it, awaited the right moment to put a natural end to it.
+‘But why break chairs, gentlemen? You know it’s a loss to the Crown,’ Porfiry Petrovitch quoted gaily. Raskolnikov was still laughing, with his hand in Porfiry Petrovitch’s, but anxious not to overdo it, awaited the right moment to put a natural end to it.
 
 Razumihin, completely put to confusion by upsetting the table and smashing the glass, gazed gloomily at the fragments, cursed and turned sharply to the window where he stood looking out with his back to the company with a fiercely scowling countenance, seeing nothing. Porfiry Petrovitch laughed and was ready to go on laughing, but obviously looked for explanations. Zametov had been sitting in the corner, but he rose at the visitors’ entrance and was standing in expectation with a smile on his lips, though he looked with surprise and even it seemed incredulity at the whole scene and at Raskolnikov with a certain embarrassment.
 
 Zametov’s unexpected presence struck Raskolnikov unpleasantly. ‘I’ve got to think of that,’ he thought. ‘Excuse me, please,’ he began, affecting extreme embarrassment.
 
 ‘Raskolnikov.’ ‘Not at all, very pleasant to see you … and how pleasantly you’ve come in…. Why, won’t he even say good-morning?’
+
 Porfiry Petrovitch nodded at Razumihin. ‘Upon my honour I don’t know why he is in such a rage with me.
 
-I only told him as we came along that he was like
-Romeo … and proved it. And that was all, I think!’ ‘Pig!’ ejaculated Razumihin, without turning round. ‘There must have been very grave grounds for it, if he is so furious at the word,’ Porfiry laughed.
+I only told him as we came along that he was like Romeo … and proved it. And that was all, I think!’ ‘Pig!’ ejaculated Razumihin, without turning round. ‘There must have been very grave grounds for it, if he is so furious at the word,’ Porfiry laughed.
 
 ‘Oh, you sharp lawyer! … Damn you all!’ snapped Razumihin, and suddenly bursting out laughing himself, he went up to Porfiry with a more cheerful face as though nothing had happened. ‘That’ll do!
 
@@ -37,15 +36,26 @@ Have you known each other long?’ ‘What does this mean?’ thought Raskolniko
 ‘Then I have been spared the trouble. All last week he was begging me to introduce him to you. Porfiry and you have sniffed each other out without me.
 
 Where is your tobacco?’
+
 Porfiry Petrovitch was wearing a dressing-gown, very clean linen, and trodden-down slippers. He was a man of about five and thirty, short, stout even to corpulence, and clean shaven. He wore his hair cut short and had a large round head, particularly prominent at the back.
 
 His soft, round, rather snub-nosed face was of a sickly yellowish colour, but had a vigorous and rather ironical expression. It would have been good-natured except for a look in the eyes, which shone with a watery, mawkish light under almost white, blinking eyelashes. The expression of those eyes was strangely out of keeping with his somewhat womanish figure, and gave it something far more serious than could be guessed at first sight.
 
-As soon as Porfiry Petrovitch heard that his visitor had a little matter of business with him, he begged him to sit down on the sofa and sat down himself on the other end, waiting for him to explain his business, with that careful and over-serious attention which is at once oppressive and embarrassing, especially to a stranger, and especially if what you are discussing is in your opinion of far too little importance for such exceptional solemnity. But in brief and coherent phrases Raskolnikov explained his business clearly and exactly, and was so well satisfied with himself that he even succeeded in taking a good look at Porfiry. Porfiry
-Petrovitch did not once take his eyes off him.
+As soon as Porfiry Petrovitch heard that his visitor had a little matter of business with him, he begged him to sit down on the sofa and sat down himself on the other end, waiting for him to explain his business, with that careful and over-serious attention which is at once oppressive and embarrassing, especially to a stranger, and especially if what you are discussing is in your opinion of far too little importance for such exceptional solemnity. But in brief and coherent phrases Raskolnikov explained his business clearly and exactly, and was so well satisfied with himself that he even succeeded in taking a good look at Porfiry. Porfiry Petrovitch did not once take his eyes off him.
 
-Razumihin, sitting opposite at the same table, listened warmly and impatiently, looking from one to the other every moment with rather excessive interest. ‘Fool,’ Raskolnikov swore to himself. ‘You have to give information to the police,’ Porfiry replied, with a most businesslike air, ‘that having learnt of this incident, that is of the murder, you beg to inform the lawyer in charge of the case that such and such things belong to you, and that you desire to redeem them … or … but they will write to you.’ ‘That’s just the point, that at the present moment,’ Raskolnikov tried his utmost to feign embarrassment, ‘I am not quite in funds … and even this trifling sum is beyond me
-… I only wanted, you see, for the present to declare that the things are mine, and that when I have money….’ ‘That’s no matter,’ answered Porfiry Petrovitch, receiving his explanation of his pecuniary position coldly, ‘but you can, if you prefer, write straight to me, to say, that having been informed of the matter, and claiming such and such as your property, you beg …’ ‘On an ordinary sheet of paper?’ Raskolnikov interrupted eagerly, again interested in the financial side of the question.
+Razumihin, sitting opposite at the same table, listened warmly and impatiently, looking from one to the other every moment with rather excessive interest.
+
+‘Fool,’ Raskolnikov swore to himself.
+
+‘You have to give information to the police,’ Porfiry replied, with a most businesslike air, ‘that having learnt of this incident, that is of the murder, you beg to inform the lawyer in charge of the case that such and such things belong to you, and that you desire to redeem them … or … but they will write to you.’
+
+‘That’s just the point, that at the present moment,’ Raskolnikov tried his utmost to feign embarrassment, ‘I am not quite in funds … and even this trifling sum is beyond me … I only wanted, you see, for the present to declare that the things are mine, and that when I have money….’
+
+‘That’s no matter,’ answered Porfiry Petrovitch, receiving his explanation of his pecuniary position coldly, ‘but you can, if you prefer, write straight to me, to say, that having been informed of the matter, and claiming such and such as your property, you beg …’
+
+‘On an ordinary sheet of paper?’
+
+Raskolnikov interrupted eagerly, again interested in the financial side of the question.
 
 ‘Oh, the most ordinary,’ and suddenly Porfiry Petrovitch looked with obvious irony at him, screwing up his eyes and, as it were, winking at him. But perhaps it was Raskolnikov’s fancy, for it all lasted but a moment. There was certainly something of the sort, Raskolnikov could have sworn he winked at him, goodness knows why.
 
@@ -60,7 +70,9 @@ I didn’t mean that at all! Quite the contrary!’ shouted Razumihin distressed
 Was it natural? Did I overdo it?’ Raskolnikov asked himself in a tremor. ‘Why did I say that about women?’ ‘Oh, your mother is with you?’ Porfiry Petrovitch inquired.
 
 ‘Yes.’ ‘When did she come?’ ‘Last night.’
+
 Porfiry paused as though reflecting. ‘Your things would not in any case be lost,’ he went on calmly and coldly. ‘I have been expecting you here for some time.’
+
 And as though that was a matter of no importance, he carefully offered the ash-tray to Razumihin, who was ruthlessly scattering cigarette ash over the carpet.
 
 Raskolnikov shuddered, but Porfiry did not seem to be looking at him, and was still concerned with Razumihin’s cigarette. ‘What? Expecting him?
@@ -86,19 +98,19 @@ What was the object of it? And why on the sly? Were you in your senses when you 
 Now that all danger is over I can speak plainly.’ ‘I was awfully sick of them yesterday.’ Raskolnikov addressed Porfiry suddenly with a smile of insolent defiance, ‘I ran away from them to take lodgings where they wouldn’t find me, and took a lot of money with me. Mr. Zametov there saw it.
 
 I say, Mr. Zametov, was I sensible or delirious yesterday; settle our dispute.’
+
 He could have strangled Zametov at that moment, so hateful were his expression and his silence to him. ‘In my opinion you talked sensibly and even artfully, but you were extremely irritable,’ Zametov pronounced dryly.
 
-‘And Nikodim Fomitch was telling me to-day,’ put in
-Porfiry Petrovitch, ‘that he met you very late last night in the lodging of a man who had been run over.’ ‘And there,’ said Razumihin, ‘weren’t you mad then? You gave your last penny to the widow for the funeral. If you wanted to help, give fifteen or twenty even, but keep three roubles for yourself at least, but he flung away all the twentyfive at once!’ ‘Maybe I found a treasure somewhere and you know nothing of it?
+‘And Nikodim Fomitch was telling me to-day,’ put in Porfiry Petrovitch, ‘that he met you very late last night in the lodging of a man who had been run over.’ ‘And there,’ said Razumihin, ‘weren’t you mad then? You gave your last penny to the widow for the funeral. If you wanted to help, give fifteen or twenty even, but keep three roubles for yourself at least, but he flung away all the twentyfive at once!’ ‘Maybe I found a treasure somewhere and you know nothing of it?
 
 So that’s why I was liberal yesterday…. Mr. Zametov knows I’ve found a treasure!
 
 Excuse us, please, for disturbing you for half an hour with such trivialities,’ he said, turning to Porfiry Petrovitch, with trembling lips. ‘We are boring you, aren’t we?’ ‘Oh no, quite the contrary, quite the contrary! If only you knew how you interest me!
 
-It’s interesting to look on and listen … and I am really glad you have come forward at last.’ ‘But you might give us some tea! My throat’s dry,’ cried
-Razumihin. ‘Capital idea!
+It’s interesting to look on and listen … and I am really glad you have come forward at last.’ ‘But you might give us some tea! My throat’s dry,’ cried Razumihin. ‘Capital idea!
 
 Perhaps we will all keep you company. Wouldn’t you like … something more essential before tea?’ ‘Get along with you!’
+
 Porfiry Petrovitch went out to order tea. Raskolnikov’s thoughts were in a whirl.
 
 He was in terrible exasperation. ‘The worst of it is they don’t disguise it; they don’t care to stand on ceremony! And how if you didn’t know me at all, did you come to talk to Nikodim Fomitch about me?
@@ -109,8 +121,7 @@ It’s hardly civil, Porfiry Petrovitch, but perhaps I won’t allow it! I shall
 
 What if I am mistaken, and through inexperience I get angry and don’t keep up my nasty part? Perhaps it’s all unintentional. All their phrases are the usual ones, but there is something about them….
 
-It all might be said, but there is something. Why did he say bluntly, ‘With her’? Why did
-Zametov add that I spoke artfully?
+It all might be said, but there is something. Why did he say bluntly, ‘With her’? Why did Zametov add that I spoke artfully?
 
 Why do they speak in that tone? Yes, the tone…. Razumihin is sitting here, why does he see nothing?
 
@@ -118,8 +129,7 @@ That innocent blockhead never does see anything! Feverish again! Did Porfiry win
 
 Of course it’s nonsense! What could he wink for? Are they trying to upset my nerves or are they teasing me?
 
-Either it’s ill fancy or they know! Even Zametov is rude…. Is
-Zametov rude?
+Either it’s ill fancy or they know! Even Zametov is rude…. Is Zametov rude?
 
 Zametov has changed his mind. I foresaw he would change his mind! He is at home here, while it’s my first visit.
 
@@ -140,14 +150,14 @@ What did I come for? But my being angry now, maybe is a fact! Fool, how irritabl
 Perhaps that’s right; to play the invalid…. He is feeling me. He will try to catch me.
 
 Why did I come?’
+
 All this flashed like lightning through his mind. Porfiry Petrovitch returned quickly. He became suddenly more jovial.
 
 ‘Your party yesterday, brother, has left my head rather…. And I am out of sorts altogether,’ he began in quite a differ362 ent tone, laughing to Razumihin. ‘Was it interesting?
 
 I left you yesterday at the most interesting point. Who got the best of it?’ ‘Oh, no one, of course. They got on to everlasting questions, floated off into space.’ ‘Only fancy, Rodya, what we got on to yesterday.
 
-Whether there is such a thing as crime. I told you that we talked our heads off.’ ‘What is there strange? It’s an everyday social question,’
-Raskolnikov answered casually.
+Whether there is such a thing as crime. I told you that we talked our heads off.’ ‘What is there strange? It’s an everyday social question,’ Raskolnikov answered casually.
 
 ‘The question wasn’t put quite like that,’ observed Porfiry. ‘Not quite, that’s true,’ Razumihin agreed at once, getting warm and hurried as usual. ‘Listen, Rodion, and tell us your opinion, I want to hear it.
 
@@ -170,6 +180,7 @@ Cut away a million, and reduce it all to the question of comfort! That’s the e
 That’s the great thing, you mustn’t think! The whole secret of life in two pages of print!’ ‘Now he is off, beating the drum! Catch hold of him, do!’ laughed Porfiry.
 
 ‘Can you imagine,’ he turned to Raskol364 nikov, ‘six people holding forth like that last night, in one room, with punch as a preliminary! No, brother, you are wrong, environment accounts for a great deal in crime; I can assure you of that.’ ‘Oh, I know it does, but just tell me: a man of forty violates a child of ten; was it environment drove him to it?’ ‘Well, strictly speaking, it did,’ Porfiry observed with noteworthy gravity; ‘a crime of that nature may be very well ascribed to the influence of environment.’
+
 Razumihin was almost in a frenzy. ‘Oh, if you like,’ he roared.
 
 ‘I’ll prove to you that your white eyelashes may very well be ascribed to the Church of Ivan the Great’s being two hundred and fifty feet high, and I will prove it clearly, exactly, progressively, and even with a Liberal tendency! I undertake to! Will you bet on it?’ ‘Done!
@@ -191,6 +202,7 @@ All these questions about crime, environment, children, recall to my mind an art
 In the Periodical Review?’ Raskolnikov asked in astonishment. ‘I certainly did write an article upon a book six months ago when I left the university, but I sent it to the Weekly Review. ’ ‘But it came out in the Periodical.
 
 ’ ‘And the Weekly Review ceased to exist, so that’s why it wasn’t printed at the time.’ ‘That’s true; but when it ceased to exist, the Weekly Review was amalgamated with the Periodical and so your article appeared two months ago in the latter. Didn’t you know?’
+
 Raskolnikov had not known. ‘Why, you might get some money out of them for the article!
 
 What a strange person you are! You lead such a solitary life that you know nothing of matters that concern you directly. It’s a fact, I assure you.’ ‘Bravo, Rodya!
@@ -201,8 +213,8 @@ What was the date? It doesn’t matter though, I will find it. Think of not tell
 
 It’s only signed with an initial.’ ‘I only learnt it by chance, the other day. Through the editor; I know him…. I was very much interested.’ ‘I analysed, if I remember, the psychology of a criminal before and after the crime.’ ‘Yes, and you maintained that the perpetration of a crime is always accompanied by illness.
 
-Very, very original, but
-… it was not that part of your article that interested me so much, but an idea at the end of the article which I regret to say you merely suggested without working it out clearly. There is, if you recollect, a suggestion that there are certain persons who can … that is, not precisely are able to, but have a perfect right to commit breaches of morality and crimes, and that the law is not for them.’
+Very, very original, but … it was not that part of your article that interested me so much, but an idea at the end of the article which I regret to say you merely suggested without working it out clearly. There is, if you recollect, a suggestion that there are certain persons who can … that is, not precisely are able to, but have a perfect right to commit breaches of morality and crimes, and that the law is not for them.’
+
 Raskolnikov smiled at the exaggerated and intentional distortion of his idea. ‘What?
 
 What do you mean? A right to crime? But not because of the influence of environment?’ Razumihin inquired with some alarm even.
@@ -219,8 +231,7 @@ He saw the point at once, and knew where they wanted to drive him. He decided to
 
 You say that my article isn’t definite; I am ready to make it as clear as I can. Perhaps I am right in thinking you want me to; very well. I maintain that if the discoveries of Kepler and Newton could not have been made known except by sacrificing the lives of one, a dozen, a hundred, or more men, Newton would have had the right, would indeed have been in duty bound … to eliminate the dozen or the hundred men for the sake of making his discoveries known to the whole of humanity.
 
-But it does not follow from that that
-Newton had a right to murder people right and left and to steal every day in the market. Then, I remember, I maintain in my article that all … well, legislators and leaders of men, such as Lycurgus, Solon, Mahomet, Napoleon, and so on, were all without exception criminals, from the very fact that, making a new law, they transgressed the ancient one, handed down from their ancestors and held sacred by the people, and they did not stop short at bloodshed either, if that bloodshed—often of innocent persons fighting bravely in defence of ancient law—were of use to their cause. It’s remarkable, in fact, that the majority, indeed, of these benefactors and leaders of humanity were guilty of terrible carnage.
+But it does not follow from that that Newton had a right to murder people right and left and to steal every day in the market. Then, I remember, I maintain in my article that all … well, legislators and leaders of men, such as Lycurgus, Solon, Mahomet, Napoleon, and so on, were all without exception criminals, from the very fact that, making a new law, they transgressed the ancient one, handed down from their ancestors and held sacred by the people, and they did not stop short at bloodshed either, if that bloodshed—often of innocent persons fighting bravely in defence of ancient law—were of use to their cause. It’s remarkable, in fact, that the majority, indeed, of these benefactors and leaders of humanity were guilty of terrible carnage.
 
 In short, I maintain that all great men or even men a little out of the common, that is to say capable of giving some new word, must from their very nature be criminals— more or less, of course. Otherwise it’s hard for them to get out of the common rut; and to remain in the common rut is what they can’t submit to, from their very nature again, and to my mind they ought not, indeed, to submit to it. You see that there is nothing particularly new in all that.
 
@@ -259,16 +270,17 @@ The vast mass of mankind is mere material, and only exists in order by some grea
 In fact I have not peeped into the retort in which all this takes place. But there certainly is and must be a definite law, it cannot be a matter of chance.’ ‘Why, are you both joking?’ Razumihin cried at last. ‘There you sit, making fun of one another.
 
 Are you serious, Rodya?’
+
 Raskolnikov raised his pale and almost mournful face and made no reply. And the unconcealed, persistent, nervous, and discourteous sarcasm of Porfiry seemed strange to Razumihin beside that quiet and mournful face. ‘Well, brother, if you are really serious … You are right, of course, in saying that it’s not new, that it’s like what we’ve read and heard a thousand times already; but what is really original in all this, and is exclusively your own, to my horror, is that you sanction bloodshed in the name of conscience and, excuse my saying so, with such fanaticism….
 
 That, I take it, is the point of your article. But that sanction of bloodshed by conscience is to my mind … more terrible than the official, legal sanction of bloodshed….’ ‘You are quite right, it is more terrible,’ Porfiry agreed. ‘Yes, you must have exaggerated!
 
-There is some mistake, I shall read it. You can’t think that! I shall read it.’ ‘All that is not in the article, there’s only a hint of it,’ said
-Raskolnikov.
+There is some mistake, I shall read it. You can’t think that! I shall read it.’ ‘All that is not in the article, there’s only a hint of it,’ said Raskolnikov.
 
 ‘Yes, yes.’ Porfiry couldn’t sit still. ‘Your attitude to crime is pretty clear to me now, but … excuse me for my impertinence (I am really ashamed to be worrying you like this), you see, you’ve removed my anxiety as to the two grades getting mixed, but … there are various practical possibilities that make me uneasy! What if some man or youth imagines that he is a Lycurgus or Mahomet—a future one of course—and suppose he begins to remove all obstacles….
 
 He has some great enterprise before him and needs money for it … and tries to get it … do you see?’
+
 Zametov gave a sudden guffaw in his corner. Raskolnikov did not even raise his eyes to him. ‘I must admit,’ he went on calmly, ‘that such cases certainly must arise.
 
 The vain and foolish are particularly apt to fall into that snare; young people especially.’ ‘Yes, you see. Well then?’ ‘What then?’ Raskolnikov smiled in reply; ‘that’s not my fault. So it is and so it always will be.
@@ -281,8 +293,7 @@ Oughtn’t they to suffer at all even for the blood they’ve shed?’ ‘Why th
 
 Pain and suffering are always inevitable for a large intelligence and a deep heart. The really great men must, I think, have great sadness on earth,’ he added dreamily, not in the tone of the conversation. He raised his eyes, looked earnestly at them all, smiled, and took his cap.
 
-He was too quiet by comparison with his manner at his entrance, and he felt this. Everyone got up. ‘Well, you may abuse me, be angry with me if you like,’
-Porfiry Petrovitch began again, ‘but I can’t resist.
+He was too quiet by comparison with his manner at his entrance, and he felt this. Everyone got up. ‘Well, you may abuse me, be angry with me if you like,’ Porfiry Petrovitch began again, ‘but I can’t resist.
 
 Allow me one little question (I know I am troubling you). There is just one little notion I want to express, simply that I may not forget it.’ ‘Very good, tell me your little notion,’ Raskolnikov stood waiting, pale and grave before him.
 
@@ -291,10 +302,10 @@ Allow me one little question (I know I am troubling you). There is just one litt
 fancying yourself … just a little, an ‘extraordinary’ man, uttering a new word in your sense…. That’s so, isn’t it?’ ‘Quite possibly,’ Raskolnikov answered contemptuously. Razumihin made a movement.
 
 ‘And, if so, could you bring yourself in case of worldly difficulties and hardship or for some service to humanity— to overstep obstacles? … For instance, to rob and murder?’
+
 And again he winked with his left eye, and laughed noiselessly just as before. ‘If I did I certainly should not tell you,’ Raskolnikov answered with defiant and haughty contempt.
 
-‘No, I was only interested on account of your article, from a literary point of view …’ ‘Foo! how obvious and insolent that is!’ Raskolnikov thought with repulsion. ‘Allow me to observe,’ he answered dryly, ‘that I don’t consider myself a Mahomet or a Napoleon, nor any personage of that kind, and not being one of them I cannot tell you how I should act.’ ‘Oh, come, don’t we all think ourselves Napoleons now in
-Russia?’ Porfiry Petrovitch said with alarming familiarity.
+‘No, I was only interested on account of your article, from a literary point of view …’ ‘Foo! how obvious and insolent that is!’ Raskolnikov thought with repulsion. ‘Allow me to observe,’ he answered dryly, ‘that I don’t consider myself a Mahomet or a Napoleon, nor any personage of that kind, and not being one of them I cannot tell you how I should act.’ ‘Oh, come, don’t we all think ourselves Napoleons now in Russia?’ Porfiry Petrovitch said with alarming familiarity.
 
 Something peculiar betrayed itself in the very intonation of his voice. ‘Perhaps it was one of these future Napoleons who did for Alyona Ivanovna last week?’ Zametov blurted out from the corner. Raskolnikov did not speak, but looked firmly and intently at Porfiry.
 
@@ -305,6 +316,7 @@ There was a minute of gloomy silence. Raskolnikov turned to go. ‘Are you going
 ‘Very, very glad of your acquaintance. As for your request, have no uneasiness, write just as I told you, or, better still, come to me there yourself in a day or two … to-morrow, indeed. I shall be there at eleven o’clock for certain.
 
 We’ll arrange it all; we’ll have a talk. As one of the last to be there you might perhaps be able to tell us something,’ he added with a most good-natured expression. ‘You want to cross-examine me officially in due form?’
+
 Raskolnikov asked sharply.
 
 ‘Oh, why? That’s not necessary for the present. You misunderstand me.
@@ -315,8 +327,7 @@ We had to trouble Dmitri too…. This is the point, this is all: when you went u
 
 two workmen or at least one of them? They were painting there, didn’t you notice them? It’s very, very important for them.’ ‘Painters?
 
-No, I didn’t see them,’ Raskolnikov answered slowly, as though ransacking his memory, while at the same instant he was racking every nerve, almost swooning with anxiety to conjecture as quickly as possible where the trap lay and not to overlook anything. ‘No, I didn’t see them, and
-I don’t think I noticed a flat like that open…. But on the fourth storey’ (he had mastered the trap now and was triumphant) ‘I remember now that someone was moving out of the flat opposite Alyona Ivanovna’s….
+No, I didn’t see them,’ Raskolnikov answered slowly, as though ransacking his memory, while at the same instant he was racking every nerve, almost swooning with anxiety to conjecture as quickly as possible where the trap lay and not to overlook anything. ‘No, I didn’t see them, and I don’t think I noticed a flat like that open…. But on the fourth storey’ (he had mastered the trap now and was triumphant) ‘I remember now that someone was moving out of the flat opposite Alyona Ivanovna’s….
 
 I remember … I remember it clearly. Some porters were carrying out a sofa and they squeezed me against the wall. But painters … no, I don’t remember that there were any painters, and I don’t think that there was a flat open anywhere, no, there wasn’t.’ ‘What do you mean?’ Razumihin shouted suddenly, as though he had reflected and realised.
 
