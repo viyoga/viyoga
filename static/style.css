@@ -4179,10 +4179,11 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 .walldiff-empty {
   display: none;
   width: 100%;
-  min-height: clamp(300px, calc(100vh - 550px), 620px);
-  padding: 28px 24px;
+  height: clamp(240px, calc(100vh - 590px), 620px);
+  min-height: 240px;
+  padding: 24px;
   flex-direction: column; align-items: center; justify-content: center;
-  gap: 8px; text-align: center;
+  gap: 4px; text-align: center;
   color: var(--fg-dim);
   border: 1px dashed color-mix(in srgb, var(--fg) 14%, transparent);
   background:
@@ -4205,31 +4206,24 @@ nav.top .logo:active, .nav-links a:active, .type-action-btn:active,
 .walldiff-empty:focus { outline: none; }
 .walldiff-empty:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .walldiff-empty-art {
-  width: min(360px, 80%); height: auto; margin-bottom: 14px;
+  width: min(220px, 72%); height: auto; margin-bottom: 10px;
   display: block; overflow: visible;
 }
-/* thicker strokes so the larger drawing stays bold, not wiry */
-.walldiff-empty-art rect { stroke-width: 2.6; }
-.walldiff-empty-art rect:nth-of-type(2) { stroke-width: 2.1; stroke-dasharray: 8 7; }
-.walldiff-empty-art circle { stroke-width: 3.2; stroke-opacity: 1; }
-.walldiff-empty-art path { stroke-width: 3; }
-.walldiff-empty-art path:first-of-type { stroke-opacity: 0.58; fill-opacity: 0.15; }
 .walldiff-empty-title {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: clamp(1.875rem, 2.8vw, 2.375rem);
+  font-size: 0.9375rem;
   font-weight: 700;
-  letter-spacing: 0.1em; text-transform: lowercase;
-  line-height: 1.2;
-  color: color-mix(in srgb, var(--fg) 82%, var(--fg-dim));
+  letter-spacing: 0.14em; text-transform: lowercase;
+  color: color-mix(in srgb, var(--fg) 72%, var(--fg-dim));
 }
 .walldiff-empty-hint {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.02em; line-height: 1.4;
-  color: color-mix(in srgb, var(--fg) 58%, var(--fg-muted));
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
 }
 /* persistent polite live region (the decorative empty state toggles display,
    so it cannot announce itself reliably) */
