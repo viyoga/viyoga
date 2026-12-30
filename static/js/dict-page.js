@@ -13,6 +13,22 @@
   var MAX_DEFS_PER_POS = 3;
   var MAX_SYNS = 6;
   var CACHE_KEY = 'viyoga_dt_cache';
+  var VOICE_PREF_KEY = 'viyoga_dict_voice';
+  var HUMAN_AUDIO_CACHE_KEY = 'viyoga_dict_human_audio';
+  var WIKTIONARY_API = 'https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&redirects=1&page=';
+  var WIKTIONARY_TIMEOUT_MS = 3000;
+
+  /* Voices that sound robotic/glitchy (Apple's legacy Eloquence voices) or are
+     novelty effects. Never offered, never picked automatically. */
+  var BAD_VOICE = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox)(\s*\(|$)/;
+  var PREFERRED_VOICES = [
+    'Google US English', 'Samantha', 'Google UK English Female', 'Daniel',
+    'Karen', 'Moira', 'Tessa', 'Rishi', 'Google UK English Male'
+  ];
+  var LANG_BONUS = {
+    'en-us': 60, 'en-gb': 50, 'en-ca': 45, 'en-au': 40,
+    'en-ie': 38, 'en-nz': 36, 'en-za': 30, 'en-in': 28
+  };
 
   var jabs = [
     'nice try. did you mean to spell that correctly?',
@@ -82,6 +98,75 @@
     return String(word || '').trim().toLowerCase().replace(/\s+/g, ' ');
   }
 
+  function voiceScore(v) {
+    var name = v.name || '';
+    var score = 0;
+    /* Higher-quality downloaded voices ("Samantha (Enhanced)", Premium, Siri). */
+    if (/\(Enhanced\)|\(Premium\)|Neural|Siri/i.test(name)) score += 1000;
+    var idx = -1;
+    for (var i = 0; i < PREFERRED_VOICES.length; i++) {
+      if (name === PREFERRED_VOICES[i]) { idx = i; break; }
+    }
+    if (idx >= 0) score += 900 - idx * 10;
+    var lang = String(v.lang || '').toLowerCase();
+    score += LANG_BONUS[lang] || (lang.indexOf('en') === 0 ? 10 : 0);
+    return score;
+  }
+
+  /* Pull English pronunciation recordings from a parsed Wiktionary page.
+     Prefers US then UK then Lingua Libre English clips, in mp3 form. */
+  function parseWiktionaryAudio(html) {
+    if (!html) return '';
+    var doc;
+    try {
+      doc = new DOMParser().parseFromString(html, 'text/html');
+    } catch (e) {
+      return '';
+    }
+    var nodes = doc.querySelectorAll('h2, source');
+    var inEnglish = false;
+    var urls = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.tagName === 'H2') {
+        inEnglish = (el.id === 'English');
+        continue;
+      }
+      if (!inEnglish) continue;
+      var src = el.getAttribute('src') || '';
+      var type = el.getAttribute('type') || '';
+      if (!src) continue;
+      if (!/mpeg|mp3/i.test(type) && !/\.mp3(\?|$)/i.test(src)) continue;
+      if (src.indexOf('//') === 0) src = 'https:' + src;
+      else if (src.charAt(0) === '/') src = 'https://en.wiktionary.org' + src;
+      if (urls.indexOf(src) === -1) urls.push(src);
+    }
+    if (!urls.length) return '';
+    var best = urls[0];
+    var bestRank = -1;
+    for (var j = 0; j < urls.length; j++) {
+      var file;
+      try { file = decodeURIComponent(urls[j]); } catch (e) { file = urls[j]; }
+      file = file.toLowerCase();
+      var rank = 1;
+      if (file.indexOf('en-us') >= 0 || /[-_]us\./.test(file)) rank = 5;
+      else if (file.indexOf('en-gb') >= 0 || file.indexOf('en-uk') >= 0 || /[-_]uk\./.test(file)) rank = 4;
+      else if (file.indexOf('(eng)') >= 0) rank = 3;
+      else if (/en-(au|ca|nz|ie|za|in)/.test(file)) rank = 2;
+      if (rank > bestRank) { bestRank = rank; best = urls[j]; }
+    }
+    return best;
+  }
+
+  function controlsMarkup(word) {
+    var w = escapeHTML(word);
+    return '<button type="button" class="dict-audio" aria-label="play pronunciation of ' + w + '" aria-pressed="false">&#9658;</button>'
+      + '<label class="dict-voice-wrap" title="pronunciation voice — auto prefers recorded human audio" hidden>'
+      + '<span class="dict-voice-lbl">voice</span>'
+      + '<select class="dict-voice" aria-label="pronunciation voice"><option value="auto">auto</option></select>'
+      + '</label>';
+  }
+
   function init() {
     destroy();
 
@@ -95,8 +180,26 @@
     var debounceTimer = null;
     var skeletonTimer = null;
     var fetchTimer = null;
-    var speaking = false;
+    var voicesTimer = null;
     var suggestionsWarmed = false;
+
+    var speech = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    var canSpeak = !!(speech && typeof SpeechSynthesisUtterance !== 'undefined');
+
+    /* ---- audio state ---- */
+    var voicePref = 'auto';
+    try { voicePref = localStorage.getItem(VOICE_PREF_KEY) || 'auto'; } catch (e) { voicePref = 'auto'; }
+    var voicesList = [];
+    var playbackActive = false;
+    var playToken = 0;
+    var activeAudio = null;
+    var activeUtterance = null;
+    var humanAudioCache = {};
+    var humanAudioPending = {};
+    try {
+      var savedAudio = JSON.parse(sessionStorage.getItem(HUMAN_AUDIO_CACHE_KEY) || '{}');
+      if (savedAudio && typeof savedAudio === 'object') humanAudioCache = savedAudio;
+    } catch (e) { humanAudioCache = {}; }
 
     var dictCache = {};
     try {
@@ -125,7 +228,401 @@
       } catch (e) {}
     }
 
+    /* ================= pronunciation ================= */
+
+    function setVoicePref(value) {
+      voicePref = value || 'auto';
+      try {
+        if (voicePref === 'auto') localStorage.removeItem(VOICE_PREF_KEY);
+        else localStorage.setItem(VOICE_PREF_KEY, voicePref);
+      } catch (e) {}
+    }
+
+    function loadVoices() {
+      if (!canSpeak) { voicesList = []; syncVoiceSelect(); return; }
+      var all = [];
+      try { all = speech.getVoices() || []; } catch (e) { all = []; }
+      var seen = {};
+      var list = [];
+      for (var i = 0; i < all.length; i++) {
+        var v = all[i];
+        if (!v || !v.lang || String(v.lang).toLowerCase().indexOf('en') !== 0) continue;
+        if (BAD_VOICE.test(v.name || '')) continue;
+        var id = v.voiceURI || v.name;
+        if (!id || seen[id]) continue;
+        seen[id] = true;
+        list.push(v);
+      }
+      list.sort(function (a, b) {
+        var diff = voiceScore(b) - voiceScore(a);
+        if (diff !== 0) return diff;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
+      voicesList = list;
+      syncVoiceSelect();
+    }
+
+    function syncVoiceSelect() {
+      var sels = output.querySelectorAll('.dict-voice');
+      if (!sels.length) return;
+      // Voices arrive asynchronously in some browsers; only validate the saved
+      // pick once the list is actually known.
+      if (voicesList.length && voicePref !== 'auto') {
+        var known = false;
+        for (var v = 0; v < voicesList.length; v++) {
+          if (voicesList[v].voiceURI === voicePref) { known = true; break; }
+        }
+        if (!known) setVoicePref('auto');
+      }
+
+      for (var i = 0; i < sels.length; i++) {
+        var sel = sels[i];
+        sel.innerHTML = '';
+        var auto = document.createElement('option');
+        auto.value = 'auto';
+        auto.textContent = 'auto';
+        sel.appendChild(auto);
+        for (var j = 0; j < voicesList.length; j++) {
+          var opt = document.createElement('option');
+          opt.value = voicesList[j].voiceURI;
+          opt.textContent = voicesList[j].name;
+          sel.appendChild(opt);
+        }
+        sel.value = voicePref;
+        var wrap = sel.closest ? sel.closest('.dict-voice-wrap') : null;
+        if (wrap) wrap.hidden = voicesList.length === 0;
+      }
+    }
+
+    function defaultPlayLabel(word) {
+      return word ? 'play pronunciation of ' + word : 'play pronunciation';
+    }
+
+    function setPlayButton(state) {
+      var btn = output.querySelector('.dict-audio');
+      if (!btn) return;
+      var res = output.querySelector('.dict-result');
+      var word = res ? res.getAttribute('data-word') || '' : '';
+      if (state === 'idle') {
+        btn.innerHTML = '&#9658;';
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-label', defaultPlayLabel(word));
+        btn.setAttribute('aria-pressed', 'false');
+      } else if (state === 'playing') {
+        btn.innerHTML = '&#9632;';
+        btn.classList.add('is-playing');
+        btn.setAttribute('aria-label', 'stop pronunciation');
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        btn.innerHTML = '&#8230;';
+        btn.classList.add('is-playing');
+        btn.setAttribute('aria-label', 'stop pronunciation');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    function releaseAudio() {
+      if (!activeAudio) return;
+      var audio = activeAudio;
+      activeAudio = null;
+      try {
+        audio.onplaying = null;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      } catch (e) {}
+    }
+
+    function finishPlayback() {
+      playbackActive = false;
+      activeUtterance = null;
+      releaseAudio();
+      setPlayButton('idle');
+    }
+
+    function stopPlayback() {
+      playToken++;
+      playbackActive = false;
+      activeUtterance = null;
+      releaseAudio();
+      if (speech) {
+        try {
+          if (speech.speaking || speech.pending) speech.cancel();
+        } catch (e) {}
+      }
+      setPlayButton('idle');
+    }
+
+    function persistHumanCache() {
+      try {
+        var keys = Object.keys(humanAudioCache);
+        if (keys.length > 120) delete humanAudioCache[keys[0]];
+        sessionStorage.setItem(HUMAN_AUDIO_CACHE_KEY, JSON.stringify(humanAudioCache));
+      } catch (e) {}
+    }
+
+    function fetchHumanAudio(word) {
+      var query = String(word || '').trim();
+      if (!query) return Promise.resolve('');
+      var ctrl = null;
+      try { if (typeof AbortController !== 'undefined') ctrl = new AbortController(); } catch (e) { ctrl = null; }
+      var timer = null;
+      var opts = { method: 'GET', credentials: 'omit', headers: { 'Accept': 'application/json' } };
+      if (ctrl) {
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () {
+          try { ctrl.abort(); } catch (e) {}
+        }, WIKTIONARY_TIMEOUT_MS);
+      }
+      return fetch(WIKTIONARY_API + encodeURIComponent(query), opts).then(function (res) {
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (!res.ok) throw new Error('wiktionary ' + res.status);
+        return res.json();
+      }, function (err) {
+        if (timer) { clearTimeout(timer); timer = null; }
+        throw err;
+      }).then(function (data) {
+        var html = data && data.parse && data.parse.text && data.parse.text['*'];
+        return parseWiktionaryAudio(html || '');
+      });
+    }
+
+    // Resolves to a recording URL, or '' when none exists / the lookup fails.
+    // Empty results from a successful lookup are cached; failures are retried.
+    function getHumanAudio(word) {
+      var key = cacheKey(word);
+      if (!key) return Promise.resolve('');
+      if (Object.prototype.hasOwnProperty.call(humanAudioCache, key)) {
+        return Promise.resolve(humanAudioCache[key] || '');
+      }
+      if (humanAudioPending[key]) return humanAudioPending[key];
+      var pending = fetchHumanAudio(word).then(function (url) {
+        delete humanAudioPending[key];
+        humanAudioCache[key] = url || '';
+        persistHumanCache();
+        return url || '';
+      }, function () {
+        delete humanAudioPending[key];
+        return '';
+      });
+      humanAudioPending[key] = pending;
+      return pending;
+    }
+
+    function currentWord() {
+      var res = output.querySelector('.dict-result');
+      return res ? res.getAttribute('data-word') || '' : '';
+    }
+
+    function warmHumanAudio() {
+      if (voicePref !== 'auto') return;
+      var word = currentWord();
+      if (!word) return;
+      var key = cacheKey(word);
+      if (Object.prototype.hasOwnProperty.call(humanAudioCache, key)) return;
+      if (humanAudioPending[key]) return;
+      getHumanAudio(word);
+    }
+
+    function playHuman(url, word, token) {
+      var audio = new Audio();
+      audio.preload = 'auto';
+      activeAudio = audio;
+      var finished = false;
+      var watchdog = null;
+
+      function detach() {
+        if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+        audio.onplaying = null;
+        audio.onended = null;
+        audio.onerror = null;
+      }
+      function start() {
+        if (finished || token !== playToken) return;
+        setPlayButton('playing');
+      }
+      function fail() {
+        if (finished) return;
+        finished = true;
+        detach();
+        try { audio.pause(); } catch (e) {}
+        if (activeAudio === audio) activeAudio = null;
+        if (token !== playToken) return;
+        // No usable recording: fall back to the best spoken voice.
+        speakWord(word, token);
+      }
+
+      audio.onplaying = start;
+      audio.onended = function () {
+        if (finished) return;
+        finished = true;
+        detach();
+        if (activeAudio === audio) activeAudio = null;
+        if (token === playToken) finishPlayback();
+      };
+      audio.onerror = fail;
+      try { audio.src = url; } catch (e) { fail(); return; }
+      var playPromise = null;
+      try { playPromise = audio.play(); } catch (e) { fail(); return; }
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(start, fail);
+      }
+      watchdog = setTimeout(function () {
+        if (!finished && token === playToken) fail();
+      }, 4500);
+    }
+
+    function getVoiceQueue() {
+      if (!voicesList.length) return [null];
+      if (voicePref !== 'auto') {
+        var chosen = [];
+        var rest = [];
+        for (var i = 0; i < voicesList.length; i++) {
+          if (voicesList[i].voiceURI === voicePref) chosen.push(voicesList[i]);
+          else rest.push(voicesList[i]);
+        }
+        if (chosen.length) return chosen.concat(rest);
+      }
+      return voicesList.slice();
+    }
+
+    /* Speaks with the chosen voice; if a voice fails (e.g. the Google network
+       voice while offline) it automatically falls through to the next natural
+       voice. Never uses the robotic Eloquence voices. */
+    function speakWord(word, token) {
+      if (!canSpeak) {
+        if (token === playToken) finishPlayback();
+        return;
+      }
+      var voices = getVoiceQueue();
+      var attemptIndex = 0;
+
+      function attempt() {
+        if (token !== playToken) return;
+        if (attemptIndex >= voices.length) {
+          finishPlayback();
+          return;
+        }
+        var voice = voices[attemptIndex++];
+        var utter = new SpeechSynthesisUtterance(word);
+        if (voice) {
+          try { utter.voice = voice; } catch (e) {}
+          utter.lang = voice.lang || 'en-US';
+        } else {
+          utter.lang = 'en-US';
+        }
+        utter.rate = 0.92;
+        utter.pitch = 1;
+        utter.volume = 1;
+
+        var settled = false;
+        var started = false;
+        var aborted = false;
+        var startTimer = null;
+
+        function clearStartTimer() {
+          if (startTimer) { clearTimeout(startTimer); startTimer = null; }
+        }
+
+        utter.onstart = function () {
+          if (aborted || settled || token !== playToken) return;
+          started = true;
+          clearStartTimer();
+          setPlayButton('playing');
+        };
+        utter.onend = function () {
+          if (aborted || settled || token !== playToken) return;
+          settled = true;
+          clearStartTimer();
+          activeUtterance = null;
+          finishPlayback();
+        };
+        utter.onerror = function (e) {
+          if (aborted || settled || token !== playToken) return;
+          settled = true;
+          clearStartTimer();
+          activeUtterance = null;
+          var err = e && e.error;
+          if (err === 'interrupted' || err === 'canceled') return;
+          attempt();
+        };
+
+        activeUtterance = utter;
+
+        // A network voice can sit silent for a moment; fall through if it
+        // never starts.
+        startTimer = setTimeout(function () {
+          if (started || settled || aborted || token !== playToken) return;
+          aborted = true;
+          clearStartTimer();
+          activeUtterance = null;
+          try {
+            if (speech.speaking || speech.pending) speech.cancel();
+          } catch (e) {}
+          setTimeout(attempt, 90);
+        }, 3200);
+
+        function doSpeak() {
+          if (aborted || settled || token !== playToken) return;
+          try {
+            if (speech.paused) speech.resume();
+            speech.speak(utter);
+          } catch (e) {
+            if (!settled) {
+              settled = true;
+              clearStartTimer();
+              attempt();
+            }
+          }
+        }
+
+        // Chrome chokes if speak() is called in the same tick as cancel().
+        if (speech.speaking || speech.pending) {
+          try { speech.cancel(); } catch (e) {}
+          setTimeout(doSpeak, 80);
+        } else {
+          doSpeak();
+        }
+      }
+
+      attempt();
+    }
+
+    function startPlayback() {
+      var word = currentWord();
+      if (!word) return;
+      if (playbackActive) { stopPlayback(); return; }
+
+      playbackActive = true;
+      var token = ++playToken;
+      setPlayButton('busy');
+
+      if (voicePref !== 'auto') {
+        speakWord(word, token);
+        return;
+      }
+
+      var key = cacheKey(word);
+      if (Object.prototype.hasOwnProperty.call(humanAudioCache, key)) {
+        var cached = humanAudioCache[key];
+        if (cached) playHuman(cached, word, token);
+        else speakWord(word, token);
+        return;
+      }
+
+      getHumanAudio(word).then(function (url) {
+        if (token !== playToken) return;
+        if (url) playHuman(url, word, token);
+        else speakWord(word, token);
+      });
+    }
+
+    /* ================= rendering ================= */
+
     function setState(state) {
+      if (playbackActive || activeAudio || activeUtterance) stopPlayback();
       output.dataset.state = state;
     }
 
@@ -147,24 +644,12 @@
         + '</div>';
     }
 
-    function attachAudioButton(word) {
-      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
-      var row = output.querySelector('.dict-word-row');
-      if (!row || row.querySelector('.dict-audio')) return;
-
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'dict-audio';
-      btn.setAttribute('aria-label', 'play pronunciation of ' + word);
-      btn.innerHTML = '&#9658;';
-      row.appendChild(btn);
-    }
-
     function renderResult(entry) {
       var html = '<div class="dict-result" data-word="' + escapeHTML(entry.word) + '">';
       html += '<div class="dict-word-row">';
       html += '<span class="dict-word">' + escapeHTML(entry.word) + '</span>';
       if (entry.phonetic) html += '<span class="dict-phonetic">' + escapeHTML(entry.phonetic) + '</span>';
+      html += controlsMarkup(entry.word);
       html += '</div>';
 
       for (var m = 0; m < entry.meanings.length; m++) {
@@ -211,7 +696,8 @@
       html += '</div>';
       setState('result');
       output.innerHTML = html;
-      attachAudioButton(entry.word);
+      syncVoiceSelect();
+      setPlayButton('idle');
     }
 
     function mockMarkup(jab, kao, extra) {
@@ -284,6 +770,8 @@
       clearTimeout(fetchTimer);
       debounceTimer = skeletonTimer = fetchTimer = null;
 
+      if (playbackActive || activeAudio || activeUtterance) stopPlayback();
+
       if (!query) {
         output.removeAttribute('aria-busy');
         renderEmpty();
@@ -352,38 +840,14 @@
       });
     }
 
-    function speakWord() {
-      if (speaking) return;
-      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
-      var res = output.querySelector('.dict-result');
-      var btn = output.querySelector('.dict-audio');
-      var word = res ? res.getAttribute('data-word') : '';
-      if (!word || !btn) return;
-
-      speaking = true;
-      btn.innerHTML = '…';
-      function finish() {
-        speaking = false;
-        btn.innerHTML = '&#9658;';
-      }
-      try {
-        window.speechSynthesis.cancel();
-        var utter = new SpeechSynthesisUtterance(word);
-        utter.lang = 'en-US';
-        utter.onend = finish;
-        utter.onerror = finish;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        finish();
-      }
-    }
+    /* ================= events ================= */
 
     function onOutputClick(e) {
       var t = e.target;
       if (!t || !t.closest) return;
 
       if (t.closest('.dict-audio')) {
-        speakWord();
+        startPlayback();
         return;
       }
 
@@ -408,6 +872,20 @@
         renderEmpty();
         input.focus();
       }
+    }
+
+    function onOutputChange(e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('dict-voice')) {
+        setVoicePref(t.value || 'auto');
+        stopPlayback();
+      }
+    }
+
+    function onAudioIntent(e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.dict-audio')) warmHumanAudio();
     }
 
     function warmSuggestions() {
@@ -464,19 +942,33 @@
       doLookup(word);
     }
 
+    // Voice list loads asynchronously in some browsers.
+    loadVoices();
+    if (speech) {
+      try {
+        if (typeof speech.addEventListener === 'function') speech.addEventListener('voiceschanged', loadVoices);
+        else speech.onvoiceschanged = loadVoices;
+      } catch (e) {}
+      voicesTimer = setTimeout(loadVoices, 600);
+    }
+
     output.addEventListener('click', onOutputClick);
+    output.addEventListener('change', onOutputChange);
+    output.addEventListener('pointerover', onAudioIntent, { passive: true });
+    output.addEventListener('touchstart', onAudioIntent, { passive: true });
+    output.addEventListener('focusin', onAudioIntent);
     form.addEventListener('submit', onSubmit);
     input.addEventListener('input', onInput);
     input.addEventListener('focus', onFocus);
 
     // The HTML arrives pre-rendered (seed entry), so the first paint needs no
-    // JS work beyond attaching the audio control. Cached Swup visits keep the
+    // JS work beyond wiring the pronouncer/voices. Cached Swup visits keep the
     // last result/empty state as-is.
     var state = output.dataset.state || '';
     var current = input.value.trim();
     if (state === 'result' && output.querySelector('.dict-result')) {
-      var resEl = output.querySelector('.dict-result');
-      attachAudioButton(resEl.getAttribute('data-word') || current);
+      syncVoiceSelect();
+      setPlayButton('idle');
     } else if (state === 'empty' || state === 'notfound' || state === 'error') {
       // Restored DOM state is already complete; nothing to redraw.
     } else {
@@ -488,17 +980,31 @@
     teardown = function () {
       alive = false;
       requestSeq++;
+      playToken++;
       clearTimeout(debounceTimer);
       clearTimeout(skeletonTimer);
       clearTimeout(fetchTimer);
+      clearTimeout(voicesTimer);
+      playbackActive = false;
+      activeUtterance = null;
+      releaseAudio();
+      if (speech) {
+        try {
+          if (speech.speaking || speech.pending) speech.cancel();
+        } catch (e) {}
+        try {
+          if (typeof speech.removeEventListener === 'function') speech.removeEventListener('voiceschanged', loadVoices);
+          else if (speech.onvoiceschanged === loadVoices) speech.onvoiceschanged = null;
+        } catch (e) {}
+      }
       output.removeEventListener('click', onOutputClick);
+      output.removeEventListener('change', onOutputChange);
+      output.removeEventListener('pointerover', onAudioIntent);
+      output.removeEventListener('touchstart', onAudioIntent);
+      output.removeEventListener('focusin', onAudioIntent);
       form.removeEventListener('submit', onSubmit);
       input.removeEventListener('input', onInput);
       input.removeEventListener('focus', onFocus);
-      if (speaking && window.speechSynthesis) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-      speaking = false;
     };
   }
 

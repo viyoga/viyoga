@@ -39,6 +39,13 @@
           <div class="dict-word-row">
             <span class="dict-word">{{ seed.word }}</span>
             {% if seed.phonetic %}<span class="dict-phonetic">{{ seed.phonetic }}</span>{% endif %}
+            <button type="button" class="dict-audio" aria-label="play pronunciation of {{ seed.word }}" aria-pressed="false">&#9658;</button>
+            <label class="dict-voice-wrap" title="pronunciation voice — auto prefers recorded human audio" hidden>
+              <span class="dict-voice-lbl">voice</span>
+              <select class="dict-voice" aria-label="pronunciation voice">
+                <option value="auto">auto</option>
+              </select>
+            </label>
           </div>
           {% for meaning in seed.meanings %}
           <div class="dict-meaning">
