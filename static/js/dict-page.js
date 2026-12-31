@@ -13,7 +13,6 @@
   var MAX_DEFS_PER_POS = 3;
   var MAX_SYNS = 6;
   var CACHE_KEY = 'viyoga_dt_cache';
-  var VOICE_PREF_KEY = 'viyoga_dict_voice';
   var HUMAN_AUDIO_CACHE_KEY = 'viyoga_dict_human_audio';
   var WIKTIONARY_API = 'https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&redirects=1&page=';
   var WIKTIONARY_TIMEOUT_MS = 3000;
@@ -160,11 +159,7 @@
 
   function controlsMarkup(word) {
     var w = escapeHTML(word);
-    return '<button type="button" class="dict-audio" aria-label="play pronunciation of ' + w + '" aria-pressed="false">&#9658;</button>'
-      + '<label class="dict-voice-wrap" title="pronunciation voice — auto prefers recorded human audio" hidden>'
-      + '<span class="dict-voice-lbl">voice</span>'
-      + '<select class="dict-voice" aria-label="pronunciation voice"><option value="auto">auto</option></select>'
-      + '</label>';
+    return '<button type="button" class="dict-audio" aria-label="play pronunciation of ' + w + '" aria-pressed="false">&#9658;</button>';
   }
 
   function init() {
@@ -187,9 +182,9 @@
     var canSpeak = !!(speech && typeof SpeechSynthesisUtterance !== 'undefined');
 
     /* ---- audio state ---- */
-    // Samantha is the default voice; saved picks (including "auto") win.
-    var voicePref = 'Samantha';
-    try { voicePref = localStorage.getItem(VOICE_PREF_KEY) || 'Samantha'; } catch (e) { voicePref = 'Samantha'; }
+    // Auto only: a recorded human pronunciation when available, otherwise the
+    // best natural TTS voice. There is no user-facing voice choice.
+    try { localStorage.removeItem('viyoga_dict_voice'); } catch (e) {}
     var voicesList = [];
     var playbackActive = false;
     var playToken = 0;
@@ -231,16 +226,8 @@
 
     /* ================= pronunciation ================= */
 
-    function setVoicePref(value) {
-      voicePref = value || 'auto';
-      try {
-        if (voicePref === 'auto') localStorage.removeItem(VOICE_PREF_KEY);
-        else localStorage.setItem(VOICE_PREF_KEY, voicePref);
-      } catch (e) {}
-    }
-
     function loadVoices() {
-      if (!canSpeak) { voicesList = []; syncVoiceSelect(); return; }
+      if (!canSpeak) { voicesList = []; return; }
       var all = [];
       try { all = speech.getVoices() || []; } catch (e) { all = []; }
       var seen = {};
@@ -260,39 +247,6 @@
         return String(a.name || '').localeCompare(String(b.name || ''));
       });
       voicesList = list;
-      syncVoiceSelect();
-    }
-
-    function syncVoiceSelect() {
-      var sels = output.querySelectorAll('.dict-voice');
-      if (!sels.length) return;
-      // Voices arrive asynchronously in some browsers; only validate the saved
-      // pick once the list is actually known.
-      if (voicesList.length && voicePref !== 'auto') {
-        var known = false;
-        for (var v = 0; v < voicesList.length; v++) {
-          if (voicesList[v].voiceURI === voicePref) { known = true; break; }
-        }
-        if (!known) setVoicePref('auto');
-      }
-
-      for (var i = 0; i < sels.length; i++) {
-        var sel = sels[i];
-        sel.innerHTML = '';
-        var auto = document.createElement('option');
-        auto.value = 'auto';
-        auto.textContent = 'auto';
-        sel.appendChild(auto);
-        for (var j = 0; j < voicesList.length; j++) {
-          var opt = document.createElement('option');
-          opt.value = voicesList[j].voiceURI;
-          opt.textContent = voicesList[j].name;
-          sel.appendChild(opt);
-        }
-        sel.value = voicePref;
-        var wrap = sel.closest ? sel.closest('.dict-voice-wrap') : null;
-        if (wrap) wrap.hidden = voicesList.length === 0;
-      }
     }
 
     function defaultPlayLabel(word) {
@@ -418,7 +372,6 @@
     }
 
     function warmHumanAudio() {
-      if (voicePref !== 'auto') return;
       var word = currentWord();
       if (!word) return;
       var key = cacheKey(word);
@@ -477,21 +430,12 @@
 
     function getVoiceQueue() {
       if (!voicesList.length) return [null];
-      if (voicePref !== 'auto') {
-        var chosen = [];
-        var rest = [];
-        for (var i = 0; i < voicesList.length; i++) {
-          if (voicesList[i].voiceURI === voicePref) chosen.push(voicesList[i]);
-          else rest.push(voicesList[i]);
-        }
-        if (chosen.length) return chosen.concat(rest);
-      }
       return voicesList.slice();
     }
 
-    /* Speaks with the chosen voice; if a voice fails (e.g. the Google network
-       voice while offline) it automatically falls through to the next natural
-       voice. Never uses the robotic Eloquence voices. */
+    /* Speaks with the best natural voice; if a voice fails (e.g. the Google
+       network voice while offline) it automatically falls through to the next
+       natural voice. Never uses the robotic Eloquence voices. */
     function speakWord(word, token) {
       if (!canSpeak) {
         if (token === playToken) finishPlayback();
@@ -600,11 +544,6 @@
       var token = ++playToken;
       setPlayButton('busy');
 
-      if (voicePref !== 'auto') {
-        speakWord(word, token);
-        return;
-      }
-
       var key = cacheKey(word);
       if (Object.prototype.hasOwnProperty.call(humanAudioCache, key)) {
         var cached = humanAudioCache[key];
@@ -697,7 +636,6 @@
       html += '</div>';
       setState('result');
       output.innerHTML = html;
-      syncVoiceSelect();
       setPlayButton('idle');
     }
 
@@ -875,14 +813,6 @@
       }
     }
 
-    function onOutputChange(e) {
-      var t = e.target;
-      if (t && t.classList && t.classList.contains('dict-voice')) {
-        setVoicePref(t.value || 'auto');
-        stopPlayback();
-      }
-    }
-
     function onAudioIntent(e) {
       var t = e.target;
       if (!t || !t.closest) return;
@@ -954,7 +884,6 @@
     }
 
     output.addEventListener('click', onOutputClick);
-    output.addEventListener('change', onOutputChange);
     output.addEventListener('pointerover', onAudioIntent, { passive: true });
     output.addEventListener('touchstart', onAudioIntent, { passive: true });
     output.addEventListener('focusin', onAudioIntent);
@@ -968,7 +897,6 @@
     var state = output.dataset.state || '';
     var current = input.value.trim();
     if (state === 'result' && output.querySelector('.dict-result')) {
-      syncVoiceSelect();
       setPlayButton('idle');
     } else if (state === 'empty' || state === 'notfound' || state === 'error') {
       // Restored DOM state is already complete; nothing to redraw.
@@ -999,7 +927,6 @@
         } catch (e) {}
       }
       output.removeEventListener('click', onOutputClick);
-      output.removeEventListener('change', onOutputChange);
       output.removeEventListener('pointerover', onAudioIntent);
       output.removeEventListener('touchstart', onAudioIntent);
       output.removeEventListener('focusin', onAudioIntent);
