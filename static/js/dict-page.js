@@ -187,8 +187,9 @@
     var canSpeak = !!(speech && typeof SpeechSynthesisUtterance !== 'undefined');
 
     /* ---- audio state ---- */
-    var voicePref = 'auto';
-    try { voicePref = localStorage.getItem(VOICE_PREF_KEY) || 'auto'; } catch (e) { voicePref = 'auto'; }
+    // Samantha is the default voice; saved picks (including "auto") win.
+    var voicePref = 'Samantha';
+    try { voicePref = localStorage.getItem(VOICE_PREF_KEY) || 'Samantha'; } catch (e) { voicePref = 'Samantha'; }
     var voicesList = [];
     var playbackActive = false;
     var playToken = 0;
