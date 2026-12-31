@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{# Legacy /tool1/ path — file conversion moved to /convert/. Sends visitors
-   and crawlers to the new URL with a canonical link, without a hard 404. #}
+{# Legacy /tool1/ path — the tool moved to /studio/. Sends visitors and
+   crawlers to the new URL with a canonical link, without a hard 404. #}
 
-{% block title %}convert — {{ config.title }}{% endblock title %}
+{% block title %}studio — {{ config.title }}{% endblock title %}
 
 {% block head %}
 <link rel="canonical" href="{{ config.base_url }}{{ page.extra.target }}">
@@ -23,10 +23,10 @@
       </div>
     </div>
     <div class="terminal-body">
-      <div class="prompt"><span>$</span> convert</div>
-      <p class="cx-blurb">
+      <div class="prompt"><span>$</span> studio</div>
+      <p class="studio-blurb">
         This tool has moved. Taking you to
-        <a href="{{ page.extra.target }}">convert</a> &hellip;
+        <a href="{{ page.extra.target }}">studio</a> &hellip;
       </p>
       <p><a href="{{ page.extra.target }}">&rarr; {{ page.extra.target }}</a></p>
     </div>
