@@ -1,6 +1,6 @@
 +++
-title = "studio"
+title = "convert"
 template = "redirect.html"
 [extra]
-target = "/studio/"
+target = "/convert/"
 +++

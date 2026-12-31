@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}convert — {{ config.title }}{% endblock title %}
+
+{% block body_class %}content-page{% endblock body_class %}
+
+{% block content %}
+<main>
+
+<div class="wrap wrap-tool">
+  <nav class="back-link">
+    <a href="/">&larr; Home</a>
+  </nav>
+
+  <div class="terminal terminal-convert" id="cx-app" data-engine-base="/engine/convertx">
+    <div class="terminal-bar">
+      <span>tty4</span>
+      <div class="terminal-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-cyan"></span>
+      </div>
+    </div>
+
+    <div class="terminal-body">
+
+      <div class="cx-head">
+        <div class="prompt"><span>$</span> convert</div>
+        <button type="button" class="cx-engine" id="cx-engine" data-state="checking" title="Check engine status">
+          <span class="cx-engine-dot" aria-hidden="true"></span>
+          <span class="cx-engine-name">engine — ConvertX</span>
+          <span class="cx-engine-state" id="cx-engine-state">checking</span>
+        </button>
+      </div>
+
+      <p class="cx-blurb">Drop a file, pick its next form. ConvertX routes it to the right converter for images, documents, audio, video, ebooks and archives.</p>
+
+      <div class="cx-grid">
+
+        <!-- ── 01 source ── -->
+        <section class="cx-intake" id="cx-intake" data-has-files="0" aria-label="Source files">
+          <div class="cx-panel-head">
+            <span class="cx-step"><span class="cx-step-n">01</span> source</span>
+            <span class="cx-count" id="cx-count" aria-live="polite">no files</span>
+          </div>
+
+          <div class="cx-drop" id="cx-drop" role="button" tabindex="0" aria-label="Add files to convert">
+            <input type="file" id="cx-input" class="cx-input" multiple tabindex="-1" aria-hidden="true">
+            <svg class="cx-drop-art" viewBox="0 0 240 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="cx-art-sheet" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="currentColor" stop-opacity=".16"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+                </linearGradient>
+              </defs>
+              <path d="M14 14h16M14 14v16M226 14h-16M226 14v16M14 106h16M14 106V90M226 106h-16M226 106V90" fill="none" stroke="var(--accent)" stroke-opacity=".65" stroke-width="1.5"/>
+              <path d="M48 26h40l14 14v54H48z" fill="url(#cx-art-sheet)" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+              <path d="M88 26v14h14" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+              <path d="M58 54h32M58 64h32M58 74h20" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/>
+              <path d="M112 60h24" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="3 4"/>
+              <path d="M132 53l8 7-8 7" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="square"/>
+              <rect x="150" y="32" width="24" height="22" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+              <path d="M153 49l6-7 5 5 3-3 5 6" fill="none" stroke="var(--accent)" stroke-opacity=".9" stroke-width="1.5"/>
+              <rect x="182" y="32" width="24" height="22" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+              <path d="M190 38l12 5-12 5z" fill="none" stroke="var(--accent)" stroke-opacity=".9" stroke-width="1.5"/>
+              <rect x="150" y="62" width="24" height="22" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+              <path d="M154 72h2l2-4 3 9 2-6 2 3h5" fill="none" stroke="var(--accent)" stroke-opacity=".9" stroke-width="1.5"/>
+              <rect x="182" y="62" width="24" height="22" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+              <path d="M186 67h10M186 72h16M186 77h12M186 81h7" stroke="var(--accent)" stroke-opacity=".9" stroke-width="1.5"/>
+            </svg>
+            <div class="cx-drop-copy">
+              <p class="cx-drop-title" id="cx-drop-title">drop files here</p>
+              <p class="cx-drop-hint" id="cx-drop-hint">or click to browse · paste works too</p>
+            </div>
+            <span class="cx-drop-plus" aria-hidden="true">+</span>
+          </div>
+
+          <ul class="cx-queue" id="cx-queue" aria-label="Selected files"></ul>
+
+          <div class="cx-queue-foot" id="cx-queue-foot" hidden>
+            <button class="cx-link" id="cx-clear" type="button">clear queue</button>
+            <span class="cx-foot-hint">formats shown are common to every file</span>
+          </div>
+
+          <div class="cx-recipes" id="cx-recipes">
+            <p class="cx-micro">quick recipes</p>
+            <div class="cx-recipe-grid" id="cx-recipe-grid"></div>
+          </div>
+        </section>
+
+        <!-- ── 02 target ── -->
+        <section class="cx-target" aria-label="Output format">
+          <div class="cx-panel-head">
+            <span class="cx-step"><span class="cx-step-n">02</span> target</span>
+            <span class="cx-count" id="cx-target-count"></span>
+          </div>
+
+          <div class="cx-selected" id="cx-selected" data-empty="1">
+            <div class="cx-selected-main">
+              <span class="cx-arrow" aria-hidden="true">&rarr;</span>
+              <span class="cx-target-name" id="cx-target-name">—</span>
+            </div>
+            <div class="cx-selected-sub" id="cx-selected-sub">waiting for a file</div>
+          </div>
+
+          <label class="cx-search" for="cx-format-search">
+            <span class="cx-search-icon" aria-hidden="true">/</span>
+            <input type="search" id="cx-format-search" placeholder="search formats" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search output formats">
+          </label>
+
+          <div class="cx-formats" id="cx-formats" role="listbox" aria-label="Output formats">
+            <p class="cx-formats-empty" id="cx-formats-empty">add a file to see every format it can become.</p>
+          </div>
+
+          <div class="cx-converters" id="cx-converters" hidden></div>
+
+        </section>
+
+      </div>
+
+      <!-- ── 03 run ── -->
+      <div class="cx-runbar">
+        <button class="cx-run" id="cx-run" type="button" disabled>
+          <span class="cx-run-label" id="cx-run-label">convert</span>
+          <span class="cx-run-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <div class="cx-progress" id="cx-progress" hidden>
+          <div class="cx-progress-head">
+            <span id="cx-progress-label">converting</span>
+            <span id="cx-progress-val" class="cx-progress-val"></span>
+          </div>
+          <div class="cx-bar" id="cx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Conversion progress"><span id="cx-bar-fill"></span></div>
+        </div>
+        <p class="cx-status" id="cx-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="cx-results" id="cx-results" aria-label="Converted files" hidden>
+        <div class="cx-panel-head">
+          <span class="cx-step"><span class="cx-step-n">03</span> output</span>
+          <span class="cx-count" id="cx-results-count"></span>
+        </div>
+        <div class="cx-runs" id="cx-runs"></div>
+      </section>
+
+      <div class="cx-credit">
+        engine —
+        <a href="https://github.com/C4illin/ConvertX" target="_blank" rel="noopener noreferrer">ConvertX</a>
+        · files travel to the conversion server, never processed in this tab
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</main>
+{% endblock content %}
+
+{% block extrascripts %}
+{{ super() }}
+{% endblock extrascripts %}

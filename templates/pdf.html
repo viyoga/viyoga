@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}pdf — {{ config.title }}{% endblock title %}
+
+{% block body_class %}content-page{% endblock body_class %}
+
+{% block content %}
+<main>
+
+<div class="wrap wrap-pdf">
+  <nav class="back-link">
+    <a href="/">&larr; Home</a>
+  </nav>
+
+  <div class="terminal terminal-pdf" id="pdf-app" data-engine-base="/engine/stirling">
+    <div class="terminal-bar">
+      <span>tty6</span>
+      <div class="terminal-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-cyan"></span>
+      </div>
+    </div>
+
+    <div class="terminal-body">
+
+      <div class="pdf-top">
+        <div class="prompt"><span>$</span> pdf</div>
+        <button type="button" class="pdf-engine" id="pdf-engine" data-state="checking" title="Check engine status">
+          <span class="pdf-engine-dot" aria-hidden="true"></span>
+          <span class="pdf-engine-name">engine — Stirling PDF</span>
+          <span class="pdf-engine-state" id="pdf-engine-state">checking</span>
+        </button>
+      </div>
+
+      <p class="pdf-blurb">A full PDF workbench. Merge, split, rotate, number, protect, compress and convert — every operation runs on the Stirling PDF engine, never in this tab.</p>
+
+      <div class="pdf-shell">
+
+        <aside class="pdf-rail" aria-label="PDF tools">
+          <label class="pdf-search" for="pdf-tool-search">
+            <span class="pdf-search-icon" aria-hidden="true">/</span>
+            <input type="search" id="pdf-tool-search" placeholder="search tools" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search PDF tools">
+            <button type="button" class="pdf-search-clear" id="pdf-search-clear" aria-label="Clear tool search" hidden>&times;</button>
+          </label>
+
+          <div class="pdf-cats" id="pdf-cats" role="group" aria-label="Tool categories"></div>
+
+          <div class="pdf-tool-list" id="pdf-tool-list" role="listbox" aria-label="Tools"></div>
+
+          <p class="pdf-rail-empty" id="pdf-rail-empty" hidden>no tool matches that search.</p>
+          <p class="pdf-rail-foot" id="pdf-rail-foot"></p>
+        </aside>
+
+        <section class="pdf-work" id="pdf-work" aria-label="Workbench">
+          <header class="pdf-tool-head">
+            <div class="pdf-tool-kicker">
+              <span id="pdf-tool-cat">organize</span>
+              <span class="pdf-kicker-sep" aria-hidden="true">/</span>
+              <span id="pdf-tool-n">tool 01</span>
+            </div>
+            <div class="pdf-tool-title-row">
+              <h2 class="pdf-tool-name" id="pdf-tool-name">Merge PDFs</h2>
+              <span class="pdf-tool-io" id="pdf-tool-io"></span>
+            </div>
+            <p class="pdf-tool-desc" id="pdf-tool-desc"></p>
+          </header>
+
+          <div class="pdf-steps">
+            <div class="pdf-col pdf-col-files">
+              <div class="pdf-sec-head">
+                <span class="pdf-step"><span class="pdf-step-n">01</span> files</span>
+                <span class="pdf-count" id="pdf-file-count" aria-live="polite">no files</span>
+              </div>
+
+              <div class="pdf-drop" id="pdf-drop" role="button" tabindex="0" aria-label="Add files for this tool">
+                <input type="file" id="pdf-input" class="pdf-file-input" multiple tabindex="-1" aria-hidden="true">
+                <span class="pdf-drop-plus" aria-hidden="true">+</span>
+                <span class="pdf-drop-copy">
+                  <span class="pdf-drop-title" id="pdf-drop-title">drop PDFs here</span>
+                  <span class="pdf-drop-hint" id="pdf-drop-hint">or click to browse · paste works</span>
+                </span>
+              </div>
+
+              <ul class="pdf-files" id="pdf-files" aria-label="Selected files"></ul>
+
+              <div class="pdf-empty" id="pdf-empty">
+                <p class="pdf-empty-title">no files yet</p>
+                <p class="pdf-empty-hint" id="pdf-empty-hint">This tool needs at least one PDF file.</p>
+              </div>
+            </div>
+
+            <div class="pdf-col pdf-col-opts">
+              <div class="pdf-sec-head">
+                <span class="pdf-step"><span class="pdf-step-n">02</span> options</span>
+                <button type="button" class="pdf-link" id="pdf-reset-opts">reset defaults</button>
+              </div>
+              <form class="pdf-opts" id="pdf-opts" autocomplete="off"></form>
+              <p class="pdf-noopts" id="pdf-noopts" hidden>this tool runs with its defaults — nothing to configure.</p>
+            </div>
+          </div>
+
+          <div class="pdf-actionbar">
+            <button class="pdf-run" id="pdf-run" type="button" disabled>
+              <span class="pdf-run-label" id="pdf-run-label">run</span>
+              <span class="pdf-run-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <div class="pdf-busy" id="pdf-busy" hidden>
+              <div class="pdf-busy-head">
+                <span id="pdf-busy-label">working</span>
+                <span id="pdf-busy-time" class="pdf-busy-time"></span>
+              </div>
+              <div class="pdf-bar" id="pdf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Operation in progress"><span></span></div>
+            </div>
+            <p class="pdf-status" id="pdf-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <section class="pdf-result" id="pdf-result" aria-label="Result" hidden>
+            <div class="pdf-sec-head">
+              <span class="pdf-step"><span class="pdf-step-n">03</span> result</span>
+              <span class="pdf-count" id="pdf-result-meta"></span>
+            </div>
+            <div id="pdf-result-body"></div>
+          </section>
+
+          <section class="pdf-history" id="pdf-history" aria-label="Session outputs" hidden>
+            <div class="pdf-sec-head">
+              <span class="pdf-step"><span class="pdf-step-n">04</span> session outputs</span>
+              <span class="pdf-count" id="pdf-history-meta"></span>
+            </div>
+            <ul class="pdf-history-list" id="pdf-history-list"></ul>
+          </section>
+        </section>
+
+      </div>
+
+      <div class="pdf-credit">
+        engine —
+        <a href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener noreferrer">Stirling PDF</a>
+        · files travel to the PDF server, never processed in this tab
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</main>
+{% endblock content %}
+
+{% block extrascripts %}
+{{ super() }}
+{% endblock extrascripts %}

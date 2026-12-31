@@ -181,39 +181,68 @@ the static CSS underlay (`body:has(#grid-canvas)::before`). Reduced-motion
 users get one static frame. Glass tuning: slightly larger/softer hover
 bloom; base grid untouched.
 
-## 4. Tools: studio & typing
+## 4. Tools: convert, pdf & typing
 
-`/studio/`, `templates/studio.html`, `static/js/studio/*.js`. Replaced the old
-`/tool1/` compress page; `/tool1/` now renders `templates/redirect.html` and
-bounces to `/studio/`, with the target in `content/tool1.md` front matter
-(`extra.target`) and a canonical link.
+### ConvertX (`/convert/`)
 
-**Everything runs in the tab.** No uploads, no backend — the site is static on
-GitHub Pages, so any feature that needs a server cannot ship here.
+`templates/convert.html`, `static/js/convert-page.js`. The browser never
+converts anything itself: files are posted to a ConvertX server through the
+same-origin gateway at `/engine/convertx` by default (`data-engine-base` on
+`#cx-app` overrides this).
 
-Modules: `core.js` (pinned CDN loader, file queue, batch runner, zip),
-`image.js` (decode/encode/resize/crop), `pdf.js` (pdf.js read + pdf-lib write),
-`office.js` (mammoth/SheetJS + zip recompress), `crop.js` (crop box UI),
-`app.js` (tabs + wiring). Engines load on first use, so the page ships almost
-no JS; all CDN URLs are pinned in `core.js:CDN`.
+Flow: upload files → query the conversions ConvertX advertises for every
+queued source extension → intersect target/converter pairs across the batch →
+run one job per chosen target (`POST /conversions`, `POST /convert`) → poll
+`POST /progress/:id` for the per-file rows and progress bar → expose result
+downloads and the job archive. Converter labels and the popular-format
+ordering live in `convert-page.js`.
 
-Two upstream API traps, both already hit once — keep these in mind:
-- pdf.js v6 **removed** `PDFDocumentProxy.destroy()`. Use `destroyDoc(doc)`,
-  which goes through `doc.loadingTask.destroy()`.
-- pdf.js **detaches** the buffer it is given. `openDocument()` always hands it
-  a private copy; callers reuse the original bytes for pdf-lib.
+The module registers with `ViyogaPage` (`convert`) and revokes thumbnails,
+request controllers and counters on destroy, so Swup navigation in and out is
+clean. `/tool1/` is a legacy redirect (`templates/redirect.html`) whose target
+lives in `content/tool1.md` (`extra.target = "/convert/"`).
 
-Honest capability limits (surfaced in the UI, not hidden):
-- Images ⇄ images, resize, crop, images→PDF, PDF→images, PDF page tools: full
-  quality.
-- PDF compression is two explicit modes: *metadata strip* (lossless, small
-  savings) and *rasterise* (big savings, text stops being selectable).
-- `unlock` decrypts via pdf.js, but pdf-lib cannot re-save an encrypted file,
-  so the unlocked copy is rasterised. It says so in the result row.
-- DOCX/XLSX → PDF/image is approximate (mammoth/SheetJS → HTML → SVG
-  `foreignObject` → canvas). PDF→DOCX is not attempted.
-- PPTX/PPTD/ODP and legacy binary `.doc`/`.rtf` are refused with a reason.
-  There is no usable in-browser slide renderer, so this is a hard limit.
+### Stirling PDF (`/pdf/`)
+
+`templates/pdf.html`, `static/js/pdf-page.js`. A full workbench on top of a
+Stirling PDF server through `/engine/stirling` (`data-engine-base` on
+`#pdf-app`).
+
+- Tool registry (28 tools, five categories) is data in `pdf-page.js`:
+  `endpoint`, accepted `exts`, `min`/`max` files, optional `reorder`, fixed
+  parameters, and generated option `fields` (`text`, `number`, `select`,
+  `toggle`, `color`, `range`, `posgrid`, conditional `when`/`reqWhen`).
+- Requests are multipart `fileInput` (+ repeated for merges and images→PDF)
+  plus visible options and fixed parameters. Engine errors arrive as
+  `application/problem+json` (`detail`) and are mapped to plain messages.
+- Results are shown in-page: PDF iframe, image preview, text preview, or zip
+  entries read from the archive central directory. Up to 12 outputs per
+  session are kept as object URLs (click history to revisit); URLs are revoked
+  on eviction and on destroy.
+- `GET /api/v1/info/status` drives the engine badge and run availability;
+  clicking the badge retries. PDFs in the queue are probed with
+  `POST /api/v1/analysis/basic-info` for page count and PDF version.
+- Tool deep links use the hash (`#merge-pdfs`); `/` focuses tool search and
+  `Ctrl/Cmd+Enter` runs.
+
+Server features vary by Stirling build (OCR and image extraction were not
+enabled on the local test server and are not listed). Everything still runs
+server-side: no PDF library or processing code ships to the browser.
+
+### Local engines and gateway
+
+Engines run natively (not in Docker) and are reached through
+`scripts/dev-engines.ts` (Bun, port 8790), which serves `public/` and proxies
+`/engine/convertx` → `127.0.0.1:3000` and `/engine/stirling` →
+`127.0.0.1:8080`, rewriting cookie `Path` and `Location` headers so both apps
+work behind one origin.
+
+```
+bun scripts/dev-engines.ts      # http://127.0.0.1:8790/
+```
+
+A production host still has to provide the same two prefixes; the site is
+otherwise static.
 
 ### Typing test (`/typing/`, `static/js/typing.js`)
 
