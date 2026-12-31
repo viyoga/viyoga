@@ -197,6 +197,16 @@ Modules: `core.js` (pinned CDN loader, file queue, batch runner, zip),
 `app.js` (tabs + wiring). Engines load on first use, so the page ships almost
 no JS; all CDN URLs are pinned in `core.js:CDN`.
 
+The UI is the same rail + workbench shell as `/walldiff/` and the dictionary:
+`$ studio` prompt, local-engine chip, tool rail, numbered `01 files` /
+`02 options` / `03 result` steps. It is a Swup content page: `app.js` loads as
+a module from `base.html` and registers through `ViyogaPage` (`init`/`destroy`),
+so `/studio/` is no longer in `router.js`'s `APP_PATH`. The old `.studio-*`
+styles are gone; the workbench uses `.st-*` classes. Keep the `[hidden]` rule
+and the terminal full-width override (`.terminal-walldiff`, `.terminal-dict`,
+`.terminal-type`) intact — removing either narrows walldiff/dict or lets
+`display:flex` panels ignore `hidden`.
+
 Two upstream API traps, both already hit once — keep these in mind:
 - pdf.js v6 **removed** `PDFDocumentProxy.destroy()`. Use `destroyDoc(doc)`,
   which goes through `doc.loadingTask.destroy()`.

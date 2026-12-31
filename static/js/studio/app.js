@@ -32,52 +32,97 @@ const state = {
 
 /* ── boot ──────────────────────────────────────────────────────────────── */
 
+const TABS = {
+  compress: {
+    label: 'compress', run: 'compress', title: 'Compress', cat: 'optimize', idx: 1,
+    io: 'images · pdf · office → smaller',
+    desc: 'Shrink images, PDFs and Office documents without uploading them. Choose quality, cap dimensions or rasterise pages.',
+  },
+  convert: {
+    label: 'convert', run: 'convert', title: 'Convert', cat: 'transform', idx: 2,
+    io: 'image · pdf · doc · sheet → new format',
+    desc: 'Turn images, PDFs, Word, Excel and text files into another format — or merge, split, rotate, clean and unlock PDFs.',
+  },
+  image: {
+    label: 'image', run: 'resize', title: 'Resize & crop', cat: 'image', idx: 3,
+    io: 'images → exact pixels',
+    desc: 'Resize by percentage, box or print DPI, fit an exact aspect ratio, crop interactively and export to JPEG, PNG, WebP or AVIF.',
+  },
+};
+const TAB_ORDER = ['compress', 'convert', 'image'];
+const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.svg,.heic,.heif,.tif,.tiff,'
+  + '.docx,.odt,.doc,.rtf,.txt,.md,.xlsx,.xls,.ods,.csv,.tsv,.pptx,.ppt,.odp';
+
 function init() {
+  const app = $('#studio-app');
+  if (!app) return;
+  if (app.dataset.stBooted === '1') return;
+  app.dataset.stBooted = '1';
+
+  state.tab = 'compress';
+  state.files = [];
+  state.results = [];
+  state.running = false;
+  state.cancel = false;
+  state.cropper = null;
+  state.cropTarget = 0;
+  state.cropBox = null;
+  state.lastPdfPages = 0;
+  state.password = '';
+
+  const hash = (location.hash || '').replace(/^#/, '');
+  if (TABS[hash]) state.tab = hash;
+
   wireTabs();
+  wireSearch();
+  wireResetOptions();
+  wireRangePaint();
   wireDropzone();
   wireQueue();
   wireCompress();
   wireConvert();
   wireImage();
   wireRun();
+  wireCancel();
+  document.addEventListener('keydown', onGlobalKey);
+
   renderQueue();
   syncTab();
 }
 
-const TABS = {
-  compress: { label: 'compress', run: 'compress' },
-  convert: { label: 'convert', run: 'convert' },
-  image: { label: 'image', run: 'resize' },
-};
-
 function wireTabs() {
-  for (const btn of document.querySelectorAll('.studio-tab')) {
-    btn.addEventListener('click', () => {
-      state.tab = btn.dataset.tab;
-      for (const b of document.querySelectorAll('.studio-tab')) {
-        const on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      }
-      clearResults();
-      syncTab();
-    });
+  for (const btn of document.querySelectorAll('.st-tool-item')) {
+    btn.addEventListener('click', () => selectTool(btn.dataset.tab));
   }
 }
 
+function selectTool(tab) {
+  if (!TABS[tab] || tab === state.tab) return;
+  state.tab = tab;
+  clearResults();
+  syncTab();
+  try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+}
+
 function syncTab() {
-  for (const key of Object.keys(TABS)) {
+  for (const key of TAB_ORDER) {
     const panel = document.getElementById(`panel-${key}`);
     if (panel) panel.hidden = key !== state.tab;
   }
-  const run = $('#studio-run');
-  if (run) {
-    // never stomp the in-flight "working…" label
-    if (!state.running) run.textContent = TABS[state.tab].run;
-    run.disabled = state.files.length === 0 || state.running;
+  for (const b of document.querySelectorAll('.st-tool-item')) {
+    const on = b.dataset.tab === state.tab;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
   }
-  const hint = $('#studio-hint');
-  if (hint) hint.textContent = tabHint();
+
+  const meta = TABS[state.tab];
+  const setText = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  setText('#st-tool-cat', meta.cat);
+  setText('#st-tool-n', `tool 0${meta.idx} of 0${TAB_ORDER.length}`);
+  setText('#st-tool-name', meta.title);
+  setText('#st-tool-io', meta.io);
+  setText('#st-tool-desc', meta.desc);
+
   updateAccept();
   renderQueue();
   // panels derive their controls from what is in the queue, so refresh all of
@@ -85,11 +130,114 @@ function syncTab() {
   syncCompress();
   syncConvert();
   syncImage();
+  syncRunState();
   // a tab with no work for it should say so rather than offering a dead button
   // (only the active tab's note, so the panel does not stack three messages)
-  for (const key of Object.keys(TABS)) {
+  for (const key of TAB_ORDER) {
     const note = document.getElementById(`note-${key}`);
-    if (note) note.hidden = key !== state.tab || !emptyFor(key);
+    if (note) note.hidden = key !== state.tab || state.files.length === 0 || !emptyFor(key);
+  }
+}
+
+function onGlobalKey(e) {
+  const t = e.target;
+  const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    const run = $('#studio-run');
+    if (run && !run.disabled) { e.preventDefault(); run.click(); }
+    return;
+  }
+  if (typing) return;
+  if (e.key === '/') {
+    const search = $('#st-search');
+    if (search) { e.preventDefault(); search.focus(); search.select(); }
+  }
+}
+
+function wireSearch() {
+  const input = $('#st-search');
+  if (!input) return;
+  const clear = $('#st-search-clear');
+  const empty = $('#st-rail-empty');
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    if (clear) clear.hidden = !q;
+    let shown = 0;
+    for (const group of document.querySelectorAll('.st-tool-group')) {
+      let groupShown = 0;
+      for (const item of group.querySelectorAll('.st-tool-item')) {
+        const hay = `${item.querySelector('.st-tool-label')?.textContent || ''} ${TABS[item.dataset.tab]?.desc || ''}`.toLowerCase();
+        const hit = !q || hay.includes(q);
+        item.hidden = !hit;
+        if (hit) { groupShown++; shown++; }
+      }
+      group.hidden = groupShown === 0;
+    }
+    if (empty) empty.hidden = !(q && shown === 0);
+  };
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (input.value) { input.value = ''; apply(); } else input.blur();
+    }
+  });
+  if (clear) clear.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
+  apply();
+}
+
+const ST_DEFAULTS = {
+  'cmp-mode': 'auto', 'cmp-format': 'original', 'cmp-quality': '70', 'cmp-maxdim': '0',
+  'cmp-raster': false, 'cmp-dpi': '110',
+  'cv-dpi': '150', 'cv-quality': '90', 'cv-op': 'merge', 'cv-range': '', 'cv-rotate': '90', 'cv-password': '',
+  'img-mode': 'percent', 'img-preset': '', 'img-pct': '50', 'img-w': '1920', 'img-h': '1080',
+  'img-longest': '1920', 'img-dpi': '300', 'img-fit': 'contain', 'img-format': 'original',
+  'img-quality': '85', 'img-crop-enable': false, 'img-aspect-crop': 'free',
+  'img-crop-x': '0', 'img-crop-y': '0', 'img-crop-w': '0', 'img-crop-h': '0',
+};
+
+function wireResetOptions() {
+  const btn = $('#st-reset-opts');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    if (state.running) return;
+    for (const [id, val] of Object.entries(ST_DEFAULTS)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.type === 'checkbox') el.checked = !!val;
+      else el.value = val;
+    }
+    state.password = '';
+    const first = (sel) => { const el = $(sel); if (el && el.options.length) el.selectedIndex = 0; };
+    first('#cv-target'); first('#cv-sheet'); first('#img-aspect'); first('#img-aspect-crop'); first('#img-pick');
+    state.cropTarget = 0;
+    const cropWrap = $('#studio-crop-wrap');
+    if (cropWrap) cropWrap.hidden = true;
+    teardownCropper();
+    const labels = { '#cmp-quality-val': '70%', '#cmp-maxdim-val': 'none', '#cv-quality-val': '90%', '#img-quality-val': '85%' };
+    for (const [sel, text] of Object.entries(labels)) { const el = $(sel); if (el) el.textContent = text; }
+    for (const el of document.querySelectorAll('.st-range')) paintRange(el);
+    const cropToggle = $('#img-crop-enable');
+    if (cropToggle) cropToggle.checked = false;
+    syncCompress();
+    syncConvert();
+    syncImage();
+    syncRunState();
+  });
+}
+
+function paintRange(el) {
+  if (!el) return;
+  const min = Number(el.min || 0), max = Number(el.max || 100), val = Number(el.value);
+  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  el.style.setProperty('--fill', `${Math.max(0, Math.min(100, pct))}%`);
+}
+
+function wireRangePaint() {
+  for (const el of document.querySelectorAll('.st-range')) {
+    if (el.dataset.stPainted === '1') continue;
+    el.dataset.stPainted = '1';
+    el.addEventListener('input', () => paintRange(el));
+    paintRange(el);
   }
 }
 
@@ -126,9 +274,6 @@ function countKinds() {
   return c;
 }
 
-const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.svg,.heic,.heif,.tif,.tiff,'
-  + '.docx,.odt,.doc,.rtf,.txt,.md,.xlsx,.xls,.ods,.csv,.tsv,.pptx,.ppt,.odp';
-
 function updateAccept() {
   const input = $('#studio-input');
   if (input) input.setAttribute('accept', ACCEPT);
@@ -141,12 +286,17 @@ function wireDropzone() {
   const input = $('#studio-input');
   if (!drop || !input) return;
 
+  input.addEventListener('click', (e) => e.stopPropagation());
   input.addEventListener('change', (e) => { addFiles(e.target.files); input.value = ''; });
+  drop.addEventListener('click', (e) => { if (e.target !== input) input.click(); });
+  drop.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+  });
   for (const ev of ['dragenter', 'dragover']) {
-    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-active'); });
+    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-drag'); });
   }
   for (const ev of ['dragleave', 'drop']) {
-    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('is-active'); });
+    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('is-drag'); });
   }
   drop.addEventListener('drop', (e) => {
     if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
@@ -179,7 +329,7 @@ function wireQueue() {
   }
 }
 
-const KIND_ICON = { image: '🖼', pdf: '📕', sheet: '📊', deck: '📽', doc: '📄', other: '❔' };
+const KIND_LABEL = { image: 'image', pdf: 'pdf', sheet: 'sheet', deck: 'deck', doc: 'document', other: 'file' };
 
 function renderQueue() {
   const host = $('#studio-queue');
@@ -188,17 +338,19 @@ function renderQueue() {
   for (const f of state.files) {
     const kind = kindOf(f);
     const cap = kind === 'doc' || kind === 'sheet' || kind === 'deck' ? capability(f) : null;
-    const row = document.createElement('div');
-    row.className = 'studio-qrow';
+    const row = document.createElement('li');
+    row.className = 'st-file';
     if (cap && !cap.ok) row.classList.add('is-unsupported');
     row.dataset.name = f.name;
+    const ext = (extOf(f.name) || 'file').slice(0, 4);
     row.innerHTML = `
-      <span class="studio-qthumb" data-thumb></span>
-      <span class="studio-qicon" aria-hidden="true">${KIND_ICON[kind] || '❔'}</span>
-      <span class="studio-qname">${escapeHtml(f.name)}</span>
-      <span class="studio-qsize">${fmtSize(f.size)}</span>
-      <button class="studio-qremove" type="button" aria-label="remove ${escapeHtml(f.name)}">✕</button>`;
-    row.querySelector('.studio-qremove').addEventListener('click', () => {
+      <span class="st-file-badge" data-thumb><span class="st-ext">${escapeHtml(ext)}</span></span>
+      <span class="st-file-main">
+        <span class="st-file-name">${escapeHtml(f.name)}</span>
+        <span class="st-file-meta">${KIND_LABEL[kind] || 'file'} · ${fmtSize(f.size)}</span>
+      </span>
+      <button class="st-iconbtn st-fileremove" type="button" aria-label="remove ${escapeHtml(f.name)}">&times;</button>`;
+    row.querySelector('.st-fileremove').addEventListener('click', () => {
       state.files = state.files.filter((x) => x !== f);
       clearResults();
       renderQueue();
@@ -206,8 +358,18 @@ function renderQueue() {
     });
     host.appendChild(row);
   }
+  const has = state.files.length > 0;
+  const empty = $('#st-empty');
+  if (empty) empty.hidden = has;
+  const foot = $('#st-queue-foot');
+  if (foot) foot.hidden = !has;
+  const drop = $('#studio-drop');
+  if (drop) drop.classList.toggle('has-files', has);
   const count = $('#studio-count');
-  if (count) count.textContent = state.files.length ? `${state.files.length} file${state.files.length > 1 ? 's' : ''}` : '';
+  if (count) count.textContent = has ? `${state.files.length} file${state.files.length > 1 ? 's' : ''}` : 'no files';
+  const hint = $('#studio-hint');
+  if (hint) hint.textContent = has ? tabHint() : '';
+  syncRunState();
 }
 
 async function renderThumbs() {
@@ -216,7 +378,7 @@ async function renderThumbs() {
   const images = state.files.filter((f) => isImage(f) || extOf(f.name) === 'pdf');
   for (const f of images.slice(0, 24)) {
     const row = [...host.children].find((r) => r.dataset.name === f.name);
-    const slot = row?.querySelector('[data-thumb]');
+    const slot = row?.querySelector('.st-file-badge');
     if (!slot) continue;
     try {
       let url;
@@ -249,56 +411,89 @@ function clearResults() {
   state.results = [];
   const host = $('#studio-results');
   if (host) host.innerHTML = '';
+  const section = $('#studio-result-section');
+  if (section) section.hidden = true;
+  const meta = $('#studio-result-meta');
+  if (meta) meta.textContent = '';
+}
+
+function syncRunState() {
+  const run = $('#studio-run');
+  if (!run) return;
+  const ready = !state.running && state.files.length > 0 && !emptyFor(state.tab);
+  run.disabled = !ready;
+  run.classList.toggle('is-ready', ready);
+  run.setAttribute('aria-busy', state.running ? 'true' : 'false');
+  const label = $('#studio-run-label');
+  if (label) label.textContent = state.running ? 'working…' : TABS[state.tab].run;
 }
 
 function setBusy(on, label) {
   state.running = on;
-  const run = $('#studio-run');
   const cancel = $('#studio-cancel');
+  const busy = $('#studio-busy');
+  const busyLabel = $('#studio-busy-label');
   const status = $('#studio-status');
-  if (run) { run.disabled = on || state.files.length === 0; run.textContent = on ? 'working…' : TABS[state.tab].run; }
   if (cancel) cancel.hidden = !on;
-  if (status) status.textContent = label || '';
+  if (busy) busy.hidden = !on;
+  if (busyLabel) busyLabel.textContent = label || 'working';
+  if (status) status.textContent = on ? '' : (label || '');
+  syncRunState();
 }
 
 function addResultRow({ name, before, after, blob, note, error }) {
   const host = $('#studio-results');
   if (!host) return;
+  const section = $('#studio-result-section');
+  if (section) section.hidden = false;
   const row = document.createElement('div');
-  row.className = 'studio-result' + (error ? ' is-error' : '');
+  row.className = 'st-result-row' + (error ? ' is-error' : '');
+  const ext = (extOf(name || '') || 'file').slice(0, 4);
   const ratio = blob && before ? `${((blob.size / before) * 100).toFixed(1)}%` : '';
   const delta = blob && before ? blob.size - before : 0;
-  const deltaTxt = delta === 0 ? '' : ` (${delta > 0 ? '+' : ''}${fmtSize(Math.abs(delta))})`;
+  const deltaTxt = !blob || !before ? '' : delta === 0 ? 'same size' : `${delta > 0 ? '+' : '−'}${fmtSize(Math.abs(delta))}`;
+  const bits = error ? [] : [
+    before ? `${fmtSize(before)} → ${fmtSize(after)}` : fmtSize(after),
+    ratio,
+    deltaTxt,
+  ].filter(Boolean);
+  if (note && !error) bits.push(note);
   row.innerHTML = `
-    <span class="studio-rname">${escapeHtml(name)}</span>
-    <span class="studio-rbefore">${before ? fmtSize(before) : ''}</span>
-    <span class="studio-rarrow">→</span>
-    <span class="studio-rafter">${error ? escapeHtml(error) : fmtSize(after) + (ratio ? ` <em>${ratio}${deltaTxt}</em>` : '')}</span>
-    ${note ? `<span class="studio-rnote">${escapeHtml(note)}</span>` : ''}`;
+    <span class="st-result-badge"><span class="st-ext">${escapeHtml(ext)}</span></span>
+    <span class="st-result-main">
+      <span class="st-result-name">${escapeHtml(name || 'file')}</span>
+      <span class="st-result-sub">${escapeHtml(error ? error : bits.join(' · '))}</span>
+    </span>`;
   if (blob) {
     // kept on the node so the blob can be re-read without re-running the job
     row.__blob = blob;
+    const actions = document.createElement('span');
+    actions.className = 'st-result-actions';
     const a = document.createElement('button');
-    a.className = 'studio-rdl';
+    a.className = 'st-result-btn st-result-btn--primary';
     a.type = 'button';
     a.textContent = 'download';
     a.addEventListener('click', () => downloadBlob(blob, name));
-    row.appendChild(a);
+    actions.appendChild(a);
+    row.appendChild(actions);
     state.results.push({ name, blob });
   }
   host.appendChild(row);
+  const count = host.querySelectorAll('.st-result-row').length;
+  const meta = $('#studio-result-meta');
+  if (meta) meta.textContent = `${count} item${count === 1 ? '' : 's'}`;
 }
 
 function renderDownloadAll() {
   const host = $('#studio-results');
   if (!host || !state.results.length) return;
-  if (host.querySelector('.studio-dlall')) return;
+  if (host.querySelector('.st-dlall')) return;
   const wrap = document.createElement('div');
-  wrap.className = 'studio-dlall';
+  wrap.className = 'st-dlall';
   if (state.results.length > 1) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'studio-btn';
+    btn.className = 'st-result-btn';
     btn.textContent = `download all (${state.results.length} files, .zip)`;
     btn.addEventListener('click', async () => {
       btn.disabled = true;
@@ -313,7 +508,7 @@ function renderDownloadAll() {
     });
     wrap.appendChild(btn);
   }
-  host.appendChild(wrap);
+  if (wrap.childElementCount) host.appendChild(wrap);
 }
 
 /* ── shared run plumbing ───────────────────────────────────────────────── */
@@ -331,10 +526,13 @@ function wireCompress() {
   const mode = $('#cmp-mode');
   if (mode) mode.addEventListener('change', syncCompress);
   const fmt = $('#cmp-format');
-  if (fmt) fmt.addEventListener('change', () => { $('#cmp-quality-row').hidden = fmt.value === 'png'; });
+  if (fmt) fmt.addEventListener('change', syncCompress);
   const quality = $('#cmp-quality');
   if (quality) {
-    quality.addEventListener('input', () => { $('#cmp-quality-val').textContent = `${quality.value}%`; });
+    quality.addEventListener('input', () => {
+      $('#cmp-quality-val').textContent = `${quality.value}%`;
+      paintRange(quality);
+    });
   }
   const dpi = $('#cmp-dpi');
   if (dpi) dpi.addEventListener('change', syncCompress);
@@ -354,6 +552,8 @@ function syncCompress() {
   if (warn) warn.hidden = !rasterOn;
   const maxRow = $('#cmp-maxdim-row');
   if (maxRow) maxRow.hidden = !['image', 'auto'].includes(mode);
+  const qRow = $('#cmp-quality-row');
+  if (qRow) qRow.hidden = $('#cmp-format')?.value === 'png';
 }
 
 async function runCompress() {
@@ -456,6 +656,13 @@ function wireConvert() {
   if (op) op.addEventListener('change', syncConvert);
   const pw = $('#cv-password');
   if (pw) pw.addEventListener('input', () => { state.password = pw.value; });
+  const quality = $('#cv-quality');
+  if (quality) {
+    quality.addEventListener('input', () => {
+      $('#cv-quality-val').textContent = `${quality.value}%`;
+      paintRange(quality);
+    });
+  }
   syncConvert();
 }
 
@@ -478,7 +685,7 @@ async function probeEncryption() {
         lockedFiles.push(f);
         row?.classList.add('is-locked');
         const note = document.createElement('span');
-        note.className = 'studio-qlock';
+        note.className = 'st-qlock';
         note.textContent = 'locked';
         row.appendChild(note);
       }
@@ -628,7 +835,6 @@ async function convertImages(target, quality) {
       const name = 'images.pdf';
       const total = queue.reduce((a, f) => a + f.size, 0);
       addResultRow({ name, before: total, after: blob.size, blob, note: `${queue.length} pages` });
-      state.results.push({ name, blob });
       renderDownloadAll();
     } catch (err) {
       addResultRow({ name: 'images.pdf', error: err.message });
@@ -667,7 +873,6 @@ async function convertPdfs(target, { dpi, quality, op, rangeSpec, rotateDeg, pas
         const blob = new Blob([text], { type: 'text/plain' });
         const name = changeExt(f.name, 'txt');
         addResultRow({ name, before: f.size, after: blob.size, blob });
-        state.results.push({ name, blob });
       }
       renderDownloadAll();
     } catch (err) {
@@ -688,7 +893,6 @@ async function convertPdfs(target, { dpi, quality, op, rangeSpec, rotateDeg, pas
         const name = 'merged.pdf';
         const total = queue.reduce((a, f) => a + f.size, 0);
         addResultRow({ name, before: total, after: blob.size, blob, note: `${queue.length} files` });
-        state.results.push({ name, blob });
       } else {
         for (const f of queue) {
           const bytes = await f.arrayBuffer();
@@ -727,7 +931,6 @@ async function convertPdfs(target, { dpi, quality, op, rangeSpec, rotateDeg, pas
           }
           const name = changeExt(f.name, 'pdf');
           addResultRow({ name, before: f.size, after: blob.size, blob, note });
-          state.results.push({ name, blob });
         }
       }
       renderDownloadAll();
@@ -752,7 +955,6 @@ async function convertPdfs(target, { dpi, quality, op, rangeSpec, rotateDeg, pas
           name, before: 0, after: item.blob.size, blob: item.blob,
           note: `${item.width}×${item.height}`,
         });
-        state.results.push({ name, blob: item.blob });
       }
     }
     renderDownloadAll();
@@ -788,7 +990,6 @@ async function convertDocs(target) {
       const ext = target === 'jpeg' ? 'jpg' : target;
       const name = changeExt(f.name, ext);
       addResultRow({ name, before: f.size, after: blob.size, blob, note: cap.fidelity });
-      state.results.push({ name, blob });
     }
     renderDownloadAll();
   } finally {
@@ -815,7 +1016,6 @@ async function convertSheets(target, sheetIndex) {
       }
       const name = changeExt(f.name, target === 'jpeg' ? 'jpg' : target);
       addResultRow({ name, before: f.size, after: blob.size, blob, note: 'approximate' });
-      state.results.push({ name, blob });
     }
     renderDownloadAll();
   } catch (err) {
@@ -905,8 +1105,16 @@ function wireImage() {
     }
   }
 
+  const format = $('#img-format');
+  if (format) format.addEventListener('change', syncImage);
+
   const q = $('#img-quality');
-  if (q) q.addEventListener('input', () => { $('#img-quality-val').textContent = `${q.value}%`; });
+  if (q) {
+    q.addEventListener('input', () => {
+      $('#img-quality-val').textContent = `${q.value}%`;
+      paintRange(q);
+    });
+  }
   syncImage();
 }
 
@@ -1071,7 +1279,6 @@ function wireRun() {
     if (emptyFor(state.tab)) return;
     clearResults();
     state.cancel = false;
-    wireCancel();
     try {
       if (state.tab === 'compress') await runCompress();
       else if (state.tab === 'convert') await runConvert();
@@ -1083,5 +1290,40 @@ function wireRun() {
   });
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-else init();
+/* ── lifecycle ─────────────────────────────────────────────────────────── */
+
+function destroy() {
+  state.cancel = true;
+  teardownCropper();
+  document.removeEventListener('keydown', onGlobalKey);
+  const app = $('#studio-app');
+  if (app) delete app.dataset.stBooted;
+}
+
+function register() {
+  if (registered || !window.ViyogaPage) return registered;
+  registered = true;
+  if (timer) { clearInterval(timer); timer = null; }
+  window.ViyogaPage.register('studio', { init: init, destroy: destroy });
+  return true;
+}
+
+var registered = false;
+var timer = null;
+
+if (!register()) {
+  // page-lifecycle.js is a classic deferred script; this module normally runs
+  // after it, but if not, wait briefly and register the moment it exists.
+  var tries = 0;
+  timer = setInterval(function () {
+    if (register() || ++tries > 200) { clearInterval(timer); timer = null; }
+  }, 10);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (register()) return;
+      if (document.getElementById('studio-app')) init();
+    }, { once: true });
+  } else if (!register() && document.getElementById('studio-app')) {
+    init();
+  }
+}
